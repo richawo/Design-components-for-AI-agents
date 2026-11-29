@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-11-28-permissions-and-review-workflows",
+  "requestId": "2026-11-29-api-and-media-workflows",
   "mode": "daily",
-  "requestedAt": "2026-11-28T08:35:10.282964+00:00",
-  "privateContentCommit": "9bc95e94550bd99f1deb62ba23e703b3dc871107",
-  "sourceInputsSha256": "4df9b477425da193884b0974f3f6b321ff2d7ccff6e404e556e7233933adf668",
-  "approvalSha256": "1ec8476dac3875dadabadf8e8a6da67da8b3455906cf024d8c5a1c7fb83de130",
+  "requestedAt": "2026-11-29T18:29:14.336766+00:00",
+  "privateContentCommit": "e7f3a5f7e817c5ad3a0b59fe721d6f0ec2f2c08a",
+  "sourceInputsSha256": "c7a469a24c4659660fd95e0f47832905a554aaac0c4a59e6ae0722fa0922248b",
+  "approvalSha256": "e4e21609d5f7c9c8b26655ff6005c7ef2363874d7c814575c803528457359e2e",
   "articleSlugs": [
-    "react-permission-matrix-ui",
-    "react-image-contact-sheet",
-    "react-deployment-comparison-dashboard",
-    "react-comment-thread-ui",
-    "react-date-range-calendar"
+    "react-api-playground-ui",
+    "react-webhook-inspector-ui",
+    "react-image-cropper-ui",
+    "react-audio-transcript-player",
+    "react-subscription-seat-management"
   ]
 }
