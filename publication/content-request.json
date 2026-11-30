@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-11-29-api-and-media-workflows",
+  "requestId": "2026-11-30-network-and-media-workflows",
   "mode": "daily",
-  "requestedAt": "2026-11-29T18:29:14.336766+00:00",
-  "privateContentCommit": "e7f3a5f7e817c5ad3a0b59fe721d6f0ec2f2c08a",
-  "sourceInputsSha256": "c7a469a24c4659660fd95e0f47832905a554aaac0c4a59e6ae0722fa0922248b",
-  "approvalSha256": "e4e21609d5f7c9c8b26655ff6005c7ef2363874d7c814575c803528457359e2e",
+  "requestedAt": "2026-11-30T08:20:13.789847+00:00",
+  "privateContentCommit": "0da3ffb49f017ea62908fefa6786bc2e3c1a073e",
+  "sourceInputsSha256": "7fed450c1bd4e6fa28976dfd44e219dae110df1d51e9230a07bda7ecc315b408",
+  "approvalSha256": "4bc324a5752385b779e1d828dbe0140c58632d87375da69855cd91aa660ac2b5",
   "articleSlugs": [
-    "react-api-playground-ui",
-    "react-webhook-inspector-ui",
-    "react-image-cropper-ui",
-    "react-audio-transcript-player",
-    "react-subscription-seat-management"
+    "react-network-waterfall-ui",
+    "react-audio-trimmer-ui",
+    "react-caption-style-editor",
+    "react-forecast-chart",
+    "react-incident-timeline-ui"
   ]
 }
