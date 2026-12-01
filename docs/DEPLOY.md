@@ -63,6 +63,16 @@ article contents nor the Pro source and authorization boundaries. The prepared s
 omits the router cache manifest only when the files are identical and the lazy
 server does not reference it. Referenced or different modules remain included.
 
+OpenNext also emits a tag-cache SQL manifest when the configured tag caches are
+disabled. After cache population, preparation omits the final upload copy only
+when every compiled handler explicitly uses `dummy`, its bytes match the retained
+original, and neither the runtime text nor parsed JavaScript imports reference
+it. An unknown handler configuration or reference keeps the module; a parse error
+stops preparation. The audit is saved in `.open-next/unused-cache-manifest.json`.
+This removes unused build data without changing the read-only prerender cache,
+article payloads, public router or any package limit. The final `--no-bundle`
+artifact must still pass the mounted-preview and cache/authorization checks.
+
 Before packaging, the public middleware's prerender routing manifest is packed
 as lossless compressed JSON. Preparation parses the generated declaration without
 executing it, compares every field with `.next/prerender-manifest.json`, and

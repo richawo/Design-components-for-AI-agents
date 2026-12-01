@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import { compactGeneratedSourceMap } from "./lib/source-map-budget.mjs";
@@ -9,6 +9,7 @@ import { copyPreparedServerAssets } from "./lib/prepared-server-assets.mjs";
 import { assertPublicationBuildReceipt } from "./lib/publication-build.mjs";
 import { prepareBinaryPublicContent, assertBinaryPublicContentCopy, PUBLIC_CONTENT_BINARY } from "./lib/public-content-binary.mjs";
 import { packRouterManifest } from "./lib/router-manifest-pack.mjs";
+import { omitUnusedCacheManifest } from "./lib/unused-cache-manifest.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 assertPublicationBuildReceipt(root);
@@ -90,6 +91,13 @@ fs.writeFileSync(workerEntry, worker
 
 // Let Wrangler resolve the entrypoint and WASM modules exactly as for deployment.
 run(["deploy", "--dry-run", "--minify", "--outdir", directory]);
+const { default: compiledConfig } = await import(pathToFileURL(path.join(root, ".open-next/.build/open-next.config.mjs")).href);
+const unusedManifest = omitUnusedCacheManifest({
+  directory, config: compiledConfig,
+  sharedManifest: path.join(root, ".open-next/cloudflare/cache-assets-manifest.sql"),
+});
+fs.writeFileSync(path.join(root, ".open-next/unused-cache-manifest.json"), JSON.stringify(unusedManifest, null, 2));
+if (unusedManifest.omitted) console.log(`Prepared runtime: omitted ${unusedManifest.bytes} unused tag-cache SQL bytes; original preserved`);
 if (binaryPublic.map) fs.writeFileSync(path.join(directory, "lazy-modules/lazy-server.mjs.map"), JSON.stringify(binaryPublic.map));
 if (!fs.existsSync(path.join(directory, "lazy-modules/lazy-server.mjs")) ||
     fs.statSync(path.join(directory, "worker.js")).size >= 4 * 1024 * 1024) {
