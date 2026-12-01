@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-11-30-network-and-media-workflows",
+  "requestId": "2026-12-01-observability-and-media-workflows",
   "mode": "daily",
-  "requestedAt": "2026-11-30T08:20:13.789847+00:00",
-  "privateContentCommit": "0da3ffb49f017ea62908fefa6786bc2e3c1a073e",
-  "sourceInputsSha256": "7fed450c1bd4e6fa28976dfd44e219dae110df1d51e9230a07bda7ecc315b408",
-  "approvalSha256": "4bc324a5752385b779e1d828dbe0140c58632d87375da69855cd91aa660ac2b5",
+  "requestedAt": "2026-12-01T08:49:51.525744+00:00",
+  "privateContentCommit": "9902ce33c7979fbed6c9e29663a44de9d78ad2c5",
+  "sourceInputsSha256": "298bf896e812637c0e53be90bed5d527e5a1a5fba8c822f8fac7d921f944b609",
+  "approvalSha256": "38f5aa6702a06859f84bc0e2be36d219a8464ab20581573da29f0eda0a00e08d",
   "articleSlugs": [
-    "react-network-waterfall-ui",
-    "react-audio-trimmer-ui",
-    "react-caption-style-editor",
-    "react-forecast-chart",
-    "react-incident-timeline-ui"
+    "react-log-viewer-ui",
+    "react-database-migration-ui",
+    "react-cohort-retention-heatmap",
+    "react-sankey-diagram",
+    "react-speaker-timeline-ui"
   ]
 }
