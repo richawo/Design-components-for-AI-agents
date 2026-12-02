@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-01-observability-and-media-workflows",
+  "requestId": "2026-12-02-chart-data-contracts",
   "mode": "daily",
-  "requestedAt": "2026-12-01T08:49:51.525744+00:00",
-  "privateContentCommit": "9902ce33c7979fbed6c9e29663a44de9d78ad2c5",
-  "sourceInputsSha256": "298bf896e812637c0e53be90bed5d527e5a1a5fba8c822f8fac7d921f944b609",
-  "approvalSha256": "38f5aa6702a06859f84bc0e2be36d219a8464ab20581573da29f0eda0a00e08d",
+  "requestedAt": "2026-12-02T07:29:15.449999+00:00",
+  "privateContentCommit": "97681a4bac48fe5e5315e4f67bf39210f39e2027",
+  "sourceInputsSha256": "df959ab63b0daf2935505baffb17e70ec8202eec1801a0f42d1d7917014b6e8b",
+  "approvalSha256": "743ffaf4cfc714d0f248432978db5b87d69aa6e2b61c0c5bb5015828a58ecf71",
   "articleSlugs": [
-    "react-log-viewer-ui",
-    "react-database-migration-ui",
-    "react-cohort-retention-heatmap",
-    "react-sankey-diagram",
-    "react-speaker-timeline-ui"
+    "react-candlestick-chart",
+    "react-box-plot-ui",
+    "react-calendar-activity-heatmap",
+    "react-treemap-drilldown",
+    "react-scatter-plot-brush"
   ]
 }
