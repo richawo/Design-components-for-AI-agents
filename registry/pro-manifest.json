@@ -10432,7 +10432,7 @@
     ],
     "theme": "dark",
     "previewHeight": 900,
-    "usage": "import { ChartFunnelDots } from \"@/components/design-for-ai/chart-funnel-dots\";\n\nexport default function TrialFunnel() {\n  return (\n    <ChartFunnelDots\n      title=\"Trial to paid\"\n      caption=\"last 30 days\"\n      stages={[\n        { id: \"pricing\", label: \"Visited pricing\" },\n        { id: \"trial\", label: \"Started a trial\" },\n        { id: \"paid\", label: \"Upgraded to paid\" },\n      ]}\n      segments={[\n        { key: \"all\", label: \"All\", counts: [12480, 3940, 486] },\n        { key: \"organic\", label: \"Organic\", counts: [7120, 2560, 371] },\n      ]}\n      onSelect={(id) => setStage(id)}\n      accent=\"#fb923c\"\n    />\n  );\n}",
+    "usage": "import { ChartFunnelDots } from \"@/components/design-for-ai/chart-funnel-dots\";\nimport { useState } from \"react\";\n\nexport default function TrialFunnel() {\n  const [stage, setStage] = useState<string | null>(\"paid\");\n  return (\n    <ChartFunnelDots\n      title=\"Trial to paid\"\n      caption=\"last 30 days\"\n      stages={[\n        { id: \"pricing\", label: \"Visited pricing\" },\n        { id: \"trial\", label: \"Started a trial\" },\n        { id: \"paid\", label: \"Upgraded to paid\" },\n      ]}\n      segments={[\n        { key: \"all\", label: \"All\", counts: [12480, 3940, 486] },\n        { key: \"organic\", label: \"Organic\", counts: [7120, 2560, 371] },\n      ]}\n      selected={stage}\n      onSelect={setStage}\n      accent=\"#fb923c\"\n    />\n  );\n}",
     "props": [
       {
         "name": "stages",
@@ -10843,7 +10843,7 @@
     ],
     "theme": "dark",
     "previewHeight": 760,
-    "usage": "import { ChartRadarCompare } from \"@/components/design-for-ai/chart-radar-compare\";\nimport type { RadarAxis, RadarProfile } from \"@/components/design-for-ai/chart-radar-compare\";\n\nconst axes: RadarAxis[] = [\n  { key: \"writing\", label: \"Writing\" },\n  { key: \"tools\", label: \"Tool use\" },\n];\n\nconst profiles: RadarProfile[] = [\n  { key: \"mara\", label: \"Mara\", scores: [92, 54] },\n  { key: \"north\", label: \"North\", scores: [71, 90] },\n];\n\n<ChartRadarCompare\n  title=\"The bench\"\n  subtitle=\"Halcyon · six axes\"\n  axes={axes}\n  profiles={profiles}\n  defaultProfiles=\"mara,north\"\n  onAxisChange={(index) => console.log(index)}\n/>",
+    "usage": "import { ChartRadarCompare } from \"@/components/design-for-ai/chart-radar-compare\";\nimport type { RadarAxis, RadarProfile } from \"@/components/design-for-ai/chart-radar-compare\";\n\nconst axes: RadarAxis[] = [\n  { key: \"writing\", label: \"Writing\" },\n  { key: \"tools\", label: \"Tool use\" },\n  { key: \"speed\", label: \"Speed\" },\n  { key: \"cost\", label: \"Cost\" },\n  { key: \"recovery\", label: \"Recovery\" },\n  { key: \"citation\", label: \"Citation\" },\n];\n\nconst profiles: RadarProfile[] = [\n  { key: \"mara\", label: \"Mara\", scores: [92, 54, 70, 88, 61, 84] },\n  { key: \"north\", label: \"North\", scores: [71, 90, 94, 42, 73, 66] },\n];\n\n<ChartRadarCompare\n  title=\"The bench\"\n  subtitle=\"Halcyon · six axes\"\n  axes={axes}\n  profiles={profiles}\n  defaultProfiles=\"mara,north\"\n  onAxisChange={(index) => console.log(index)}\n/>",
     "props": [
       {
         "name": "profiles",
