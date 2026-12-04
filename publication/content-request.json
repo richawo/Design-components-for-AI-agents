@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-03-chart-comparison-workflows",
+  "requestId": "2026-12-04-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-03T07:42:21.795153+00:00",
-  "privateContentCommit": "4c11fa04c16bc487c9902750fb629ac2681cefe2",
-  "sourceInputsSha256": "9200f763ac2e79b97fe10fccda1a12516a3f786fb9044e6a9360b7850792e44c",
-  "approvalSha256": "8d8067e8e02216e34b2a3a1929ef23a45ac85328d258c7eedb422ec8d2cfb936",
+  "requestedAt": "2026-12-04T07:26:02.734132+00:00",
+  "privateContentCommit": "861ed48a3b80c9b707136c8e8f96e07823db6cf0",
+  "sourceInputsSha256": "b8da816795c28d7d6513f9644b8b41c62c8c772dfb542f1bd74e5a7e3a76f205",
+  "approvalSha256": "672e7989ab5b4122112de7c5a441088bc8281315af5eb01d3ecebe7ee83db9ec",
   "articleSlugs": [
-    "react-funnel-chart-ui",
-    "react-waterfall-bridge-chart",
-    "react-radar-chart-comparison",
-    "react-streamgraph-ui",
-    "react-bullet-chart-targets"
+    "react-async-combobox",
+    "react-tree-select",
+    "react-pivot-table-configurator",
+    "react-formula-editor",
+    "react-timezone-overlap"
   ]
 }

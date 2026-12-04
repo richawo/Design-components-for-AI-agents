@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 import { sourceFaqHeading } from "../lib/blog/faq-heading";
 
 describe("source-aligned translated FAQ sections", () => {
+  it("resolves a singular source FAQ heading in English and a translated edition", () => {
+    const source = "## Workflow\n\n### Ordinary subsection\n\nText.\n\n## FAQ\n\n### Can I adapt this?\n\nYes.\n";
+    for (const heading of ["FAQ", "الأسئلة الشائعة"]) {
+      expect(sourceFaqHeading(source, [
+        { level: 2, text: "Workflow" }, { level: 3, text: "Ordinary subsection" },
+        { level: 2, text: heading }, { level: 3, text: "Can I adapt this?" },
+      ])).toBe(heading);
+    }
+  });
   it("resolves a translated short FAQ label without confusing ordinary H3s", () => {
     const source = "## Delivery\n\n### A normal subsection\n\nText.\n\n## FAQs\n\n### Can I adapt this?\n\nYes.\n\n## Sources checked\n";
     expect(sourceFaqHeading(source, [
