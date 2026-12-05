@@ -21662,7 +21662,7 @@
     ],
     "theme": "dark",
     "previewHeight": 820,
-    "usage": "import { EditorMarkdownSplit } from \"@/components/design-for-ai/editor-markdown-split\";\n\n<EditorMarkdownSplit\n  title=\"Pricing memo\"\n  source={markdown}\n  onChange={(next) => save(next)}\n/>\n\n// The source is a textarea. Headings, lists, quotes, links, **bold**, *italic*, `code` and ==highlight== render in the preview.\n// Scroll either pane and the other follows by the same fraction. The header counts words.\n// Below the wide container, Write and Preview are tabs so the type stays full size.",
+    "usage": "\"use client\";\nimport { EditorMarkdownSplit } from \"@/components/design-for-ai/editor-markdown-split\";\nimport { useState } from \"react\";\n\nconst initial = \"# Release notes\\n\\n- A clear heading\\n- A short list\";\nexport default function MarkdownDraft() {\n  const [draft, setDraft] = useState(initial);\n  return <section>\n    <EditorMarkdownSplit title=\"Release notes\" source={initial} onChange={setDraft} />\n    <output>Current draft: {draft.length} characters</output>\n  </section>;\n}\n// source seeds local state on mount. onChange reports edits; it does not save them.\n// To replace a document deliberately, mount with a different document key.\n// The small preview dialect is not a complete CommonMark, GFM or MDX renderer.",
     "props": [
       {
         "name": "title",
@@ -31005,7 +31005,7 @@
     ],
     "theme": "dark",
     "previewHeight": 760,
-    "usage": "import { InputDualRange } from \"@/components/design-for-ai/input-dual-range\";\n\n<InputDualRange\n  label=\"Price per night\"\n  min={20}\n  max={600}\n  step={5}\n  minimumGap={20}\n  histogram={priceBins}\n  noun=\"stays\"\n  prefix=\"$\"\n  value={price}\n  onValueChange={setPrice}\n  onValueCommit={(range) => search.refine({ price: range })}\n/>\n\n// histogram is item counts in equal bins from min to max. The band lights the bins it covers and counts them.\n// onValueChange fires live while dragging; onValueCommit fires once per gesture, so query there.",
+    "usage": "\"use client\";\nimport { InputDualRange, type RangeValue } from \"@/components/design-for-ai/input-dual-range\";\nimport { useState } from \"react\";\n\nconst minutes = [4, 18, 22, 39, 40, 47, 61, 76, 95];\nconst bins = [2, 2, 2, 2, 1];\nexport default function DurationFilter() {\n  const [draft, setDraft] = useState<RangeValue>([20, 40]);\n  const [committed, setCommitted] = useState<RangeValue>([20, 40]);\n  const exact = minutes.filter(n => n >= committed[0] && n <= committed[1]);\n  return <section>\n    <InputDualRange label=\"Duration\" hint=\"Invented records, in minutes\"\n      min={0} max={100} step={5} minimumGap={10} defaultValue={[20, 40]}\n      value={draft} onValueChange={setDraft} onValueCommit={setCommitted}\n      histogram={bins} noun=\"records (estimate)\" prefix=\"\" suffix=\" min\"\n      locale=\"en-GB\" openEnded={false} />\n    <output>Committed: {committed.join(\" to \")} min; exact matches: {exact.length}</output>\n  </section>;\n}\n// Equal-width bins estimate partial coverage. Exact matches come from original records.\n// Live changes update the control; settled commits update the host filter.",
     "props": [
       {
         "name": "label",
@@ -31665,7 +31665,7 @@
     ],
     "theme": "dark",
     "previewHeight": 700,
-    "usage": "import { LayoutSplitResizer } from \"@/components/design-for-ai/layout-split-resizer\";\n\n<LayoutSplitResizer\n  primaryLabel=\"Query\"\n  secondaryLabel=\"Results\"\n  primary={<SqlEditor />}\n  secondary={<ResultsTable />}\n  defaultValue={42}\n  snapPoints={[33, 50, 67]}\n  minPrimary={260}\n  minSecondary={300}\n  onValueChange={(value, reason) => savePreference(\"split\", value)}\n/>",
+    "usage": "\"use client\";\nimport { LayoutSplitResizer } from \"@/components/design-for-ai/layout-split-resizer\";\nimport { useState } from \"react\";\n\nexport default function NotesSplit() {\n  const [percent, setPercent] = useState(42);\n  return <section>\n    <LayoutSplitResizer primaryLabel=\"Notes\" secondaryLabel=\"Preview\"\n      primary={<textarea aria-label=\"Notes draft\" defaultValue=\"Keep this draft\" />}\n      secondary={<p>Preview content supplied by the host.</p>}\n      value={percent} onValueChange={next => setPercent(next)}\n      snapPoints={[33, 50, 67]} minPrimary={260} minSecondary={300} />\n    <output>Requested primary size: {percent.toFixed(1)}%</output>\n  </section>;\n}\n// value is a percentage; open minimum sizes are pixels.\n// onValueChange fires when a gesture or key settles, not on every pointer move.",
     "props": [
       {
         "name": "primary",
@@ -40440,7 +40440,7 @@
     ],
     "theme": "dark",
     "previewHeight": 760,
-    "usage": "import { MultiselectChips } from \"@/components/design-for-ai/multiselect-chips\";\n\nconst regions = [\n  { id: \"fra1\", code: \"fra1\", label: \"Frankfurt\", group: \"Europe\", meta: \"14 ms\" },\n  { id: \"iad1\", code: \"iad1\", label: \"Washington, D.C.\", group: \"Americas\", meta: \"76 ms\" },\n  { id: \"sin1\", code: \"sin1\", label: \"Singapore\", group: \"Asia Pacific\", meta: \"168 ms\" },\n];\n\nexport default function RegionPicker() {\n  return (\n    <MultiselectChips\n      label=\"Deploy regions\"\n      options={regions}\n      defaultSelected={[\"fra1\"]}\n      maxVisibleChips={3}\n      onChange={(picked) => setRegions(picked.map((r) => r.id))}\n    />\n  );\n}\n\n// The list is positioned inside the component's own box (no portal). Give the\n// parent room below the field, or lift the sheet into a portal of your own.",
+    "usage": "\"use client\";\nimport { MultiselectChips } from \"@/components/design-for-ai/multiselect-chips\";\nimport { useState } from \"react\";\n\nconst regions = [\n  { id: \"fra1\", code: \"fra1\", label: \"Frankfurt\", group: \"Europe\" },\n  { id: \"lhr1\", code: \"lhr1\", label: \"London\", group: \"Europe\" },\n  { id: \"sin1\", code: \"sin1\", label: \"Singapore\", group: \"Asia Pacific\" },\n];\nexport default function RegionPicker() {\n  const [ids, setIds] = useState<string[]>([\"fra1\"]);\n  return <section>\n    <MultiselectChips options={regions} defaultSelected={[\"fra1\"]}\n      label=\"Regions\" maxVisibleChips={3}\n      onChange={picked => setIds(picked.map(option => option.id))} />\n    <output>Selected IDs: {ids.join(\", \") || \"none\"}</output>\n  </section>;\n}\n// defaultSelected is an initial seed. Updating ids does not control the picker.\n// Select all affects the visible matches, preserving selected hidden options.",
     "props": [
       {
         "name": "label",

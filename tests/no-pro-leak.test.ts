@@ -41,8 +41,46 @@ const proNames = [...new Set(importsByComponent.flat())];
 // One pass per file retains the same export-name boundary without rescanning
 // every source once for each private component.
 const proExport = new RegExp(`export (?:default )?function (${proNames.join("|")})\\b`, "g");
+const proDefinition = new RegExp(
+  `(?:function|class)\\s+(?:${proNames.join("|")})\\b|(?:const|let|var)\\s+(?:${proNames.join("|")})\\s*(?::[^=;]+)?=`,
+);
+function manifestSourceLeaks(entries: Record<string, unknown>[]) {
+  return entries.flatMap((entry) =>
+    Object.entries(entry).flatMap(([key, value]) => {
+      const text = typeof value === "string" ? value : JSON.stringify(value);
+      // Usage is public host code. Its state is legitimate; defining the
+      // imported Pro implementation there is still a source leak.
+      if (proDefinition.test(text)) return [`${entry.slug}: ${key}: Pro definition`];
+      if (key !== "usage" && /useState\(|useEffect\(|useRef\(/.test(text))
+        return [`${entry.slug}: ${key}: implementation hooks`];
+      return [];
+    }),
+  );
+}
 
 describe("Pro usage import detection", () => {
+  it("allows host state in public usage without allowing Pro definitions", () => {
+    const name = proNames[0];
+    expect(manifestSourceLeaks([{
+      slug: "example",
+      usage: `import { ${name} } from "@/components/design-for-ai/example";
+import { useState } from "react";
+export function Example() { const [value] = useState(0); return <${name} value={value} />; }`,
+    }])).toEqual([]);
+    for (const definition of [
+      `export function ${name}() { return null; }`,
+      `export const ${name} = () => null;`,
+      `class ${name} {}`,
+    ]) expect(manifestSourceLeaks([{ slug: "example", usage: definition }])).toHaveLength(1);
+  });
+
+  it("rejects implementation hooks outside the public usage field", () => {
+    for (const field of ["description", "demo", "controls"])
+      expect(manifestSourceLeaks([{
+        slug: "example", usage: "<Example />", [field]: "const [state] = useState(0)",
+      }])).toHaveLength(1);
+  });
+
   it("checks every component name in compound, aliased and type imports", () => {
     expect(
       componentImports(`import {
@@ -106,9 +144,7 @@ describe("no Pro source in the public repository", () => {
   it("keeps the manifest to public metadata", () => {
     for (const m of manifest)
       expect(Object.keys(m)).not.toEqual(expect.arrayContaining(["code"]));
-    expect(JSON.stringify(manifest)).not.toMatch(
-      /useState\(|useEffect\(|useRef\(/,
-    );
+    expect(manifestSourceLeaks(manifest)).toEqual([]);
   });
 
   it("allows only meta.json keys in the manifest, and no source inside demo or controls", () => {
