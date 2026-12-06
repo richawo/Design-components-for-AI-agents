@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-05-editorial-five",
+  "requestId": "2026-12-06-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-05T07:35:29.870205+00:00",
-  "privateContentCommit": "baf652cce60605867058dffb65cd77d5aa536246",
-  "sourceInputsSha256": "dd032491e76cdae520d08216ae380f5406377dcb76899e4518d908a59a088c47",
-  "approvalSha256": "d87576386dc335d67b9c9c856fb5d25971f542c2872cec8cfec9b93b9f9e6708",
+  "requestedAt": "2026-12-06T07:35:12.708534+00:00",
+  "privateContentCommit": "2d585a8c07f7ce443638d14b33c887fee12c8fd1",
+  "sourceInputsSha256": "cfa37fa2a08fd96014dab8c188f8f6b9eb523e4558d9bf07f36f9436ab062d07",
+  "approvalSha256": "9f145f85d81a9dd45bd05317cb3290cea2170da3debff9e332e28710ee1a5f33",
   "articleSlugs": [
-    "react-multiselect-component",
-    "react-range-slider",
-    "react-resizable-panels",
-    "react-markdown-editor",
-    "react-color-picker"
+    "react-file-dropzone",
+    "react-tags-input",
+    "react-shortcut-recorder",
+    "react-number-input",
+    "react-pagination-component"
   ]
 }
