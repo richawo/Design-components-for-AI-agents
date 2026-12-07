@@ -8,7 +8,9 @@ import {
   useMemo,
   useRef,
   useState,
+  type ChangeEvent as ReactChangeEvent,
   type ClipboardEvent as ReactClipboardEvent,
+  type CompositionEvent as ReactCompositionEvent,
   type CSSProperties,
   type FormEvent,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -290,6 +292,7 @@ function useOtpField({
   const [focused, setFocused] = useState(false);
   const [nudge, setNudge] = useState(0);
   const valueRef = useRef("");
+  const composing = useRef(false);
   const pendingSel = useRef<number | null>(null);
   const handlers = useRef({ onCommit, onEnter });
   useEffect(() => {
@@ -310,7 +313,7 @@ function useOtpField({
 
   useLayoutEffect(() => {
     const el = inputRef.current;
-    if (!el || pendingSel.current === null || document.activeElement !== el) return;
+    if (!el || composing.current || pendingSel.current === null || document.activeElement !== el) return;
     const p = Math.min(pendingSel.current, length);
     pendingSel.current = null;
     if (p < value.length) el.setSelectionRange(p, p + 1);
@@ -319,6 +322,7 @@ function useOtpField({
   }, [value, length]);
 
   const selectCell = useCallback((el: HTMLInputElement, i: number) => {
+    if (composing.current) return;
     // Read the live DOM value: this also runs from frame callbacks that may hold a stale render.
     const len = el.value.length;
     const p = Math.max(0, Math.min(i, len, length - 1));
@@ -328,6 +332,7 @@ function useOtpField({
   }, [length]);
 
   const syncSel = useCallback(() => {
+    if (composing.current) return;
     const el = inputRef.current;
     if (!el) return;
     const len = el.value.length;
@@ -351,16 +356,19 @@ function useOtpField({
   const onChange = (raw: string) => {
     if (inert) return;
     const digits = raw.replace(/\D/g, "").slice(0, length);
-    if (digits === value) {
-      if (raw !== value) setNudge((n) => n + 1); // typed a letter
+    const previous = valueRef.current;
+    if (digits === previous) {
+      setValue(previous);
+      if (raw !== previous) setNudge((n) => n + 1); // typed a letter
       return;
     }
     const caret = inputRef.current?.selectionStart ?? digits.length;
-    const grew = digits.length - value.length;
+    const grew = digits.length - previous.length;
     commit(digits, Math.min(caret, digits.length), grew > 1 ? 0 : null);
   };
 
   const onPaste = (e: ReactClipboardEvent<HTMLInputElement>) => {
+    if (composing.current) return;
     e.preventDefault();
     if (inert) return;
     const pasted = e.clipboardData.getData("text").replace(/\D/g, "");
@@ -378,6 +386,7 @@ function useOtpField({
   };
 
   const onKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (composing.current || e.nativeEvent.isComposing || e.keyCode === 229) return;
     const el = inputRef.current;
     if (!el) return;
     const go = (i: number) => {
@@ -425,11 +434,25 @@ function useOtpField({
     focused,
     nudge,
     active,
+    isComposing: () => composing.current,
     reset: () => set("", 0, null),
     focus: () => inputRef.current?.focus({ preventScroll: true }),
     inputProps: {
       value,
-      onChange: (e: { target: { value: string } }) => onChange(e.target.value),
+      onChange: (e: ReactChangeEvent<HTMLInputElement>) => {
+        // Leave the input method's draft and caret alone until composition commits.
+        if (composing.current || (e.nativeEvent as InputEvent).isComposing) {
+          composing.current = true;
+          setValue(e.target.value);
+          return;
+        }
+        onChange(e.target.value);
+      },
+      onCompositionStart: () => { composing.current = true; },
+      onCompositionEnd: (e: ReactCompositionEvent<HTMLInputElement>) => {
+        composing.current = false;
+        onChange(e.currentTarget.value);
+      },
       onPaste,
       onKeyDown,
       onSelect: syncSel,
@@ -510,7 +533,7 @@ export function AuthOtp({
   const inert = busy || locked || editing || phase === "error" || !onVerify;
 
   const verify = async (code: string) => {
-    if (!onVerify || verifying.current || inert) return;
+    if (!onVerify || verifying.current || inert || field.isComposing()) return;
     verifying.current = true;
     setPhase("verifying");
     setMsg({ tone: "muted", text: "Checking your code…" });

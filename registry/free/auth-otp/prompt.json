@@ -82,7 +82,8 @@
     "status uses role=status; errors role=alert",
     "arrows, Home, End, Backspace, Delete and Enter all behave per cell",
     "Edit is a real button labelled 'Edit email address'; inline editor validates, Esc cancels",
-    "focus-visible: 2px #ededef outline offset 2px; buttons press at .97"
+    "focus-visible: 2px #ededef outline offset 2px; buttons press at .97",
+    "Preserve the input method draft during composition. Do not consume composing keys or submit until composition ends;the final input event must not duplicate verification."
   ],
   "content": {
     "heading": "Check your inbox",
