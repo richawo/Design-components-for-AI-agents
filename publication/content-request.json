@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-07-editorial-five",
+  "requestId": "2026-12-08-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-07T07:32:11.935964+00:00",
-  "privateContentCommit": "4ab0b14b127fe50423faff44d657f1bea9ab4ed4",
-  "sourceInputsSha256": "424fad299fd44fabb2763de353ddf22d3680deae704194291df8d03f50668c90",
-  "approvalSha256": "ee8a8a117e07bbfcec312106bf74a84709b34aa8a330967c6254fa73328f3254",
+  "requestedAt": "2026-12-08T07:18:44.875536+00:00",
+  "privateContentCommit": "7af2d7f5d0e42f373c64363029f05fdff8918c9c",
+  "sourceInputsSha256": "b786fd9f38fddecd6d8c1216673089c589474dffca228e9511888a38061c96c1",
+  "approvalSha256": "976d2a25e8aade9d187fe8b04d8fb4906b10ea6de4a722d219bb30c2cfcdb595",
   "articleSlugs": [
-    "react-accordion-component",
-    "react-breadcrumb-component",
-    "react-otp-input",
-    "react-segmented-control",
-    "react-switch-component"
+    "react-tabs-component",
+    "react-tooltip-component",
+    "react-dropdown-menu-component",
+    "react-toast-notifications",
+    "react-stepper-component"
   ]
 }
