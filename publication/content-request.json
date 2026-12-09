@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-08-editorial-five",
+  "requestId": "2026-12-09-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-08T07:18:44.875536+00:00",
-  "privateContentCommit": "7af2d7f5d0e42f373c64363029f05fdff8918c9c",
-  "sourceInputsSha256": "b786fd9f38fddecd6d8c1216673089c589474dffca228e9511888a38061c96c1",
-  "approvalSha256": "976d2a25e8aade9d187fe8b04d8fb4906b10ea6de4a722d219bb30c2cfcdb595",
+  "requestedAt": "2026-12-09T07:23:49.962869+00:00",
+  "privateContentCommit": "af1f4445465880b3cffbb83c9a9619489ffe6cb8",
+  "sourceInputsSha256": "f65eae9798a62b09ac07e801ac26c26d289f22f97a1daf87932d9614919eaeba",
+  "approvalSha256": "9a03b97057c0b4a75f8832137f4cce2214b7f6e154254b7f49c94425fb2888db",
   "articleSlugs": [
-    "react-tabs-component",
-    "react-tooltip-component",
-    "react-dropdown-menu-component",
-    "react-toast-notifications",
-    "react-stepper-component"
+    "react-confirmation-dialog",
+    "react-listbox-select",
+    "react-radio-group-cards",
+    "react-before-after-image-slider",
+    "react-carousel-component"
   ]
 }
