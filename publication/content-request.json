@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-09-editorial-five",
+  "requestId": "2026-12-10-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-09T07:23:49.962869+00:00",
-  "privateContentCommit": "af1f4445465880b3cffbb83c9a9619489ffe6cb8",
-  "sourceInputsSha256": "f65eae9798a62b09ac07e801ac26c26d289f22f97a1daf87932d9614919eaeba",
-  "approvalSha256": "9a03b97057c0b4a75f8832137f4cce2214b7f6e154254b7f49c94425fb2888db",
+  "requestedAt": "2026-12-10T08:01:15.431961+00:00",
+  "privateContentCommit": "d4b21ce5fc97745f031ceb76c9c19b60a42f2ad5",
+  "sourceInputsSha256": "d536d811cde7c202070e39e478882685c19f822b7dc5ee2abb79ef49a887d648",
+  "approvalSha256": "0d0aa90e358ef3676ef6201eaad424ecc48c7d6a164eb3e8605759d5df2f208c",
   "articleSlugs": [
-    "react-confirmation-dialog",
-    "react-listbox-select",
-    "react-radio-group-cards",
-    "react-before-after-image-slider",
-    "react-carousel-component"
+    "react-file-explorer",
+    "react-password-input",
+    "react-time-slot-picker",
+    "react-code-block",
+    "react-activity-feed"
   ]
 }
