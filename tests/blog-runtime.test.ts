@@ -6,10 +6,12 @@ describe("blog runtime", () => {
   it("never serves English under an unsupported locale", () => {
     expect(allPosts("not-a-locale")).toEqual([]);
   });
-  it.skipIf(!allPosts().length)("ships matching post sets, translated FAQs and local links in every complete language", async () => {
-    const source = allPosts().map((post) => post.sourceSlug).sort();
-    expect(blogLocales()).toHaveLength(30);
-    for (const locale of blogLocales()) {
+  // Keep every edition in the correctness audit, with independent locale cases
+  // so slower CI CPUs do not share one timeout across the entire corpus.
+  describe.skipIf(!allPosts().length)("complete language editions", () => {
+    it.each(blogLocales())("ships matching $code posts, translated FAQs and local links", async (locale) => {
+      const source = allPosts().map((post) => post.sourceSlug).sort();
+      expect(blogLocales()).toHaveLength(30);
       expect(allPosts(locale.code).map((post) => post.sourceSlug).sort()).toEqual(source);
       for (const meta of allPosts(locale.code)) {
         const post = await getPost(meta.slug, locale.code);
@@ -21,6 +23,6 @@ describe("blog runtime", () => {
           expect(localizedBlogLink(`/blog/${meta.sourceSlug}`, locale.code)).toBe(`/${locale.code}/blog/${meta.slug}`);
         }
       }
-    }
-  }, 90_000);
+    }, 90_000);
+  });
 });

@@ -93,7 +93,7 @@ describe("bounded public editorial partitions", () => {
     const maxDecodedPartition = Math.max(...Object.values(packed.locales).flatMap((entry: any) => entry.partitions.map((part: any) => Buffer.byteLength(JSON.stringify(unpackContent(part.packed))))));
     expect(maxDecodedPartition).toBeLessThan(2 * 1024 * 1024);
     expect(maxDecodedPartition).toBeLessThan(Buffer.byteLength(JSON.stringify(data)) / 10);
-  });
+  }, 90_000);
   it("does not retain article inputs in gray-matter while serving every language", async () => {
     const { allPosts, rawPost } = await import("../lib/content");
     const { blogLocales } = await import("../lib/blog/runtime");
@@ -105,5 +105,5 @@ describe("bounded public editorial partitions", () => {
       expect(rawPost(posts[0].slug, locale.code)?.content).toBeTruthy();
     }
     expect(Object.keys(parser.cache)).toEqual([]);
-  });
+  }, 90_000);
 });

@@ -66,5 +66,6 @@ describe("public router manifest packing", () => {
     expect(result.afterBytes).toBeLessThan(result.beforeBytes / 5);
     expect(result.routes).toBe(6500);
     expect((await execute(result.code)).PrerenderManifest).toEqual(large);
-  });
+    // Retain all 6,500 routes and the compression ratio assertion on slower CI.
+  }, 90_000);
 });

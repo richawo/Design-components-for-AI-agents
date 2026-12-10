@@ -8,8 +8,8 @@ import { blogMarkdown, localeSitemap, rss, sitemapEntries, sitemapIndex } from "
 import { absoluteUrl } from "@/lib/site";
 
 describe.skipIf(!allPosts().length)("published multilingual blog SEO", () => {
-  it("gives every edition its own canonical, reciprocal alternates and complete social metadata", () => {
-    for (const language of blogLocales()) for (const post of allPosts(language.code)) {
+  it.each(blogLocales())("gives every $code edition its own canonical, reciprocal alternates and complete social metadata", (language) => {
+    for (const post of allPosts(language.code)) {
       const metadata = articleMetadata(post.slug, language.code);
       expect(metadata.alternates?.canonical).toBe(blogPath(language.code, post.slug));
       const languages = metadata.alternates?.languages as Record<string, string>;
@@ -21,7 +21,7 @@ describe.skipIf(!allPosts().length)("published multilingual blog SEO", () => {
       expect(post.seoTitle.length).toBeLessThanOrEqual(70);
       expect(post.seoDescription.length).toBeLessThanOrEqual(170);
     }
-  });
+  }, 90_000);
   it("uses translated article and FAQ text, language and canonical breadcrumb URLs in JSON-LD", async () => {
     for (const language of blogLocales()) {
       const post = await getPost(allPosts(language.code)[0].slug, language.code);

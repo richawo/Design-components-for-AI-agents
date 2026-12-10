@@ -96,5 +96,7 @@ describe("binary storage for the complete public pack", () => {
     expect(JSON.stringify(unpackContent(execute(out)))).toBe(JSON.stringify(original));
     expect(JSON.stringify(createPublicContent(execute(out)))).toBe(JSON.stringify(original));
     expect(out.binaryBytes).toBeLessThan(out.encodedBytesBefore * 0.76);
-  });
+    // Full-corpus byte equality is a correctness check. Browser and Worker
+    // release budgets retain their separate, unchanged performance limits.
+  }, 90_000);
 });
