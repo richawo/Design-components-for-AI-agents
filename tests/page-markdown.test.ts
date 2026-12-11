@@ -30,4 +30,10 @@ describe("Markdown twins of every page", () => {
     const md = await markdownForPage("components");
     expect(md).not.toMatch(/```tsx/);
   });
+
+  it("keeps yearly release access independent of optional plan feature rows", async () => {
+    const md = await markdownForPage("pricing");
+    expect(md).toContain("- Yearly access includes every Pro release while subscribed.");
+    expect(md).not.toContain("Yearly instead: react native pro screens");
+  });
 });

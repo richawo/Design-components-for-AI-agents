@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-10-editorial-five",
+  "requestId": "2026-12-11-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-10T08:01:15.431961+00:00",
-  "privateContentCommit": "d4b21ce5fc97745f031ceb76c9c19b60a42f2ad5",
-  "sourceInputsSha256": "d536d811cde7c202070e39e478882685c19f822b7dc5ee2abb79ef49a887d648",
-  "approvalSha256": "0d0aa90e358ef3676ef6201eaad424ecc48c7d6a164eb3e8605759d5df2f208c",
+  "requestedAt": "2026-12-11T07:31:22.007611+00:00",
+  "privateContentCommit": "2f6ce5eb2f2016785902fc2f45ef162fa6bf69f0",
+  "sourceInputsSha256": "2bf92f7898467361a9eadd92c1c716e6d97fc310c9e7cf3f73758be440236a69",
+  "approvalSha256": "6a6c763c0589628e4cbca8f5418f294270b13472dc84138b59c960f265d8e945",
   "articleSlugs": [
-    "react-file-explorer",
-    "react-password-input",
-    "react-time-slot-picker",
-    "react-code-block",
-    "react-activity-feed"
+    "react-image-lightbox",
+    "react-background-jobs-ui",
+    "react-cron-builder",
+    "react-layers-panel",
+    "react-share-dialog"
   ]
 }

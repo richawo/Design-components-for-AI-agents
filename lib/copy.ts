@@ -54,6 +54,9 @@ export const PRICING_FAQ: QA[] = [
   },
 ];
 
+/** Yearly release access, independently of optional catalogue feature rows. */
+export const YEARLY_RELEASE_ACCESS_NOTE = "Yearly access includes every Pro release while subscribed.";
+
 /** Plan features. Counts come from the registry so they never go stale. */
 export function planFeatures(
   counts: { free: number; pro: number; blocks?: number },

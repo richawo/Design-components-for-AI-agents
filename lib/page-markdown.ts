@@ -2,7 +2,7 @@ import "server-only";
 import { cataloguePath } from "./catalogue-path";
 import { BLOCK_LABELS } from "./block-types.mjs";
 import { allDocs, allPosts, getDoc } from "./content";
-import { HOME_FAQ, PRICING_FAQ, planFeatures } from "./copy";
+import { HOME_FAQ, PRICING_FAQ, planFeatures, YEARLY_RELEASE_ACCESS_NOTE } from "./copy";
 import { installText } from "./install";
 import { PLANS } from "./pricing";
 import {
@@ -140,7 +140,6 @@ async function pricing() {
   const s = stats();
   const price = (id: string) => PLANS.find((p) => p.id === id)!.price;
   const once = planFeatures(s, "lifetime");
-  const yearly = planFeatures(s, "yearly");
   return [
     front(
       "Pricing",
@@ -164,7 +163,7 @@ async function pricing() {
     "## Pro",
     "",
     ...once.pro.map((f) => `- ${f}`),
-    `- Yearly instead: ${yearly.pro[4].toLowerCase()}`,
+    `- ${YEARLY_RELEASE_ACCESS_NOTE}`,
     "",
     "## Team",
     "",
