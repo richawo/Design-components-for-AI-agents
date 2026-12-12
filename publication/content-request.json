@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-11-editorial-five",
+  "requestId": "2026-12-12-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-11T07:31:22.007611+00:00",
-  "privateContentCommit": "2f6ce5eb2f2016785902fc2f45ef162fa6bf69f0",
-  "sourceInputsSha256": "2bf92f7898467361a9eadd92c1c716e6d97fc310c9e7cf3f73758be440236a69",
-  "approvalSha256": "6a6c763c0589628e4cbca8f5418f294270b13472dc84138b59c960f265d8e945",
+  "requestedAt": "2026-12-12T07:26:48.420742+00:00",
+  "privateContentCommit": "8b850d12a8da516086b23f10b78dabf3077d752a",
+  "sourceInputsSha256": "f2a9421f6f69747c9bc2a85ea788c5809e6d3ec184758639aa84535a81231668",
+  "approvalSha256": "00cf86942af409c164719e6a65f7f9badef972bfe31d8093ccbf07bee99ebd88",
   "articleSlugs": [
-    "react-image-lightbox",
-    "react-background-jobs-ui",
-    "react-cron-builder",
-    "react-layers-panel",
-    "react-share-dialog"
+    "react-unit-converter",
+    "react-sunburst-chart",
+    "react-keyframe-editor",
+    "react-image-export-settings",
+    "react-signature-pad"
   ]
 }
