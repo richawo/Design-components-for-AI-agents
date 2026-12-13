@@ -8,6 +8,7 @@ import { compactGeneratedSourceMap } from "./lib/source-map-budget.mjs";
 import { copyPreparedServerAssets } from "./lib/prepared-server-assets.mjs";
 import { assertPublicationBuildReceipt } from "./lib/publication-build.mjs";
 import { prepareBinaryPublicContent, assertBinaryPublicContentCopy, PUBLIC_CONTENT_BINARY } from "./lib/public-content-binary.mjs";
+import { loadRegistryContentPacks, prepareBinaryRegistryContent, assertBinaryRegistryContentCopy, REGISTRY_CONTENT_BINARY } from "./lib/registry-content-binary.mjs";
 import { packRouterManifest } from "./lib/router-manifest-pack.mjs";
 import { omitUnusedCacheManifest } from "./lib/unused-cache-manifest.mjs";
 
@@ -64,7 +65,9 @@ const binaryPublic = prepareBinaryPublicContent(
   publicPack,
   { sourceMap: fs.existsSync(serverMap) ? JSON.parse(fs.readFileSync(serverMap, "utf8")) : undefined },
 );
-fs.writeFileSync(lazyServer, binaryPublic.code);
+const registryPacks = loadRegistryContentPacks(root);
+const binaryRegistry = prepareBinaryRegistryContent(binaryPublic.code, registryPacks, { sourceMap: binaryPublic.map ?? undefined });
+fs.writeFileSync(lazyServer, binaryRegistry.code);
 const copied = copyPreparedServerAssets({
   preparedDirectory: serverDirectory,
   destination: lazyDirectory,
@@ -74,6 +77,7 @@ const copied = copyPreparedServerAssets({
 });
 if (copied.omittedManifest) console.log("Prepared server: omitted unused identical router cache manifest");
 fs.writeFileSync(path.join(lazyDirectory, PUBLIC_CONTENT_BINARY), binaryPublic.binary);
+fs.writeFileSync(path.join(lazyDirectory, REGISTRY_CONTENT_BINARY), binaryRegistry.binary);
 const workerEntry = path.join(root, ".open-next", "worker.js");
 const worker = fs.readFileSync(workerEntry, "utf8");
 const serverImport = 'import("./server-functions/default/handler.mjs")';
@@ -98,7 +102,7 @@ const unusedManifest = omitUnusedCacheManifest({
 });
 fs.writeFileSync(path.join(root, ".open-next/unused-cache-manifest.json"), JSON.stringify(unusedManifest, null, 2));
 if (unusedManifest.omitted) console.log(`Prepared runtime: omitted ${unusedManifest.bytes} unused tag-cache SQL bytes; original preserved`);
-if (binaryPublic.map) fs.writeFileSync(path.join(directory, "lazy-modules/lazy-server.mjs.map"), JSON.stringify(binaryPublic.map));
+if (binaryRegistry.map) fs.writeFileSync(path.join(directory, "lazy-modules/lazy-server.mjs.map"), JSON.stringify(binaryRegistry.map));
 if (!fs.existsSync(path.join(directory, "lazy-modules/lazy-server.mjs")) ||
     fs.statSync(path.join(directory, "worker.js")).size >= 4 * 1024 * 1024) {
   throw new Error("The public Worker entrypoint lost its small lazy-server boundary");
@@ -108,6 +112,12 @@ const packed = assertBinaryPublicContentCopy(
   fs.readFileSync(path.join(directory, "lazy-modules", PUBLIC_CONTENT_BINARY)), publicPack,
 );
 console.log(`Public content: one shared ${packed.binaryBytes}-byte binary payload (${binaryPublic.encodedBytesBefore} base64 bytes before)`);
+const registryPacked = assertBinaryRegistryContentCopy(
+  fs.readFileSync(path.join(directory, "lazy-modules/lazy-server.mjs"), "utf8"),
+  fs.readFileSync(path.join(directory, "lazy-modules", REGISTRY_CONTENT_BINARY)), registryPacks, binaryRegistry.payloads,
+);
+console.log(`Registry source: ${Object.keys(registryPacks).length} indexed packs, ${registryPacked.binaryBytes} shared binary bytes (${binaryRegistry.encodedBytesBefore} base64 bytes before)`);
+fs.writeFileSync(path.join(root, ".open-next/registry-content-binary.json"), JSON.stringify({ ...registryPacked, indexedPacks: Object.keys(registryPacks).length, encodedBytesBefore: binaryRegistry.encodedBytesBefore }, null, 2));
 fs.mkdirSync(archive, { recursive: true });
 let total = 0;
 for (const name of filesIn(directory).filter((file) => file.endsWith(".map"))) {
@@ -136,4 +146,14 @@ const entry = path.join(directory, "worker.js");
 if (!/\/\/# sourceMappingURL=/.test(fs.readFileSync(entry, "utf8"))) {
   fs.appendFileSync(entry, "\n//# sourceMappingURL=worker.js.map\n");
 }
-run(["deploy", path.join(directory, "worker.js"), "--no-bundle", ...(process.argv.includes("--dry-run") ? ["--dry-run", "--outdir", path.join(root, ".open-next", "deploy-verified")] : [])]);
+const verifiedDirectory = path.join(root, ".open-next", "deploy-verified");
+run(["deploy", entry, "--no-bundle", "--dry-run", "--outdir", verifiedDirectory]);
+const verifiedServer = fs.readFileSync(path.join(verifiedDirectory, "lazy-modules/lazy-server.mjs"), "utf8");
+assertBinaryPublicContentCopy(verifiedServer, fs.readFileSync(path.join(verifiedDirectory, "lazy-modules", PUBLIC_CONTENT_BINARY)), publicPack);
+assertBinaryRegistryContentCopy(verifiedServer, fs.readFileSync(path.join(verifiedDirectory, "lazy-modules", REGISTRY_CONTENT_BINARY)), registryPacks, binaryRegistry.payloads);
+const verifiedEntryBytes = fs.statSync(path.join(verifiedDirectory, "worker.js")).size;
+const verifiedRuntimeBytes = filesIn(verifiedDirectory).filter((name) => /\.(?:js|mjs|wasm|txt|sql|bin)$/.test(name))
+  .reduce((sum, name) => sum + fs.statSync(path.join(verifiedDirectory, name)).size, 0);
+if (verifiedEntryBytes >= 4 * 1024 * 1024 || verifiedRuntimeBytes >= 64 * 1024 * 1024) throw new Error("Final no-bundle artifact exceeds the unchanged Worker limits");
+console.log(`Final no-bundle runtime: ${verifiedRuntimeBytes} bytes (64 MiB limit)`);
+if (!process.argv.includes("--dry-run")) run(["deploy", entry, "--no-bundle"]);

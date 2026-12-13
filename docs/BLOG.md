@@ -21,6 +21,12 @@ demand, retaining the bounded article partitions and two-entry decoding cache.
 Build/audit JSON stays readable by the existing tooling. Full corpus round trips
 and the final runtime guard include the binary module.
 
+Registry component sources have their own internal binary module. Repeated
+compiled source declarations share the same compressed bytes; the selected
+component still materializes and decodes its existing source pack on demand.
+This does not move licensed source into public assets or change any article,
+translation, component code, prompt, authorization check or package limit.
+
 Packs of at least 1 MiB use Brotli quality 11 at build time; smaller packs retain gzip.
 The runtime reads both formats, including older gzip artifacts. Full-content
 round-trip tests and the unchanged final module-size guard apply to both.

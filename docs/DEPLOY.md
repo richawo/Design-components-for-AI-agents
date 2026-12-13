@@ -38,6 +38,17 @@ The binary is counted in the unchanged 64 MiB runtime guard; it is not a public
 asset endpoint. Licensed component source and the small public router remain
 behind their existing boundaries.
 
+Component source packs use a separate internal `registry-content-payloads.bin`
+module. Preparation recognizes both direct packed objects and generated
+`JSON.parse` declarations, then stores each compressed payload once even when
+Next emits it in multiple server chunks. Getters reconstruct the original
+encoding only for a selected component; source and both prompts remain exact.
+The complete generated catalogue and every final payload reference are checked.
+This binary is never a public asset or source endpoint. The existing licence
+checks, lazy preview imports and cache policies remain in place. Every deploy
+first checks an actual final `--no-bundle` dry run, including both internal
+binaries, against the unchanged runtime and entry limits before upload.
+
 The deployment command also prepares the Node-compatible Next server as a
 separate module, then preserves its dynamic import from the small public router.
 Keep `find_additional_modules` and the explicit `lazy-modules` rules in

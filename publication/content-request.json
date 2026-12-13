@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "requestId": "2026-12-12-editorial-five",
+  "requestId": "2026-12-13-capacity-maintenance",
   "mode": "daily",
-  "requestedAt": "2026-12-12T07:26:48.420742+00:00",
-  "privateContentCommit": "8b850d12a8da516086b23f10b78dabf3077d752a",
+  "requestedAt": "2026-12-13T09:13:44.506Z",
+  "privateContentCommit": "81f068550135037c1f25d1ad0488dd3ed193f273",
   "sourceInputsSha256": "f2a9421f6f69747c9bc2a85ea788c5809e6d3ec184758639aa84535a81231668",
-  "approvalSha256": "00cf86942af409c164719e6a65f7f9badef972bfe31d8093ccbf07bee99ebd88",
+  "approvalSha256": "cfd7c59c3516af4b90a9cf3202ad3c53a86d50b72e25c877a83e326a634f2a65",
   "articleSlugs": [
     "react-unit-converter",
     "react-sunburst-chart",
