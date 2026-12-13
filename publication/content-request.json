@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-13-capacity-maintenance",
+  "requestId": "2026-12-13-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-13T09:13:44.506Z",
-  "privateContentCommit": "81f068550135037c1f25d1ad0488dd3ed193f273",
-  "sourceInputsSha256": "f2a9421f6f69747c9bc2a85ea788c5809e6d3ec184758639aa84535a81231668",
-  "approvalSha256": "cfd7c59c3516af4b90a9cf3202ad3c53a86d50b72e25c877a83e326a634f2a65",
+  "requestedAt": "2026-12-13T15:33:19.518410+00:00",
+  "privateContentCommit": "cc19625c4069b4b925cf7af5665d3a989f26e474",
+  "sourceInputsSha256": "4f1ece5dcfa5ad9826f487ee8bd1b1b62725af1791febbc7b1fc252d78ef2db8",
+  "approvalSha256": "ed93d425cec1d30fd258f172310025a3d91470f8cb56937d387a772a7ccaf171",
   "articleSlugs": [
-    "react-unit-converter",
-    "react-sunburst-chart",
-    "react-keyframe-editor",
-    "react-image-export-settings",
-    "react-signature-pad"
+    "react-mention-input",
+    "react-feature-flags-ui",
+    "react-icon-picker",
+    "react-whiteboard-component",
+    "react-audio-player"
   ]
 }
