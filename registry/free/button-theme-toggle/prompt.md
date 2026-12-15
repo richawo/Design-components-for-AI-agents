@@ -17,7 +17,7 @@ Build a theme toggle in React 19 + Tailwind CSS v4 + motion/react: a 36px sun/mo
 - Hover: a radial wash fades in over 160ms and the glyph lifts 1px and scales 1.06 (180ms). Press: the button scales 0.94 and the glyph 0.92 (90ms).
 - Segmented pill travels with `layoutId` on spring(500, 40).
 - Reveal: inside `document.startViewTransition`, clip `::view-transition-new(root)` from `circle(0)` to a circle reaching the farthest viewport corner, centred on the pressed control, over 560ms on cubic-bezier(0.65,0,0.35,1). The update promise resolves in a layout effect once React commits the new theme (no flushSync), with a 320ms safety timeout for hosts that ignore the change. Scope the snapshot overrides to a class set on `<html>` only during the reveal. Picking System when it already matches the screen skips the wipe.
-- Reduced motion: glyphs and wipe become a 150ms cross-fade; no rotation, rays or lift.
+- Reduced motion: glyphs and wipe become a 150ms cross-fade; no rotation, rays or lift. Observe preference changes while mounted: settle the selected pill, stop an owned running wipe and keep the selected theme and callback intact.
 
 **Accessibility**
 - Icon button: `aria-label` names the action ("Switch to light theme"), `aria-pressed` reflects dark, plus a matching `title`.

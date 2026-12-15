@@ -62,7 +62,7 @@
     "press": "button 0.94, glyph 0.92, 90ms",
     "pill": "layoutId spring(500, 40)",
     "reveal": "View Transition; ::view-transition-new(root) clip-path circle(0) → farthest corner from the control centre, 560ms cubic-bezier(0.65,0,0.35,1); update resolves after React commits (layout effect), 320ms safety timeout; overrides scoped to an <html> class during the reveal; skipped when nothing visible changes",
-    "reducedMotion": "150ms cross-fades only"
+    "reducedMotion": "150ms cross-fades only; respond while mounted, stop the owned active wipe, settle the selected pill and preserve the chosen mode and callback"
   },
   "responsive": "Fixed-size controls; the stage's readout appears from @sm and the Appearance row stacks under @sm; works from 320px.",
   "accessibility": [

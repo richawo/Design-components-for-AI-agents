@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-13-editorial-five",
+  "requestId": "2026-12-15-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-13T15:33:19.518410+00:00",
-  "privateContentCommit": "cc19625c4069b4b925cf7af5665d3a989f26e474",
-  "sourceInputsSha256": "4f1ece5dcfa5ad9826f487ee8bd1b1b62725af1791febbc7b1fc252d78ef2db8",
-  "approvalSha256": "ed93d425cec1d30fd258f172310025a3d91470f8cb56937d387a772a7ccaf171",
+  "requestedAt": "2026-12-15T17:23:37.804796+00:00",
+  "privateContentCommit": "b0983933047e1a33ae5e99f6876f0cacd31f6199",
+  "sourceInputsSha256": "b996b8573e113e6d7fb8f6c35efa77f7aca321f1a2b71421243b2326f3ce0033",
+  "approvalSha256": "c90337407b0c4eaa7e9f2db896acb98ce1c1aa916852b9dcd2f3a930dfa7aeda",
   "articleSlugs": [
-    "react-mention-input",
-    "react-feature-flags-ui",
-    "react-icon-picker",
-    "react-whiteboard-component",
-    "react-audio-player"
+    "react-changelog-component",
+    "react-environment-variables-editor",
+    "react-theme-switcher",
+    "react-slope-chart",
+    "react-preference-center"
   ]
 }

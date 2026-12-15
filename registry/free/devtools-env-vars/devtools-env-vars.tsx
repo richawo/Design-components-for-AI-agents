@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactElement } from "react";
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
+import { useEffect, useLayoutEffect, useSyncExternalStore, useId, useMemo, useRef, useState, type CSSProperties, type ReactElement } from "react";
+import { AnimatePresence, motion, useAnimationControls, type Variants } from "motion/react";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -323,7 +323,7 @@ export function EnvVars({
   onRedeploy,
   className = "",
 }: EnvVarsProps) {
-  const reduce = !!useReducedMotion();
+  const reduce = useLiveReducedMotion();
   const uid = useId();
   const seed = useMemo(() => variables ?? DEFAULT_VARS, [variables]);
   const [rows, setRows] = useState<EnvVar[]>(seed);
@@ -335,6 +335,7 @@ export function EnvVars({
   const [phase, setPhase] = useState<"idle" | "deploying" | "done">("idle");
   const [fresh, setFresh] = useState<Set<string>>(() => new Set());
   const deployTimer = useRef(0);
+  const environmentButtons = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => setEnvironment(environmentProp), [environmentProp]);
   useEffect(() => {
@@ -360,6 +361,13 @@ export function EnvVars({
   const invalid = parsed.filter((p) => p.status === "invalid").length;
   const duplicates = parsed.filter((p) => p.status === "duplicate").length;
   const reveal = useMemo(() => entrance(reduce), [reduce]);
+  const entranceControls = useAnimationControls();
+  useLayoutEffect(() => {
+    entranceControls.stop();
+    if (reduce) entranceControls.set("shown");
+    else void entranceControls.start("shown");
+    return () => entranceControls.stop();
+  }, [entranceControls, reduce]);
   const rowPad = density === "compact" ? "py-2 @lg:py-1.5" : "py-3 @lg:py-2.5";
 
   const commit = (next: EnvVar[], delta: number, arrived?: string[]) => {
@@ -426,11 +434,11 @@ export function EnvVars({
       className={`@container w-full max-w-[920px] overflow-hidden rounded-[20px] font-sans text-(--ev-ink) ${className}`}
       style={{ ...paletteVars(theme, accent), background: PALETTE[theme].surface, boxShadow: PALETTE[theme].shadow }}
       initial="hidden"
-      animate="shown"
+      animate={entranceControls}
       variants={reveal}
       custom={0}
     >
-      <motion.header variants={reveal} custom={1} className="flex items-center justify-between gap-3 px-5 pt-5 @xl:px-6">
+      <motion.header initial="hidden" animate={entranceControls} variants={reveal} custom={1} className="flex items-center justify-between gap-3 px-5 pt-5 @xl:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="size-2 shrink-0 rounded-full" style={{ background: "var(--ev-accent)" }} aria-hidden="true" />
           <h2 className="truncate font-mono text-[12.5px] tracking-[0.01em]">{project}</h2>
@@ -440,9 +448,9 @@ export function EnvVars({
         </p>
       </motion.header>
 
-      <motion.div variants={reveal} custom={2} className="flex flex-col gap-2 px-5 pt-4 @2xl:flex-row @2xl:items-center @2xl:justify-between @xl:px-6">
+      <motion.div initial="hidden" animate={entranceControls} variants={reveal} custom={2} className="flex flex-col gap-2 px-5 pt-4 @2xl:flex-row @2xl:items-center @2xl:justify-between @xl:px-6">
         <div role="radiogroup" aria-label="Environment" className="flex min-w-0 gap-0.5">
-          {ENVS.map((env) => {
+          {ENVS.map((env, envIndex) => {
             const active = environment === env;
             return (
               <button
@@ -450,7 +458,24 @@ export function EnvVars({
                 type="button"
                 role="radio"
                 aria-checked={active}
+                tabIndex={active ? 0 : -1}
+                ref={(node) => { environmentButtons.current[envIndex] = node; }}
                 onClick={() => setEnvironment(env)}
+                onKeyDown={(event) => {
+                  const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+                  let next: number;
+                  if (event.key === "Home") next = 0;
+                  else if (event.key === "End") next = ENVS.length - 1;
+                  else if (event.key === "ArrowDown") next = (envIndex + 1) % ENVS.length;
+                  else if (event.key === "ArrowUp") next = (envIndex - 1 + ENVS.length) % ENVS.length;
+                  else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                    const step = (event.key === "ArrowRight" ? 1 : -1) * (rtl ? -1 : 1);
+                    next = (envIndex + step + ENVS.length) % ENVS.length;
+                  } else return;
+                  event.preventDefault();
+                  setEnvironment(ENVS[next]);
+                  environmentButtons.current[next]?.focus();
+                }}
                 className={`relative inline-flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-2 text-[12.5px] whitespace-nowrap transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @lg:flex-none @lg:px-3 @2xl:h-8 ${active ? "text-(--ev-ink)" : "text-(--ev-muted) hover:text-(--ev-ink)"}`}
               >
                 {active && (
@@ -528,7 +553,7 @@ export function EnvVars({
                     >
                       {parsed.map((line, i) => (
                         <li key={`${line.status}-${line.key}-${i}`} className="flex flex-col gap-0.5 font-mono text-[12px] @lg:flex-row @lg:items-baseline @lg:justify-between @lg:gap-3">
-                          <span className="min-w-0 truncate text-(--ev-ink)">{line.key}</span>
+                          <span className="min-w-0 break-all text-(--ev-ink)">{line.key}</span>
                           <span className="min-w-0 text-(--ev-faint) @lg:shrink-0">
                             <StatusWord status={line.status} />
                             <span> · {line.reason}</span>
@@ -702,8 +727,8 @@ function Row({
       className={`border-b border-(--ev-line) px-3.5 last:border-b-0 @lg:px-4 ${rowPad}`}
     >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 gap-y-2 @lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_2rem_auto] @lg:gap-x-3">
-        <div className="col-span-2 flex min-w-0 items-baseline justify-between gap-3 @lg:col-span-1 @lg:block">
-          <div className="truncate font-mono text-[12.5px]">{variable.key}</div>
+        <div className="col-span-2 flex min-w-0 flex-col items-start gap-0.5 @lg:col-span-1 @lg:block">
+          <div className="max-w-full break-all font-mono text-[12.5px]">{variable.key}</div>
           <div className="shrink-0 font-mono text-[11px] text-(--ev-faint) @lg:mt-0.5">
             {variable.sensitive ? "secret" : "plain"} · {variable.updated}
           </div>
@@ -791,6 +816,17 @@ function Spinner() {
       <path d="M8 2.75a5.25 5.25 0 0 1 5.25 5.25" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
+}
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+function subscribeToMotion(change: () => void) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener("change", change);
+  return () => query.removeEventListener("change", change);
+}
+function useLiveReducedMotion() {
+  return useSyncExternalStore(subscribeToMotion,
+    () => window.matchMedia(motionQuery).matches, () => false);
 }
 
 function entrance(reduce: boolean): Variants {

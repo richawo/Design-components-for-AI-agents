@@ -7,10 +7,11 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                                */
@@ -77,8 +78,19 @@ function useSystemTheme(): ResolvedTheme {
   return theme;
 }
 
+const motionQuery = "(prefers-reduced-motion: reduce)";
+function subscribeToMotion(change: () => void) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener("change", change);
+  return () => query.removeEventListener("change", change);
+}
+function useLiveReducedMotion() {
+  return useSyncExternalStore(subscribeToMotion,
+    () => window.matchMedia(motionQuery).matches, () => false);
+}
+
 type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => Promise<void>) => { ready: Promise<void>; finished: Promise<void> };
+  startViewTransition?: (update: () => Promise<void>) => { ready: Promise<void>; finished: Promise<void>; skipTransition?: () => void };
 };
 
 /**
@@ -88,8 +100,17 @@ type ViewTransitionDocument = Document & {
  * browser captures the right "after" frame without flushSync.
  */
 function useCircularReveal(enabled: boolean, durationMs: number) {
-  const reduce = useReducedMotion();
+  const reduce = useLiveReducedMotion();
   const pending = useRef<(() => void) | null>(null);
+  const stopReveal = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => {
+    if (reduce) stopReveal.current?.();
+  }, [reduce]);
+  useEffect(() => () => {
+    stopReveal.current?.();
+    pending.current?.();
+    document.documentElement.classList.remove(REVEAL_CLASS);
+  }, []);
 
   const settle = useCallback(() => {
     pending.current?.();
@@ -115,14 +136,21 @@ function useCircularReveal(enabled: boolean, durationMs: number) {
             update();
           }),
       );
+      let animation: Animation | undefined;
+      const stop = () => {
+        animation?.cancel();
+        transition.skipTransition?.();
+      };
+      stopReveal.current = stop;
       transition.ready
         .then(() => {
+          const reduceNow = window.matchMedia(motionQuery).matches;
           const radius = Math.hypot(Math.max(origin.x, window.innerWidth - origin.x), Math.max(origin.y, window.innerHeight - origin.y));
-          const keyframes = reduce
+          const keyframes = reduceNow
             ? { opacity: [0, 1] }
             : { clipPath: [`circle(0px at ${origin.x}px ${origin.y}px)`, `circle(${radius}px at ${origin.x}px ${origin.y}px)`] };
-          document.documentElement.animate(keyframes, {
-            duration: reduce ? 150 : durationMs,
+          animation = document.documentElement.animate(keyframes, {
+            duration: reduceNow ? 150 : durationMs,
             easing: "cubic-bezier(0.65, 0, 0.35, 1)",
             pseudoElement: "::view-transition-new(root)",
           });
@@ -130,10 +158,14 @@ function useCircularReveal(enabled: boolean, durationMs: number) {
         .catch(() => {
           /* A newer transition interrupted this one. */
         });
-      const cleanup = () => document.documentElement.classList.remove(REVEAL_CLASS);
+      const cleanup = () => {
+        if (stopReveal.current !== stop) return;
+        stopReveal.current = null;
+        document.documentElement.classList.remove(REVEAL_CLASS);
+      };
       transition.finished.then(cleanup, cleanup);
     },
-    [enabled, durationMs, reduce],
+    [enabled, durationMs],
   );
 
   return { run, settle };
@@ -213,7 +245,7 @@ export function ThemeToggle({
   labels = true,
   className = "",
 }: ThemeToggleProps) {
-  const reduce = useReducedMotion();
+  const reduce = useLiveReducedMotion();
   const system = useSystemTheme();
   const [ownMode, setOwnMode] = useState<ThemeMode>("dark");
   const mode = modeProp ?? ownMode;

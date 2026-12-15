@@ -73,6 +73,7 @@ export function SlopeComparison({
   theme = "dark",
 }: SlopeComparisonProps) {
   const id = useId();
+  const revealId = `${id}-line-reveal`;
   const { reduced, entrance } = useLiveEntrance();
   const [selected, setSelected] = useState(series[0]?.id);
   const active = series.find((s) => s.id === selected) ?? series[0];
@@ -120,6 +121,17 @@ export function SlopeComparison({
           }
           className="my-4 h-56 w-full overflow-visible"
         >
+          <defs>
+            <clipPath id={revealId} clipPathUnits="userSpaceOnUse">
+              <motion.rect
+                key={String(reduced)}
+                x="0" y="0" height="260"
+                initial={{ width: reduced ? 600 : 0 }}
+                animate={{ width: 600 }}
+                transition={{ duration: reduced ? 0 : 0.45 }}
+              />
+            </clipPath>
+          </defs>
           <path
             d="M 10 20 V 240 M 590 20 V 240"
             fill="none"
@@ -130,13 +142,12 @@ export function SlopeComparison({
             <g key={`${s.id}-${i}`} opacity={active?.id === s.id ? 1 : 0.5}>
               <motion.path
                 key={String(reduced)}
-                initial={{ pathLength: reduced ? 1 : 0 }}
                 animate={{
-                  pathLength: 1,
                   d: `M 10 ${y(s.before)} L 590 ${y(s.after)}`,
                 }}
                 transition={{ duration: reduced ? 0 : 0.45 }}
                 d={`M 10 ${y(s.before)} L 590 ${y(s.after)}`}
+                clipPath={`url(#${revealId})`}
                 fill="none"
                 stroke="var(--ink)"
                 strokeWidth={active?.id === s.id ? 2 : 1}
