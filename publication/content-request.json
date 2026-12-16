@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-15-editorial-five",
+  "requestId": "2026-12-16-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-15T17:23:37.804796+00:00",
-  "privateContentCommit": "b0983933047e1a33ae5e99f6876f0cacd31f6199",
-  "sourceInputsSha256": "b996b8573e113e6d7fb8f6c35efa77f7aca321f1a2b71421243b2326f3ce0033",
-  "approvalSha256": "c90337407b0c4eaa7e9f2db896acb98ce1c1aa916852b9dcd2f3a930dfa7aeda",
+  "requestedAt": "2026-12-16T08:21:15.203029+00:00",
+  "privateContentCommit": "f4557d4277c9786e08e1ee54c7707b0398a9c74a",
+  "sourceInputsSha256": "78fb6ed91cfdef5bde312c32c81860d51f4ed67320ac672ae2e7017cded14c90",
+  "approvalSha256": "9d1a122c5f315b2e8d09ddad53abb42efd7c7ebf945cd2cb155dc01a552e9bd3",
   "articleSlugs": [
-    "react-changelog-component",
-    "react-environment-variables-editor",
-    "react-theme-switcher",
-    "react-slope-chart",
-    "react-preference-center"
+    "react-json-viewer",
+    "react-scoped-search",
+    "react-passkey-login-ui",
+    "react-announcement-banner",
+    "react-collaborative-presence-ui"
   ]
 }

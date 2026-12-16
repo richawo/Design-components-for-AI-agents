@@ -24,7 +24,8 @@ export type AuthPasskeyProps = {
   buttonLabel?: string;
   fallbackLabel?: string;
   /**
-   * Runs the WebAuthn ceremony. Resolve to sign in; reject with a DOMException named
+   * Await the real ceremony and confirmed application session before resolving.
+   * Resolved undefined also reaches success. Reject with a DOMException named
    * "NotAllowedError" or "AbortError" for a cancel, anything else for an error.
    * Listen to `signal` so Cancel and the timeout can abort it.
    */
@@ -248,11 +249,11 @@ function copyFor(status: PasskeyStatus, name: string | undefined, errorText: str
     case "success":
       return { line: name ? `Signed in as ${name}` : "You’re signed in", sub: "Opening your workspace…" };
     case "cancelled":
-      return { line: "No problem, nothing was shared", sub: "Try again whenever you’re ready, or sign in with email." };
+      return { line: "Sign-in was cancelled", sub: "Try again whenever you’re ready, or sign in with email." };
     case "timeout":
-      return { line: "The prompt timed out", sub: "Your device didn’t answer in time. Nothing was shared." };
+      return { line: "The prompt timed out", sub: "Try again when you are ready, or use another sign-in method." };
     case "unsupported":
-      return { line: "Passkeys aren’t available here", sub: "This browser can’t use passkeys yet. Email works just as well." };
+      return { line: "Passkeys aren’t available here", sub: "Use another sign-in method to continue." };
     case "error":
       return { line: "That didn’t go through", sub: errorText };
     default:

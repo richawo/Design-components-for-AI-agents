@@ -10940,5 +10940,9 @@
   "Refunds": "Επιστροφές χρημάτων",
   "Persist { ticketId, priority, assigneeId }. If rejected, restore the previous route or return an unrouted ticket to the inbox and show the failure.": "Αποθηκεύστε { ticketId, priority, assigneeId }. Αν η αποθήκευση απορριφθεί, επαναφέρετε την προηγούμενη δρομολόγηση ή επιστρέψτε ένα μη δρομολογημένο αίτημα στα εισερχόμενα και εμφανίστε το σφάλμα.",
   "A rejected route restores its previous route or returns a previously unrouted ticket to the inbox and shows the error. The undo callback must persist restoration of the earlier route in the host before it resolves.": "Αν απορριφθεί η δρομολόγηση ενός αιτήματος, επαναφέρεται η προηγούμενη δρομολόγησή του. Αν το αίτημα δεν είχε δρομολογηθεί προηγουμένως, επιστρέφει στα εισερχόμενα. Και στις δύο περιπτώσεις εμφανίζεται το σφάλμα. Η συνάρτηση επανάκλησης για την αναίρεση πρέπει να αποθηκεύσει μόνιμα την επαναφορά της προηγούμενης δρομολόγησης στην εφαρμογή υποδοχής πριν ολοκληρωθεί επιτυχώς.",
-  "is back in its previous queue.": "επέστρεψε στην προηγούμενη ουρά του."
+  "is back in its previous queue.": "επέστρεψε στην προηγούμενη ουρά του.",
+  "Sign-in was cancelled": "Η σύνδεση ακυρώθηκε",
+  "Try again when you are ready, or use another sign-in method.": "Δοκιμάστε ξανά όταν είστε έτοιμοι ή χρησιμοποιήστε άλλη μέθοδο σύνδεσης.",
+  "Use another sign-in method to continue.": "Χρησιμοποιήστε άλλη μέθοδο σύνδεσης για να συνεχίσετε.",
+  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "Περιμένετε να ολοκληρωθεί η πραγματική διαδικασία και να επιβεβαιωθεί η συνεδρία της εφαρμογής πριν επιλυθεί η υπόσχεση· η επίλυση με undefined εμφανίζει επίσης επιτυχία. Το NotAllowedError ή το AbortError εμφανίζει ακύρωση· άλλες απορρίψεις εμφανίζουν σφάλμα. Από προεπιλογή προσομοιώνεται επιτυχία μετά από 2.4s."
 }

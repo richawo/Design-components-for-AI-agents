@@ -23614,5 +23614,9 @@
   "Everything in {{0}} of the <a href=\"https://github.com/richawo/Design-components-for-AI-agents\">GitHub repository</a>, including code, prompts and JSON prompts, is released under the <strong>MIT licence</strong>. You may use it commercially or otherwise, provided copies or substantial portions include the copyright and permission notices.": "<a href=\"https://github.com/richawo/Design-components-for-AI-agents\">GitHub リポジトリ</a>の {{0}} にあるすべての内容は、コード、プロンプト、JSON プロンプトを含め、<strong>MIT ライセンス</strong>の下で公開されています。コピーまたはその実質的な部分に著作権表示と許諾表示を含めることを条件に、商用・非商用を問わず利用できます。",
   "Persist { ticketId, priority, assigneeId }. If rejected, restore the previous route or return an unrouted ticket to the inbox and show the failure.": "{ ticketId, priority, assigneeId } を保存します。処理が拒否された場合は、以前の振り分けを復元するか、以前は未振り分けだったチケットを受信箱に戻し、エラーを表示します。",
   "A rejected route restores its previous route or returns a previously unrouted ticket to the inbox and shows the error. The undo callback must persist restoration of the earlier route in the host before it resolves.": "振り分けが拒否された場合は、以前の振り分けを復元するか、以前は未振り分けだったチケットを受信箱に戻し、エラーを表示します。取り消しのコールバックは、正常に完了する前に、以前の振り分けの復元をホスト側で永続化する必要があります。",
-  "is back in its previous queue.": "は以前のキューに戻りました。"
+  "is back in its previous queue.": "は以前のキューに戻りました。",
+  "Sign-in was cancelled": "サインインがキャンセルされました",
+  "Try again when you are ready, or use another sign-in method.": "準備ができたら再試行するか、別のサインイン方法を使用してください。",
+  "Use another sign-in method to continue.": "続行するには別のサインイン方法を使用してください。",
+  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "Promise を解決する前に、実際の認証処理の完了とアプリケーションのセッションの確認を待ってください。undefined で解決した場合も成功が表示されます。NotAllowedError または AbortError はキャンセルを表示し、それ以外の拒否はエラーを表示します。既定では 2.4s 後に成功をシミュレートします。"
 }

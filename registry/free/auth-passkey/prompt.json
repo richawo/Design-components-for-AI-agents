@@ -86,7 +86,9 @@
     "description": "Sign in with the passkey saved on this device. Nothing to type, nothing to remember.",
     "credentialHint": "iCloud Keychain · last used Tuesday",
     "states": "idle, awaiting, success, cancelled, timeout, unsupported, error",
-    "api": "onAuthenticate(signal) => Promise; NotAllowedError/AbortError = cancel; timeoutMs aborts"
+    "api": "onAuthenticate(signal) => Promise; NotAllowedError/AbortError = cancel; timeoutMs aborts",
+    "authenticationBoundary": "Await the real browser ceremony, server verification and confirmed application session before resolving onAuthenticate; resolved undefined also reaches success. The default callback is simulated.",
+    "cancellationBoundary": "Describe cancelled or timed-out local waiting without asserting that no data reached the server. Abort cannot retract a sent request. Unsupported copy offers another method without claiming equivalent security."
   },
   "avoid": [
     "icon-library fingerprint",

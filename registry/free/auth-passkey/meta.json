@@ -5,26 +5,101 @@
   "platform": "web",
   "category": "auth",
   "description": "A dark passkey card that staggers in from blur while a hand-drawn fingerprint strokes itself in; a scan line reads it, and success lights it from the core.",
-  "tags": ["auth", "passkey", "webauthn", "sign in", "login", "fingerprint", "biometric", "dark"],
-  "dependencies": ["motion"],
+  "tags": [
+    "auth",
+    "passkey",
+    "webauthn",
+    "sign in",
+    "login",
+    "fingerprint",
+    "biometric",
+    "dark"
+  ],
+  "dependencies": [
+    "motion"
+  ],
   "theme": "dark",
   "previewHeight": 820,
-  "usage": "import { AuthPasskey } from \"@/components/design-for-ai/auth-passkey\";\n\n<AuthPasskey\n  brand=\"Acme\"\n  onAuthenticate={async (signal) => {\n    const options = await fetch(\"/api/passkey/options\").then((r) => r.json());\n    const credential = await navigator.credentials.get({ publicKey: options, signal });\n    const user = await fetch(\"/api/passkey/verify\", { method: \"POST\", body: JSON.stringify(credential) }).then((r) => r.json());\n    return { name: user.name };\n  }}\n  onSuccess={() => router.push(\"/app\")}\n  onFallback={() => setMode(\"email\")}\n/>",
+  "usage": "\"use client\";\nimport { AuthPasskey } from \"@/components/design-for-ai/auth-passkey\";\n\ntype Props = {\n  // Supply the real browser conversion, server verification and session flow.\n  authenticate: (signal: AbortSignal) => Promise<{ authenticated: boolean; name?: string }>;\n  onContinue: () => void;\n  onEmail: () => void;\n};\n\nexport function PasskeyExample({ authenticate, onContinue, onEmail }: Props) {\n  return <AuthPasskey brand=\"Acme\"\n    description=\"Use a registered passkey to sign in.\"\n    credentialHint=\"Your browser will offer the available methods.\"\n    onAuthenticate={async signal => {\n      const session = await authenticate(signal);\n      if (signal.aborted) throw new DOMException(\"Cancelled\", \"AbortError\");\n      if (!session || session.authenticated !== true || !session.name?.trim())\n        throw new Error(\"Sign-in could not be confirmed.\");\n      return { name: session.name };\n    }}\n    onSuccess={onContinue}\n    onFallback={onEmail}\n  />;\n}",
   "props": [
-    {"name": "onAuthenticate", "type": "(signal: AbortSignal) => Promise<PasskeyResult | void>", "description": "Runs the WebAuthn ceremony. Resolve to sign in. Reject with NotAllowedError or AbortError for a calm cancel, anything else for the error state. Defaults to a 2.4s simulated success."},
-    {"name": "onSuccess", "type": "(result: PasskeyResult) => void", "description": "Called once the success animation has settled (about 1.4s)."},
-    {"name": "onFallback", "type": "() => void", "description": "“Use email instead”, and the primary action when passkeys are unsupported."},
-    {"name": "supported", "type": "boolean", "description": "Force passkey support on or off. Undefined feature-detects window.PublicKeyCredential."},
-    {"name": "timeoutMs", "type": "number", "default": "60000", "description": "Abort the ceremony and show the timed-out state after this long."},
-    {"name": "brand", "type": "string", "default": "\"Fathom\"", "description": "Product name beside the mark."},
-    {"name": "title", "type": "string", "default": "\"Welcome back\"", "description": "Card heading."},
-    {"name": "description", "type": "string", "description": "One line under the heading."},
-    {"name": "credentialHint", "type": "string", "default": "\"iCloud Keychain · last used Tuesday\"", "description": "Quiet mono line under the glyph while idle."},
-    {"name": "buttonLabel", "type": "string", "default": "\"Sign in with passkey\"", "description": "Primary button label."},
-    {"name": "fallbackLabel", "type": "string", "default": "\"Use email instead\"", "description": "Label of the fallback link."},
-    {"name": "accent", "type": "string", "default": "theme ink", "description": "The one accent: the primary button. Its label is whichever of black or white has the higher WCAG contrast on it. Mint stays reserved for success, so don't use it here. Unset, it follows the theme ink: near-white on dark, near-black on light (the demo's first swatch stands for that ink)."},
-    {"name": "theme", "type": "\"dark\" | \"light\"", "default": "\"dark\"", "description": "Surface palette, fingerprint and well included."},
-    {"name": "className", "type": "string", "description": "Extra classes on the root."}
+    {
+      "name": "onAuthenticate",
+      "type": "(signal: AbortSignal) => Promise<PasskeyResult | void>",
+      "description": "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success."
+    },
+    {
+      "name": "onSuccess",
+      "type": "(result: PasskeyResult) => void",
+      "description": "Called once the success animation has settled (about 1.4s)."
+    },
+    {
+      "name": "onFallback",
+      "type": "() => void",
+      "description": "“Use email instead”, and the primary action when passkeys are unsupported."
+    },
+    {
+      "name": "supported",
+      "type": "boolean",
+      "description": "Force passkey support on or off. Undefined feature-detects window.PublicKeyCredential."
+    },
+    {
+      "name": "timeoutMs",
+      "type": "number",
+      "default": "60000",
+      "description": "Abort the ceremony and show the timed-out state after this long."
+    },
+    {
+      "name": "brand",
+      "type": "string",
+      "default": "\"Fathom\"",
+      "description": "Product name beside the mark."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Welcome back\"",
+      "description": "Card heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "One line under the heading."
+    },
+    {
+      "name": "credentialHint",
+      "type": "string",
+      "default": "\"iCloud Keychain · last used Tuesday\"",
+      "description": "Quiet mono line under the glyph while idle."
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "default": "\"Sign in with passkey\"",
+      "description": "Primary button label."
+    },
+    {
+      "name": "fallbackLabel",
+      "type": "string",
+      "default": "\"Use email instead\"",
+      "description": "Label of the fallback link."
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "default": "theme ink",
+      "description": "The one accent: the primary button. Its label is whichever of black or white has the higher WCAG contrast on it. Mint stays reserved for success, so don't use it here. Unset, it follows the theme ink: near-white on dark, near-black on light (the demo's first swatch stands for that ink)."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "Surface palette, fingerprint and well included."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes on the root."
+    }
   ],
   "added": "2026-10-09"
 }

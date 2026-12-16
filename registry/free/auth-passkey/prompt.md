@@ -34,3 +34,7 @@ Build a passkey sign-in card in React + Tailwind CSS v4 + `motion/react`. One fo
 
 **Don't**
 - No lucide fingerprint icon: draw it. No glow bloom behind the well, no mint-filled button, no pulsing ellipsis, no blue "biometric" gradients, no shake on error, no confetti on success.
+
+**Authentication boundary**
+- Await the real browser ceremony, server verification and confirmed application session before resolving `onAuthenticate`; resolved `undefined` also reaches success. The default callback is a simulation.
+- Cancellation and timeout copy describe the local waiting state. Never claim that no data reached the server; abort cannot retract a request already sent. Unsupported copy offers another method without claiming equivalent security.

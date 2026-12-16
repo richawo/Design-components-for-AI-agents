@@ -2058,5 +2058,9 @@
   "Email within 14 days of purchase for a full refund.": "Norėdami atgauti visą sumą, parašykite el. laišką per 14 dienų nuo pirkimo.",
   "Persist { ticketId, priority, assigneeId }. If rejected, restore the previous route or return an unrouted ticket to the inbox and show the failure.": "Išsaugoti { ticketId, priority, assigneeId }. Jei operacija atmetama, atkurti ankstesnį nukreipimą arba grąžinti anksčiau nenukreiptą užklausą į gautuosius ir parodyti klaidą.",
   "A rejected route restores its previous route or returns a previously unrouted ticket to the inbox and shows the error. The undo callback must persist restoration of the earlier route in the host before it resolves.": "Atmetus nukreipimą, atkuriamas ankstesnis nukreipimas arba anksčiau nenukreipta užklausa grąžinama į gautuosius ir parodoma klaida. Atšaukimo grįžtamojo iškvietimo funkcija prieš sėkmingai baigdama turi užtikrinti, kad pagrindinė programa patvariai išsaugotų ankstesnio nukreipimo atkūrimą.",
-  "is back in its previous queue.": "vėl yra savo ankstesnėje eilėje."
+  "is back in its previous queue.": "vėl yra savo ankstesnėje eilėje.",
+  "Sign-in was cancelled": "Prisijungimas atšauktas",
+  "Try again when you are ready, or use another sign-in method.": "Bandykite dar kartą, kai būsite pasirengę, arba naudokite kitą prisijungimo būdą.",
+  "Use another sign-in method to continue.": "Norėdami tęsti, naudokite kitą prisijungimo būdą.",
+  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "Prieš įvykdydami pažadą palaukite tikrosios autentifikavimo procedūros pabaigos ir programos seanso patvirtinimo; įvykdymas su undefined taip pat rodo sėkmę. NotAllowedError arba AbortError rodo atšaukimą; kiti atmetimai rodo klaidą. Pagal numatytąsias nuostatas sėkmė imituojama po 2.4s."
 }

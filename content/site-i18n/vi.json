@@ -1985,5 +1985,9 @@
   "Email within 14 days of purchase for a full refund.": "Gửi email trong vòng 14 ngày kể từ ngày mua để được hoàn tiền đầy đủ.",
   "Persist { ticketId, priority, assigneeId }. If rejected, restore the previous route or return an unrouted ticket to the inbox and show the failure.": "Lưu { ticketId, priority, assigneeId }. Nếu thao tác bị từ chối, khôi phục trạng thái định tuyến trước đó hoặc đưa yêu cầu trước đó chưa được định tuyến trở lại hộp thư đến, đồng thời hiển thị lỗi.",
   "A rejected route restores its previous route or returns a previously unrouted ticket to the inbox and shows the error. The undo callback must persist restoration of the earlier route in the host before it resolves.": "Nếu thao tác định tuyến bị từ chối, trạng thái định tuyến trước đó được khôi phục hoặc yêu cầu trước đó chưa được định tuyến được đưa trở lại hộp thư đến, đồng thời lỗi được hiển thị. Callback hoàn tác phải lưu bền vững việc khôi phục trạng thái định tuyến trước đó trong ứng dụng chủ trước khi callback hoàn tất thành công.",
-  "is back in its previous queue.": "đã trở lại hàng đợi trước đó."
+  "is back in its previous queue.": "đã trở lại hàng đợi trước đó.",
+  "Sign-in was cancelled": "Đã hủy đăng nhập",
+  "Try again when you are ready, or use another sign-in method.": "Hãy thử lại khi bạn sẵn sàng hoặc dùng phương thức đăng nhập khác.",
+  "Use another sign-in method to continue.": "Dùng phương thức đăng nhập khác để tiếp tục.",
+  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "Chờ quy trình xác thực thực tế hoàn tất và phiên ứng dụng được xác nhận trước khi hoàn thành promise; hoàn thành với undefined cũng hiển thị thành công. NotAllowedError hoặc AbortError hiển thị việc hủy; các trường hợp từ chối khác hiển thị lỗi. Mặc định mô phỏng thành công sau 2.4s."
 }

@@ -2058,5 +2058,9 @@
   "Email within 14 days of purchase for a full refund.": "Lai saņemtu pilnu atmaksu, nosūtiet e-pastu 14 dienu laikā pēc iegādes.",
   "Persist { ticketId, priority, assigneeId }. If rejected, restore the previous route or return an unrouted ticket to the inbox and show the failure.": "Saglabāt { ticketId, priority, assigneeId }. Ja darbība tiek noraidīta, atjaunot iepriekšējo maršrutējumu vai atgriezt iepriekš nemaršrutētu pieteikumu iesūtnē un parādīt kļūdu.",
   "A rejected route restores its previous route or returns a previously unrouted ticket to the inbox and shows the error. The undo callback must persist restoration of the earlier route in the host before it resolves.": "Ja maršrutēšana tiek noraidīta, tiek atjaunots iepriekšējais maršrutējums vai iepriekš nemaršrutēts pieteikums tiek atgriezts iesūtnē, un tiek parādīta kļūda. Atsaukšanas atzvanfunkcijai pirms sekmīgas pabeigšanas jānodrošina, ka saimnieklietotne noturīgi saglabā iepriekšējā maršrutējuma atjaunošanu.",
-  "is back in its previous queue.": "ir atpakaļ iepriekšējā rindā."
+  "is back in its previous queue.": "ir atpakaļ iepriekšējā rindā.",
+  "Sign-in was cancelled": "Pierakstīšanās tika atcelta",
+  "Try again when you are ready, or use another sign-in method.": "Mēģiniet vēlreiz, kad būsiet gatavs, vai izmantojiet citu pierakstīšanās metodi.",
+  "Use another sign-in method to continue.": "Lai turpinātu, izmantojiet citu pierakstīšanās metodi.",
+  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "Pirms solījuma izpildes sagaidiet faktiskās autentifikācijas procedūras pabeigšanu un lietotnes sesijas apstiprinājumu; arī izpilde ar vērtību undefined parāda veiksmi. NotAllowedError vai AbortError parāda atcelšanu; citi noraidījumi parāda kļūdu. Pēc noklusējuma veiksmīgs rezultāts tiek simulēts pēc 2.4s."
 }

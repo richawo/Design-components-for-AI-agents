@@ -1985,5 +1985,9 @@
   "Email within 14 days of purchase for a full refund.": "购买后 14 天内发送电子邮件，即可获得全额退款。",
   "Persist { ticketId, priority, assigneeId }. If rejected, restore the previous route or return an unrouted ticket to the inbox and show the failure.": "保存 { ticketId, priority, assigneeId }。如果操作被拒绝，则恢复之前的分派状态，或将之前未分派的工单退回收件箱，并显示错误。",
   "A rejected route restores its previous route or returns a previously unrouted ticket to the inbox and shows the error. The undo callback must persist restoration of the earlier route in the host before it resolves.": "路由操作被拒绝时，会恢复之前的路由，或将之前未路由的工单退回收件箱，并显示错误。撤销回调在成功完成之前，必须确保宿主应用持久保存对先前路由的恢复。",
-  "is back in its previous queue.": "已返回之前的队列。"
+  "is back in its previous queue.": "已返回之前的队列。",
+  "Sign-in was cancelled": "登录已取消",
+  "Try again when you are ready, or use another sign-in method.": "准备好后请重试，或使用其他登录方式。",
+  "Use another sign-in method to continue.": "请使用其他登录方式继续。",
+  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "在兑现 Promise 前，等待实际认证流程完成并确认应用会话；以 undefined 兑现也会显示成功。NotAllowedError 或 AbortError 显示取消，其他拒绝则显示错误。默认在 2.4s 后模拟成功。"
 }
