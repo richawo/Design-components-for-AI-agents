@@ -5,23 +5,32 @@
   "platform": "web",
   "category": "billing",
   "description": "Saved cards drawn without network logos. The default outline travels when you change it, and removing a card leaves an undo in the list.",
-  "tags": ["billing", "cards", "payment", "undo", "subscription", "saas"],
-  "dependencies": ["motion"],
+  "tags": [
+    "billing",
+    "cards",
+    "payment",
+    "undo",
+    "subscription",
+    "saas"
+  ],
+  "dependencies": [
+    "motion"
+  ],
   "theme": "dark",
   "previewHeight": 720,
-  "usage": "import { PaymentMethods } from \"@/components/design-for-ai/billing-payment-methods\";\n\n<PaymentMethods\n  workspace=\"Copperline\"\n  cards={[\n    { id: \"4242\", last4: \"4242\", expiry: \"08/28\", holder: \"Ines Varga\" },\n    { id: \"1881\", last4: \"1881\", expiry: \"04/28\", holder: \"Jonah Adeyemi\" },\n  ]}\n  defaultCardId=\"4242\"\n  onDefaultChange={(id) => fetch(\"/api/card/default\", { method: \"POST\", body: id })}\n/>",
+  "usage": "\"use client\";\nimport * as React from \"react\";\nimport { PaymentMethods } from \"@/components/design-for-ai/billing-payment-methods\";\n\nexport default function LocalPaymentSketch() {\n  const [intent, setIntent] = React.useState(\"No local callback yet.\");\n  return <section>\n    <p>Local prototype. Use fictional card labels; no payment account is connected.</p>\n    <PaymentMethods workspace=\"Sample workspace\" cards={[\n      { id: \"display-a\", last4: \"4242\", expiry: \"08/28\", holder: \"Alex Morgan\" },\n      { id: \"display-b\", last4: \"1881\", expiry: \"04/28\", holder: \"Sam Rivera\" },\n    ]} defaultCardId=\"display-a\"\n      onDefaultChange={id => setIntent(`Local default intent: ${id}`)}\n      onRemove={card => setIntent(`Local removal intent: ${card.id}`)}\n      onAdd={card => setIntent(`Local sample added: ${card.id}`)} />\n    <output aria-live=\"polite\">{intent}</output>\n    <p>Undo restores a local row without an inverse callback.</p>\n  </section>;\n}",
   "props": [
     {
       "name": "cards",
       "type": "{ id: string; last4: string; expiry: string; holder: string }[]",
       "default": "4242 and 1881",
-      "description": "The cards on file. Read on mount; adding and removing happen in the component."
+      "description": "Initial masked display records. Read on mount; adding and removing update local component state."
     },
     {
       "name": "defaultCardId",
       "type": "string",
       "default": "\"4242\"",
-      "description": "The card that pays, by id. Read on mount."
+      "description": "Initial local default card ID. Read on mount; the host owns the actual provider default."
     },
     {
       "name": "view",
@@ -37,17 +46,17 @@
     {
       "name": "onDefaultChange",
       "type": "(id: string) => void",
-      "description": "Called with the id of the card just made default."
+      "description": "Reports a local default change. The void callback is not awaited; adapt the source before requiring provider confirmation."
     },
     {
       "name": "onRemove",
       "type": "(card: SavedCard) => void",
-      "description": "Called when a card is removed. Undo puts it back locally."
+      "description": "Reports local removal. Undo restores the row without an inverse callback; the host owns persistence and external recovery."
     },
     {
       "name": "onAdd",
       "type": "(card: SavedCard) => void",
-      "description": "Called with the card the form just added."
+      "description": "Reports a fictional masked record added by the sample form. It does not create or tokenize a provider payment method."
     },
     {
       "name": "workspace",
@@ -83,8 +92,14 @@
       "label": "View",
       "kind": "action",
       "options": [
-        { "value": "cards", "label": "Cards" },
-        { "value": "add", "label": "Add" }
+        {
+          "value": "cards",
+          "label": "Cards"
+        },
+        {
+          "value": "add",
+          "label": "Add"
+        }
       ]
     },
     {
@@ -99,8 +114,14 @@
       "label": "Theme",
       "kind": "segmented",
       "options": [
-        { "value": "dark", "label": "Dark" },
-        { "value": "light", "label": "Light" }
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
       ],
       "default": "dark",
       "group": "Look"
@@ -110,7 +131,12 @@
       "label": "Accent",
       "kind": "color",
       "default": "#7dd3a8",
-      "options": ["#7dd3a8", "#f5a524", "#60a5fa", "#ececee"],
+      "options": [
+        "#7dd3a8",
+        "#f5a524",
+        "#60a5fa",
+        "#ececee"
+      ],
       "group": "Look"
     },
     {

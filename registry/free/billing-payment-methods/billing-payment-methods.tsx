@@ -19,13 +19,13 @@ export type PaymentView = "cards" | "add";
 
 export type PaymentMethodsProps = {
   cards?: SavedCard[];
-  /** Which card pays. Its id. */
+  /** Initial local default card ID;not a confirmed provider setting. */
   defaultCardId?: string;
   /** "add" opens the new-card form. Omit `view` and the list keeps its own. */
   view?: PaymentView;
   onViewChange?: (view: PaymentView) => void;
   onDefaultChange?: (id: string) => void;
-  /** Called after a card is removed. Undo is local until the row is gone for good. */
+  /** Called after local removal. Undo restores locally without an inverse callback. */
   onRemove?: (card: SavedCard) => void;
   onAdd?: (card: SavedCard) => void;
   /** Printed in small caps on every card. */
@@ -372,10 +372,10 @@ function AddForm({ cards, onCancel, onAdd, reduce }: { cards: SavedCard[]; onCan
           Cancel
         </button>
       </div>
-      <Field label="Name on card" value={holder} onChange={setHolder} autoComplete="cc-name" demo="add-name" />
+      <Field label="Name on card" value={holder} onChange={setHolder} autoComplete="off" demo="add-name" />
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <Field label="Last 4" value={last4} onChange={(v) => setLast4(v.replace(/\D/g, "").slice(0, 4))} inputMode="numeric" autoComplete="cc-number" demo="add-last4" />
-        <Field label="Expiry" value={expiry} onChange={(v) => setExpiry(formatExpiry(v))} inputMode="numeric" autoComplete="cc-exp" placeholder="MM/YY" demo="add-expiry" />
+        <Field label="Last 4" value={last4} onChange={(v) => setLast4(v.replace(/\D/g, "").slice(0, 4))} inputMode="numeric" autoComplete="off" demo="add-last4" />
+        <Field label="Expiry" value={expiry} onChange={(v) => setExpiry(formatExpiry(v))} inputMode="numeric" autoComplete="off" placeholder="MM/YY" demo="add-expiry" />
       </div>
       {error && (
         <p role="alert" className="mt-3 text-[13px] text-(--pay-ink)">

@@ -14,6 +14,10 @@ Removing a card takes it out of the grid and leaves a row in the list: `••�
 
 `Add a card` opens a form in that same spot: name, last 4, expiry as MM/YY, and Cancel. Add fills with the accent only when the name has two characters, the last 4 are digits, and the expiry is a real month. A duplicate last 4 is refused in ink, not red.
 
+## Integration
+
+The add form is a fictional masked-record sketch. Set autocomplete off on every sample field. Default, remove and add callbacks report local changes without awaiting a service; Undo restores locally without an inverse callback. Adapt pending, failure and authoritative-refresh behavior before connecting provider operations.
+
 ## Typography
 
 Eyebrow mono 11px, uppercase, tracking 0.08em. Heading font-display 22px, weight 600, tracking −0.025em. Card number mono 13px (14px from the two-column width), tracking 0.14em. Holder and expiry mono 10.5px. Actions 13px. The form fields are 14px in an 44px control.

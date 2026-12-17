@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-16-editorial-five",
+  "requestId": "2026-12-17-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-16T08:21:15.203029+00:00",
-  "privateContentCommit": "f4557d4277c9786e08e1ee54c7707b0398a9c74a",
-  "sourceInputsSha256": "78fb6ed91cfdef5bde312c32c81860d51f4ed67320ac672ae2e7017cded14c90",
-  "approvalSha256": "9d1a122c5f315b2e8d09ddad53abb42efd7c7ebf945cd2cb155dc01a552e9bd3",
+  "requestedAt": "2026-12-17T08:28:12.031143+00:00",
+  "privateContentCommit": "15f319143965ca7e5755b70b1cc1eb601859446f",
+  "sourceInputsSha256": "2290dc40f3fe1c70edb6bce12495f633cecf1f056241a497c81d3e6e7075d037",
+  "approvalSha256": "27cce0a83e7d29eab576d0c7cd9bce33b09c7fc981d74a0dac16de521f319ead",
   "articleSlugs": [
-    "react-json-viewer",
-    "react-scoped-search",
-    "react-passkey-login-ui",
-    "react-announcement-banner",
-    "react-collaborative-presence-ui"
+    "react-hold-to-confirm-button",
+    "react-invite-users-ui",
+    "react-payment-methods-ui",
+    "react-status-page-component",
+    "react-inline-alert"
   ]
 }

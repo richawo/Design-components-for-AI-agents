@@ -23618,5 +23618,13 @@
   "Sign-in was cancelled": "サインインがキャンセルされました",
   "Try again when you are ready, or use another sign-in method.": "準備ができたら再試行するか、別のサインイン方法を使用してください。",
   "Use another sign-in method to continue.": "続行するには別のサインイン方法を使用してください。",
-  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "Promise を解決する前に、実際の認証処理の完了とアプリケーションのセッションの確認を待ってください。undefined で解決した場合も成功が表示されます。NotAllowedError または AbortError はキャンセルを表示し、それ以外の拒否はエラーを表示します。既定では 2.4s 後に成功をシミュレートします。"
+  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "Promise を解決する前に、実際の認証処理の完了とアプリケーションのセッションの確認を待ってください。undefined で解決した場合も成功が表示されます。NotAllowedError または AbortError はキャンセルを表示し、それ以外の拒否はエラーを表示します。既定では 2.4s 後に成功をシミュレートします。",
+  "Initial masked display records. Read on mount; adding and removing update local component state.": "マスキング済みの初期表示レコードです。マウント時に読み取り、追加と削除はコンポーネントのローカル状態を更新します。",
+  "Initial local default card ID. Read on mount; the host owns the actual provider default.": "ローカルの初期既定カード ID です。マウント時に読み取り、決済事業者側の実際の既定値はホストアプリが管理します。",
+  "Reports a local default change. The void callback is not awaited; adapt the source before requiring provider confirmation.": "ローカルの既定値変更を通知します。void コールバックの完了は待ちません。事業者の確認を必須にする前にソースを変更してください。",
+  "Reports local removal. Undo restores the row without an inverse callback; the host owns persistence and external recovery.": "ローカルの削除を通知します。Undo は逆向きのコールバックなしで行を復元します。永続化と外部での復旧はホストアプリが管理します。",
+  "Reports a fictional masked record added by the sample form. It does not create or tokenize a provider payment method.": "サンプルフォームが追加した架空のマスキング済みレコードを通知します。事業者の決済手段の作成やトークン化は行いません。",
+  "Supply an initial masked cards snapshot with stable method IDs. Cards and defaultCardId seed local state; remount deliberately when replacing the authoritative account snapshot.": "安定した決済手段 ID を持つ、マスキング済みカードの初期スナップショットを渡してください。カードと defaultCardId がローカル状態を初期化します。アカウントの正本スナップショットを置き換える場合は、意図的に再マウントしてください。",
+  "Default, remove and add callbacks report local changes without awaiting a service. Undo restores a row without an inverse callback. Adapt pending, failure and authoritative refresh behavior before connecting provider operations.": "既定値変更、削除、追加のコールバックは、サービスを待たずにローカル変更を通知します。Undo は逆向きのコールバックなしで行を復元します。事業者の処理を接続する前に、待機、失敗、正本データの再取得の動作を変更してください。",
+  "The add form is a fictional masked-card sketch. Use provider-managed fields and the appropriate service flow for real payment-detail collection.": "追加フォームは架空のマスキング済みカードの試作です。実際の決済情報を収集するには、事業者が管理するフィールドと適切なサービスフローを使用してください。"
 }

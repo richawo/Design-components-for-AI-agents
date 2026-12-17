@@ -1989,5 +1989,13 @@
   "Sign-in was cancelled": "登录已取消",
   "Try again when you are ready, or use another sign-in method.": "准备好后请重试，或使用其他登录方式。",
   "Use another sign-in method to continue.": "请使用其他登录方式继续。",
-  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "在兑现 Promise 前，等待实际认证流程完成并确认应用会话；以 undefined 兑现也会显示成功。NotAllowedError 或 AbortError 显示取消，其他拒绝则显示错误。默认在 2.4s 后模拟成功。"
+  "Await the real ceremony and confirmed application session before resolving; resolved undefined also shows success. NotAllowedError or AbortError shows cancellation; other rejections show an error. Defaults to a 2.4s simulated success.": "在兑现 Promise 前，等待实际认证流程完成并确认应用会话；以 undefined 兑现也会显示成功。NotAllowedError 或 AbortError 显示取消，其他拒绝则显示错误。默认在 2.4s 后模拟成功。",
+  "Initial masked display records. Read on mount; adding and removing update local component state.": "初始脱敏展示记录。挂载时读取；添加和移除会更新组件的本地状态。",
+  "Initial local default card ID. Read on mount; the host owns the actual provider default.": "初始本地默认卡片 ID。挂载时读取；支付服务商的实际默认选择由宿主应用负责。",
+  "Reports a local default change. The void callback is not awaited; adapt the source before requiring provider confirmation.": "报告本地默认选择的变化。不会等待 void 回调完成；若需要服务商确认，请先调整源码。",
+  "Reports local removal. Undo restores the row without an inverse callback; the host owns persistence and external recovery.": "报告本地移除。Undo 恢复行时不调用逆向回调；宿主应用负责持久保存和外部恢复。",
+  "Reports a fictional masked record added by the sample form. It does not create or tokenize a provider payment method.": "报告示例表单添加的虚构脱敏记录。不会在支付服务商处创建支付方式或对其进行令牌化。",
+  "Supply an initial masked cards snapshot with stable method IDs. Cards and defaultCardId seed local state; remount deliberately when replacing the authoritative account snapshot.": "提供脱敏卡片的初始快照，并使用稳定的支付方式 ID。卡片和 defaultCardId 设定本地初始状态；替换账户的权威快照时，应有意重新挂载。",
+  "Default, remove and add callbacks report local changes without awaiting a service. Undo restores a row without an inverse callback. Adapt pending, failure and authoritative refresh behavior before connecting provider operations.": "更改默认选择、移除和添加的回调只报告本地变化，不等待服务。Undo 恢复行时不调用逆向回调。连接服务商操作前，请调整等待、失败及权威数据刷新行为。",
+  "The add form is a fictional masked-card sketch. Use provider-managed fields and the appropriate service flow for real payment-detail collection.": "添加表单是虚构的脱敏卡片草图。采集真实支付资料时，请使用服务商管理的字段和相应的服务流程。"
 }

@@ -25,8 +25,22 @@
   },
   "color": {
     "approach": "greys with one accent prop (default #7dd3a8) for the default outline, the Default label and a valid Add button; cards stay dark in both themes; the chip #d9c7a3 is material, not a second accent; no red",
-    "dark": { "surface": "#131317", "raised": "#1a1a1f", "track": "#24242b", "ink": "#f4f4f5", "muted": "#8a8a93", "line": "rgba(255,255,255,0.08)" },
-    "light": { "surface": "#ffffff", "raised": "#f6f6f7", "track": "#ececef", "ink": "#18181b", "muted": "#6b6b75", "line": "rgba(24,24,27,0.09)" },
+    "dark": {
+      "surface": "#131317",
+      "raised": "#1a1a1f",
+      "track": "#24242b",
+      "ink": "#f4f4f5",
+      "muted": "#8a8a93",
+      "line": "rgba(255,255,255,0.08)"
+    },
+    "light": {
+      "surface": "#ffffff",
+      "raised": "#f6f6f7",
+      "track": "#ececef",
+      "ink": "#18181b",
+      "muted": "#6b6b75",
+      "line": "rgba(24,24,27,0.09)"
+    },
     "accentText": "on light, color-mix(in oklch, accent 45%, ink)",
     "onAccent": "#07130d",
     "card": "linear gradient #2c2c34 to #121216, chip #d9c7a3"
@@ -51,7 +65,8 @@
   "content": {
     "cards": "•••• 4242, Ines Varga, 08/28, default; •••• 1881, Jonah Adeyemi, 04/28",
     "workspace": "Copperline, printed on both cards",
-    "demo": "make 1881 the default, then remove 4242, and leave the undo row on screen"
+    "demo": "make 1881 the default, then remove 4242, and leave the undo row on screen",
+    "integration": "The add form is a fictional masked-record sketch. Set autocomplete off on every sample field. Default, remove and add callbacks report local changes without awaiting a service; Undo restores locally without an inverse callback. Adapt pending, failure and authoritative-refresh behavior before connecting provider operations."
   },
   "avoid": [
     "Visa, Mastercard or any network logo",

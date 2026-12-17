@@ -111,15 +111,16 @@
     "useWhen": "Reviewing and managing saved payment methods in account settings.",
     "avoidWhen": "Collecting raw card details or replacing a payment provider's secure fields.",
     "integration": [
-      "Supply your own records through `cards`. Preserve stable keys or IDs when the data contract provides them.",
-      "Connect `onRemove` to your application's state or services. The preview demonstrates the interaction; your host owns persistence and external effects."
+      "Supply an initial masked cards snapshot with stable method IDs. Cards and defaultCardId seed local state; remount deliberately when replacing the authoritative account snapshot.",
+      "Default, remove and add callbacks report local changes without awaiting a service. Undo restores a row without an inverse callback. Adapt pending, failure and authoritative refresh behavior before connecting provider operations.",
+      "The add form is a fictional masked-card sketch. Use provider-managed fields and the appropriate service flow for real payment-detail collection."
     ],
     "related": [
       "billing-overview",
       "billing-invoice-list",
       "billing-plan-change"
     ],
-    "updated": "2026-10-12"
+    "updated": "2026-12-17"
   },
   "button-hold-confirm": {
     "useWhen": "A deliberate hold before a consequential but clearly described action.",
