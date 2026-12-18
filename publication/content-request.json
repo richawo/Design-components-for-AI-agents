@@ -3,9 +3,9 @@
   "requestId": "2026-12-18-editorial-five",
   "mode": "daily",
   "requestedAt": "2026-12-18T09:02:27.491373+00:00",
-  "privateContentCommit": "5299d8a0a1c5ed8395eaa08870fcc7d06c200e93",
+  "privateContentCommit": "dcef374a3526e25b1ad3385cc205ed4a68b28ffb",
   "sourceInputsSha256": "fb63525457668bd0d80c2ffd4261bf9167d5e8255c2dff3077e95ed3d02da03c",
-  "approvalSha256": "296f59534248c84ec6ee2c6f697a84bb20b80b10feff1ad3f801dd91ee4d99e5",
+  "approvalSha256": "c2d5c032756f542e9b67a8916a33a2cc19e21ece371e8c904d6f7bddfc7cf8b0",
   "articleSlugs": [
     "react-magic-link-login-ui",
     "react-onboarding-checklist",

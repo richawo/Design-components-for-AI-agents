@@ -24,7 +24,18 @@ export function hubInfo(options: HubOptions = {}) {
   return { locale, page, category, config, topic, all, pages, posts: all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), title, description: topic?.seoDescription ?? topic?.description ?? config.seoDescription ?? config.description, path: hubPath(options), indexable: !category || all.filter((post) => !post.noindex).length >= MIN_INDEXED_TOPIC_POSTS, lastModified: all.map((post) => post.dateModified).sort().at(-1) };
 }
 
+// These reciprocal URLs belong to the immutable public build. Bound the cache
+// and return a snapshot so callers cannot change a later edition's metadata.
+const alternateCache = new Map<string, Record<string, string>>();
+const MAX_ALTERNATE_ENTRIES = 512;
 export function blogAlternates(options: HubOptions & { sourceSlug?: string } = {}) {
+  const key = JSON.stringify([options.sourceSlug ?? null, options.category ?? null, options.page === undefined ? 1 : options.page]);
+  const cached = alternateCache.get(key);
+  if (cached) {
+    alternateCache.delete(key);
+    alternateCache.set(key, cached);
+    return { ...cached };
+  }
   const languages: Record<string, string> = {};
   for (const locale of blogLocales()) {
     const post = options.sourceSlug ? allPosts(locale.code).find((p) => p.sourceSlug === options.sourceSlug) : undefined;
@@ -33,7 +44,9 @@ export function blogAlternates(options: HubOptions & { sourceSlug?: string } = {
     languages[locale.hreflang] = absoluteUrl(post ? blogPath(locale.code, post.slug) : hubPath({ ...options, locale: locale.code }));
   }
   if (languages.en) languages["x-default"] = languages.en;
-  return languages;
+  alternateCache.set(key, languages);
+  if (alternateCache.size > MAX_ALTERNATE_ENTRIES) alternateCache.delete(alternateCache.keys().next().value!);
+  return { ...languages };
 }
 
 const image = (path: string, alt: string) => ({ url: absoluteUrl(path), width: 1200, height: 630, type: "image/png", alt });

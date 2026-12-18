@@ -42,7 +42,12 @@ export function sitemapLocales() {
   return LOCALES.map((locale) => locale.code);
 }
 
-export function sitemapEntries(locale = "en"): SitemapEntry[] {
+// Build public catalogue metadata only when a sitemap requests it. Every
+// language shares these immutable URLs; article bodies and account state are
+// never stored here. sitemapEntries returns independent maps and image arrays.
+let commonEntries: SitemapEntry[] | undefined;
+function commonSitemapEntries(): SitemapEntry[] {
+  if (commonEntries) return commonEntries;
   const entries: SitemapEntry[] = [];
   {
     const components = allComponents(),
@@ -74,8 +79,19 @@ export function sitemapEntries(locale = "en"): SitemapEntry[] {
         path: d.slug === "introduction" ? "/docs" : `/docs/${d.slug}`,
       })),
     );
-    for (const entry of entries) { entry.languages = siteAlternates(entry.path); entry.path = localizePath(entry.path, locale); }
+    for (const entry of entries) entry.languages = siteAlternates(entry.path);
   }
+  commonEntries = entries;
+  return entries;
+}
+
+export function sitemapEntries(locale = "en"): SitemapEntry[] {
+  const entries = commonSitemapEntries().map((entry) => ({
+    ...entry,
+    path: localizePath(entry.path, locale),
+    ...(entry.images ? { images: [...entry.images] } : {}),
+    languages: { ...entry.languages },
+  }));
   const posts = allPosts(locale),
     config = blogConfig(locale);
   if (!posts.length || !config) return entries;

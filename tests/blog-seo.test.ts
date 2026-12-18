@@ -16,6 +16,9 @@ describe.skipIf(!allPosts().length)("published multilingual blog SEO", () => {
       expect(Object.keys(languages)).toHaveLength(31);
       expect(languages[language.hreflang]).toBe(absoluteUrl(blogPath(language.code, post.slug)));
       expect(languages["x-default"]).toBe(languages.en);
+      const expectedLanguages = { ...languages };
+      delete languages["x-default"];
+      expect(articleMetadata(post.slug, language.code).alternates?.languages).toEqual(expectedLanguages);
       expect(metadata.openGraph).toMatchObject({ type: "article", locale: language.ogLocale });
       expect(metadata.twitter).toMatchObject({ card: "summary_large_image", title: post.seoTitle });
       expect(post.seoTitle.length).toBeLessThanOrEqual(70);
@@ -93,6 +96,11 @@ describe.skipIf(!allPosts().length)("published multilingual blog SEO", () => {
       expect(body).toContain('<image:image>');
       expect(body).toContain('<lastmod>');
     }
+    const entry = sitemapEntries("en").find((item) => item.images?.length && item.languages)!;
+    const expected = structuredClone(entry);
+    entry.images!.push("/changed-only-in-this-snapshot.png");
+    delete entry.languages!.en;
+    expect(sitemapEntries("en").find((item) => item.path === expected.path)).toEqual(expected);
   });
   it("keeps feeds and Markdown companions in the selected language with canonical provenance", () => {
     for (const language of blogLocales()) {
