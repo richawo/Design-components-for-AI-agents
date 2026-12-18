@@ -2,8 +2,9 @@
 
 import Link, { useLinkStatus } from "next/link";
 import { createPortal } from "react-dom";
-import type { ComponentProps } from "react";
+import { useEffect, type ComponentProps } from "react";
 import { useSiteI18n } from "./site-i18n";
+import { suspendCardPlayback } from "./card-playback";
 
 /** Keep native Next link semantics, including modifiers, redirects and cancellation. */
 export function SiteLink({ children, ...props }: ComponentProps<typeof Link>) {
@@ -15,6 +16,9 @@ export function SiteLink({ children, ...props }: ComponentProps<typeof Link>) {
 function NavigationFeedback() {
   const { t } = useSiteI18n();
   const { pending } = useLinkStatus();
+  useEffect(() => {
+    if (pending) return suspendCardPlayback();
+  }, [pending]);
   if (!pending) return null;
   // Next owns the most recent pending link. No document-wide click listener,
   // guessed timeout or URL comparison can leave this running after cancellation.

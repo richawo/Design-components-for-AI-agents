@@ -59,6 +59,7 @@ const entries = new Map<Element, Entry>();
 let nearIO: IntersectionObserver | null = null;
 let viewIO: IntersectionObserver | null = null;
 let frame = 0;
+let pendingNavigations = 0;
 
 /** Reduced motion and Save-Data readers get the poster only. */
 export function videoAllowed(): boolean {
@@ -85,7 +86,7 @@ function apply() {
       return { e, engaged: e.engaged, ratio: e.ratio, off: Math.abs(r.top + r.height / 2 - mid) };
     })
     .sort((a, b) => Number(b.engaged) - Number(a.engaged) || b.ratio - a.ratio || a.off - b.off);
-  const play = new Set(hidden || !videoAllowed() ? [] : withinPlaybackBudget(ranked, cap(), x => x.e.cost).map((x) => x.e));
+  const play = new Set(hidden || pendingNavigations || !videoAllowed() ? [] : withinPlaybackBudget(ranked, cap(), x => x.e.cost).map((x) => x.e));
   for (const e of entries.values()) {
     const want = play.has(e);
     if (want !== e.playing) {
@@ -101,7 +102,7 @@ function setNear(card: Element, near: boolean) {
   e.near = near;
   window.clearTimeout(e.unload);
   if (near) {
-    if (!e.loaded && videoAllowed()) {
+    if (!e.loaded && !pendingNavigations && videoAllowed()) {
       e.loaded = true;
       e.client.setLoaded(true);
     }
@@ -117,6 +118,37 @@ function setNear(card: Element, near: boolean) {
     }, UNLOAD_AFTER_MS);
   }
   schedule();
+}
+
+/** Give an actual pending route the connection while its old cards stay mounted. */
+export function suspendCardPlayback(): () => void {
+  pendingNavigations++;
+  for (const e of entries.values()) {
+    window.clearTimeout(e.unload);
+    if (e.playing) {
+      e.playing = false;
+      e.client.setPlaying(false);
+    }
+    if (e.loaded) {
+      e.loaded = false;
+      e.client.setLoaded(false);
+    }
+  }
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    if (--pendingNavigations) return;
+    // A cancelled or superseded route can leave the same gallery in place.
+    // Restore only nearby recordings, under the existing motion/data policy.
+    for (const e of entries.values()) {
+      if (e.near && !e.loaded && videoAllowed()) {
+        e.loaded = true;
+        e.client.setLoaded(true);
+      }
+    }
+    schedule();
+  };
 }
 
 function init() {
