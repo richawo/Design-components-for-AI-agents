@@ -156,6 +156,20 @@ export function WeekAgenda({
       aria-labelledby={id}
       className="@container w-full max-w-xl overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--panel)] text-[var(--ink)]"
     >
+      <style>{`
+        .date-week-agenda-days[data-full-week="true"] {
+          display: grid;
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+        .date-week-agenda-days[data-full-week="true"] > button { grid-column: span 2; }
+        .date-week-agenda-days[data-full-week="true"] > button:nth-child(5) { grid-column: 2 / span 2; }
+        .date-week-agenda-days[data-full-week="true"] > button:nth-child(6) { grid-column: 4 / span 2; }
+        .date-week-agenda-days[data-full-week="true"] > button:nth-child(7) { grid-column: 6 / span 2; }
+        @container (min-width: 384px) {
+          .date-week-agenda-days[data-full-week="true"] { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+          .date-week-agenda-days[data-full-week="true"] > button:nth-child(n) { grid-column: auto; }
+        }
+      `}</style>
       <div className="p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id={id} className="text-xl font-medium tracking-tight">
@@ -166,7 +180,8 @@ export function WeekAgenda({
         <div
           role="group"
           aria-label="Agenda day"
-          className="mt-5 flex flex-wrap gap-1"
+          data-full-week={days.length === 7 || undefined}
+          className="date-week-agenda-days mt-5 flex flex-wrap gap-1"
         >
           {days.map((d, i) => (
             <button

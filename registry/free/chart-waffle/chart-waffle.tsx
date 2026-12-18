@@ -1,7 +1,18 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
-import { AnimatePresence, animate, motion, useAnimate, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useTransform, type Variants } from "motion/react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { AnimatePresence, animate, motion, useAnimate, useAnimationControls, useInView, useMotionTemplate, useMotionValue, useTransform, type Variants } from "motion/react";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (notify: () => void) => {
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+function useLiveReducedMotion() {
+  return useSyncExternalStore(subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches, () => false);
+}
 
 export type WaffleGroup = {
   key: string;
@@ -207,7 +218,7 @@ function WaffleWithData({
   theme = "dark",
 }: ChartWaffleProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const reduce = !!useReducedMotion();
+  const reduce = !!useLiveReducedMotion();
   const rootRef = useRef<HTMLElement>(null);
   const inView = useInView(rootRef, { once: true, amount: 0.3 });
   const entered = inView || reduce;
@@ -433,11 +444,31 @@ function Cell({
   onEnter: () => void;
 }) {
   const [scope, run] = useAnimate<HTMLDivElement>();
+  const movement = useAnimationControls();
+  const appearance = useAnimationControls();
+  const x = `${col * 100}%`, y = `${row * 100}%`;
+  useEffect(() => {
+    movement.stop();
+    if (reduce) movement.set({ x, y });
+    else void movement.start({ x, y, transition: { ...SPRING_FLY, delay: flightDelay } });
+    return () => movement.stop();
+  }, [movement, x, y, reduce, flightDelay]);
+  useEffect(() => {
+    appearance.stop();
+    const target = { opacity: entered ? (dim ? 0.2 : 1) : 0, scale: entered || reduce ? 1 : 0.4 };
+    if (reduce) appearance.set(target);
+    else void appearance.start({ ...target, transition: { opacity: { duration: 0.18 }, scale: { duration: 0.45, ease: EASE, delay: enterDelay } } });
+    return () => appearance.stop();
+  }, [appearance, entered, dim, reduce, enterDelay]);
   const flights = useRef(unit.flights);
   useEffect(() => {
+    if (reduce) {
+      flights.current = unit.flights;
+      if (scope.current) scope.current.style.transform = "none";
+      return;
+    }
     if (unit.flights === flights.current) return;
     flights.current = unit.flights;
-    if (reduce) return;
     const a = run(scope.current, { scale: [1, 0.55, 1] }, { duration: 0.55, ease: EASE, delay: flightDelay });
     return () => a.stop();
   }, [unit.flights, reduce, flightDelay, run, scope]);
@@ -446,18 +477,16 @@ function Cell({
     <motion.div
       className="absolute left-0 top-0 size-[10%]"
       style={{ padding: gap / 2 }}
-      initial={false}
-      animate={{ x: `${col * 100}%`, y: `${row * 100}%` }}
-      transition={reduce ? { duration: 0 } : { ...SPRING_FLY, delay: flightDelay }}
+      initial={{ x, y }}
+      animate={movement}
       onPointerEnter={onEnter}
     >
       <div ref={scope} className="size-full">
         <motion.div
           className={`size-full transition-[background-color] duration-300 ${round ? "rounded-full" : "rounded-[3px]"}`}
-          style={{ background: colour, transitionDelay: reduce ? "0ms" : `${Math.round(flightDelay * 1000 + 120)}ms` }}
+          style={{ background: colour, transitionDuration: reduce ? "0ms" : "300ms", transitionDelay: reduce ? "0ms" : `${Math.round(flightDelay * 1000 + 120)}ms` }}
           initial={{ opacity: 0, scale: reduce ? 1 : 0.4 }}
-          animate={entered ? { opacity: dim ? 0.2 : 1, scale: 1 } : { opacity: 0, scale: reduce ? 1 : 0.4 }}
-          transition={{ opacity: { duration: 0.18 }, scale: reduce ? { duration: 0 } : { duration: 0.45, ease: EASE, delay: enterDelay } }}
+          animate={appearance}
         />
       </div>
     </motion.div>

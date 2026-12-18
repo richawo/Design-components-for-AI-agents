@@ -1,7 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode, type RefObject } from "react";
-import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type AnimationPlaybackControls } from "motion/react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode, type RefObject } from "react";
+import { AnimatePresence, animate, motion, useInView, useMotionValue, useTransform, type AnimationPlaybackControls } from "motion/react";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (notify: () => void) => {
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+function useLiveReducedMotion() {
+  return useSyncExternalStore(subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches, () => false);
+}
 
 /* ------------------------------------------------------------------ */
 /* Types                                                                */
@@ -338,7 +349,7 @@ export function AuthMagicLink({
   theme = "dark",
   className = "",
 }: AuthMagicLinkProps) {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useLiveReducedMotion() ?? false;
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const root = useRef<HTMLDivElement>(null);
   const play = useInView(root, { once: true, amount: 0.3 });
@@ -434,7 +445,8 @@ export function AuthMagicLink({
       style={cssVars(palette, accent ?? palette.ink)}
       className={`@container w-full max-w-[400px] font-sans text-[var(--ml-ink)] antialiased ${theme === "dark" ? "[color-scheme:dark]" : "[color-scheme:light]"} ${className}`}
     >
-      <style>{`@keyframes auth-magic-link-spin { to { transform: rotate(360deg) } }`}</style>
+      <style>{`@keyframes auth-magic-link-spin { to { transform: rotate(360deg) } }
+        @media (prefers-reduced-motion: reduce) { .auth-magic-link-spinner { animation: none !important; } }`}</style>
       <motion.div
         {...enter(play, 0, reduce, MOTION.cardRise, MOTION.cardBlur, MOTION.card)}
         className="relative overflow-hidden rounded-[20px] bg-[var(--ml-surface)] shadow-[var(--ml-shadow)]"
@@ -836,15 +848,22 @@ function Collapse({ show, reduce, swapKey = "only", children }: { show: boolean;
 function Envelope({ reduce }: { reduce: boolean }) {
   // One value drives the flap: −1 (open, behind the letter) → 1 (shut, over the pocket).
   const fold = useMotionValue(reduce ? 1 : -1);
+  const paperY = useMotionValue(reduce ? 0 : -34);
   const backOpacity = useTransform(fold, (v) => (v < 0 ? 1 : 0));
   const frontOpacity = useTransform(fold, (v) => (v >= 0 ? 1 : 0));
   const [closed, setClosed] = useState(reduce);
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce) {
+      fold.jump(1);
+      paperY.jump(0);
+      setClosed(true);
+      return;
+    }
+    const letter = animate(paperY, 0, { duration: MOTION.letter, delay: MOTION.letterDelay, ease: EASE_IN_OUT });
     const shut = animate(fold, 1, { duration: MOTION.fold, delay: MOTION.foldDelay, ease: EASE_IN_OUT, onComplete: () => setClosed(true) });
-    return () => shut.stop();
-  }, [fold, reduce]);
+    return () => { letter.stop(); shut.stop(); };
+  }, [fold, paperY, reduce]);
 
   const flap = "M14 30 L60 60 L106 30 Z";
   const stroke = { stroke: "var(--ml-env-stroke)" };
@@ -857,7 +876,7 @@ function Envelope({ reduce }: { reduce: boolean }) {
         className="h-[104px] w-[132px] overflow-visible"
         initial={false}
         animate={closed && !reduce ? { x: [0, 7, 0] } : { x: 0 }}
-        transition={{ duration: 0.6, ease: EASE_OUT }}
+        transition={{ duration: reduce ? 0 : 0.6, ease: EASE_OUT }}
       >
         {/* Sent trail */}
         {!reduce &&
@@ -877,7 +896,7 @@ function Envelope({ reduce }: { reduce: boolean }) {
         {/* Open flap, behind the letter */}
         <motion.path d={flap} strokeLinejoin="round" style={{ fill: "var(--ml-env-flap-back)", ...stroke, scaleY: fold, opacity: backOpacity, originX: "50%", originY: "0%", transformBox: "fill-box" }} />
         {/* The letter */}
-        <motion.g initial={reduce ? { y: 0 } : { y: -34 }} animate={{ y: 0 }} transition={{ duration: MOTION.letter, delay: MOTION.letterDelay, ease: EASE_IN_OUT }}>
+        <motion.g style={{ y: paperY }}>
           <rect x="26" y="34" width="68" height="48" rx="4" style={{ fill: "var(--ml-paper)", ...stroke }} />
           <path d="M36 46 H70 M36 54 H82 M36 62 H62" strokeWidth="2.4" strokeLinecap="round" style={{ stroke: "var(--ml-paper-line)" }} />
         </motion.g>
@@ -1032,7 +1051,7 @@ function RollingText({ value, reduce }: { value: string; reduce: boolean }) {
 
 function Spinner() {
   return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={{ animation: "auth-magic-link-spin 0.7s linear infinite" }}>
+    <svg className="auth-magic-link-spinner" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={{ animation: "auth-magic-link-spin 0.7s linear infinite" }}>
       <circle cx="8" cy="8" r="6.25" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.75" />
       <path d="M8 1.75 A6.25 6.25 0 0 1 14.25 8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
     </svg>
@@ -1126,7 +1145,7 @@ const DEMO_TONE = {
 } as const;
 
 export default function AuthMagicLinkDemo({ expired: forcedExpired, ...overrides }: Partial<AuthMagicLinkProps> = {}) {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useLiveReducedMotion() ?? false;
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [mode, setMode] = useState<(typeof DEMO_MODES)[number]["id"]>(forcedExpired ? "expired" : "fresh");
   const { wait } = useTimeouts();

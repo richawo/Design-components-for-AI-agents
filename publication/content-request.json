@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-17-editorial-five",
+  "requestId": "2026-12-18-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-17T08:28:12.031143+00:00",
-  "privateContentCommit": "15f319143965ca7e5755b70b1cc1eb601859446f",
-  "sourceInputsSha256": "2290dc40f3fe1c70edb6bce12495f633cecf1f056241a497c81d3e6e7075d037",
-  "approvalSha256": "27cce0a83e7d29eab576d0c7cd9bce33b09c7fc981d74a0dac16de521f319ead",
+  "requestedAt": "2026-12-18T09:02:27.491373+00:00",
+  "privateContentCommit": "43cd8953dbd74e8982901e1b73b218acb76ba7a3",
+  "sourceInputsSha256": "fb63525457668bd0d80c2ffd4261bf9167d5e8255c2dff3077e95ed3d02da03c",
+  "approvalSha256": "ec1b4e899e45ece86fe6b9c5ee6dba727eee6d44e351785d29e2bf140b7f09a4",
   "articleSlugs": [
-    "react-hold-to-confirm-button",
-    "react-invite-users-ui",
-    "react-payment-methods-ui",
-    "react-status-page-component",
-    "react-inline-alert"
+    "react-magic-link-login-ui",
+    "react-onboarding-checklist",
+    "react-pricing-toggle",
+    "react-waffle-chart",
+    "react-weekly-agenda"
   ]
 }

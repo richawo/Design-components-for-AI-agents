@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -9,11 +9,21 @@ import {
   useInView,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useTransform,
   useVelocity,
   type Variants,
 } from "motion/react";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (notify: () => void) => {
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+function useLiveReducedMotion() {
+  return useSyncExternalStore(subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches, () => false);
+}
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -179,7 +189,7 @@ export function PricingPlanToggle({
   theme = "dark",
   className = "",
 }: PricingPlanToggleProps) {
-  const reduce = !!useReducedMotion();
+  const reduce = !!useLiveReducedMotion();
   const uid = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { once: true, amount: 0.3 });
