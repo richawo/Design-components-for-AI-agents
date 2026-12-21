@@ -1,6 +1,6 @@
 "use client";
 
-import {
+import { useSyncExternalStore,
   useCallback,
   useEffect,
   useId,
@@ -14,12 +14,23 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from "react";
-import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "motion/react";
+import { AnimatePresence, animate, motion, useMotionValue } from "motion/react";
 import { Mail } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
 /* ------------------------------------------------------------------ */
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const readMotionPreference = () => matchMedia(motionQuery).matches;
+const subscribeMotionPreference = (update: () => void) => {
+  const media = matchMedia(motionQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+};
+function useLiveReducedMotion() {
+  return useSyncExternalStore(subscribeMotionPreference, readMotionPreference, () => false);
+}
 
 export type FloatingLabelFieldState = "default" | "error" | "success" | "disabled";
 export type FloatingLabelFieldSize = "md" | "lg";
@@ -269,6 +280,7 @@ function CharCount({ count, max, reduce }: { count: number; max: number; reduce:
 function SuccessTick({ color, reduce }: { color: string; reduce: boolean }) {
   return (
     <motion.svg
+      key={reduce ? "static-check" : "moving-check"}
       aria-hidden="true"
       width={18}
       height={18}
@@ -287,7 +299,7 @@ function SuccessTick({ color, reduce }: { color: string; reduce: boolean }) {
         d="M3.8 9.4 7.3 12.8 14.2 5.6"
         initial={{ pathLength: reduce ? 1 : 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 0.42, ease: EASE, delay: reduce ? 0 : 0.1 }}
+        transition={{ duration: reduce ? 0 : 0.42, ease: EASE, delay: reduce ? 0 : 0.1 }}
       />
     </motion.svg>
   );
@@ -327,7 +339,7 @@ export function FloatingLabelField({
   const inputId = idProp ?? `${id}-input`;
   const messageId = `${id}-message`;
   const suffixId = `${id}-suffix`;
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useLiveReducedMotion() ?? false;
   const tone = TONES[theme];
   const dims = SIZES[size];
 
@@ -562,6 +574,8 @@ export function FloatingLabelField({
             </div>
 
             <motion.label
+              key={reduce ? "static-label" : "moving-label"}
+              initial={false}
               htmlFor={inputId}
               className="pointer-events-none absolute z-[1] whitespace-nowrap leading-5"
               style={{
@@ -722,7 +736,7 @@ export default function FloatingLabelFieldDemo({
   onValueChange,
   ...overrides
 }: Partial<FloatingLabelFieldProps> = {}) {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useLiveReducedMotion() ?? false;
   const [value, setValue] = useState(defaultValue);
   /** The visitor's own value. A forced state shows a sample beside it but never overwrites it. */
   const typed = useRef(defaultValue);

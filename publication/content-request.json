@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-20-editorial-five",
+  "requestId": "2026-12-21-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-20T07:49:30.972310+00:00",
-  "privateContentCommit": "ad58db56012209b88736f11a3f13ed980a4ac37e",
-  "sourceInputsSha256": "dbef835082b34636a61589fc9a6793ad5dee264dc5b653d7295d39ab287cac5d",
-  "approvalSha256": "c1a8b40421610d937f2b40931e79cd79fffc556c7a2ce5e41f2280ff9fc40afa",
+  "requestedAt": "2026-12-21T08:24:18.445978+00:00",
+  "privateContentCommit": "e13bffb41038894729d68c5762dcb11ec2b42b4e",
+  "sourceInputsSha256": "99ef1e0ff37393cb595f88cf6e28b667214ea40378bd88220201ec5f3bce0220",
+  "approvalSha256": "b46dd61d8a04af6578c55187272a5845e9ea3b0d3ed1bff369f6488d19dc1e23",
   "articleSlugs": [
-    "react-table-column-visibility",
-    "react-sidebar-navigation",
-    "react-donut-chart",
-    "react-keyboard-shortcut-reference",
-    "react-sticky-scroll"
+    "react-query-builder",
+    "react-filter-history",
+    "react-bar-chart-race",
+    "react-floating-label-input",
+    "react-form-draft-recovery"
   ]
 }
