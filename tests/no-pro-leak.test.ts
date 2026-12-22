@@ -167,6 +167,7 @@ describe("no Pro source in the public repository", () => {
       "controls",
       "kind",
       "blockType",
+      "originalOnly",
       "components",
     ]);
     for (const m of manifest)

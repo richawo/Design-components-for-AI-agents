@@ -5555,5 +5555,332 @@
       "pricing-three-tier"
     ],
     "updated": "2026-11-03"
+  },
+  "ai-chat-canvas": {
+    "useWhen": "An assistant's answers often end in something people keep working on, such as a brief, note or plan, and they should see it beside the conversation.",
+    "avoidWhen": "Replies are short and nothing is produced, where a plain chat is enough, or several people edit the same document at once.",
+    "integration": [
+      "Map your model's stream to text, status, artifact and suggestions events in onSend, and pass the abort signal to your request.",
+      "Keep block ids the same between versions, so only the words that changed are marked.",
+      "Save from onArtifactChange. It fires for new versions and for the reader's own edits.",
+      "Give the component a height, such as h-dvh, because the conversation scrolls inside it."
+    ],
+    "related": [
+      "ai-side-panel",
+      "ai-structured-output",
+      "ai-composer-minimal"
+    ],
+    "updated": "2026-12-22"
+  },
+  "calendar-week-canvas": {
+    "useWhen": "People plan their own week: booking rooms, shifts, workshops or appointments by drawing and moving blocks of time.",
+    "avoidWhen": "Someone only picks a date or a free slot, or needs to see a whole month at once.",
+    "integration": [
+      "Load a week’s events in `onRangeChange`, which reports the visible days whenever the week turns.",
+      "Save from `onChange`: `change.before` and `change.after` hold just the event that changed, and `change.via` marks an undo or redo."
+    ],
+    "related": [
+      "date-range-calendar",
+      "fashion-launch-calendar",
+      "saas-report-scheduler"
+    ],
+    "updated": "2026-12-22"
+  },
+  "checkout-fold": {
+    "useWhen": "A shop with a short checkout wants contact, delivery and payment on one page, with the order in view and a receipt at the end. It suits baskets of one to about eight lines.",
+    "avoidWhen": "Payment happens on a hosted page elsewhere, or the order needs several addresses, a company account or a purchase order. A longer form with visible sections is easier to check there.",
+    "integration": [
+      "Return delivery options from getDeliveryOptions in minor units, and pass its signal to fetch so an old address cannot answer late.",
+      "Put your provider's card fields in payment.content and set payment.ready from its change event. Card numbers should never reach your own state.",
+      "Work out the total again on the server in onPay. Resolve with declined and a sentence that says nothing was taken when the bank refuses."
+    ],
+    "related": [
+      "mobile-checkout-sheet",
+      "cart-drawer",
+      "commerce-shipping-estimator"
+    ],
+    "updated": "2026-12-22"
+  },
+  "data-grid-fill": {
+    "useWhen": "People build a plan in rows and columns, such as a forecast, price list or production schedule, and would otherwise export to a spreadsheet.",
+    "avoidWhen": "The data is only read, sorted or filtered, where a table is simpler and lighter.",
+    "integration": [
+      "Save from `onChange`: `change.cells` lists each cell with its value before and after, so you can send only those.",
+      "Give computed columns a `compute` function and wrong values a `validate` message. Both stay out of your saved rows."
+    ],
+    "related": [
+      "dashboard-orders-table",
+      "chart-calendar-heatmap",
+      "saas-report-scheduler"
+    ],
+    "updated": "2026-12-22"
+  },
+  "data-record-lift": {
+    "useWhen": "People scan a table, open a record, change one thing and move to the next, as in a CRM, order desk or admin list.",
+    "avoidWhen": "Records need several tabs or long forms of their own, where a full page with a URL is easier to work in.",
+    "integration": [
+      "Give one column each of the slots title, figure and status; every other column becomes a field in the open record.",
+      "Reject onSave with a readable message to roll a value back. onDelete runs after the undo window, so do not delete on the press.",
+      "Set openId and onOpenChange to keep the open record in the URL.",
+      "Give the component a height so the table scrolls inside it."
+    ],
+    "related": [
+      "dashboard-orders-table",
+      "data-bulk-action-review",
+      "saas-customer-health"
+    ],
+    "updated": "2026-12-22"
+  },
+  "editor-stretch-rewrite": {
+    "useWhen": "Writers often need the same paragraph shorter or longer, and seeing which words survive helps them choose.",
+    "avoidWhen": "The text has inline formatting, links or live collaborators, because each paragraph is plain text here.",
+    "integration": [
+      "Return about five versions from getVariants that reuse the original wording, so more words can glide and fewer are replaced.",
+      "Update paragraphs from onAccept. The kept text becomes the new original.",
+      "Return a promise from onAccept to show Saving, and reject it to keep the draft and offer another try.",
+      "Cache versions by paragraph text if your model is slow. They are requested when a paragraph is selected."
+    ],
+    "related": [
+      "editor-margin-comments",
+      "editor-version-restore",
+      "ai-side-panel"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-action-menu": {
+    "useWhen": "One floating button that opens three to five equal, frequent actions over imagery or a map.",
+    "avoidWhen": "More than five actions or long labels, where a list menu reads faster.",
+    "integration": [
+      "Handle `onAction` with the chosen id. The menu closes itself.",
+      "Pass `backdrop` your own image, video or canvas to bend it instead of the built-in light. Cross-origin files need CORS headers."
+    ],
+    "related": [
+      "glass-now-playing",
+      "navbar-floating",
+      "button-hold-confirm"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-agent-island": {
+    "useWhen": "A background agent run needs to stay visible across an app and stop for a person before it spends money, sends or deletes.",
+    "avoidWhen": "Several runs need comparing at once, or an approval needs a full diff or form to judge.",
+    "integration": [
+      "Drive everything from `run`. Set its status to `needs-approval` with an `approval`, then to `running` once your server has recorded the answer.",
+      "Return the request's promise from `onApprove` and `onDeny`. Make the action idempotent, because a rejection lets the person press again.",
+      "Send `elapsed` with each update. The island counts the seconds in between."
+    ],
+    "related": [
+      "glass-now-playing",
+      "agent-approval-gate",
+      "agent-status-pill"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-command-bar": {
+    "useWhen": "One field should both find things and answer questions: a workspace home, a help centre or an app-wide Cmd+K.",
+    "avoidWhen": "Search needs facets, columns or long result pages, or the bar has to sit in a dense toolbar.",
+    "integration": [
+      "Pass `groups` and match in the browser, or search on your server and set `filter={false}` with `loading` and `error`.",
+      "Return a string or an async iterable from `onAsk`, plus `sources`. Pass its `signal` to fetch so stopping an answer stops the request.",
+      "Return a promise from `onSelect` to hold the row pending. Reject it and the row offers another try."
+    ],
+    "related": [
+      "glass-action-menu",
+      "command-palette",
+      "ai-search-answer"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-control-panel": {
+    "useWhen": "A small set of live physical controls, such as a room, a studio light or a hotel suite, on a touch screen.",
+    "avoidWhen": "Settings that need explanation or saving, where a plain form is clearer.",
+    "integration": [
+      "Send changes from `onChange` with a short throttle: it runs while a slider is still moving.",
+      "Drive `value` from your device state so changes made elsewhere move the controls."
+    ],
+    "related": [
+      "glass-tab-bar",
+      "glass-now-playing",
+      "glass-action-menu"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-daylight-dial": {
+    "useWhen": "One place's day is worth exploring by hand: weather, tides, daylight, solar output or a travel plan built around the hour.",
+    "avoidWhen": "People compare many places or many days at a glance, where a table or a small chart per row reads faster.",
+    "integration": [
+      "Pass exactly 24 `hours` from midnight, and `now` in the place's own time zone.",
+      "Send real `sunrise` and `sunset` in decimal hours. They shape the arc and time the dawn and golden light."
+    ],
+    "related": [
+      "glass-now-playing",
+      "input-detent-dial",
+      "date-timezone-overlap"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-notification-stack": {
+    "useWhen": "A handful of recent notifications over imagery, a map or a lock screen, where people sort them by swiping.",
+    "avoidWhen": "A long history with search and filters, where a plain notification centre works better.",
+    "integration": [
+      "Keep `items` newest first with stable ids. A new id animates in by itself.",
+      "Return a promise from `onAction` to show progress and a retry in the droplet.",
+      "Handle `onUndo` if `onDismiss` or `onClear` deletes from your server."
+    ],
+    "related": [
+      "glass-action-menu",
+      "glass-now-playing",
+      "toast-promise"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-now-playing": {
+    "useWhen": "A focused player for music, podcasts or narration, where the cover and its light can fill the screen.",
+    "avoidWhen": "A mini player in a toolbar, or a long queue that people need to scan and reorder.",
+    "integration": [
+      "Set your audio element's `currentTime` in `onSeek`, and control `playing` from its play and pause events.",
+      "Pass each track's cover as `artwork` and pick the `palette` closest to it, or pass a blurred cover as `backdrop`."
+    ],
+    "related": [
+      "glass-action-menu",
+      "glass-control-panel",
+      "glass-tab-bar"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-pay-sheet": {
+    "useWhen": "The last step of a checkout with saved cards, where the payment should feel deliberate and the receipt should follow in the same place.",
+    "avoidWhen": "New card entry, long forms, or a purchase people repeat many times a day and want to finish in one press.",
+    "integration": [
+      "Charge the card in `onPay` and return `{ reference, paidAt }`. Use an idempotency key on your server so a retry can't charge twice.",
+      "Reject with an Error whose message says what happened and whether money was taken. The sheet shows it above the button.",
+      "Pass only the last four digits in `cards`. The component never needs a full card number."
+    ],
+    "related": [
+      "button-hold-confirm",
+      "mobile-checkout-sheet",
+      "billing-payment-methods"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-tab-bar": {
+    "useWhen": "Three to five top-level destinations in a web app that should feel native on touch, with search close at hand.",
+    "avoidWhen": "More than five destinations, nested navigation, or a dense desktop tool where a sidebar is faster.",
+    "integration": [
+      "Set `value` from your router and navigate in `onChange`, so the back button moves the lens too.",
+      "Fix the stage to the bottom of the viewport and pass a screenshot canvas or image of the page as `backdrop`, or leave the built-in light."
+    ],
+    "related": [
+      "glass-action-menu",
+      "glass-control-panel",
+      "glass-now-playing"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-time-wheel": {
+    "useWhen": "Choosing one time is the whole task and deserves a moment: alarms, reminders, medication, a delivery slot or bedtime.",
+    "avoidWhen": "The time is one field among many in a dense form, where a typed input is faster.",
+    "integration": [
+      "Store `value` as hours 0 to 23. `hourCycle` changes only how it reads.",
+      "Return your save promise from `onSet`. The button shows it working, then the confirmation, or offers another try if it rejects."
+    ],
+    "related": [
+      "glass-action-menu",
+      "input-detent-dial",
+      "date-booking-slots"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-video-controls": {
+    "useWhen": "A film, trailer or course where the picture is the page and the controls should sit on it without hiding it.",
+    "avoidWhen": "Small inline clips, feeds with several videos at once, or players that need captions and quality menus on day one.",
+    "integration": [
+      "Pass `src` and `poster`. Files on another origin must send CORS headers, because the glass reads each frame; without them the player shows its error state.",
+      "Save progress from `onTimeChange` and pass it back as `startAt` next time.",
+      "Set `playing` and `onPlayingChange` when your page also needs to pause the film."
+    ],
+    "related": [
+      "glass-now-playing",
+      "media-transcript-player",
+      "glass-action-menu"
+    ],
+    "updated": "2026-12-22"
+  },
+  "glass-voice-session": {
+    "useWhen": "A spoken conversation with an assistant that deserves the whole screen, on web or in a phone-sized view.",
+    "avoidWhen": "Dictation into a field or a short voice command, where a small recording pill is enough.",
+    "integration": [
+      "Drive `state` from your voice pipeline: `speaking` is the person, `replying` is the assistant.",
+      "Pass `level` as a motion value fed by an analyser, so the glass follows the voice without rendering React.",
+      "Set each line's `progress` from word timings. Without it the whole line shows at once."
+    ],
+    "related": [
+      "glass-now-playing",
+      "glass-action-menu",
+      "ai-voice-pill"
+    ],
+    "updated": "2026-12-22"
+  },
+  "map-price-split": {
+    "useWhen": "People choose by place and price together, such as stays, homes, restaurants or parking, and there are enough results that pins would overlap.",
+    "avoidWhen": "There are fewer than about eight results, or location barely affects the choice. A sorted list is quicker to read.",
+    "integration": [
+      "Pass your own listings, and return a promise from onAreaChange while you fetch the area. Pins stay on the map until the new listings arrive.",
+      "For Mapbox or MapLibre, set basemap to the map element and adapter to four functions: project, unproject, subscribe (to the move event) and flyTo. Keep the adapter object stable with useMemo, and turn off rotation and pitch.",
+      "Give each listing an image. Without one, a drawn scene is shown."
+    ],
+    "related": [
+      "chart-treemap-drill",
+      "commerce-shipping-estimator",
+      "input-search-scoped"
+    ],
+    "updated": "2026-12-22"
+  },
+  "money-send-tray": {
+    "useWhen": "People send one payment at a time to someone they already know, and the amount matters most. It covers same-currency transfers and transfers with an exchange rate that expires.",
+    "avoidWhen": "Payments go out in batches, need a second approver or start from an invoice. Adding a new payee also needs its own flow before this one.",
+    "integration": [
+      "Return expiresAt as epoch milliseconds from getQuote and check the quote id again on the server, because the countdown runs on the device's clock.",
+      "Make onSend idempotent using the quote id. Resolve with failed only when you know the money has not moved, and say so in the message.",
+      "Pass amounts and balances as integers in the currency's minor unit, so 125000 is £1,250.00 and yen need no decimals."
+    ],
+    "related": [
+      "mobile-wallet-stack",
+      "finance-payment-run",
+      "text-number-odometer"
+    ],
+    "updated": "2026-12-22"
+  },
+  "onboarding-workspace-build": {
+    "useWhen": "New accounts answer three to six setup questions and those answers really change what the product shows first.",
+    "avoidWhen": "The answers are only for your sales team, or setup is one field. A short form is more honest and faster.",
+    "integration": [
+      "Keep the answer-to-module map in questions: each choice carries the module it becomes, so adding an option is one entry.",
+      "Save in onAnswersChange, then pass the result to defaultAnswers and defaultStep to resume with every piece already in place.",
+      "Create the account in onFinish, which can return a promise, and route to the real workspace in onArrive."
+    ],
+    "related": [
+      "onboarding-setup-checklist",
+      "hr-employee-onboarding",
+      "block-team-workspace"
+    ],
+    "updated": "2026-12-22"
+  },
+  "upload-photo-mosaic": {
+    "useWhen": "People add a set of photographs and care about their order and cover, as in listings, portfolios, albums and editorial galleries.",
+    "avoidWhen": "Uploads are documents or mixed files, or there are hundreds at once, where a plain list with bulk actions is quicker.",
+    "integration": [
+      "Report real progress from upload; fetch has no upload progress, so use XMLHttpRequest or your storage SDK.",
+      "Honour the abort signal so removing a photo stops its transfer.",
+      "Read order from onChange: the first photo is the cover.",
+      "Leave samples out in production. Delete the darkroom section at the foot of the file, which only makes the demo pictures.",
+      "Give the component a height; the mosaic fills it."
+    ],
+    "related": [
+      "media-focus-lightbox",
+      "media-image-contact-sheet",
+      "media-crop-workbench"
+    ],
+    "updated": "2026-12-22"
   }
 }

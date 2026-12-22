@@ -1623,6 +1623,163 @@
     ]
   },
   {
+    "slug": "ai-chat-canvas",
+    "name": "Chat Canvas",
+    "tier": "pro",
+    "platform": "web",
+    "category": "ai",
+    "description": "A chat that opens into work. Replies stream in smoothly, then the document card grows into an editable canvas beside the conversation.",
+    "tags": [
+      "ai",
+      "chat",
+      "canvas",
+      "artifact",
+      "streaming",
+      "composer",
+      "document",
+      "versions",
+      "assistant"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "originalOnly": true,
+    "usage": "import { AiChatCanvas, type ChatEvent, type ChatSendContext } from \"@/components/design-for-ai/ai-chat-canvas\";\n\n// Turn your model's stream into events. Throw an Error to show its message with a retry button.\nasync function* answer(message: string, { signal, messages }: ChatSendContext): AsyncGenerator<ChatEvent> {\n  const response = await fetch(\"/api/chat\", { method: \"POST\", signal, body: JSON.stringify({ message, messages }) });\n  if (!response.ok || !response.body) throw new Error(\"The assistant is not answering. Try again in a minute.\");\n  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();\n  for (let part = await reader.read(); !part.done; part = await reader.read()) yield { type: \"text\", text: part.value };\n}\n\nexport function Workspace() {\n  return <AiChatCanvas className=\"h-dvh w-full\" greeting=\"Good afternoon, Priya\" onSend={answer} />;\n}",
+    "props": [
+      {
+        "name": "greeting",
+        "type": "string",
+        "default": "\"What are we working on?\"",
+        "description": "The line above the composer before the first message."
+      },
+      {
+        "name": "suggestions",
+        "type": "string[]",
+        "description": "Things to ask, under the composer before the first message. Three reads best. Pressing one sends it."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Ask about the shops\"",
+        "description": "Placeholder and accessible name of the composer. It reads \"Ask for a change\" while the canvas is open."
+      },
+      {
+        "name": "onSend",
+        "type": "(message: string, context: ChatSendContext) => AsyncIterable<ChatEvent>",
+        "description": "Answers a message. Yield text, status, artifact and suggestions events as they happen. context has the abort signal, the messages and the latest artifact with the reader's edits. A thrown Error shows its message and a retry button. The default is a scripted sample."
+      },
+      {
+        "name": "initialMessages",
+        "type": "ChatMessage[]",
+        "description": "A conversation to start from. Read on mount."
+      },
+      {
+        "name": "artifact",
+        "type": "ChatArtifact | null",
+        "default": "null",
+        "description": "An artifact from the host: { id, title, kind, versions }. Pass it again with another version to update an open canvas."
+      },
+      {
+        "name": "onArtifactChange",
+        "type": "(artifact: ChatArtifact) => void",
+        "description": "Called when a reply adds a version and when the reader edits. A run of edits is one version."
+      },
+      {
+        "name": "onNewChat",
+        "type": "() => void",
+        "description": "Called after the reader clears the conversation."
+      },
+      {
+        "name": "autoOpen",
+        "type": "boolean",
+        "default": "true",
+        "description": "Open the canvas by itself when a reply produces an artifact. Narrow screens always wait for a press."
+      },
+      {
+        "name": "columnWidth",
+        "type": "number",
+        "default": "720",
+        "description": "Widest the conversation gets, in px."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#8ccfab\"",
+        "description": "Marks changed words and the emphasised bars of a chart. The only colour."
+      },
+      {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Near-black or near-white. Both are neutral."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the root. Give it a height, because the conversation scrolls inside it."
+      }
+    ],
+    "added": "2026-12-22",
+    "demo": {
+      "steps": [
+        "wait:200",
+        "click:@composer",
+        "type:Open later at Harbour St?",
+        "key:Enter",
+        "wait:4100"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "greeting",
+        "label": "Greeting",
+        "kind": "text",
+        "default": "Good afternoon, Priya",
+        "group": "Copy"
+      },
+      {
+        "prop": "placeholder",
+        "label": "Placeholder",
+        "kind": "text",
+        "default": "Ask about the shops",
+        "group": "Copy"
+      },
+      {
+        "prop": "columnWidth",
+        "label": "Column width",
+        "kind": "slider",
+        "min": 520,
+        "max": 880,
+        "step": 20,
+        "unit": "px",
+        "default": 720,
+        "group": "Look"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
+      }
+    ]
+  },
+  {
     "slug": "ai-citations-inline",
     "name": "Inline Citations",
     "tier": "pro",
@@ -8758,6 +8915,231 @@
     ]
   },
   {
+    "slug": "calendar-week-canvas",
+    "name": "Week Canvas",
+    "tier": "pro",
+    "platform": "web",
+    "category": "date-time",
+    "description": "A week calendar you draw on: pull an event out of empty time, throw it to another day, and watch clashing events squeeze into columns as you drag.",
+    "tags": [
+      "week calendar",
+      "scheduler",
+      "drag and drop",
+      "event editor",
+      "time grid",
+      "resize",
+      "planner"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 820,
+    "usage": "import { CalendarWeekCanvas } from \"@/components/design-for-ai/calendar-week-canvas\";\n\n<CalendarWeekCanvas\n  className=\"h-[760px] rounded-2xl\"\n  defaultDate=\"2026-12-14\"\n  calendars={[{ id: \"studio\", name: \"Studio\", tone: \"slate\" }]}\n  defaultEvents={[\n    { id: \"review\", title: \"Spring range review\", start: \"2026-12-18T14:00\", end: \"2026-12-18T15:30\", calendarId: \"studio\" },\n  ]}\n  onChange={(events, change) => console.log(change.type, events)}\n/>",
+    "props": [
+      {
+        "name": "events",
+        "type": "readonly CalendarEvent[]",
+        "description": "Controlled events: { id, title, start, end, calendarId?, location? }. Times are Dates or ISO strings and come back in the same form. Pair with onChange."
+      },
+      {
+        "name": "defaultEvents",
+        "type": "readonly CalendarEvent[]",
+        "description": "Uncontrolled starting events."
+      },
+      {
+        "name": "calendars",
+        "type": "readonly CalendarSource[]",
+        "description": "Calendars events belong to: { id, name, tone }. Tones are slate, moss, clay, plum and graphite."
+      },
+      {
+        "name": "onChange",
+        "type": "(events: CalendarEvent[], change: CalendarChange) => void",
+        "description": "Every committed edit, with the full next list and what changed. Nothing is reported while the pointer is still down."
+      },
+      {
+        "name": "onCreate",
+        "type": "(event: CalendarEvent) => void",
+        "description": "Runs after a new event has been drawn and titled."
+      },
+      {
+        "name": "onDelete",
+        "type": "(event: CalendarEvent) => void",
+        "description": "Runs when an event is deleted."
+      },
+      {
+        "name": "defaultDate",
+        "type": "Date | string",
+        "default": "now",
+        "description": "Any moment inside the first week to show."
+      },
+      {
+        "name": "onRangeChange",
+        "type": "(range: { start: Date; end: Date }) => void",
+        "description": "The visible range, whenever the week changes. Load that week’s events here."
+      },
+      {
+        "name": "now",
+        "type": "Date | string",
+        "description": "Pins the current time. Leave it out and the now line follows the clock."
+      },
+      {
+        "name": "days",
+        "type": "\"auto\" | \"7\" | \"5\" | \"3\" | \"1\"",
+        "default": "\"auto\"",
+        "description": "Days on screen. Auto shows seven, three or one, depending on the width."
+      },
+      {
+        "name": "weekStartsOn",
+        "type": "number",
+        "default": "1",
+        "description": "First day of the week, 0 for Sunday to 6 for Saturday."
+      },
+      {
+        "name": "workingHours",
+        "type": "{ start: number; end: number }",
+        "default": "{ start: 9, end: 17.5 }",
+        "description": "Hours of the working day as decimals. Time outside them is shaded."
+      },
+      {
+        "name": "daysOff",
+        "type": "readonly number[]",
+        "default": "[0, 6]",
+        "description": "Days shaded from morning to night, 0 for Sunday."
+      },
+      {
+        "name": "hourFormat",
+        "type": "\"24h\" | \"12h\"",
+        "default": "\"24h\"",
+        "description": "How times are written."
+      },
+      {
+        "name": "hourHeight",
+        "type": "number",
+        "default": "64",
+        "description": "Height of one hour, in px."
+      },
+      {
+        "name": "snap",
+        "type": "5 | 10 | 15 | 30",
+        "default": "15",
+        "description": "Minutes that committed times snap to."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "Language of dates and day names."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows events without letting anyone change them."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "added": "2026-12-22",
+    "controls": [
+      {
+        "prop": "days",
+        "label": "Days",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "5",
+            "label": "5"
+          },
+          {
+            "value": "3",
+            "label": "3"
+          },
+          {
+            "value": "1",
+            "label": "1"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "hourFormat",
+        "label": "Clock",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "24h",
+            "label": "24h"
+          },
+          {
+            "value": "12h",
+            "label": "12h"
+          }
+        ],
+        "default": "24h"
+      },
+      {
+        "prop": "hourHeight",
+        "label": "Hour height",
+        "kind": "slider",
+        "min": 48,
+        "max": 96,
+        "step": 4,
+        "unit": "px",
+        "default": 64
+      },
+      {
+        "prop": "weekStartsOn",
+        "label": "Week starts",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 1,
+            "label": "Mon"
+          },
+          {
+            "value": 0,
+            "label": "Sun"
+          }
+        ],
+        "default": 1
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "move:0.536,0.5",
+        "down",
+        "move:0.536,0.66",
+        "up",
+        "wait:300",
+        "type:Oak samples",
+        "key:Enter",
+        "hover:@event-dentist",
+        "down",
+        "move:0.72,0.64",
+        "wait:200",
+        "up",
+        "wait:900"
+      ]
+    }
+  },
+  {
     "slug": "cards-event-ticket",
     "name": "Editorial Event Ticket",
     "tier": "pro",
@@ -12453,6 +12835,219 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "checkout-fold",
+    "name": "Folding Checkout",
+    "tier": "pro",
+    "platform": "web",
+    "category": "commerce",
+    "originalOnly": true,
+    "description": "A checkout that folds into its own receipt: finished steps collapse to one line, the total rolls, and one button goes from Continue to Pay to paid.",
+    "tags": [
+      "checkout",
+      "one page checkout",
+      "payment form",
+      "delivery options",
+      "order summary",
+      "receipt",
+      "ecommerce",
+      "shared element"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "previewHeight": 760,
+    "usage": "import { CheckoutFold } from \"@/components/design-for-ai/checkout-fold\";\n\n<CheckoutFold\n  brand=\"Fenner & Holt\"\n  currency=\"GBP\"\n  defaultDetails={{ email: \"ines@fernhill.example\" }}\n  onReceiptAction={(reference) => console.log(reference)}\n/>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "default": "\"Fenner & Holt\"",
+        "description": "Shop name, above the order and on the receipt."
+      },
+      {
+        "name": "items",
+        "type": "CheckoutItem[]",
+        "description": "Order lines: { id, name, variant?, quantity, unitPrice, image }. Prices are integers in minor units; image is any node."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO 4217 code used for every amount."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "Locale for amounts and the time on the receipt."
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "default": "\"GB\"",
+        "description": "ISO country sent with the address. GB also checks the postcode."
+      },
+      {
+        "name": "includedTaxRate",
+        "type": "number",
+        "default": "0.2",
+        "description": "VAT already inside the prices, as a fraction. 0 hides the line."
+      },
+      {
+        "name": "defaultDetails",
+        "type": "Partial<CheckoutDetails>",
+        "description": "What you already know: name, email, line1, city, postcode."
+      },
+      {
+        "name": "defaultDeliveryId",
+        "type": "string",
+        "description": "Choose this delivery option as soon as it is quoted."
+      },
+      {
+        "name": "getDeliveryOptions",
+        "type": "(address, signal: AbortSignal) => Promise<DeliveryOption[]>",
+        "description": "Quote delivery for an address. The signal aborts calls that have gone stale."
+      },
+      {
+        "name": "paymentMethods",
+        "type": "PaymentMethod[]",
+        "description": "Saved cards and wallets: { id, label, detail, mark? }. Never raw card numbers."
+      },
+      {
+        "name": "payment",
+        "type": "PaymentSlot",
+        "description": "One more way to pay with your provider's fields inside: { id, label, detail, content, ready }."
+      },
+      {
+        "name": "onPay",
+        "type": "(order: CheckoutOrder) => Promise<PayResult>",
+        "description": "Take the payment. Resolve with paid and a reference, or declined and a message. A rejection reads as a lost connection."
+      },
+      {
+        "name": "step",
+        "type": "\"contact\" | \"delivery\" | \"payment\" | \"receipt\"",
+        "description": "Controlled step. Leave it out and the component moves itself."
+      },
+      {
+        "name": "onStepChange",
+        "type": "(step: CheckoutStep) => void",
+        "description": "Reports each step as it opens."
+      },
+      {
+        "name": "receiptAction",
+        "type": "string",
+        "default": "\"Track this order\"",
+        "description": "The button's label once the receipt is in place."
+      },
+      {
+        "name": "onReceiptAction",
+        "type": "(reference: string | null) => void",
+        "description": "Runs when that button is pressed."
+      },
+      {
+        "name": "summarySide",
+        "type": "\"right\" | \"left\"",
+        "default": "\"right\"",
+        "description": "Side of the order summary on wide containers."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#111113\"",
+        "description": "The button, focus outline and selected option. Needs 4.5:1 against white."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#111113",
+        "options": [
+          "#111113",
+          "#23483d",
+          "#2f4664",
+          "#6b3346"
+        ]
+      },
+      {
+        "prop": "summarySide",
+        "label": "Order",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "right",
+            "label": "Right"
+          },
+          {
+            "value": "left",
+            "label": "Left"
+          }
+        ],
+        "default": "right"
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "kind": "select",
+        "options": [
+          {
+            "value": "GBP",
+            "label": "Pounds"
+          },
+          {
+            "value": "EUR",
+            "label": "Euros"
+          },
+          {
+            "value": "USD",
+            "label": "US dollars"
+          }
+        ],
+        "default": "GBP"
+      },
+      {
+        "prop": "brand",
+        "label": "Shop",
+        "kind": "text",
+        "default": "Fenner & Holt"
+      },
+      {
+        "prop": "step",
+        "label": "Step",
+        "kind": "action",
+        "options": [
+          "contact",
+          "delivery",
+          "payment",
+          "receipt"
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@continue",
+        "wait:1050",
+        "click:@delivery-wed",
+        "wait:450",
+        "click:@continue",
+        "wait:650",
+        "click",
+        "wait:2750"
+      ]
+    },
+    "added": "2026-12-22"
   },
   {
     "slug": "collab-annotation-pins",
@@ -16506,6 +17101,160 @@
     "added": "2026-10-14"
   },
   {
+    "slug": "data-grid-fill",
+    "name": "Fill Grid",
+    "tier": "pro",
+    "platform": "web",
+    "category": "data",
+    "description": "A spreadsheet that predicts: pull the corner handle and the next values appear ahead of the pointer, then settle in a wave as the totals roll.",
+    "tags": [
+      "spreadsheet",
+      "data grid",
+      "fill handle",
+      "autofill",
+      "editable table",
+      "virtualised rows",
+      "copy paste"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 800,
+    "usage": "import { DataGridFill } from \"@/components/design-for-ai/data-grid-fill\";\n\ntype Line = { id: string; month: string | null; units: number | null; price: number | null };\n\n<DataGridFill<Line>\n  className=\"h-[640px] rounded-2xl\"\n  title=\"Forecast\"\n  columns={[\n    { key: \"month\", label: \"Month\", type: \"text\" },\n    { key: \"units\", label: \"Units\", type: \"number\", summary: \"sum\" },\n    { key: \"price\", label: \"Price\", type: \"currency\", currency: \"GBP\", summary: \"average\" },\n    { key: \"total\", label: \"Total\", type: \"currency\", currency: \"GBP\", summary: \"sum\", compute: (row) => (row.units !== null && row.price !== null ? row.units * row.price : null) },\n  ]}\n  defaultRows={[\n    { id: \"1\", month: \"Jan\", units: 120, price: 18 },\n    { id: \"2\", month: \"Feb\", units: 135, price: 18 },\n    { id: \"3\", month: null, units: null, price: null },\n  ]}\n  onChange={(rows, change) => console.log(change.type, rows)}\n/>",
+    "props": [
+      {
+        "name": "columns",
+        "type": "readonly GridColumn<Row>[]",
+        "description": "Columns: { key, label, type, width?, decimals?, currency?, compute?, validate?, summary?, summaryLabel? }. Types are text, number, currency, percent and date."
+      },
+      {
+        "name": "rows",
+        "type": "readonly Row[]",
+        "description": "Controlled rows, each with a string id. Dates are YYYY-MM-DD and percentages are fractions. Pair with onChange."
+      },
+      {
+        "name": "defaultRows",
+        "type": "readonly Row[]",
+        "description": "Uncontrolled starting rows."
+      },
+      {
+        "name": "onChange",
+        "type": "(rows: Row[], change: GridChange) => void",
+        "description": "Every committed edit, fill, paste, undo and redo, with the full next rows and just the cells that changed."
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(range: GridRange) => void",
+        "description": "The selected range as row and column indexes."
+      },
+      {
+        "name": "defaultSelection",
+        "type": "GridRange",
+        "default": "the first cell",
+        "description": "The range selected at first: { top, left, bottom, right }."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Heading above the grid, and its accessible name."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#1f6b54\"",
+        "description": "Six-digit hex colour of the selection, the handle and the predicted values."
+      },
+      {
+        "name": "rowHeight",
+        "type": "number",
+        "default": "44",
+        "description": "Height of every row, in px."
+      },
+      {
+        "name": "lookAhead",
+        "type": "number",
+        "default": "4",
+        "description": "How many cells ahead of the pointer show a fading prediction."
+      },
+      {
+        "name": "showSummary",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the summary bar with a total or average under each column."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "Language of numbers, dates and day and month names."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Allows selecting and copying, but no changes."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "added": "2026-12-22",
+    "controls": [
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#1f6b54"
+      },
+      {
+        "prop": "readOnly",
+        "label": "Read only",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "rowHeight",
+        "label": "Row height",
+        "kind": "slider",
+        "min": 36,
+        "max": 56,
+        "step": 2,
+        "unit": "px",
+        "default": 44
+      },
+      {
+        "prop": "showSummary",
+        "label": "Summary",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@fill-handle",
+        "down",
+        "move:0.84,0.7",
+        "move:0.84,0.6",
+        "move:0.84,0.83",
+        "wait:200",
+        "up",
+        "wait:1800"
+      ]
+    }
+  },
+  {
     "slug": "data-kanban-compact",
     "name": "Accessible Sprint Board",
     "tier": "pro",
@@ -16933,6 +17682,204 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "data-record-lift",
+    "name": "Record Lift",
+    "tier": "pro",
+    "platform": "web",
+    "category": "data",
+    "description": "Press a table row and it opens into the full record: neighbours part, its cells become the title, amount and fields, and Escape lands it back in place.",
+    "tags": [
+      "data table",
+      "record detail",
+      "row expand",
+      "shared element transition",
+      "inline edit",
+      "optimistic update",
+      "undo delete",
+      "crm",
+      "admin"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "originalOnly": true,
+    "usage": "import { DataRecordLift } from \"@/components/design-for-ai/data-record-lift\";\n\ntype Order = { id: string; buyer: string; state: string; total: number };\n\nexport function Orders({ orders }: { orders: Order[] }) {\n  return (\n    <DataRecordLift\n      className=\"h-[720px]\"\n      title=\"Orders\"\n      noun=\"order\"\n      records={orders}\n      getId={(order) => order.id}\n      columns={[\n        { id: \"buyer\", header: \"Buyer\", slot: \"title\", value: (o) => o.buyer, sortable: true },\n        { id: \"state\", header: \"State\", slot: \"status\", value: (o) => o.state },\n        {\n          id: \"total\",\n          header: \"Total\",\n          slot: \"figure\",\n          align: \"end\",\n          value: (o) => o.total,\n          format: (v) => `£${Number(v).toLocaleString(\"en-GB\")}`,\n          edit: { kind: \"number\", prefix: \"£\", apply: (o, v) => ({ ...o, total: Number(v) }) },\n        },\n      ]}\n      onSave={async (order) => {\n        const response = await fetch(`/api/orders/${order.id}`, { method: \"PUT\", body: JSON.stringify(order) });\n        if (!response.ok) throw new Error(\"That total didn’t save.\");\n      }}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "records",
+        "type": "T[]",
+        "description": "Your rows, in order. New arrays from the host replace edits it has already accepted."
+      },
+      {
+        "name": "columns",
+        "type": "RecordColumn<T>[]",
+        "description": "Typed columns: id, header, value, and optional format, render, slot (title, figure, status or field), width, align, sortable, detailOnly, caption and edit. The first column heads each row."
+      },
+      {
+        "name": "getId",
+        "type": "(record: T) => string",
+        "description": "Stable id of a record."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Records\"",
+        "description": "Heading over the table and its accessible name."
+      },
+      {
+        "name": "noun",
+        "type": "string",
+        "default": "\"record\"",
+        "description": "Singular noun used in button labels, such as Next customer."
+      },
+      {
+        "name": "summary",
+        "type": "(records: T[]) => string",
+        "description": "Line beside the heading. Its figures roll when an edit or delete changes them."
+      },
+      {
+        "name": "renderMark",
+        "type": "(record: T) => ReactNode",
+        "description": "Square mark, such as a logo, that grows with the row. Fill the box."
+      },
+      {
+        "name": "renderDetail",
+        "type": "(record: T) => ReactNode",
+        "description": "The rest of the open record. Stays mounted while stepping, so charts can morph."
+      },
+      {
+        "name": "onSave",
+        "type": "(record: T, change: { columnId; value; previous }) => void | Promise<void>",
+        "description": "Saves one edit, already applied on screen. Reject with a readable message to roll it back."
+      },
+      {
+        "name": "onDelete",
+        "type": "(record: T) => void | Promise<void>",
+        "description": "Runs once the undo window has passed. Reject to put the row back. Omit to hide Delete."
+      },
+      {
+        "name": "undoFor",
+        "type": "number",
+        "default": "6000",
+        "description": "How long Undo is offered, in ms. Pauses while the message is hovered or focused."
+      },
+      {
+        "name": "openId",
+        "type": "string | null",
+        "description": "Controlled open record. Pair it with onOpenChange, for instance to keep it in the URL."
+      },
+      {
+        "name": "defaultOpenId",
+        "type": "string | null",
+        "default": "null",
+        "description": "Record open on first render when uncontrolled."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(id: string | null) => void",
+        "description": "Reports opening, stepping and closing."
+      },
+      {
+        "name": "density",
+        "type": "\"compact\" | \"regular\"",
+        "default": "\"regular\"",
+        "description": "Row height: 48px or 54px. Narrow containers use two-line rows."
+      },
+      {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Surface palette."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage. Give it a height; the table scrolls inside."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "openId",
+        "label": "Open",
+        "kind": "action",
+        "group": "State",
+        "options": [
+          {
+            "value": "kestrel",
+            "label": "Kestrel"
+          },
+          {
+            "value": "oxbow",
+            "label": "Oxbow"
+          },
+          {
+            "value": "solenne",
+            "label": "Solenne"
+          }
+        ]
+      },
+      {
+        "prop": "density",
+        "label": "Rows",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Compact"
+          },
+          {
+            "value": "regular",
+            "label": "Regular"
+          }
+        ],
+        "default": "regular",
+        "group": "Look"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
+      },
+      {
+        "prop": "title",
+        "label": "Heading",
+        "kind": "text",
+        "default": "Customers",
+        "group": "Content"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@row-kestrel",
+        "wait:1300",
+        "key:ArrowDown",
+        "wait:800",
+        "key:ArrowDown",
+        "wait:900",
+        "key:Escape",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-22"
   },
   {
     "slug": "date-range-calendar",
@@ -22545,6 +23492,164 @@
     ]
   },
   {
+    "slug": "editor-stretch-rewrite",
+    "name": "Stretch to Rewrite",
+    "tier": "pro",
+    "platform": "web",
+    "category": "editors",
+    "description": "Pull a paragraph's bottom edge to make it longer or shorter. The words it keeps glide to their new places while the others dissolve or arrive.",
+    "tags": [
+      "editor",
+      "rewrite",
+      "ai",
+      "writing",
+      "text",
+      "length",
+      "drag",
+      "slider",
+      "paragraph",
+      "diff"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "previewHeight": 760,
+    "originalOnly": true,
+    "usage": "import { EditorStretchRewrite, type StretchParagraph } from \"@/components/design-for-ai/editor-stretch-rewrite\";\nimport { useState } from \"react\";\n\n// Ask your model for five lengths, from one sentence to a full passage.\nasync function getVariants(text: string): Promise<string[]> {\n  const response = await fetch(\"/api/lengths\", { method: \"POST\", body: JSON.stringify({ text }) });\n  if (!response.ok) throw new Error(\"No lengths\");\n  return response.json();\n}\n\nexport function Draft({ initial }: { initial: StretchParagraph[] }) {\n  const [paragraphs, setParagraphs] = useState(initial);\n  return (\n    <EditorStretchRewrite\n      title=\"The post comes in on the tide\"\n      paragraphs={paragraphs}\n      getVariants={getVariants}\n      onAccept={(change) => setParagraphs((all) => all.map((p) => (p.id === change.id ? { ...p, text: change.text } : p)))}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"The post comes in on the tide\"",
+        "description": "Title of the article."
+      },
+      {
+        "name": "byline",
+        "type": "string",
+        "default": "\"Maren Tolley, Skerrow Island\"",
+        "description": "One quiet line under the title. An empty string removes it."
+      },
+      {
+        "name": "paragraphs",
+        "type": "StretchParagraph[]",
+        "description": "The article: { id, text }. Update the text from onAccept to make a kept version the new original."
+      },
+      {
+        "name": "getVariants",
+        "type": "(text: string, id: string) => Promise<string[]>",
+        "description": "Versions of one paragraph, from a sentence to a full passage, in any order. They are sorted by word count and the paragraph's own text joins them. Called when a paragraph is selected. Reject to offer another try."
+      },
+      {
+        "name": "onAccept",
+        "type": "(change: StretchChange) => void | Promise<void>",
+        "description": "Called with { id, text, previous, words } when a version is kept. Return a promise to show the saving state. Reject it to keep the draft and offer another try."
+      },
+      {
+        "name": "selectedId",
+        "type": "string | null",
+        "description": "Controlled selection. Leave it out to let the component own it."
+      },
+      {
+        "name": "defaultSelectedId",
+        "type": "string | null",
+        "default": "null",
+        "description": "Paragraph selected on mount."
+      },
+      {
+        "name": "onSelectedIdChange",
+        "type": "(id: string | null) => void",
+        "description": "Called when the selection changes."
+      },
+      {
+        "name": "typeface",
+        "type": "\"serif\" | \"sans\"",
+        "default": "\"serif\"",
+        "description": "Typeface of the article. The controls stay sans."
+      },
+      {
+        "name": "textSize",
+        "type": "number",
+        "default": "21",
+        "description": "Article size in px. Leading and measure follow it."
+      },
+      {
+        "name": "showStops",
+        "type": "boolean",
+        "default": "true",
+        "description": "Marks in the margin at the height of each version while the edge is held."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the root."
+      }
+    ],
+    "added": "2026-12-22",
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@handle",
+        "down",
+        "move:0.5,0.93",
+        "wait:300",
+        "move:0.5,0.4",
+        "wait:250",
+        "up",
+        "wait:650",
+        "click:@keep",
+        "wait:800"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "typeface",
+        "label": "Typeface",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "serif",
+            "label": "Serif"
+          },
+          {
+            "value": "sans",
+            "label": "Sans"
+          }
+        ],
+        "default": "serif",
+        "group": "Look"
+      },
+      {
+        "prop": "textSize",
+        "label": "Text size",
+        "kind": "slider",
+        "min": 18,
+        "max": 25,
+        "step": 1,
+        "unit": "px",
+        "default": 21,
+        "group": "Look"
+      },
+      {
+        "prop": "title",
+        "label": "Title",
+        "kind": "text",
+        "default": "The post comes in on the tide",
+        "group": "Copy"
+      },
+      {
+        "prop": "byline",
+        "label": "Byline",
+        "kind": "text",
+        "default": "Maren Tolley, Skerrow Island",
+        "group": "Copy"
+      }
+    ]
+  },
+  {
     "slug": "editor-version-restore",
     "name": "Version Restore",
     "tier": "pro",
@@ -27510,6 +28615,1702 @@
         "default": "ready"
       }
     ]
+  },
+  {
+    "slug": "glass-agent-island",
+    "name": "Agent Island",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A live island for an AI agent's run. It swells to show each step, and pinches off a liquid droplet to ask before it does anything that matters.",
+    "tags": [
+      "liquid glass",
+      "ai agent",
+      "human in the loop",
+      "approval",
+      "live activity",
+      "dynamic island",
+      "progress",
+      "glassmorphism"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 640,
+    "usage": "import { GlassAgentIsland } from \"@/components/design-for-ai/glass-agent-island\";\n\n<GlassAgentIsland\n  className=\"min-h-[640px] rounded-3xl\"\n  run={{\n    id: \"recall\",\n    title: \"Jacket recall refunds\",\n    status: \"needs-approval\",\n    elapsed: 98,\n    steps: [\n      { id: \"match\", label: \"Matching the faulty batch\", status: \"done\", detail: \"214 found\" },\n      { id: \"refund\", label: \"Sending 214 refunds\", status: \"pending\" },\n    ],\n    approval: { title: \"Send 214 refunds\", amount: \"£3,180\", approveLabel: \"Send refunds\" },\n  }}\n  onApprove={async (run) => { await fetch(`/api/runs/${run.id}/approve`, { method: \"POST\" }); }}\n  onDeny={async (run) => { await fetch(`/api/runs/${run.id}/deny`, { method: \"POST\" }); }}\n/>",
+    "props": [
+      {
+        "name": "run",
+        "type": "AgentRun",
+        "description": "The run: { id, title, status, steps, elapsed?, approval?, result? }. Status is \"running\", \"needs-approval\", \"done\" or \"failed\". Steps are { id, label, status, progress?, detail? }."
+      },
+      {
+        "name": "onApprove",
+        "type": "(run: AgentRun) => void | Promise<void>",
+        "description": "Runs when the request is approved. The button waits for the promise; a rejection keeps the request open with a message."
+      },
+      {
+        "name": "onDeny",
+        "type": "(run: AgentRun) => void | Promise<void>",
+        "description": "Runs when the request is turned down, with the same pending and error handling."
+      },
+      {
+        "name": "onRetry",
+        "type": "(run: AgentRun) => void",
+        "description": "Adds a Try again button to a failed run."
+      },
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "description": "Controlled open state. The island asks to close itself when it needs approval and when the run ends."
+      },
+      {
+        "name": "defaultExpanded",
+        "type": "boolean",
+        "default": "false",
+        "description": "Initial state when uncontrolled."
+      },
+      {
+        "name": "onExpandedChange",
+        "type": "(expanded: boolean) => void",
+        "description": "Reports every open and close, including the island's own."
+      },
+      {
+        "name": "settleAfter",
+        "type": "number",
+        "default": "2600",
+        "description": "How long a result stays readable before the island closes to a tick, in ms."
+      },
+      {
+        "name": "fuse",
+        "type": "number",
+        "default": "40",
+        "description": "How far apart glass can be and still run together, in px. Higher values stretch the neck further."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked or milk glass, with ink to match."
+      },
+      {
+        "name": "palette",
+        "type": "\"ember\" | \"glacier\" | \"meadow\" | \"dawn\" | \"graphite\"",
+        "default": "\"meadow\"",
+        "description": "Colours of the built-in folded light."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      },
+      {
+        "name": "state",
+        "type": "\"running\" | \"needs-approval\" | \"done\" | \"failed\"",
+        "description": "Preview only: moves the demo run to a state. In your app, set run.status."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "state",
+        "label": "Run",
+        "kind": "action",
+        "options": [
+          "running",
+          "needs-approval",
+          "done",
+          "failed"
+        ]
+      },
+      {
+        "prop": "palette",
+        "label": "Light",
+        "kind": "select",
+        "options": [
+          {
+            "value": "glacier",
+            "label": "Glacier"
+          },
+          {
+            "value": "meadow",
+            "label": "Meadow"
+          },
+          {
+            "value": "ember",
+            "label": "Ember"
+          },
+          {
+            "value": "dawn",
+            "label": "Dawn"
+          },
+          {
+            "value": "graphite",
+            "label": "Graphite"
+          }
+        ],
+        "default": "meadow"
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "fuse",
+        "label": "Liquid",
+        "kind": "slider",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 40
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "move:0.6,0.42",
+        "wait:3000",
+        "click:@approve",
+        "wait:3400"
+      ]
+    },
+    "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-command-bar",
+    "name": "Glass Command Bar",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "An ask bar in one slab of liquid glass. Type and it pours open into results; ask and it streams an answer with sources and a follow-up.",
+    "tags": [
+      "liquid glass",
+      "command palette",
+      "ai search",
+      "ask bar",
+      "combobox",
+      "streaming answer",
+      "glassmorphism",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassCommandBar } from \"@/components/design-for-ai/glass-command-bar\";\n\n<GlassCommandBar\n  className=\"min-h-[760px] rounded-3xl\"\n  groups={[{ id: \"files\", label: \"Files\", items: [{ id: \"policy\", label: \"Returns policy\", hint: \"Edited 3 Nov\" }] }]}\n  onSelect={(item) => console.log(\"open\", item.id)}\n  onAsk={async (question, { signal }) => {\n    const response = await fetch(\"/api/ask\", { method: \"POST\", body: question, signal });\n    return response.text();\n  }}\n/>",
+    "props": [
+      {
+        "name": "groups",
+        "type": "GlassCommandGroup[]",
+        "default": "[]",
+        "description": "Results by section: { id, label, items: { id, label, icon?, hint?, keywords?, kind? }[] }. An item with kind \"ask\" is a suggested question."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Search or ask\"",
+        "description": "Shown in the pill, and used as the field's accessible name."
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "description": "Controlled query. Pair it with onQueryChange."
+      },
+      {
+        "name": "defaultQuery",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Starting query when uncontrolled. Any text starts the bar poured open."
+      },
+      {
+        "name": "onQueryChange",
+        "type": "(query: string) => void",
+        "description": "Runs on every keystroke, and with an empty string when the bar closes."
+      },
+      {
+        "name": "onSelect",
+        "type": "(item: GlassCommandItem) => void | Promise<void>",
+        "description": "Runs for an ordinary row. A promise holds the row pending; a rejection is reported on the row."
+      },
+      {
+        "name": "onAsk",
+        "type": "(question, { signal, history }) => text | async iterable | { text, sources } (or a promise of one)",
+        "description": "Answers a question. Return text or an async iterable of text, with optional sources. [1] in the text points at the first source. Leave it out to hide asking."
+      },
+      {
+        "name": "onSourceOpen",
+        "type": "(source: GlassCitation) => void",
+        "description": "Runs when a source under an answer is chosen."
+      },
+      {
+        "name": "filter",
+        "type": "boolean",
+        "default": "true",
+        "description": "Match items against the query in the browser. Set to false when your server has already searched."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "default": "6",
+        "description": "Most rows to show, not counting the ask row."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Your search is running: the search mark becomes a spinner."
+      },
+      {
+        "name": "error",
+        "type": "string | null",
+        "default": "null",
+        "description": "Your search failed. One sentence, shown in place of the results."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Adds a Try again button to the error."
+      },
+      {
+        "name": "hotkey",
+        "type": "boolean",
+        "default": "true",
+        "description": "Focus the bar with Cmd+K or Ctrl+K from anywhere on the page."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked or milk glass, with ink to match."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.6",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "\"ember\" | \"glacier\" | \"meadow\" | \"dawn\" | \"graphite\"",
+        "default": "\"glacier\"",
+        "description": "Colours of the built-in folded light."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "palette",
+        "label": "Light",
+        "kind": "select",
+        "options": [
+          {
+            "value": "glacier",
+            "label": "Glacier"
+          },
+          {
+            "value": "meadow",
+            "label": "Meadow"
+          },
+          {
+            "value": "ember",
+            "label": "Ember"
+          },
+          {
+            "value": "dawn",
+            "label": "Dawn"
+          },
+          {
+            "value": "graphite",
+            "label": "Graphite"
+          }
+        ],
+        "default": "glacier"
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.6
+      },
+      {
+        "prop": "placeholder",
+        "label": "Placeholder",
+        "kind": "text",
+        "default": "Search or ask anything"
+      },
+      {
+        "prop": "defaultQuery",
+        "label": "Start with",
+        "kind": "text",
+        "default": "",
+        "remount": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:450",
+        "click:@field",
+        "type:returns",
+        "wait:750",
+        "click:@row-why-returns",
+        "wait:3800"
+      ]
+    },
+    "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-daylight-dial",
+    "name": "Daylight Dial",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A weather pane you turn through the day. Drag the sun along its arc and the light behind the glass travels from night to dawn, noon and dusk.",
+    "tags": [
+      "liquid glass",
+      "glassmorphism",
+      "weather",
+      "slider",
+      "forecast",
+      "sunrise",
+      "refraction",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassDaylightDial } from \"@/components/design-for-ai/glass-daylight-dial\";\n\n<GlassDaylightDial\n  className=\"min-h-[640px] rounded-3xl\"\n  place=\"Kamori Bay\"\n  caption=\"Tuesday 18 August\"\n  now={17}\n  sunrise={4.6}\n  sunset={18.4}\n  onHourChange={(hour) => console.log(hour)}\n/>",
+    "props": [
+      {
+        "name": "place",
+        "type": "string",
+        "default": "\"Kamori Bay\"",
+        "description": "Name of the place."
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "default": "\"Tuesday 18 August\"",
+        "description": "Second line of the header, such as the date there."
+      },
+      {
+        "name": "hours",
+        "type": "DaylightHour[]",
+        "description": "Twenty-four entries from midnight: { temperature, condition, sky?, precipitation? }. Temperatures are in Celsius."
+      },
+      {
+        "name": "now",
+        "type": "number",
+        "default": "17",
+        "description": "The current hour at the place, 0 to 23. Marked on the arc, and where the Now button returns to."
+      },
+      {
+        "name": "hour",
+        "type": "number",
+        "description": "Controlled hour, 0 to 23. Pair it with onHourChange."
+      },
+      {
+        "name": "defaultHour",
+        "type": "number",
+        "description": "Starting hour when uncontrolled. Defaults to now."
+      },
+      {
+        "name": "onHourChange",
+        "type": "(hour: number) => void",
+        "description": "Runs as the sun crosses into another hour, while it is still held."
+      },
+      {
+        "name": "sunrise",
+        "type": "number",
+        "default": "4.6",
+        "description": "Sunrise in decimal hours. Shapes the arc and times the dawn light."
+      },
+      {
+        "name": "sunset",
+        "type": "number",
+        "default": "18.4",
+        "description": "Sunset in decimal hours. Shapes the arc and times the golden light."
+      },
+      {
+        "name": "unit",
+        "type": "\"c\" | \"f\"",
+        "default": "\"c\"",
+        "description": "Shows the temperatures in Celsius or Fahrenheit."
+      },
+      {
+        "name": "hourCycle",
+        "type": "12 | 24",
+        "default": "24",
+        "description": "Writes times as 17:00 or 5 pm."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.74",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass, in place of the travelling light. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "hour",
+        "label": "Hour",
+        "kind": "slider",
+        "min": 0,
+        "max": 23,
+        "step": 1,
+        "unit": "h",
+        "default": 17
+      },
+      {
+        "prop": "sunrise",
+        "label": "Sunrise",
+        "kind": "slider",
+        "min": 3.5,
+        "max": 8.5,
+        "step": 0.1,
+        "unit": "h",
+        "default": 4.6
+      },
+      {
+        "prop": "sunset",
+        "label": "Sunset",
+        "kind": "slider",
+        "min": 15.5,
+        "max": 21.5,
+        "step": 0.1,
+        "unit": "h",
+        "default": 18.4
+      },
+      {
+        "prop": "unit",
+        "label": "Unit",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "c",
+            "label": "°C"
+          },
+          {
+            "value": "f",
+            "label": "°F"
+          }
+        ],
+        "default": "c"
+      },
+      {
+        "prop": "hourCycle",
+        "label": "Clock",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 24,
+            "label": "24 h"
+          },
+          {
+            "value": 12,
+            "label": "12 h"
+          }
+        ],
+        "default": 24
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "hover:@sun",
+        "down",
+        "move:0.5,0.3",
+        "move:0.385,0.47",
+        "move:0.31,0.625",
+        "up",
+        "wait:500",
+        "click:@now",
+        "wait:1700"
+      ]
+    },
+    "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-notification-stack",
+    "name": "Glass Notification Stack",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "Notifications as frosted glass panes. Pull the stack open, swipe a pane to pinch off its actions, throw it away, or clear them all into one drop.",
+    "tags": [
+      "liquid glass",
+      "glassmorphism",
+      "notifications",
+      "swipe actions",
+      "stack",
+      "undo",
+      "empty state",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassNotificationStack } from \"@/components/design-for-ai/glass-notification-stack\";\n\n<GlassNotificationStack\n  className=\"h-[800px] rounded-3xl\"\n  onDismiss={(id) => console.log(\"dismissed\", id)}\n  onAction={async (id, actionId) => {\n    await fetch(`/api/notifications/${id}/${actionId}`, { method: \"POST\" });\n  }}\n  onUndo={(ids) => console.log(\"restored\", ids)}\n/>",
+    "props": [
+      {
+        "name": "items",
+        "type": "GlassNotification[]",
+        "default": "five samples",
+        "description": "Newest first: { id, title, body, time, icon, action? }. An id the stack hasn't seen condenses at the top."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled fan. Pair it with onOpenChange."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the stack starts fanned out when uncontrolled."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Reports every fan and restack."
+      },
+      {
+        "name": "onDismiss",
+        "type": "(id: string) => void",
+        "description": "Runs as a pane leaves. The stack hides it at once."
+      },
+      {
+        "name": "onAction",
+        "type": "(id: string, actionId: string) => void | Promise<void>",
+        "description": "Return a promise to show Sending in the droplet. A rejection offers Retry."
+      },
+      {
+        "name": "onClear",
+        "type": "(ids: string[]) => void",
+        "description": "Runs when everything is cleared, with every id."
+      },
+      {
+        "name": "onUndo",
+        "type": "(ids: string[]) => void",
+        "description": "Runs with the ids that came back, so you can restore them in your store."
+      },
+      {
+        "name": "undoFor",
+        "type": "number",
+        "default": "6000",
+        "description": "How long Undo is offered after one pane is dismissed, in ms."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "default": "5",
+        "description": "Most panes fanned out at once. Short stages show fewer."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.62",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "arrival",
+        "type": "string",
+        "description": "Demo only: which sample notification arrives next."
+      },
+      {
+        "name": "palette",
+        "type": "\"ember\" | \"glacier\" | \"meadow\" | \"dawn\" | \"graphite\"",
+        "default": "\"dawn\"",
+        "description": "Colours of the built-in folded light."
+      },
+      {
+        "name": "seed",
+        "type": "number",
+        "default": "5",
+        "description": "Picks a different arrangement of the folded light."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "arrival",
+        "label": "New arrival",
+        "kind": "action",
+        "options": [
+          {
+            "value": "message",
+            "label": "Message"
+          },
+          {
+            "value": "parcel",
+            "label": "Parcel"
+          },
+          {
+            "value": "home",
+            "label": "Doorbell"
+          }
+        ]
+      },
+      {
+        "prop": "open",
+        "label": "Fanned out",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0.3,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.62
+      },
+      {
+        "prop": "palette",
+        "label": "Light",
+        "kind": "select",
+        "options": [
+          {
+            "value": "ember",
+            "label": "Ember"
+          },
+          {
+            "value": "glacier",
+            "label": "Glacier"
+          },
+          {
+            "value": "meadow",
+            "label": "Meadow"
+          },
+          {
+            "value": "dawn",
+            "label": "Dawn"
+          },
+          {
+            "value": "graphite",
+            "label": "Graphite"
+          }
+        ],
+        "default": "dawn"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@pane-1",
+        "wait:700",
+        "click:@pane-2",
+        "wait:900",
+        "click:@clear",
+        "wait:2100"
+      ]
+    },
+    "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-pay-sheet",
+    "name": "Glass Pay Sheet",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A glass payment sheet with foil cards you slide between. Hold to pay: light fills the button, it closes to a droplet and seals the receipt.",
+    "tags": [
+      "liquid glass",
+      "payment",
+      "checkout",
+      "hold to confirm",
+      "receipt",
+      "card picker",
+      "refraction",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 720,
+    "usage": "import { GlassPaySheet } from \"@/components/design-for-ai/glass-pay-sheet\";\n\n<GlassPaySheet\n  className=\"min-h-dvh w-full\"\n  open={open}\n  merchant=\"Fern & Flint\"\n  order=\"Order 2208\"\n  amount={84.5}\n  currency=\"GBP\"\n  items={[{ label: \"Ribbed stoneware vase\", amount: 52 }, { label: \"Beeswax candles\", note: \"box of six\", amount: 32.5 }]}\n  cards={[{ id: \"card_1\", bank: \"Halden\", name: \"Everyday\", last4: \"4021\", finish: \"cinnabar\" }]}\n  onPay={async ({ cardId, amount, currency }) => {\n    const payment = await takePayment({ cardId, amount, currency });\n    return { reference: payment.reference, paidAt: new Date(payment.createdAt) };\n  }}\n  onCancel={() => setOpen(false)}\n  onDone={() => setOpen(false)}\n/>",
+    "props": [
+      {
+        "name": "merchant",
+        "type": "string",
+        "default": "\"Fern & Flint\"",
+        "description": "Who is being paid."
+      },
+      {
+        "name": "merchantMark",
+        "type": "ReactNode",
+        "description": "Your logo, 44px square. Without one, the merchant's initial."
+      },
+      {
+        "name": "order",
+        "type": "string",
+        "default": "\"Order 2208\"",
+        "description": "The quieter line under the merchant."
+      },
+      {
+        "name": "amount",
+        "type": "number",
+        "default": "84.5",
+        "description": "Total in whole currency units: 84.5 is £84.50."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO 4217 code. Sets the symbol and the number of decimals."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "Locale for the amounts and the time on the receipt."
+      },
+      {
+        "name": "items",
+        "type": "GlassPayItem[]",
+        "description": "{ label, note, amount } for the disclosure. Pass an empty array to leave it out."
+      },
+      {
+        "name": "defaultItemsOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Start with the items showing."
+      },
+      {
+        "name": "cards",
+        "type": "GlassPayCard[]",
+        "description": "{ id, bank, name, last4, finish, artwork }. Finishes are cinnabar, graphite and bone; artwork replaces the drawn face."
+      },
+      {
+        "name": "cardId",
+        "type": "string",
+        "description": "Controlled card. Pair it with onCardChange."
+      },
+      {
+        "name": "defaultCardId",
+        "type": "string",
+        "description": "Card to start on. The first one otherwise."
+      },
+      {
+        "name": "onCardChange",
+        "type": "(id: string) => void",
+        "description": "Runs when another card is chosen."
+      },
+      {
+        "name": "onPay",
+        "type": "(payment: GlassPayment) => Promise<GlassPayReceipt | void>",
+        "description": "Take the payment. Resolve with { reference, paidAt } for the receipt, or reject with an Error whose message says what to do."
+      },
+      {
+        "name": "holdMs",
+        "type": "number",
+        "default": "1200",
+        "description": "How long the button is held, in ms."
+      },
+      {
+        "name": "onCancel",
+        "type": "() => void",
+        "description": "Shows the close button and runs when it is pressed."
+      },
+      {
+        "name": "onDone",
+        "type": "() => void",
+        "description": "Runs when the receipt is dismissed."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "true",
+        "description": "The sheet condenses away when false and comes back fresh."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked or pale glass."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.62",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "\"ember\" | \"glacier\" | \"meadow\" | \"dawn\" | \"graphite\"",
+        "default": "\"glacier\"",
+        "description": "Built-in scene behind the glass."
+      },
+      {
+        "name": "backdrop",
+        "type": "GlassSource | null",
+        "default": "null",
+        "description": "Your own image, video or canvas for the glass to bend."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage the sheet sits on, such as its size."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Pale"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "GBP",
+            "label": "£"
+          },
+          {
+            "value": "EUR",
+            "label": "€"
+          },
+          {
+            "value": "USD",
+            "label": "$"
+          },
+          {
+            "value": "JPY",
+            "label": "¥"
+          }
+        ],
+        "default": "GBP"
+      },
+      {
+        "prop": "palette",
+        "label": "Light",
+        "kind": "select",
+        "options": [
+          {
+            "value": "glacier",
+            "label": "Glacier"
+          },
+          {
+            "value": "ember",
+            "label": "Ember"
+          },
+          {
+            "value": "meadow",
+            "label": "Meadow"
+          },
+          {
+            "value": "dawn",
+            "label": "Dawn"
+          },
+          {
+            "value": "graphite",
+            "label": "Graphite"
+          }
+        ],
+        "default": "glacier"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.62
+      },
+      {
+        "prop": "defaultItemsOpen",
+        "label": "Items open",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "hover:@card-halden:0.25,0.4",
+        "wait:250",
+        "hover:@card-halden:0.8,0.6",
+        "wait:250",
+        "hover:@pay",
+        "down",
+        "wait:1450",
+        "up",
+        "wait:2900"
+      ]
+    },
+    "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-time-wheel",
+    "name": "Glass Time Wheel",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A time picker on rolling drums, read through a wide glass lens. Digits swell as they pass beneath it, and the alarm button splits into its confirmation.",
+    "tags": [
+      "liquid glass",
+      "glassmorphism",
+      "time picker",
+      "alarm",
+      "wheel picker",
+      "scroll picker",
+      "refraction",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassTimeWheel } from \"@/components/design-for-ai/glass-time-wheel\";\n\n<GlassTimeWheel\n  className=\"min-h-[640px] rounded-3xl\"\n  label=\"Early ferry\"\n  defaultValue={{ hour: 6, minute: 45 }}\n  onChange={(time) => console.log(time.hour, time.minute)}\n  onSet={async (time) => {\n    await fetch(\"/api/alarms\", { method: \"POST\", body: JSON.stringify(time) });\n  }}\n/>",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Early ferry\"",
+        "description": "What the alarm is for."
+      },
+      {
+        "name": "value",
+        "type": "{ hour: number; minute: number }",
+        "description": "Controlled time. Hours run 0 to 23 in both clock styles."
+      },
+      {
+        "name": "defaultValue",
+        "type": "{ hour: number; minute: number }",
+        "default": "{ hour: 6, minute: 45 }",
+        "description": "Starting time when uncontrolled."
+      },
+      {
+        "name": "onChange",
+        "type": "(time: ClockTime) => void",
+        "description": "Runs as each new digit passes under the lens."
+      },
+      {
+        "name": "hourCycle",
+        "type": "12 | 24",
+        "default": "24",
+        "description": "24 shows two wheels. 12 adds an AM/PM wheel that turns over with the hours."
+      },
+      {
+        "name": "minuteStep",
+        "type": "number",
+        "default": "1",
+        "description": "Minutes between rows: 1, 5, 10 or 15."
+      },
+      {
+        "name": "onSet",
+        "type": "(time: ClockTime) => void | Promise<void>",
+        "description": "Runs when the alarm is set or moved. A promise shows the working state, and a rejection offers another try."
+      },
+      {
+        "name": "onClear",
+        "type": "() => void",
+        "description": "Runs when the alarm is turned off."
+      },
+      {
+        "name": "defaultArmed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Start with the alarm already set."
+      },
+      {
+        "name": "now",
+        "type": "{ hour: number; minute: number }",
+        "description": "The time the countdown runs from. Defaults to the device clock."
+      },
+      {
+        "name": "magnify",
+        "type": "number",
+        "default": "1.9",
+        "description": "How much the lens enlarges the digits."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Defaults to an hour before sunrise."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.66",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "hourCycle",
+        "label": "Clock",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 24,
+            "label": "24 h"
+          },
+          {
+            "value": 12,
+            "label": "12 h"
+          }
+        ],
+        "default": 24
+      },
+      {
+        "prop": "minuteStep",
+        "label": "Minutes",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 1,
+            "label": "1"
+          },
+          {
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "value": 15,
+            "label": "15"
+          }
+        ],
+        "default": 5
+      },
+      {
+        "prop": "magnify",
+        "label": "Magnify",
+        "kind": "slider",
+        "min": 1.2,
+        "max": 2,
+        "step": 0.05,
+        "unit": "×",
+        "default": 1.9
+      },
+      {
+        "prop": "defaultArmed",
+        "label": "Already set",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      },
+      {
+        "prop": "label",
+        "label": "Label",
+        "kind": "text",
+        "default": "Early ferry"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@hour",
+        "down",
+        "move:0.44,0.68",
+        "up",
+        "hover:@minute",
+        "down",
+        "move:0.56,0.24",
+        "up",
+        "wait:300",
+        "click:@set",
+        "wait:1700"
+      ]
+    },
+    "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-video-controls",
+    "name": "Glass Video Controls",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "Video player controls made of glass that bends the film playing beneath them, with a lens scrubber, a preview bubble and droplets that open.",
+    "tags": [
+      "liquid glass",
+      "video player",
+      "media controls",
+      "scrubber",
+      "refraction",
+      "glassmorphism",
+      "webgl",
+      "streaming"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 720,
+    "usage": "import { GlassVideoControls } from \"@/components/design-for-ai/glass-video-controls\";\n\n<GlassVideoControls\n  className=\"aspect-video w-full rounded-3xl\"\n  src=\"/films/the-long-way-home.mp4\"\n  poster=\"/films/the-long-way-home.jpg\"\n  title=\"The Long Way Home\"\n  episode=\"Series 2, Episode 4\"\n  chapters={[{ title: \"Harbour Road\", start: 0 }, { title: \"First light\", start: 412 }]}\n  onTimeChange={(seconds) => saveProgress(seconds)}\n/>",
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "description": "Your video. Another origin must send CORS headers so the glass can read it. Without a source, a drawn thirty-second film plays."
+      },
+      {
+        "name": "poster",
+        "type": "string",
+        "description": "Still shown, and refracted, until the video first plays."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Title at the top left. Also names the player for assistive technology."
+      },
+      {
+        "name": "episode",
+        "type": "string",
+        "description": "The quieter line under the title: series, episode or cut."
+      },
+      {
+        "name": "chapters",
+        "type": "GlassVideoChapter[]",
+        "description": "{ title, start } in seconds. Splits the scrubber and names the preview bubble. Up to eight are drawn."
+      },
+      {
+        "name": "startAt",
+        "type": "number",
+        "default": "0",
+        "description": "Starting position in seconds."
+      },
+      {
+        "name": "playing",
+        "type": "boolean",
+        "description": "Controlled playback. Pair it with onPlayingChange."
+      },
+      {
+        "name": "defaultPlaying",
+        "type": "boolean",
+        "default": "false",
+        "description": "Try to start on load. Browsers only allow this while muted, and it is ignored under reduced motion."
+      },
+      {
+        "name": "onPlayingChange",
+        "type": "(playing: boolean) => void",
+        "description": "Runs when playback starts or stops, whoever caused it."
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "default": "false",
+        "description": "Start again at the end instead of offering a replay."
+      },
+      {
+        "name": "defaultMuted",
+        "type": "boolean",
+        "default": "true",
+        "description": "Initial mute state."
+      },
+      {
+        "name": "defaultVolume",
+        "type": "number",
+        "default": "0.7",
+        "description": "Initial volume, 0 to 1."
+      },
+      {
+        "name": "onVolumeChange",
+        "type": "(volume: number, muted: boolean) => void",
+        "description": "Runs on every volume or mute change."
+      },
+      {
+        "name": "rates",
+        "type": "number[]",
+        "default": "[0.5, 1, 1.25, 1.5, 2]",
+        "description": "Speeds in the speed droplet, slowest first."
+      },
+      {
+        "name": "onRateChange",
+        "type": "(rate: number) => void",
+        "description": "Runs when the speed changes."
+      },
+      {
+        "name": "skip",
+        "type": "number",
+        "default": "10",
+        "description": "Seconds the two side droplets jump. The number is drawn inside them."
+      },
+      {
+        "name": "onSeek",
+        "type": "(seconds: number) => void",
+        "description": "Runs when the viewer seeks, by scrubber, droplet or key."
+      },
+      {
+        "name": "onTimeChange",
+        "type": "(seconds: number) => void",
+        "description": "Runs about four times a second during playback. Save progress here."
+      },
+      {
+        "name": "onEnded",
+        "type": "() => void",
+        "description": "Runs when the film finishes."
+      },
+      {
+        "name": "onError",
+        "type": "(error: MediaError | null) => void",
+        "description": "Runs when the video can't load. The player shows its own message and retry."
+      },
+      {
+        "name": "hideAfter",
+        "type": "number",
+        "default": "2500",
+        "description": "Stillness, in ms, before the controls condense away during playback."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.42",
+        "description": "0 is clear glass, 1 is fully frosted. The centre droplets take a fifth of it."
+      },
+      {
+        "name": "fuse",
+        "type": "number",
+        "default": "34",
+        "description": "How far apart droplets can be and still run together, in px. 0 keeps them separate."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the player, such as its aspect ratio and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "fuse",
+        "label": "Liquid",
+        "kind": "slider",
+        "min": 0,
+        "max": 60,
+        "step": 2,
+        "unit": "px",
+        "default": 34
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.42
+      },
+      {
+        "prop": "skip",
+        "label": "Skip",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 5,
+            "label": "5s"
+          },
+          {
+            "value": 10,
+            "label": "10s"
+          },
+          {
+            "value": 15,
+            "label": "15s"
+          },
+          {
+            "value": 30,
+            "label": "30s"
+          }
+        ],
+        "default": 10
+      },
+      {
+        "prop": "title",
+        "label": "Title",
+        "kind": "text",
+        "default": "The Long Way Home"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:600",
+        "hover:@scrubber:0.3,0.5",
+        "wait:300",
+        "down",
+        "drag:0.46,0.9",
+        "wait:500",
+        "up",
+        "wait:400",
+        "hover:@volume",
+        "wait:900",
+        "hover:@play",
+        "wait:500"
+      ]
+    },
+    "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-voice-session",
+    "name": "Glass Voice Session",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A voice call with an assistant, held by seven droplets of real glass that breathe, stretch with your voice, orbit in thought and gather into one drop.",
+    "tags": [
+      "liquid glass",
+      "glassmorphism",
+      "voice assistant",
+      "voice mode",
+      "live transcript",
+      "call controls",
+      "metaball",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassVoiceSession } from \"@/components/design-for-ai/glass-voice-session\";\n\n<GlassVoiceSession\n  className=\"h-[760px] rounded-3xl\"\n  assistant=\"Juno\"\n  defaultState=\"listening\"\n  level={0.4}\n  lines={[{ id: \"1\", speaker: \"you\", text: \"Can you move my four o’clock?\" }]}\n  onEnd={(seconds) => console.log(`Call lasted ${seconds} seconds`)}\n/>",
+    "props": [
+      {
+        "name": "state",
+        "type": "\"idle\" | \"listening\" | \"speaking\" | \"thinking\" | \"replying\" | \"ended\"",
+        "description": "Controlled state. Speaking is the person, replying is the assistant."
+      },
+      {
+        "name": "defaultState",
+        "type": "VoiceSessionState",
+        "default": "\"idle\"",
+        "description": "Initial state when uncontrolled. Start and End then move the session themselves."
+      },
+      {
+        "name": "level",
+        "type": "number | MotionValue<number>",
+        "default": "0",
+        "description": "Loudness of whoever is talking, 0 to 1. A motion value updates the glass without rendering."
+      },
+      {
+        "name": "lines",
+        "type": "VoiceSessionLine[]",
+        "default": "[]",
+        "description": "Oldest first: { id, speaker, text, progress? }. The last three show, and words brighten as progress goes from 0 to 1."
+      },
+      {
+        "name": "assistant",
+        "type": "string",
+        "default": "\"Juno\"",
+        "description": "The assistant's name, shown while it replies."
+      },
+      {
+        "name": "muted",
+        "type": "boolean",
+        "description": "Controlled mute. The body stops following the person's level."
+      },
+      {
+        "name": "defaultMuted",
+        "type": "boolean",
+        "default": "false",
+        "description": "Initial mute when uncontrolled."
+      },
+      {
+        "name": "onMutedChange",
+        "type": "(muted: boolean) => void",
+        "description": "Reports every mute and unmute."
+      },
+      {
+        "name": "captions",
+        "type": "boolean",
+        "description": "Controlled transcript visibility."
+      },
+      {
+        "name": "defaultCaptions",
+        "type": "boolean",
+        "default": "true",
+        "description": "Initial transcript visibility when uncontrolled."
+      },
+      {
+        "name": "onCaptionsChange",
+        "type": "(captions: boolean) => void",
+        "description": "Reports every change to the transcript's visibility."
+      },
+      {
+        "name": "elapsed",
+        "type": "number",
+        "description": "Call length in seconds. Without it the session keeps its own clock."
+      },
+      {
+        "name": "onStart",
+        "type": "() => void",
+        "description": "Runs on Start and on Talk again."
+      },
+      {
+        "name": "onEnd",
+        "type": "(seconds: number) => void",
+        "description": "Runs on End with the call length in seconds."
+      },
+      {
+        "name": "energy",
+        "type": "number",
+        "default": "1",
+        "description": "How far a voice throws the droplets, 0.4 to 1.6."
+      },
+      {
+        "name": "fuse",
+        "type": "number",
+        "default": "56",
+        "description": "How far apart droplets can be and still run together, in px. 0 keeps them separate."
+      },
+      {
+        "name": "palette",
+        "type": "\"ember\" | \"glacier\" | \"meadow\" | \"dawn\" | \"graphite\"",
+        "default": "\"glacier\"",
+        "description": "Colours of the built-in folded light."
+      },
+      {
+        "name": "seed",
+        "type": "number",
+        "default": "3",
+        "description": "Picks a different arrangement of the folded light."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "state",
+        "label": "State",
+        "kind": "action",
+        "options": [
+          {
+            "value": "listening",
+            "label": "Listening"
+          },
+          {
+            "value": "speaking",
+            "label": "You speak"
+          },
+          {
+            "value": "thinking",
+            "label": "Thinking"
+          },
+          {
+            "value": "replying",
+            "label": "Replying"
+          },
+          {
+            "value": "ended",
+            "label": "Ended"
+          },
+          {
+            "value": "idle",
+            "label": "Idle"
+          }
+        ]
+      },
+      {
+        "prop": "energy",
+        "label": "Energy",
+        "kind": "slider",
+        "min": 0.4,
+        "max": 1.6,
+        "step": 0.1,
+        "default": 1
+      },
+      {
+        "prop": "fuse",
+        "label": "Liquid",
+        "kind": "slider",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 56
+      },
+      {
+        "prop": "palette",
+        "label": "Light",
+        "kind": "select",
+        "options": [
+          {
+            "value": "ember",
+            "label": "Ember"
+          },
+          {
+            "value": "glacier",
+            "label": "Glacier"
+          },
+          {
+            "value": "meadow",
+            "label": "Meadow"
+          },
+          {
+            "value": "dawn",
+            "label": "Dawn"
+          },
+          {
+            "value": "graphite",
+            "label": "Graphite"
+          }
+        ],
+        "default": "glacier"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "move:0.62,0.34",
+        "wait:4300",
+        "click:@end",
+        "wait:1900"
+      ]
+    },
+    "added": "2026-12-22"
   },
   {
     "slug": "header-island",
@@ -33051,6 +35852,155 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "map-price-split",
+    "name": "Price Map",
+    "tier": "pro",
+    "platform": "web",
+    "category": "commerce",
+    "description": "A map and list that move as one: price clusters part into pins like droplets as you zoom, and a chosen pin grows into its listing card.",
+    "tags": [
+      "map",
+      "price pins",
+      "clustering",
+      "split view",
+      "property search",
+      "travel booking",
+      "marketplace",
+      "carousel"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 760,
+    "usage": "import { MapPriceSplit } from \"@/components/design-for-ai/map-price-split\";\n\nexport function StaySearch() {\n  return (\n    <MapPriceSplit\n      className=\"h-[720px] w-full\"\n      place=\"Port Ellery\"\n      summary=\"12 to 15 June, 2 guests\"\n      onSelect={(listing) => console.log(listing?.id)}\n      onAreaChange={async (area) => {\n        // Fetch what is inside area.min and area.max, then pass new listings.\n        console.log(area.min, area.max);\n      }}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "listings",
+        "type": "MapListing[]",
+        "default": "54 stays in a fictional city",
+        "description": "What is on the map: { id, title, district, detail, price, rating, reviews, at, image?, scene?, tone? }. at is [lng, lat] with an adapter, or city units on the built-in map."
+      },
+      {
+        "name": "place",
+        "type": "string",
+        "default": "\"Port Ellery\"",
+        "description": "Place name in the list heading and the map's accessible name."
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "default": "\"12 to 15 June, 2 guests\"",
+        "description": "Line under the heading, such as dates and guests."
+      },
+      {
+        "name": "noun",
+        "type": "[string, string]",
+        "default": "[\"stay\", \"stays\"]",
+        "description": "What one listing and several listings are called."
+      },
+      {
+        "name": "selectedId",
+        "type": "string | null",
+        "description": "Controlled selection. Pair it with onSelect."
+      },
+      {
+        "name": "onSelect",
+        "type": "(listing: MapListing | null) => void",
+        "description": "Runs when a pin, row or slide is chosen, and with null when the card closes."
+      },
+      {
+        "name": "onAreaChange",
+        "type": "(area: MapArea) => void | Promise<void>",
+        "description": "Runs when the area on screen is searched. Return a promise to show it loading; reject to offer another try."
+      },
+      {
+        "name": "searchAsYouMove",
+        "type": "boolean",
+        "default": "false",
+        "description": "Searches each time the map settles instead of offering the button."
+      },
+      {
+        "name": "formatPrice",
+        "type": "(price: number) => string",
+        "default": "(price) => `£${price}`",
+        "description": "Turns a price into the text on pins, rows and cards."
+      },
+      {
+        "name": "cohesion",
+        "type": "number",
+        "default": "34",
+        "description": "How far apart two droplets can be and still hold together, in px. 0 parts them cleanly."
+      },
+      {
+        "name": "density",
+        "type": "number",
+        "default": "1",
+        "description": "How readily prices group. 1 keeps pins just clear of one another; higher groups sooner."
+      },
+      {
+        "name": "adapter",
+        "type": "MapAdapter",
+        "description": "Puts the pins over Mapbox, MapLibre or any other map: { project, unproject, subscribe, flyTo }. Keep the object stable between renders."
+      },
+      {
+        "name": "basemap",
+        "type": "ReactNode",
+        "description": "Your map element, rendered under the pins when an adapter is set."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"h-[720px] w-full\"",
+        "description": "Classes for the frame, such as its height."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "density",
+        "label": "Grouping",
+        "kind": "slider",
+        "min": 0.7,
+        "max": 1.8,
+        "step": 0.1,
+        "default": 1
+      },
+      {
+        "prop": "place",
+        "label": "Place",
+        "kind": "text",
+        "default": "Port Ellery"
+      },
+      {
+        "prop": "summary",
+        "label": "Search",
+        "kind": "text",
+        "default": "12 to 15 June, 2 guests"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@busiest",
+        "wait:1500",
+        "click:@pin-lantern-house",
+        "wait:1300",
+        "click:@zoom-out",
+        "wait:250",
+        "click:@zoom-out",
+        "wait:1000"
+      ]
+    },
+    "added": "2026-12-22"
   },
   {
     "slug": "media-audio-transport",
@@ -40422,6 +43372,203 @@
     ]
   },
   {
+    "slug": "money-send-tray",
+    "name": "Send Money Tray",
+    "tier": "pro",
+    "platform": "web",
+    "category": "billing",
+    "originalOnly": true,
+    "description": "Send money in one tray: type a large amount, pick a person, check a rate that visibly runs out, then slide. The amount travels all the way to its receipt.",
+    "tags": [
+      "send money",
+      "money transfer",
+      "slide to confirm",
+      "exchange rate",
+      "amount input",
+      "keypad",
+      "fintech",
+      "shared element"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { MoneySendTray } from \"@/components/design-for-ai/money-send-tray\";\n\n<MoneySendTray\n  className=\"min-h-dvh\"\n  accounts={[{ id: \"main\", name: \"Everyday\", currency: \"GBP\", balance: 421860 }]}\n  confirm=\"slide\"\n  onStepChange={(step) => console.log(step)}\n/>",
+    "props": [
+      {
+        "name": "accounts",
+        "type": "MoneyAccount[]",
+        "description": "Accounts to pay from: { id, name, currency, balance }. Balances are integers in minor units."
+      },
+      {
+        "name": "contacts",
+        "type": "MoneyContact[]",
+        "description": "People to pay: { id, name, detail, currency, color?, picture? }."
+      },
+      {
+        "name": "activity",
+        "type": "MoneyActivity[]",
+        "description": "Earlier payments, newest first. The new one lands above them."
+      },
+      {
+        "name": "defaultAccountId",
+        "type": "string",
+        "description": "Account selected at first. Falls back to the first one."
+      },
+      {
+        "name": "defaultAmount",
+        "type": "number",
+        "default": "0",
+        "description": "Start with an amount already typed, in minor units."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "Locale for separators, symbols and rates."
+      },
+      {
+        "name": "getQuote",
+        "type": "(request, signal: AbortSignal) => Promise<MoneyQuote>",
+        "description": "Price a transfer: { id, rate, fee, receives, expiresAt, arrives }. Called on review and when a rate is refreshed."
+      },
+      {
+        "name": "onSend",
+        "type": "(transfer: MoneyTransfer) => Promise<SendResult>",
+        "description": "Move the money. Resolve with sent or failed; a rejection reads as a lost connection."
+      },
+      {
+        "name": "onStepChange",
+        "type": "(step: MoneyStep) => void",
+        "description": "Reports amount, recipient, review and sent."
+      },
+      {
+        "name": "confirm",
+        "type": "\"slide\" | \"hold\"",
+        "default": "\"slide\"",
+        "description": "Slide follows the finger and also completes on a long press. Hold only fills while pressed."
+      },
+      {
+        "name": "keypad",
+        "type": "\"auto\" | \"always\" | \"never\"",
+        "default": "\"auto\"",
+        "description": "On-screen number pad. Auto shows it when the tray is narrow."
+      },
+      {
+        "name": "autoFocus",
+        "type": "boolean",
+        "default": "false",
+        "description": "Put the cursor in the amount when the tray appears."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#ffffff\"",
+        "description": "The primary button and the send pill, as #rrggbb. The label turns black or white to suit."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "accent",
+        "label": "Button",
+        "kind": "color",
+        "default": "#ffffff",
+        "options": [
+          "#ffffff",
+          "#d9e4dc",
+          "#c9d3e6",
+          "#e8d5c4"
+        ]
+      },
+      {
+        "prop": "keypad",
+        "label": "Number pad",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "always",
+            "label": "Always"
+          },
+          {
+            "value": "never",
+            "label": "Never"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "defaultAccountId",
+        "label": "Account",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "everyday",
+            "label": "Pounds"
+          },
+          {
+            "value": "travel",
+            "label": "Euros"
+          }
+        ],
+        "default": "everyday",
+        "remount": true
+      },
+      {
+        "prop": "locale",
+        "label": "Number style",
+        "kind": "select",
+        "options": [
+          {
+            "value": "en-GB",
+            "label": "British"
+          },
+          {
+            "value": "de-DE",
+            "label": "German"
+          },
+          {
+            "value": "fr-FR",
+            "label": "French"
+          }
+        ],
+        "default": "en-GB"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@amount",
+        "type:0",
+        "wait:350",
+        "click:@next",
+        "wait:450",
+        "click:@contact-marta",
+        "wait:600",
+        "hover:@send:0.08,0.5",
+        "drag:0.8,0.8",
+        "wait:2400"
+      ]
+    },
+    "added": "2026-12-22"
+  },
+  {
     "slug": "multiselect-chips",
     "name": "Multi-select Chips",
     "tier": "pro",
@@ -41574,6 +44721,173 @@
         "kind": "action"
       }
     ]
+  },
+  {
+    "slug": "onboarding-workspace-build",
+    "name": "Workspace Builder",
+    "tier": "pro",
+    "platform": "web",
+    "category": "onboarding",
+    "description": "Sign-up questions that build the product: each answer flies into a live miniature workspace, and Enter grows it to fill the screen.",
+    "tags": [
+      "onboarding",
+      "sign-up flow",
+      "setup wizard",
+      "workspace",
+      "personalisation",
+      "shared element",
+      "saas",
+      "questionnaire"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 800,
+    "usage": "import { OnboardingWorkspaceBuild, type WorkspaceAnswers } from \"@/components/design-for-ai/onboarding-workspace-build\";\n\nconst saved: WorkspaceAnswers = { projects: [\"launch\", \"website\"], team: \"small\" };\n\nexport function SignUp() {\n  return (\n    <OnboardingWorkspaceBuild\n      className=\"h-dvh w-full\"\n      defaultAnswers={saved}\n      defaultStep={2}\n      onAnswersChange={(answers) => localStorage.setItem(\"setup\", JSON.stringify(answers))}\n      onFinish={async (answers) => {\n        await fetch(\"/api/workspaces\", { method: \"POST\", body: JSON.stringify(answers) });\n      }}\n      onArrive={() => window.location.assign(\"/today\")}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "questions",
+        "type": "WorkspaceQuestion[]",
+        "default": "Five questions",
+        "description": "The steps, in order: type many, one, name or people. Each choice carries the module it becomes: project, seats, board, calendar, docs or chat."
+      },
+      {
+        "name": "owner",
+        "type": "WorkspacePerson",
+        "default": "Maya Lindqvist",
+        "description": "The person signing up. They take the first seat."
+      },
+      {
+        "name": "defaultAnswers",
+        "type": "WorkspaceAnswers",
+        "default": "{}",
+        "description": "Saved answers to resume from, keyed by question id. Their pieces are in place on first paint."
+      },
+      {
+        "name": "onAnswersChange",
+        "type": "(answers: WorkspaceAnswers) => void",
+        "description": "Runs after every change. Save here to let people resume."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "description": "Controlled question index, from 0. Pair it with onStepChange."
+      },
+      {
+        "name": "defaultStep",
+        "type": "number",
+        "default": "0",
+        "description": "First question when uncontrolled."
+      },
+      {
+        "name": "onStepChange",
+        "type": "(step: number) => void",
+        "description": "Reports each move forwards or back."
+      },
+      {
+        "name": "onSkip",
+        "type": "(questionId: string) => void",
+        "description": "Runs when a question is passed over without an answer."
+      },
+      {
+        "name": "onFinish",
+        "type": "(answers: WorkspaceAnswers) => void | Promise<void>",
+        "description": "Runs on Enter. Return a promise to hold the ending until it is saved; reject to show an error and stay."
+      },
+      {
+        "name": "entered",
+        "type": "boolean",
+        "description": "Controlled ending: true when the workspace fills the stage."
+      },
+      {
+        "name": "onEnteredChange",
+        "type": "(entered: boolean) => void",
+        "description": "Reports entering the workspace and going back to setup."
+      },
+      {
+        "name": "onArrive",
+        "type": "() => void",
+        "description": "Runs once the workspace has filled the stage, the moment to route to the real one."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#17171a\"",
+        "description": "Colour of the primary button, ticks and monogram."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "step",
+        "label": "Question",
+        "kind": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "Projects"
+          },
+          {
+            "value": "1",
+            "label": "Team size"
+          },
+          {
+            "value": "2",
+            "label": "Tools"
+          },
+          {
+            "value": "3",
+            "label": "Name"
+          },
+          {
+            "value": "4",
+            "label": "People"
+          }
+        ],
+        "default": "2"
+      },
+      {
+        "prop": "entered",
+        "label": "Inside the workspace",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#17171a"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@choice-board",
+        "wait:700",
+        "click:@choice-calendar",
+        "wait:700",
+        "click:@next",
+        "wait:400",
+        "click:@next",
+        "wait:400",
+        "click:@next",
+        "wait:1300"
+      ]
+    },
+    "added": "2026-12-22"
   },
   {
     "slug": "pixel-halftone-image",
@@ -47876,6 +51190,172 @@
         "default": true
       }
     ]
+  },
+  {
+    "slug": "upload-photo-mosaic",
+    "name": "Photo Mosaic Uploader",
+    "tier": "pro",
+    "platform": "web",
+    "category": "media",
+    "description": "Drop in photos and they burst into an uncropped mosaic, developing from grey blur to full colour as they upload. Drag to reorder or set the cover.",
+    "tags": [
+      "photo upload",
+      "image uploader",
+      "mosaic",
+      "justified gallery",
+      "drag to reorder",
+      "upload progress",
+      "dropzone",
+      "cover photo",
+      "media library"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "originalOnly": true,
+    "usage": "import { UploadPhotoMosaic, type PhotoUpload } from \"@/components/design-for-ai/upload-photo-mosaic\";\n\nconst upload: PhotoUpload = (file, onProgress, signal) =>\n  new Promise((resolve, reject) => {\n    const request = new XMLHttpRequest();\n    request.upload.onprogress = (event) => onProgress(event.loaded / event.total);\n    request.onload = () => (request.status < 300 ? resolve() : reject(new Error(\"The server refused it\")));\n    request.onerror = () => reject(new Error(\"The connection dropped\"));\n    signal.addEventListener(\"abort\", () => request.abort());\n    request.open(\"PUT\", `/api/photos/${encodeURIComponent(file.name)}`);\n    request.send(file);\n  });\n\nexport function ListingPhotos() {\n  return (\n    <UploadPhotoMosaic\n      className=\"h-[720px] w-full\"\n      title=\"Listing photos\"\n      upload={upload}\n      maxFiles={12}\n      onChange={(photos) => console.log(\"Cover is\", photos[0]?.file.name)}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "upload",
+        "type": "(file: File, onProgress: (fraction: number) => void, signal: AbortSignal) => Promise<void>",
+        "description": "Sends one file. Report 0 to 1, stop when the signal aborts, and reject with a short readable message."
+      },
+      {
+        "name": "onChange",
+        "type": "(photos: MosaicPhoto[]) => void",
+        "description": "Fires on add, reorder, remove and status changes. The first photo is the cover."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Photos\"",
+        "description": "Heading and accessible name."
+      },
+      {
+        "name": "samples",
+        "type": "File[]",
+        "default": "[]",
+        "description": "Files offered in the empty state as a stack of prints. One press adds them all."
+      },
+      {
+        "name": "samplesLabel",
+        "type": "string",
+        "default": "\"Use these photos\"",
+        "description": "Button that adds the samples."
+      },
+      {
+        "name": "coverLabel",
+        "type": "string",
+        "default": "\"Cover\"",
+        "description": "Label on the first photo."
+      },
+      {
+        "name": "accept",
+        "type": "string",
+        "default": "\"image/jpeg,image/png,image/webp,image/avif,image/gif\"",
+        "description": "Accepted types or extensions, enforced for both the picker and drops."
+      },
+      {
+        "name": "maxFiles",
+        "type": "number",
+        "default": "12",
+        "description": "Most photos allowed. Extras are named in a notice."
+      },
+      {
+        "name": "maxSize",
+        "type": "number",
+        "default": "26214400",
+        "description": "Largest file, in bytes."
+      },
+      {
+        "name": "concurrency",
+        "type": "number",
+        "default": "4",
+        "description": "Uploads running at once."
+      },
+      {
+        "name": "gap",
+        "type": "number",
+        "default": "8",
+        "description": "Space between photos, in px."
+      },
+      {
+        "name": "radius",
+        "type": "number",
+        "default": "12",
+        "description": "Corner radius, in px. It stays constant while photos change size."
+      },
+      {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Surface palette."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage. Give it a height for the mosaic to fill."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "$replay",
+        "label": "Start again",
+        "kind": "action",
+        "group": "State"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
+      },
+      {
+        "prop": "radius",
+        "label": "Corner radius",
+        "kind": "slider",
+        "min": 0,
+        "max": 28,
+        "step": 2,
+        "default": 12,
+        "unit": "px",
+        "group": "Look"
+      },
+      {
+        "prop": "title",
+        "label": "Heading",
+        "kind": "text",
+        "default": "Autumn issue",
+        "group": "Content"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@stack",
+        "wait:2800",
+        "click:@retry",
+        "hover:@photo-last-ferry",
+        "drag:0.3,0.4",
+        "wait:1200"
+      ]
+    },
+    "added": "2026-12-22"
   },
   {
     "slug": "usage-meter-tokens",

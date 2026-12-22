@@ -355,6 +355,7 @@ if (hasProSource) {
 // The gallery opens with the flagships, mixing free and Pro, then everything
 // else alphabetically. Slugs missing from a build are simply skipped.
 const FEATURED = [
+  "glass-daylight-dial", "glass-command-bar", "checkout-fold", "glass-voice-session", "calendar-week-canvas", "glass-pay-sheet", "ai-chat-canvas", "glass-control-panel",
   "work-index-hover", "feature-sticky-scroll", "chart-cohort-retention", "media-device-switcher",
   "mobile-tab-bar", "effect-gravity-grid", "three-keycaps", "hero-kinetic-type",
   "bento-grid", "hero-marquee-screens", "mobile-now-playing", "mobile-paywall",
