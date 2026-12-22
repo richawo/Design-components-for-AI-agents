@@ -48,11 +48,11 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           },
         ]}
       />
-      <section className="mx-auto max-w-3xl pb-14 pt-16 text-center lg:pt-24">
+      <section className="mx-auto max-w-3xl pb-8 pt-6 text-center sm:pb-14 sm:pt-16 lg:pt-24">
         <h1 className="site-in text-balance text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.055em] [--i:1]">
           Free to start. Pay once for the rest.
         </h1>
-        <p className="site-in mx-auto mt-6 max-w-[54ch] text-balance text-[16px] leading-relaxed text-white/85 [--i:2]">
+        <p className="site-in mx-auto mt-5 max-w-[54ch] text-balance text-[16px] sm:mt-6 leading-relaxed text-white/85 [--i:2]">
           <CountUp value={s.free} delay={0.3} /> components are free and always will be. Pro unlocks the other <CountUp value={s.pro} delay={0.35} />, their prompts and the private registry, yearly or with one payment that covers every future release.
         </p>
       </section>

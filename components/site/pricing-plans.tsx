@@ -71,11 +71,11 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
           options={[{ value: "lifetime", label: "Pay once, keep forever" }, { value: "yearly", label: "Yearly" }]}
           icons={false}
           width="content"
-          className="!w-[300px] max-w-full [&_button]:min-h-11"
+          className="!w-[300px] max-w-full [&>div]:mx-auto [&_button]:min-h-11"
         />
       </div>
 
-      <div className="mt-9 grid gap-4 lg:grid-cols-3 lg:items-stretch">
+      <div className="mt-6 grid gap-4 sm:mt-9 lg:grid-cols-3 lg:items-stretch">
         <Card
           order={0}
           name="Free"
