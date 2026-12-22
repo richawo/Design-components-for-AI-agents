@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-21-editorial-five",
+  "requestId": "2026-12-22-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-21T08:24:18.445978+00:00",
-  "privateContentCommit": "e13bffb41038894729d68c5762dcb11ec2b42b4e",
-  "sourceInputsSha256": "99ef1e0ff37393cb595f88cf6e28b667214ea40378bd88220201ec5f3bce0220",
-  "approvalSha256": "b46dd61d8a04af6578c55187272a5845e9ea3b0d3ed1bff369f6488d19dc1e23",
+  "requestedAt": "2026-12-22T09:50:54.225361+00:00",
+  "privateContentCommit": "bb981ea09eec102ad7d993ed1e9f1e7153b66d81",
+  "sourceInputsSha256": "019a90262af1f3b6a7c53a4712fa2f76dfe982320cfd308844e961ebcb927c17",
+  "approvalSha256": "5d9886da33ac6cbe2d05c2ed62cebe544e25d6a88ca777b5c56c8a814cd84d00",
   "articleSlugs": [
-    "react-query-builder",
-    "react-filter-history",
-    "react-bar-chart-race",
-    "react-floating-label-input",
-    "react-form-draft-recovery"
+    "react-ai-answer-comparison-ui",
+    "react-sso-discovery-form",
+    "react-recovery-codes-ui",
+    "react-subscription-cancellation-ui",
+    "react-spacing-inspector"
   ]
 }

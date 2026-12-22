@@ -6144,7 +6144,7 @@
     ],
     "theme": "dark",
     "previewHeight": 820,
-    "usage": "import { CancelFlow } from \"@/components/design-for-ai/billing-cancel-flow\";\n\n<CancelFlow\n  planName=\"Studio\"\n  today=\"2026-10-10\"\n  accessUntil=\"2026-10-23\"\n  lastChargeDate=\"2026-09-24\"\n  lastChargeAmount={128}\n  retentionDays={30}\n  email=\"ines@copperline.studio\"\n  onCancel={({ reasonId, note }) => fetch(\"/api/subscription/cancel\", { method: \"POST\", body: JSON.stringify({ reasonId, note }) })}\n  onAcceptOffer={({ offer }) => fetch(`/api/subscription/${offer}`, { method: \"POST\" })}\n/>",
+    "usage": "import { CancelFlow, type CancelOutcome, type CancelStep } from \"@/components/design-for-ai/billing-cancel-flow\";\nimport { useState } from \"react\";\n\nexport function CancellationPreview() {\n  const [step, setStep] = useState<CancelStep>(\"reason\");\n  const [request, setRequest] = useState<CancelOutcome | null>(null);\n  return <section>\n    <CancelFlow step={step} planName=\"Studio\"\n      confirmation={{ events: [\n        { label: \"Requested change\", body: \"Review the service result before treating cancellation as complete.\" },\n      ], note: \"Connect this content to the actual account policy, charges and access dates.\" }}\n      onStepChange={next => { if (next !== \"done\") setStep(next); }}\n      onCancel={setRequest} onAcceptOffer={setRequest} />\n    <p role=\"status\">{request ? \"Local action prepared. No subscription changed.\" : \"No action prepared.\"}</p>\n  </section>;\n}",
     "props": [
       {
         "name": "planName",
@@ -6203,6 +6203,11 @@
         "type": "number",
         "default": "30",
         "description": "Days data is kept after access ends. The deletion date on the timeline is accessUntil plus this."
+      },
+      {
+        "name": "confirmation",
+        "type": "CancelConfirmation",
+        "description": "Confirmation timeline and billing note supplied by the host application. Every event needs nonempty label and body text; note must be nonempty. Defaults are illustrative."
       },
       {
         "name": "email",
