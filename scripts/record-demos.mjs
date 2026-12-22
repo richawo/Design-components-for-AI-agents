@@ -17,6 +17,7 @@
 //        [--extend-stage-edges] extends verified empty stage edges into crop padding
 //        [--report=dir] retains metrics and rejected encoded/source inputs before cleanup
 //        [--visual-style=crayon] [--theme=light|dark] records the licensed style with DESIGN_FOR_AI_LICENSE
+//        [--crf=24] starting quality; use 19 for soft full-bleed light, which bands at 24
 //        [--steps-file=path.json] uses a reviewed input script for one named specimen
 //
 // With no slugs it records every component with a demo or reviewed style recipe. Drives the
@@ -546,7 +547,7 @@ async function record(browser, slug) {
       graph = `[0:v]${framedCropFilter((region?.width??vw)*dpr, (region?.height??vh)*dpr, pixelFrame, extendStageEdges)},scale=${OUT_W}:${OUT_H}:flags=lanczos,fps=${FPS},format=yuv420p`;
     }
     const mp4Tmp = path.join(tmp, `${slug}.mp4`);
-    let crf = 24;
+    let crf = Number(flag("crf", "24"));
     for (;;) {
       execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...inputs, "-filter_complex", graph, "-an", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", String(crf), "-profile:v", "high", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4Tmp]);
       if (fs.statSync(mp4Tmp).size <= maxBytes || crf >= 30) break;

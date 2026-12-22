@@ -53,8 +53,9 @@ function fromCache() {
 }
 
 // Static checks can use the deterministic software renderer. Motion recordings
-// and latency replays pass an empty args array for native rendering.
-export async function launchChromium({ args = ARGS } = {}) {
+// and latency replays pass an empty args array for native rendering. Set
+// DFA_NATIVE_GL=1 to run any check on the real GPU: far lighter for WebGL work.
+export async function launchChromium({ args = process.env.DFA_NATIVE_GL ? [] : ARGS } = {}) {
   const explicit = process.env.CHROMIUM_PATH || fromCi();
   if (explicit) return chromium.launch({ executablePath: explicit, args });
   try {
