@@ -202,7 +202,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
 
   const showDiscovery = cat === "all" && tier === "all" && !q.trim() && order === "featured";
   const featured = useMemo(() => cards.slice(0, 8), [cards]);
-  const newCards = useMemo(() => newestFirst(cards).slice(0, 8), [cards]);
+  const newCards = useMemo(() => newestFirst(cards.slice(8)).slice(0, 8), [cards]);
   const collections = useMemo(() => DISCOVERY_CATEGORIES.flatMap(key => {
     const category = categories.find(item => item.key === key);
     const selection = cards.filter(card => card.category === key).slice(0, 8);
