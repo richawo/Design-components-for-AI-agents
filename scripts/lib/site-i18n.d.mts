@@ -14,3 +14,4 @@ export function loadSiteDictionary(root: string, locale: string, overrides?: { _
   privateOverlay: Record<string, string>;
   dictionary: Record<string, string>;
 };
+export function sourceKeys(source: string): Set<string>;
