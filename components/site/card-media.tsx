@@ -4,6 +4,7 @@ import { useSiteI18n } from "@/components/site/site-i18n";
 import { useEffect, useRef, useState } from "react";
 import { registerCard, videoAllowed } from "./card-playback";
 import { useComponentStyle } from "./component-style";
+import { focusedSizes, focusTransform, type CardFocus } from "@/lib/card-focus";
 import { cardStyleMedia, type CardStylePreviews, type CardStylePosters } from "@/lib/card-style-media";
 
 type CardMediaProps = {
@@ -16,6 +17,7 @@ type CardMediaProps = {
   priority: boolean;
   compact?: boolean;
   playback?: boolean;
+  focus?: CardFocus;
   stylePreviews?: CardStylePosters;
   styleMedia?: CardStylePreviews;
 };
@@ -24,7 +26,7 @@ export function CardMedia(props: CardMediaProps) {
   const { visualStyle,styleTheme } = useComponentStyle();
   const selected = cardStyleMedia(props, props.styleMedia ?? props.stylePreviews, visualStyle,styleTheme);
   // Changing material retires the old decoder and its asynchronous events.
-  return <RecordedCardMedia key={visualStyle==="original"?visualStyle:`${visualStyle}:${styleTheme}`} {...props} {...selected} video={props.playback === false ? null : selected.video} />;
+  return <RecordedCardMedia key={visualStyle==="original"?visualStyle:`${visualStyle}:${styleTheme}`} {...props} {...selected} restyled={selected.thumb !== props.thumb} video={props.playback === false ? null : selected.video} />;
 }
 
 function restoreOriginalPoster(image: HTMLImageElement) {
@@ -53,7 +55,9 @@ function RecordedCardMedia({
   platform,
   priority,
   compact = false,
-}: CardMediaProps) {
+  focus,
+  restyled = false,
+}: CardMediaProps & { restyled?: boolean }) {
   const { localize } = useSiteI18n();
 
   const posterRef = useRef<HTMLImageElement>(null);
@@ -63,7 +67,8 @@ function RecordedCardMedia({
   const want = useRef(false);
   const committed = useRef(false);
   const [showing, setShowing] = useState(false);
-  const fit = platform === "mobile" ? "object-contain py-3" : "object-cover object-top";
+  const fit = platform === "mobile" && !focus ? "object-contain py-3" : "object-cover object-top";
+  const pictureSizes = sizes && focus && !restyled ? focusedSizes(sizes, focus.s) : sizes;
 
   useEffect(() => {
     // A missing server-rendered image can fail before hydration attaches onError.
@@ -152,14 +157,15 @@ function RecordedCardMedia({
   }, [src, video?.mp4, video?.webm]);
 
   return (
-    localize(<>
+    localize(<div className={`absolute inset-0 ${focus?.lift && !restyled ? "card-lift" : ""}`}>
+      <div className="absolute inset-0" style={focus ? { transform: focusTransform(focus, restyled) } : undefined}>
       {thumb ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           ref={posterRef}
           src={thumb}
           srcSet={srcSet}
-          sizes={srcSet ? sizes : undefined}
+          sizes={srcSet ? pictureSizes : undefined}
           alt={`${name} preview`}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
@@ -191,6 +197,7 @@ function RecordedCardMedia({
           {src && video.webm && <source src={video.webm} type="video/webm" />}
         </video>
       )}
-    </>)
+      </div>
+    </div>)
   );
 }

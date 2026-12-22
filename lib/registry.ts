@@ -17,6 +17,8 @@ import {
   stylePreviews,
 } from "@/registry/__generated__/server-data";
 import type { CardStylePreviews, CardStylePosters } from "./card-style-media";
+import type { CardFocus } from "./card-focus";
+import cardFocus from "@/content/card-focus.json";
 
 const entries = index as RegistryEntry[];
 
@@ -122,7 +124,15 @@ export type CardData = Pick<
   styleMedia?: CardStylePreviews;
   video: { mp4: string; webm: string | null } | null;
   conveyorVideo?: { mp4: string; webm: null } | null;
+  focus?: CardFocus;
 };
+
+function focusFor(slug: string): CardFocus | undefined {
+  const found = (cardFocus as Record<string, CardFocus & { v: string }>)[slug];
+  if (!found) return undefined;
+  const { v: _version, ...focus } = found;
+  return focus;
+}
 
 export function toCard(e: RegistryEntry): CardData {
   const media = stylePreviews[e.slug];
@@ -144,6 +154,7 @@ export function toCard(e: RegistryEntry): CardData {
     stylePreviews: media ? Object.fromEntries(Object.entries(media).map(([id, preview]) => [id, preview.thumb])) : undefined,
     styleMedia: media,
     video: videoFor(e.slug),
+    focus: focusFor(e.slug),
     conveyorVideo: conveyorVideos[e.slug] ? { mp4: conveyorVideos[e.slug], webm: null } : null,
   };
 }
