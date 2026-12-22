@@ -347,6 +347,10 @@ class OpticsRenderer {
   private last = 0;
   private awakeUntil = 0;
   private visible = true;
+  private retired = false;
+  /** Share of full resolution, lowered on graphics chips that can't keep up. */
+  private quality = 1;
+  private pace = { sum: 0, frames: 0, before: 0, settled: false };
   private sceneSize = [0, 0];
   private uploaded: GlassSource | null = null;
   private pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -358,8 +362,15 @@ class OpticsRenderer {
   private extra = new Float32Array(MAX_PANELS * 4);
 
   constructor(private canvas: HTMLCanvasElement, settings: SceneSettings, private onReady: (ready: boolean) => void) {
-    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
+    // Without a graphics chip the browser would paint this on the processor, a few
+    // frames a second. It refuses instead, and the CSS glass stays.
+    const gl = canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: true, alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
     if (!gl) throw new Error("Optics: WebGL2 is unavailable");
+    const named = gl.getExtension("WEBGL_debug_renderer_info");
+    if (/swiftshader|llvmpipe|softpipe|basic render/i.test(String(gl.getParameter(named ? named.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      throw new Error("Optics: WebGL2 is drawn in software");
+    }
     this.gl = gl;
     this.settings = settings;
     this.build();
@@ -431,7 +442,7 @@ class OpticsRenderer {
   }
 
   private request() {
-    if (this.frame || this.queued) return;
+    if (this.frame || this.queued || this.retired) return;
     this.queued = true;
     this.turn.port2.postMessage(null);
   }
@@ -442,11 +453,36 @@ class OpticsRenderer {
     this.queued = false;
   }
 
+  /** Trades sharpness for speed under 25 frames a second, then steps aside for the CSS glass. */
+  private keepPace(elapsed: number) {
+    const { pace } = this;
+    if (pace.settled || !elapsed) return;
+    pace.sum += elapsed;
+    if (++pace.frames < 24 && pace.sum < 1000) return;
+    const average = pace.sum / pace.frames;
+    pace.sum = pace.frames = 0;
+    if (average < 40) return;
+    if (pace.before && average > pace.before * 0.85) {
+      // Fewer pixels didn't help, so the page is what's slow. Give them back.
+      this.quality = 1;
+      pace.settled = true;
+    } else if (this.quality > 0.4) {
+      pace.before = average;
+      this.quality *= 0.7;
+    } else {
+      this.retired = true;
+      this.halt();
+      this.onReady(false);
+    }
+  }
+
   private draw = (now: number) => {
     this.frame = 0;
     if (!this.visible || document.hidden || this.gl.isContextLost()) { this.last = 0; return; }
     const { gl, canvas, settings, pointer } = this;
     const step = this.last ? Math.min(now - this.last, 50) / 1000 : 0;
+    if (this.last) this.keepPace(now - this.last);
+    if (this.retired) return;
     this.last = now;
     if (!settings.still) this.clock += step * settings.speed;
     const ease = 1 - Math.exp(-step * 5);
@@ -455,7 +491,7 @@ class OpticsRenderer {
 
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (width && height) {
-      const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELS / (width * height)));
+      const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELS / (width * height))) * this.quality;
       const w = Math.round(width * ratio), h = Math.round(height * ratio);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       this.paintScene(width, height, w, h);
@@ -568,7 +604,7 @@ class OpticsRenderer {
   }
 }
 
-type Stage = { add(panel: Panel): () => void; wake(ms?: number): void; ready: boolean };
+type Stage = { add(panel: Panel): () => void; wake(ms?: number): void; ready: boolean; pictured: boolean };
 const StageContext = createContext<Stage | null>(null);
 
 type GlassStageProps = {
@@ -638,7 +674,8 @@ function GlassStage({ children, palette = "graphite", seed = 0, source = null, f
     };
   }, []);
   const wake = useCallback((ms?: number) => renderer.current?.wake(ms), []);
-  const stage = useMemo(() => ({ add, wake, ready }), [add, wake, ready]);
+  const pictured = Boolean(source);
+  const stage = useMemo(() => ({ add, wake, ready, pictured }), [add, wake, ready, pictured]);
 
   return (
     <StageContext.Provider value={stage}>
@@ -661,7 +698,7 @@ function useGlass<T extends HTMLElement = HTMLDivElement>(options: GlassOptions 
   const latest = useRef(options);
   latest.current = options;
   const [el, setEl] = useState<T | null>(null);
-  const add = stage?.add, wake = stage?.wake, ready = stage?.ready ?? false;
+  const add = stage?.add, wake = stage?.wake, ready = stage?.ready ?? false, pictured = stage?.pictured ?? true;
 
   useEffect(() => {
     if (!el || !add) return;
@@ -685,10 +722,12 @@ function useGlass<T extends HTMLElement = HTMLDivElement>(options: GlassOptions 
       return;
     }
     // Until the first WebGL frame, and without WebGL at all, the browser's own blur stands in.
-    el.style.backdropFilter = ready ? "" : `blur(${Math.round(4 + frost * 26)}px) saturate(1.5)`;
+    // The CSS light is already smooth, so blurring it would cost frames and change nothing.
+    el.style.backdropFilter = ready || !pictured ? "" : `blur(${Math.round(4 + frost * 26)}px) saturate(1.5)`;
     el.style.backgroundColor = ready ? "" : css(TONES[tone].rgb, tint);
+    el.style.backgroundImage = ready || pictured ? "" : "linear-gradient(165deg, rgb(255 255 255 / .2), rgb(255 255 255 / .03) 45%, rgb(255 255 255 / .08))";
     el.style.boxShadow = ready ? "" : "inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .14), 0 18px 40px -16px rgb(0 0 0 / .5)";
-  }, [el, ready, tone, tint, frost, radius, ink]);
+  }, [el, ready, pictured, tone, tint, frost, radius, ink]);
 
   return setEl;
 }
