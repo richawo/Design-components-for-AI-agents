@@ -52,7 +52,7 @@ export async function startFrameSteppedRecording(page,{directory,quality=92,fps=
     window.__dfaOfflineFrames=state;
   });
   const capture=async()=>{
-    const sourceMs=await page.evaluate(time=>{
+    const [sourceMs,scrollX,scrollY]=await page.evaluate(time=>{
       if(document.querySelector("audio,video"))throw new Error("Native audio/video clocks require real-time capture");
       const state=window.__dfaOfflineFrames;
       for(const animation of document.getAnimations()) {
@@ -77,11 +77,12 @@ export async function startFrameSteppedRecording(page,{directory,quality=92,fps=
         if(Number.isFinite(end)&&(record.rate>0&&next>=end||record.rate<0&&next<=0))animation.finish();
       }
       state.last=time;
-      return Date.now();
+      return [Date.now(),window.scrollX,window.scrollY];
     },elapsed);
     if(Math.abs(sourceMs-epoch-elapsed)>2)throw new Error(`Offline source clock drifted at frame ${frame}: ${sourceMs-epoch} ms observed, ${elapsed} ms requested`);
+    // The clip is measured on the document, so it travels with a scrolled page.
     const began=Date.now();
-    const {data}=await session.send("Page.captureScreenshot",{format:"jpeg",quality,fromSurface:true,captureBeyondViewport:false,optimizeForSpeed:true,...(clip?{clip:{...clip,scale:1}}:{})});
+    const {data}=await session.send("Page.captureScreenshot",{format:"jpeg",quality,fromSurface:true,captureBeyondViewport:false,optimizeForSpeed:true,...(clip?{clip:{...clip,x:clip.x+scrollX,y:clip.y+scrollY,scale:1}}:{})});
     const file=path.join(directory,`stepped-${String(frame).padStart(5,"0")}.jpg`);
     await fs.promises.writeFile(file,Buffer.from(data,"base64"));
     frames.push({file,t:(epoch+elapsed)/1000});

@@ -16,7 +16,7 @@
 //        [--frame-step-fps=30|60] source cadence; defaults to 60 for native/3D, 30 for web cards
 //        [--extend-stage-edges] extends verified empty stage edges into crop padding
 //        [--report=dir] retains metrics and rejected encoded/source inputs before cleanup
-//        [--visual-style=crayon] [--theme=light|dark] records the licensed style with DESIGN_FOR_AI_LICENSE
+//        [--visual-style=glass] records the licensed style with DESIGN_FOR_AI_LICENSE
 //        [--crf=24] starting quality; use 19 for soft full-bleed light, which bands at 24
 //        [--steps-file=path.json] uses a reviewed input script for one named specimen
 //
@@ -34,7 +34,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 import { createHash } from "node:crypto";
-import { materialCss, materialCanvasClasses } from "./lib/component-styles.mjs";
+import { glassCss } from "./lib/glass/css.mjs";
 import { captureQuality, gallerySteps, concatFrameList, framedCropFilter, fitViewportFrame } from "./lib/recording-quality.mjs";
 import { launchChromium } from "./lib/browser.mjs";
 import { mountFixture } from "./lib/component-fixture.mjs";
@@ -48,6 +48,7 @@ import { waitForPreview } from "./lib/preview-ready.mjs";
 import { CURSOR_CSS, CURSOR_HTML, CURSOR_START } from "../lib/demo/cursor.mjs";
 import { TIMING, demoDuration, parseSteps, targetSelector } from "../lib/demo/schema.mjs";
 import { loadStylePack, styleSourcePin } from "./lib/style-source.mjs";
+import { framedPercent, interfaceBox, saveStyleFrame } from "./lib/style-frames.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const args = process.argv.slice(2);
@@ -58,16 +59,13 @@ const flag = (name, dflt) => {
 const base = flag("base", process.env.PREVIEW_BASE || "http://localhost:3100");
 const visualStyle = flag("visual-style", "original");
 const styled = visualStyle !== "original";
-const styleTheme = flag("theme", "light");
-if (!["light", "dark"].includes(styleTheme) || !styled && styleTheme !== "light") throw new Error("--theme supports light or dark for licensed styles");
 const catalogue = styled ? JSON.parse(fs.readFileSync(path.join(root, "registry/__generated__/index.json"), "utf8")) : [];
 if (styled && !catalogue.some(entry => entry.visualStyles?.includes(visualStyle))) throw new Error("Unknown visual style");
 const license = styled ? process.env.DESIGN_FOR_AI_LICENSE : null;
 if (styled && !license) throw new Error("Set DESIGN_FOR_AI_LICENSE to record licensed style previews. The key is scoped to the selected base URL.");
 const stylePin=styled?styleSourcePin(root):null,stylePack=styled?loadStylePack(root):null;
-const previewVersion=stylePin?.previewVersion??2;
-const styleSuffix=previewVersion>=3?`/v${previewVersion}/${styleTheme}`:styleTheme==="dark"?"/dark":"";
-const out = path.resolve(root, flag("out", styled ? `public/style-previews/${visualStyle}${styleSuffix}` : "public/previews"));
+const previewVersion=stylePin?.previewVersion??1;
+const out = path.resolve(root, flag("out", styled ? `public/style-previews/${visualStyle}/v${previewVersion}` : "public/previews"));
 const sheetDir = flag("sheet", "");
 const reportDir = flag("report", "");
 const gallery = !args.includes("--original-timing");
@@ -171,6 +169,13 @@ async function framing(png, vw, vh) {
   return { cw: vw, ch: vh, cx: 0, cy: 0, bg };
 }
 
+/** A styled stage is lit from edge to edge, so its frame stays inside the picture instead of being padded out. */
+function litFrame(frame, vw, vh) {
+  const cw = Math.min(frame.cw, vw, vh * OUT_W / OUT_H), ch = cw * OUT_H / OUT_W;
+  const hold = (at, size, room) => Math.max(0, Math.min(room - size, at));
+  return { ...frame, cw, ch, cx: hold(frame.cx + (frame.cw - cw) / 2, cw, vw), cy: hold(frame.cy + (frame.ch - ch) / 2, ch, vh) };
+}
+
 /** One initial union, including reserved future-state regions, stays fixed for every frame. */
 async function fixedUnionFrame(page, selector, padding, bg) {
   const bounds = await page.evaluate((selector) => {
@@ -249,43 +254,19 @@ async function record(browser, slug) {
         else process.env.PREVIEW_BASE = previousBase;
       }
     } else {
-      const response = await page.goto(`${base}${pagePath || `/preview/${slug}${styled ? `?visualStyle=${visualStyle}&theme=${styleTheme}` : ""}`}`, { waitUntil: "load", timeout: 120000 });
+      const response = await page.goto(`${base}${pagePath || `/preview/${slug}${styled ? `?visualStyle=${visualStyle}` : ""}`}`, { waitUntil: "load", timeout: 120000 });
       if (!response?.ok()) throw new Error(`Preview returned HTTP ${response?.status()}`);
       if (!pagePath) await waitForPreview(page, slug);
       if (styled) {
         await page.locator("[data-licensed-visual-style]").waitFor({ state: "attached", timeout: 15000 });
-        await page.waitForFunction(({style,theme})=>[...document.querySelectorAll("[data-dfa-style]")].some(node=>node.getAttribute("data-dfa-style")===style&&node.getAttribute("data-dfa-theme")===theme),{style:visualStyle,theme:styleTheme},{timeout:15000});
-        let expected=stylePack?.themes?.[styleTheme]?.page??stylePack?.palette?.page;
-        const sourceFile=path.join(root,"registry",meta.tier,slug,slug+".tsx");
-        const sourceCode=stylePack&&fs.existsSync(sourceFile)?fs.readFileSync(sourceFile,"utf8"):null;
-        // Fixed canvas artwork may keep its authored local dark material in a
-        // Light host. Use the compiler's exact owner classes, not any palette.
-        if(sourceCode){
-          const owners=materialCanvasClasses(sourceCode,stylePack);
-          const localDark=owners.length&&await page.locator('[data-dfa-style="crayon"]').first().evaluate((node,names)=>names.some(name=>node.classList.contains(name)),owners);
-          if(localDark)expected=stylePack.themes.dark.page;
-        }
-        const actual=await page.locator('[data-dfa-style="crayon"]').first().evaluate(node=>getComputedStyle(node).getPropertyValue("--dfa-crayon-page").trim().toLowerCase());
-        if(expected&&actual!==expected.toLowerCase())throw new Error(`Preview palette ${actual} differs from the pinned ${styleTheme} palette ${expected}; keep the last good recording.`);
-        let compiledCssSha256,runtimeSha256;
-        if(sourceCode){
-          const css=await page.locator("[data-licensed-visual-style]").textContent();
-          const localFont=new URL(new URL(stylePack.font.url).pathname,base).href;
-          const normalized=(css??"").replaceAll(localFont,stylePack.font.url);
-          const expectedCss=materialCss(sourceCode,stylePack);
-          const sha=value=>createHash("sha256").update(value).digest("hex");
-          compiledCssSha256=sha(expectedCss);
-          if(sha(normalized)!==compiledCssSha256)throw new Error("Preview CSS differs from the checked-out style compiler and pinned material; keep the last good recording.");
-          if(stylePack.webModule){
-            runtimeSha256=sha(stylePack.webModule);
-            await page.locator('[data-dfa-ink-ready="true"]').first().waitFor({state:"attached",timeout:15000});
-            const loaded=await page.locator('[data-dfa-runtime]').first().getAttribute('data-dfa-runtime');
-            const moduleUrl=new URL('/api/styles/'+encodeURIComponent(slug)+'?format=module&v='+runtimeSha256,base).href;
-            const response=await page.request.get(moduleUrl);
-            if(loaded!==runtimeSha256||response.status()!==200||sha(await response.text())!==runtimeSha256)throw new Error("Preview drawing runtime differs from the pinned compiler material; keep the last good recording.");
-          }
-        }
-        materialEvidence={commit:stylePin?.commit,theme:styleTheme,page:actual,...(compiledCssSha256?{compiledCssSha256,sourceCssVerified:true}:{}),...(runtimeSha256?{runtimeSha256,sourceRuntimeVerified:true}:{})};
+        await page.waitForFunction((style) => document.querySelector(`[data-dfa-style="${style}"]`) && getComputedStyle(document.querySelector(`[data-dfa-style="${style}"]`)).getPropertyValue("--glass-light").includes("url("), visualStyle, { timeout: 15000 });
+        // A recording must show the pinned material, not an older deployment's.
+        const entry = stylePack?.map[slug];
+        if (!entry) throw new Error("The pinned material does not cover this component");
+        const sha = (value) => createHash("sha256").update(value).digest("hex");
+        const compiledCssSha256 = sha(glassCss(entry, stylePack).css);
+        if (sha((await page.locator("[data-licensed-visual-style]").textContent()) ?? "") !== compiledCssSha256) throw new Error("Preview CSS differs from the checked-out style compiler and pinned material; keep the last good recording.");
+        materialEvidence = { commit: stylePin?.commit, light: entry.light, compiledCssSha256, sourceCssVerified: true };
       }
     }
     await page.waitForTimeout(meta.category === "three-d" || meta.dependencies?.includes("three") ? 6000 : 3200);
@@ -339,6 +320,7 @@ async function record(browser, slug) {
     const initialFrame = mobile ? null : await framing(framingImage, vw, vh);
     const frame = frameUnionSelector !== undefined
       ? await fixedUnionFrame(page, frameUnionSelector, frameUnionPadding, initialFrame.bg)
+      : initialFrame && styled ? litFrame(initialFrame, vw, vh)
       : initialFrame && fullViewport ? fitViewportFrame(vw, vh, initialFrame.bg, OUT_W, OUT_H) : initialFrame;
 
     // Frames: Chrome's screencast, with timestamps, at full quality.
@@ -349,7 +331,9 @@ async function record(browser, slug) {
     }:null;
     if(region){region.width=Math.min(vw,Math.ceil((frame.cx+frame.cw)/2)*2)-region.x;region.height=Math.min(vh,Math.ceil((frame.cy+frame.ch)/2)*2)-region.y;}
     const sourceFps=frameStepFpsFlag!==undefined?Number(frameStepFpsFlag):(mobile||meta.category==="three-d"||meta.dependencies?.includes("three")?60:30);
-    const stepped=frameStepped?await startFrameSteppedRecording(page,{directory:tmp,quality:captureJpegQuality,fps:sourceFps,clip:region}):null;
+    // The whole window needs no clip, and without one a page can keep scrolling mid-capture.
+    const whole=!!region&&region.x===0&&region.y===0&&region.width===vw&&region.height===vh;
+    const stepped=frameStepped?await startFrameSteppedRecording(page,{directory:tmp,quality:captureJpegQuality,fps:sourceFps,clip:whole?null:region}):null;
     const cdp = tabCapture || pageFrames || stepped ? null : await context.newCDPSession(page);
     let frames = stepped?.frames ?? [];
     const writes = [];
@@ -438,7 +422,7 @@ async function record(browser, slug) {
     // this to one browser round trip avoids stretching every recorded step.
     const pointOf = createRecordTargetResolver({ page, targetSelector, onProblem: problem => problems.push(problem), advance:stepped?ms=>stepped.advance(ms):undefined });
 
-    const motionWindows = [];
+    const motionWindows = [], interfaceBoxes = styled ? [await page.evaluate(interfaceBox)] : [];
     for (const s of steps) {
       const actionStart = now();
       if (s.cmd === "wait") await wait(s.ms);
@@ -487,6 +471,7 @@ async function record(browser, slug) {
         await wait(timings.scrollSettle);
       }
       if (s.cmd !== "wait") motionWindows.push([actionStart, now() + .3]);
+      if (styled) interfaceBoxes.push(await page.evaluate(interfaceBox));
     }
     // A short tail so the last state lands before the loop restarts.
     await page.evaluate(() => (window.__dfaCursor.dataset.on = "0"));
@@ -528,7 +513,7 @@ async function record(browser, slug) {
     if (reportDir) {
       const directory = path.resolve(root, reportDir);
       fs.mkdirSync(directory, { recursive: true });
-      fs.writeFileSync(path.join(directory, `${slug}.json`), JSON.stringify({ slug, ...(styled ? {visualStyle,theme:styleTheme,material:materialEvidence} : {}), renderMode: isolatedSource ? "isolated-production-source" : "preview", ...(steppedEnd?{captureTransport:"frame-stepped-page",offline:steppedEnd}:{}), ...(sourceEvidence ? { captureTransport: nativeEnd ? pageFrames ? "owned-page-screenshots" : "owned-browser-tab" : sourceScreenshotEvidence?.captures.length ? "page-screencast+owned-screenshots" : "page-screencast", nativeSourceQuality, nativeChangeQuality, native: sourceEvidence } : {}), openingFrameBeforeActions: true, quality, continuousQuality, viewport: { vw, vh, dpr }, ...(region?{captureRegion:region}:{}), framing: frame, timestamps: frames.map((frame) => frame.t), motionWindows, continuousWindows }, null, 2));
+      fs.writeFileSync(path.join(directory, `${slug}.json`), JSON.stringify({ slug, ...(styled ? {visualStyle,material:materialEvidence} : {}), renderMode: isolatedSource ? "isolated-production-source" : "preview", ...(steppedEnd?{captureTransport:"frame-stepped-page",offline:steppedEnd}:{}), ...(sourceEvidence ? { captureTransport: nativeEnd ? pageFrames ? "owned-page-screenshots" : "owned-browser-tab" : sourceScreenshotEvidence?.captures.length ? "page-screencast+owned-screenshots" : "page-screencast", nativeSourceQuality, nativeChangeQuality, native: sourceEvidence } : {}), openingFrameBeforeActions: true, quality, continuousQuality, viewport: { vw, vh, dpr }, ...(region?{captureRegion:region}:{}), framing: frame, timestamps: frames.map((frame) => frame.t), motionWindows, continuousWindows }, null, 2));
       if (nativeEnd) fs.copyFileSync(nativeEnd.file, path.join(directory, `${slug}-raw.${nativeEnd.extension}`));
     }
     // Each frame holds until the next one; the last holds to the end.
@@ -600,6 +585,11 @@ async function record(browser, slug) {
       execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", mp4Tmp, "-frames:v", "1", png]);
       await (styled ? sharp(png).resize(768, 480) : sharp(png)).webp({ quality: 82 }).toFile(poster);
       written.push(`${poster}  (poster from the first frame)`);
+    }
+    const interfaceFrame = frame ? framedPercent(interfaceBoxes, frame) : null;
+    if (interfaceFrame) {
+      if (flag("out", undefined) === undefined) saveStyleFrame(root, slug, interfaceFrame);
+      written.push(`interface at ${interfaceFrame.join(", ")} percent`);
     }
 
     if (sheetDir) {
