@@ -77,7 +77,9 @@
     "Try it live in Original": "Essayer la version Original",
     "Now playing": "En cours de lecture",
     "It's live. Slide along the song, then skip a track.": "C'est interactif. Faites glisser la lecture, puis changez de morceau.",
-    "Get the code": "Obtenir le code"
+    "Get the code": "Obtenir le code",
+    "Switch to dark": "Passer en mode sombre",
+    "Switch to light": "Passer en mode clair"
   },
   "it": {
     "A monochrome, dark-first React Native inbox: rows rise from blur, swipe actions fill at their thresholds, a full swipe archives with glass undo, and new mail lands.": "Una casella di posta React Native monocromatica, scura per impostazione predefinita: le righe emergono dalla sfocatura, le azioni di scorrimento si riempiono alle rispettive soglie, uno scorrimento completo archivia con un comando Annulla dall’effetto vetro e i nuovi messaggi arrivano.",
@@ -105,7 +107,9 @@
     "Try it live in Original": "Prova la versione Original",
     "Now playing": "In riproduzione",
     "It's live. Slide along the song, then skip a track.": "Funziona davvero. Scorri lungo il brano, poi passa al successivo.",
-    "Get the code": "Ottieni il codice"
+    "Get the code": "Ottieni il codice",
+    "Switch to dark": "Passa alla modalità scura",
+    "Switch to light": "Passa alla modalità chiara"
   },
   "sv": {
     "Kestrel Bank partner portal": "Partnerportal för Kestrel Bank",
@@ -135,7 +139,9 @@
     "Try it live in Original": "Testa Original-versionen live",
     "Now playing": "Spelas nu",
     "It's live. Slide along the song, then skip a track.": "Det fungerar på riktigt. Dra längs låten och hoppa sedan till nästa.",
-    "Get the code": "Hämta koden"
+    "Get the code": "Hämta koden",
+    "Switch to dark": "Byt till mörkt läge",
+    "Switch to light": "Byt till ljust läge"
   },
   "da": {
     "Kestrel Bank partner portal": "Partnerportal til Kestrel Bank",
@@ -165,7 +171,9 @@
     "Try it live in Original": "Prøv Original-versionen live",
     "Now playing": "Afspilles nu",
     "It's live. Slide along the song, then skip a track.": "Det virker live. Træk hen over sangen, og spring så til næste nummer.",
-    "Get the code": "Hent koden"
+    "Get the code": "Hent koden",
+    "Switch to dark": "Skift til mørk tilstand",
+    "Switch to light": "Skift til lys tilstand"
   },
   "de": {
     "Underline Tabs": "Tabs mit Unterstreichung",
@@ -203,7 +211,9 @@
     "Try it live in Original": "Original live testen",
     "Now playing": "Aktuelle Wiedergabe",
     "It's live. Slide along the song, then skip a track.": "Live zum Ausprobieren. Ziehen Sie durch den Song und springen Sie dann zum nächsten Titel.",
-    "Get the code": "Code holen"
+    "Get the code": "Code holen",
+    "Switch to dark": "Zum dunklen Modus wechseln",
+    "Switch to light": "Zum hellen Modus wechseln"
   },
   "cs": {
     "Deep work: onboarding flow": "Soustředěná práce: průběh úvodního nastavení",
@@ -231,7 +241,9 @@
     "Try it live in Original": "Vyzkoušet verzi Original naživo",
     "Now playing": "Právě hraje",
     "It's live. Slide along the song, then skip a track.": "Funguje to naživo. Posuňte se v písni a pak přeskočte na další.",
-    "Get the code": "Získat kód"
+    "Get the code": "Získat kód",
+    "Switch to dark": "Přepnout na tmavý režim",
+    "Switch to light": "Přepnout na světlý režim"
   },
   "sk": {
     "Deep work: onboarding flow": "Sústredená práca: priebeh úvodného nastavenia",
@@ -259,7 +271,9 @@
     "Try it live in Original": "Vyskúšať verziu Original naživo",
     "Now playing": "Práve hrá",
     "It's live. Slide along the song, then skip a track.": "Funguje to naživo. Posuňte sa v skladbe a potom preskočte na ďalšiu.",
-    "Get the code": "Získať kód"
+    "Get the code": "Získať kód",
+    "Switch to dark": "Prepnúť na tmavý režim",
+    "Switch to light": "Prepnúť na svetlý režim"
   },
   "hu": {
     "Dependency downgrade: @northwind/search 3.2 → 3.0": "Függőség visszaállítása korábbi verzióra: @northwind/search 3.2 → 3.0",
@@ -290,7 +304,9 @@
     "Try it live in Original": "Az Original kipróbálása élőben",
     "Now playing": "Most szól",
     "It's live. Slide along the song, then skip a track.": "Élőben működik. Húzza végig az ujját a dalon, majd ugorjon a következőre.",
-    "Get the code": "A kód megszerzése"
+    "Get the code": "A kód megszerzése",
+    "Switch to dark": "Váltás sötét módra",
+    "Switch to light": "Váltás világos módra"
   },
   "es": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Estado controlado de la solicitud, con la misma estructura que useChat de AI SDK. Si no se define, simula pensar → transmitir → listo.",
@@ -328,7 +344,9 @@
     "Try it live in Original": "Probar la versión Original",
     "Now playing": "Reproduciendo ahora",
     "It's live. Slide along the song, then skip a track.": "Funciona de verdad. Desliza por la canción y luego salta de pista.",
-    "Get the code": "Obtener el código"
+    "Get the code": "Obtener el código",
+    "Switch to dark": "Cambiar a modo oscuro",
+    "Switch to light": "Cambiar a modo claro"
   },
   "ro": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Starea controlată a cererii, cu aceeași structură ca useChat din AI SDK. O valoare nedefinită simulează gândire → streaming → gata.",
@@ -356,7 +374,9 @@
     "Try it live in Original": "Încearcă live versiunea Original",
     "Now playing": "Se redă acum",
     "It's live. Slide along the song, then skip a track.": "Funcționează pe bune. Glisați de-a lungul melodiei, apoi treceți la următoarea.",
-    "Get the code": "Obțineți codul"
+    "Get the code": "Obțineți codul",
+    "Switch to dark": "Comutați la modul întunecat",
+    "Switch to light": "Comutați la modul luminos"
   },
   "ja": {
     "Interactive example": "操作できる例",
@@ -393,7 +413,9 @@
     "Try it live in Original": "Original 版をライブで試す",
     "Now playing": "再生中",
     "It's live. Slide along the song, then skip a track.": "実際に操作できます。曲のバーをスライドしてから、次の曲へ進めてみてください。",
-    "Get the code": "コードを入手"
+    "Get the code": "コードを入手",
+    "Switch to dark": "ダークモードに切り替え",
+    "Switch to light": "ライトモードに切り替え"
   },
   "ar": {
     "Interactive example": "مثال تفاعلي",
@@ -430,7 +452,9 @@
     "Try it live in Original": "جرّب نسخة Original مباشرة",
     "Now playing": "قيد التشغيل الآن",
     "It's live. Slide along the song, then skip a track.": "يعمل مباشرة. حرّك المؤشر على شريط الأغنية، ثم انتقل إلى المقطع التالي.",
-    "Get the code": "احصل على الكود"
+    "Get the code": "احصل على الكود",
+    "Switch to dark": "التبديل إلى الوضع الداكن",
+    "Switch to light": "التبديل إلى الوضع الفاتح"
   },
   "vi": {
     "Interactive example": "Ví dụ tương tác",
@@ -467,7 +491,9 @@
     "Try it live in Original": "Thử trực tiếp bản Original",
     "Now playing": "Đang phát",
     "It's live. Slide along the song, then skip a track.": "Bạn có thể dùng thử ngay. Kéo dọc theo bài hát rồi chuyển sang bài khác.",
-    "Get the code": "Lấy mã"
+    "Get the code": "Lấy mã",
+    "Switch to dark": "Chuyển sang chế độ tối",
+    "Switch to light": "Chuyển sang chế độ sáng"
   },
   "pt-br": {
     "Interactive example": "Exemplo interativo",
@@ -503,7 +529,9 @@
     "Try it live in Original": "Testar a versão Original",
     "Now playing": "Tocando agora",
     "It's live. Slide along the song, then skip a track.": "Funciona de verdade. Deslize pela música e depois pule de faixa.",
-    "Get the code": "Obter o código"
+    "Get the code": "Obter o código",
+    "Switch to dark": "Mudar para o modo escuro",
+    "Switch to light": "Mudar para o modo claro"
   },
   "ru": {
     "Interactive example": "Интерактивный пример",
@@ -531,7 +559,9 @@
     "Try it live in Original": "Попробовать версию Original вживую",
     "Now playing": "Сейчас играет",
     "It's live. Slide along the song, then skip a track.": "Всё работает вживую. Проведите по полосе песни, затем переключите трек.",
-    "Get the code": "Получить код"
+    "Get the code": "Получить код",
+    "Switch to dark": "Включить тёмную тему",
+    "Switch to light": "Включить светлую тему"
   },
   "nl": {
     "Interactive example": "Interactief voorbeeld",
@@ -558,7 +588,9 @@
     "Try it live in Original": "Probeer de Original-versie live",
     "Now playing": "Nu aan het afspelen",
     "It's live. Slide along the song, then skip a track.": "Het werkt echt. Schuif door het nummer en ga dan naar het volgende.",
-    "Get the code": "Code ophalen"
+    "Get the code": "Code ophalen",
+    "Switch to dark": "Overschakelen naar donkere modus",
+    "Switch to light": "Overschakelen naar lichte modus"
   },
   "pl": {
     "Interactive example": "Interaktywny przykład",
@@ -585,7 +617,9 @@
     "Try it live in Original": "Wypróbuj wersję Original na żywo",
     "Now playing": "Teraz odtwarzane",
     "It's live. Slide along the song, then skip a track.": "To działa na żywo. Przesuń po utworze, a potem przejdź do następnego.",
-    "Get the code": "Pobierz kod"
+    "Get the code": "Pobierz kod",
+    "Switch to dark": "Przełącz na tryb ciemny",
+    "Switch to light": "Przełącz na tryb jasny"
   },
   "fi": {
     "Interactive example": "Interaktiivinen esimerkki",
@@ -612,7 +646,9 @@
     "Try it live in Original": "Kokeile Original-versiota livenä",
     "Now playing": "Nyt soi",
     "It's live. Slide along the song, then skip a track.": "Tämä toimii oikeasti. Liu'uta kappaletta eteenpäin ja siirry sitten seuraavaan.",
-    "Get the code": "Hae koodi"
+    "Get the code": "Hae koodi",
+    "Switch to dark": "Vaihda tummaan tilaan",
+    "Switch to light": "Vaihda vaaleaan tilaan"
   },
   "hr": {
     "Interactive example": "Interaktivni primjer",
@@ -639,7 +675,9 @@
     "Try it live in Original": "Isprobaj verziju Original uživo",
     "Now playing": "Trenutačno svira",
     "It's live. Slide along the song, then skip a track.": "Radi uživo. Povucite duž pjesme, a zatim prijeđite na sljedeću.",
-    "Get the code": "Preuzmite kôd"
+    "Get the code": "Preuzmite kôd",
+    "Switch to dark": "Prebaci na tamni način",
+    "Switch to light": "Prebaci na svijetli način"
   },
   "sl": {
     "Interactive example": "Interaktivni primer",
@@ -666,7 +704,9 @@
     "Try it live in Original": "Preizkusi različico Original v živo",
     "Now playing": "Zdaj se predvaja",
     "It's live. Slide along the song, then skip a track.": "Deluje v živo. Povlecite po skladbi, nato preskočite na naslednjo.",
-    "Get the code": "Pridobite kodo"
+    "Get the code": "Pridobite kodo",
+    "Switch to dark": "Preklopi na temni način",
+    "Switch to light": "Preklopi na svetli način"
   },
   "uk": {
     "Interactive example": "Інтерактивний приклад",
@@ -693,7 +733,9 @@
     "Try it live in Original": "Спробувати версію Original наживо",
     "Now playing": "Зараз грає",
     "It's live. Slide along the song, then skip a track.": "Усе працює наживо. Проведіть по смузі пісні, потім перемкніть трек.",
-    "Get the code": "Отримати код"
+    "Get the code": "Отримати код",
+    "Switch to dark": "Увімкнути темну тему",
+    "Switch to light": "Увімкнути світлу тему"
   },
   "bg": {
     "Interactive example": "Интерактивен пример",
@@ -720,7 +762,9 @@
     "Try it live in Original": "Изпробвайте версията Original на живо",
     "Now playing": "Сега звучи",
     "It's live. Slide along the song, then skip a track.": "Работи на живо. Плъзнете по песента, после прескочете на следващата.",
-    "Get the code": "Вземете кода"
+    "Get the code": "Вземете кода",
+    "Switch to dark": "Превключване към тъмен режим",
+    "Switch to light": "Превключване към светъл режим"
   },
   "el": {
     "Interactive example": "Διαδραστικό παράδειγμα",
@@ -752,7 +796,9 @@
     "Try it live in Original": "Δοκιμάστε ζωντανά την έκδοση Original",
     "Now playing": "Παίζει τώρα",
     "It's live. Slide along the song, then skip a track.": "Λειτουργεί ζωντανά. Σύρετε κατά μήκος του τραγουδιού και μετά περάστε στο επόμενο.",
-    "Get the code": "Πάρτε τον κώδικα"
+    "Get the code": "Πάρτε τον κώδικα",
+    "Switch to dark": "Εναλλαγή σε σκούρο θέμα",
+    "Switch to light": "Εναλλαγή σε φωτεινό θέμα"
   },
   "et": {
     "Interactive example": "Interaktiivne näide",
@@ -788,7 +834,9 @@
     "Try it live in Original": "Proovi versiooni Original otse",
     "Now playing": "Praegu mängib",
     "It's live. Slide along the song, then skip a track.": "See töötab päriselt. Libista mööda laulu ja hüppa siis järgmisele loole.",
-    "Get the code": "Hangi kood"
+    "Get the code": "Hangi kood",
+    "Switch to dark": "Lülitu tumedale režiimile",
+    "Switch to light": "Lülitu heledale režiimile"
   },
   "lv": {
     "Interactive example": "Interaktīvs piemērs",
@@ -824,7 +872,9 @@
     "Try it live in Original": "Izmēģināt versiju Original tiešraidē",
     "Now playing": "Pašlaik skan",
     "It's live. Slide along the song, then skip a track.": "Tas darbojas pa īstam. Velciet pa dziesmu, tad pārejiet uz nākamo.",
-    "Get the code": "Iegūt kodu"
+    "Get the code": "Iegūt kodu",
+    "Switch to dark": "Pārslēgt uz tumšo režīmu",
+    "Switch to light": "Pārslēgt uz gaišo režīmu"
   },
   "lt": {
     "Interactive example": "Interaktyvus pavyzdys",
@@ -860,7 +910,9 @@
     "Try it live in Original": "Išbandyti versiją „Original“ gyvai",
     "Now playing": "Dabar grojama",
     "It's live. Slide along the song, then skip a track.": "Tai veikia iš tikrųjų. Slinkite per dainą, tada pereikite prie kitos.",
-    "Get the code": "Gauti kodą"
+    "Get the code": "Gauti kodą",
+    "Switch to dark": "Perjungti į tamsų režimą",
+    "Switch to light": "Perjungti į šviesų režimą"
   },
   "mt": {
     "Interactive example": "Eżempju interattiv",
@@ -896,7 +948,9 @@
     "Try it live in Original": "Ipprova l-verżjoni Original live",
     "Now playing": "Qed jindaqq issa",
     "It's live. Slide along the song, then skip a track.": "Jaħdem tassew. Mexxi tul il-kanzunetta, imbagħad aqbeż għal oħra.",
-    "Get the code": "Ikseb il-kodiċi"
+    "Get the code": "Ikseb il-kodiċi",
+    "Switch to dark": "Aqleb għall-modalità skura",
+    "Switch to light": "Aqleb għall-modalità ċara"
   },
   "ko": {
     "Interactive example": "인터랙티브 예제",
@@ -932,7 +986,9 @@
     "Try it live in Original": "Original 버전 라이브 체험",
     "Now playing": "지금 재생 중",
     "It's live. Slide along the song, then skip a track.": "직접 조작해 보세요. 노래 재생 위치를 옮긴 다음 다음 곡으로 넘겨 보세요.",
-    "Get the code": "코드 받기"
+    "Get the code": "코드 받기",
+    "Switch to dark": "다크 모드로 전환",
+    "Switch to light": "라이트 모드로 전환"
   },
   "zh-hans": {
     "Interactive example": "交互示例",
@@ -968,6 +1024,8 @@
     "Try it live in Original": "实时试用 Original 版本",
     "Now playing": "正在播放",
     "It's live. Slide along the song, then skip a track.": "可以直接操作。拖动歌曲进度，然后切换到下一首。",
-    "Get the code": "获取代码"
+    "Get the code": "获取代码",
+    "Switch to dark": "切换到深色模式",
+    "Switch to light": "切换到浅色模式"
   }
 }
