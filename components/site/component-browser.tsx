@@ -130,6 +130,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
     return () => window.removeEventListener("popstate", onPop);
   }, [validCategories]);
 
+  const showDiscovery = cat === "all" && tier === "all" && !q.trim() && order === "featured";
   // A short selection, chosen while the long list is scrolled down, would
   // otherwise leave the reader in the footer. Stop before that scroll pushes
   // the sidebar under the header: a one-card list is only as tall as the sidebar.
@@ -137,7 +138,8 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
     if (cat !== pending.current || seenSelection.current === filterKey) return;
     seenSelection.current = filterKey;
     const el = resultsRef.current;
-    if (!el) return;
+    // With nothing selected the shelves are back above the results: do not scroll past them.
+    if (!el || showDiscovery) return;
     const resultOffset = 80 + (toolbarRef.current?.offsetHeight ?? 64);
     const next = resultsScrollTop(el.getBoundingClientRect().top, window.scrollY, window.innerHeight, resultOffset);
     if (next === null) return;
@@ -151,7 +153,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
     }
     if (Math.abs(top - window.scrollY) < 2) return;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
-  }, [filterKey, cat, reduce]);
+  }, [filterKey, cat, reduce, showDiscovery]);
 
   useLayoutEffect(() => {
     if (!focusResults.current) return;
@@ -202,7 +204,6 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
     return order === "new" ? newestFirst(matches) : matches;
   }, [cards, q, tier, cat, order, t, categoryLabels]);
 
-  const showDiscovery = cat === "all" && tier === "all" && !q.trim() && order === "featured";
   const featured = useMemo(() => cards.slice(0, 8), [cards]);
   const newCards = useMemo(() => newestFirst(cards.slice(8)).slice(0, 8), [cards]);
   const collections = useMemo(() => DISCOVERY_CATEGORIES.flatMap(key => {
