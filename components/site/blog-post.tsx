@@ -11,8 +11,10 @@ import { localeByCode } from "@/lib/blog/locales.mjs";
 import { BlogCover } from "./blog-cover";
 import { blogExample } from "./blog-example";
 import { BlogLanguages } from "./blog-languages";
+import { BlogLive } from "./blog-live";
 import { ComponentCard } from "./component-card";
 import { matchingComponents } from "@/lib/blog/matching-components";
+import { localizePath } from "@/lib/i18n/routing";
 import { serverI18n } from "@/lib/i18n/server";
 import "./blog-editorial.css";
 
@@ -29,7 +31,7 @@ export default async function BlogPost({ slug, locale = "en" }: { slug: string; 
   const jsonLd = articleJsonLd(meta, locale, markdown.split(/\s+/).length, faqs, howToSteps);
   const example = await blogExample(meta.sourceSlug, source, locale);
 
-  const components = matchingComponents(meta.sourceSlug, example?.slug);
+  const { live, cards } = matchingComponents(meta.sourceSlug, example?.slug);
   const { t: name } = await serverI18n(locale);
 
   return (
@@ -75,8 +77,17 @@ export default async function BlogPost({ slug, locale = "en" }: { slug: string; 
           <ProseContent className="blog-prose blog-intro" html={intro} />
           {example && !example.masthead && example.element}
           <section className="blog-components" aria-label={t("Browse components")}>
+            {live && (
+              <figure>
+                <BlogLive slug={live.slug} name={name(live.name)} height={live.previewHeight} theme={live.theme} hasDemo={!!live.demo} />
+                <figcaption>
+                  <a href={localizePath(`/components/${live.slug}`, locale)}>{name(live.name)}<ArrowUpRight size={15} aria-hidden="true" /></a>
+                  <span>{name("Free")}</span>
+                </figcaption>
+              </figure>
+            )}
             <ul>
-              {components.map((component) => (
+              {cards.map((component) => (
                 <li key={component.slug}><ComponentCard c={{ ...component, name: name(component.name) }} imageSizes="(min-width: 40rem) 18rem, 80vw" /></li>
               ))}
             </ul>
