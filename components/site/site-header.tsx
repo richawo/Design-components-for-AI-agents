@@ -107,7 +107,7 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
                     onMouseEnter={() => setHovered(item.href)}
                     onFocus={() => setHovered(item.href)}
                     onBlur={() => setHovered(null)}
-                    className={`relative isolate rounded-full px-3.5 py-1.5 text-[14px] transition-[color,scale] duration-200 active:scale-[0.96] motion-reduce:!scale-100 ${active ? "text-site-fg" : "text-site-lit hover:text-site-fg"}`}
+                    className={`relative isolate rounded-full px-3 py-1.5 text-[14px] 2xl:px-3.5 transition-[color,scale] duration-200 active:scale-[0.96] motion-reduce:!scale-100 ${active ? "text-site-fg" : "text-site-lit hover:text-site-fg"}`}
                   >
                     <AnimatePresence>
                       {hovered === item.href && (
@@ -126,7 +126,7 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
                       <motion.span
                         layoutId={reduce ? undefined : "site-nav-active"}
                         aria-hidden="true"
-                        className="absolute inset-x-3.5 -bottom-[15px] h-px bg-site-accent"
+                        className="absolute inset-x-3 -bottom-[15px] 2xl:inset-x-3.5 h-px bg-site-accent"
                         transition={{ type: "spring", stiffness: 500, damping: 40 }}
                       />
                     )}

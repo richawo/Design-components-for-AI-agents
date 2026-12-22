@@ -474,7 +474,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
                   Browse {cat.label.toLowerCase()} ↗
                 </Link>
               </div>
-              <div className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
                 {related.map((r) => (
                   <ComponentCard key={r.slug} c={toCard(r)} />
                 ))}
