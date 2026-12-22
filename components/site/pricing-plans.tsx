@@ -6,6 +6,7 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { AnimatePresence, motion } from "motion/react";
 import { SiteLink as Link } from "@/components/site/site-link";
 import { useEffect, useState, type CSSProperties } from "react";
+import { useSiteTheme } from "@/lib/site-theme";
 import { SegmentedControl } from "@/registry/free/segmented-control/segmented-control";
 import { CountUp } from "./count-up";
 import { planFeatures } from "@/lib/copy";
@@ -23,6 +24,7 @@ const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function PricingPlans({ counts, prices }: { counts: Counts; prices: Record<string, number> }) {
   const { localize, href, locale } = useSiteI18n();
+  const theme = useSiteTheme();
 
   // Arriving from a Pro component, the plan names it. Other editions keep the translated line.
   const [wanted, setWanted] = useState<Wanted | null>(null);
@@ -65,6 +67,7 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
     localize(<div>
       <div className="site-in flex justify-center" style={step(TOGGLE_STEP)}>
         <SegmentedControl
+          theme={theme}
           label="Billing"
           value={cadence}
           onValueChange={(value) => { setCadence(value as "lifetime" | "yearly"); track("plan_cadence_changed", { cadence: value }); }}
@@ -185,7 +188,7 @@ function Card({
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, transition: { duration: 0.16 } }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[14px] text-site-fg-3"
+            className="text-[14px] text-site-fg-2"
           >
             {suffix}
           </motion.span>
@@ -193,7 +196,7 @@ function Card({
       </p>
       <p className="mt-3 text-[14px] leading-relaxed text-site-fg-2 lg:min-h-[2lh]">{blurb}</p>
       <div className="mt-7">{cta}</div>
-      <ul className="mt-7 flex-1 space-y-3 border-t border-white/[0.07] pt-7">
+      <ul className="mt-7 flex-1 space-y-3 border-t border-site-ink/[0.07] pt-7">
         {/* Lines are keyed by position so a cadence switch cross-fades the one that changes, in place. */}
         {features.map((f, j) => (
           <li key={j} className="site-in flex gap-3 text-[14px] text-site-fg-2" style={step(CARD_STEP + order + FEATURE_LAG + j)}>

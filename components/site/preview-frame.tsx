@@ -4,6 +4,8 @@ import { visualStyleQuery } from "@/lib/visual-styles";
 import { useSiteI18n } from "@/components/site/site-i18n";
 
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { surfaceProp } from "@/lib/site-surface";
+import { useSiteTheme } from "@/lib/site-theme";
 
 import { motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -27,6 +29,9 @@ const VIEWPORTS = [
 /** How much of the preview must be on screen before its demo plays. */
 const AUTOPLAY_AT = 0.45;
 
+/** On its own page a preview has no site around it to ask, so the address says. */
+const previewAddress = (path: string, query: string, day: boolean) => path + query + (day ? `${query ? "&" : "?"}surface=light` : "");
+
 export function PreviewFrame({
   slug,
   name,
@@ -36,7 +41,7 @@ export function PreviewFrame({
   glassTheme,
   tier = "free",
   hasDemo = false,
-  film = null,
+  film: films = null,
   controls: suppliedControls = [],
   usage = "",
   props = [],
@@ -53,7 +58,7 @@ export function PreviewFrame({
   /** The component has a demo script: autoplay it when visible and offer Replay. */
   hasDemo?: boolean;
   /** The public Glass recording, for visitors whose licence does not open the live one. */
-  film?: { poster: string; video: string } | null;
+  film?: { poster: string; video: string; /** Its light edition, for the light site. */ day?: { poster: string; video: string } } | null;
   controls?: ComponentControl[];
   usage?: string;
   props?: PropDoc[];
@@ -66,8 +71,12 @@ export function PreviewFrame({
   const [styleLocked, setStyleLocked] = useState(false);
   const [live, setLive] = useState(false);
   const glass = visualStyle === "glass";
-  const opensLight = glass && !styleLocked && glassTheme === "light", theme = opensLight ? "light" : ownTheme;
+  // Components that come in both follow the site: light by day, dark at night.
+  const surface = useMemo(() => surfaceProp(suppliedControls), [suppliedControls]);
+  const daylit = useSiteTheme() === "light", day = daylit && !!surface;
+  const opensLight = glass && !styleLocked && glassTheme === "light", theme = opensLight || day ? "light" : ownTheme;
   const controls = useMemo(() => previewControls(suppliedControls, locale).map((control) => (opensLight && control.prop === "theme" ? { ...control, default: "light" } : control)), [suppliedControls, locale, opensLight]);
+  const film = daylit ? films?.day ?? films : films;
   const filming = glass && styleLocked && !live && !!film;
   const filmingRef = useRef(false);
   useEffect(() => { filmingRef.current = filming; }, [filming]);
@@ -92,7 +101,7 @@ export function PreviewFrame({
   const accent = useAccent();
   const accentProp = previewAccent("", controls, props).prop;
   const [tuned, setTuned] = useState<Record<string, ControlValue>>({});
-  const values = useMemo(() => ({ ...defaultValues(controls), ...(accent && accentProp ? { [accentProp]: accent } : {}), ...tuned }), [controls, accent, accentProp, tuned]);
+  const values = useMemo(() => ({ ...defaultValues(controls), ...(day && surface ? { [surface]: "light" } : {}), ...(accent && accentProp ? { [accentProp]: accent } : {}), ...tuned }), [controls, day, surface, accent, accentProp, tuned]);
   const [actions, setActions] = useState<Record<string, ControlValue>>({});
   const [playing, setPlaying] = useState(false);
   const ready = useRef(false);
@@ -314,7 +323,7 @@ export function PreviewFrame({
   }, []);
 
   return (
-    localize(<div className="rounded-[26px] bg-site-raised shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),inset_0_1px_0_rgba(255,255,255,0.07),0_40px_100px_-40px_rgba(0,0,0,0.9)]">
+    localize(<div className="site-surface rounded-[26px]">
       <div className="flex items-center justify-between gap-3 px-3 py-2 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="relative flex size-2" aria-hidden="true">
@@ -337,7 +346,7 @@ export function PreviewFrame({
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {platform === "web" && (
-            <div role="radiogroup" aria-label="Preview width" className="hidden rounded-lg border border-white/[0.06] bg-white/[0.02] p-0.5 md:flex">
+            <div role="radiogroup" aria-label="Preview width" className="hidden rounded-lg border border-site-ink/[0.06] bg-site-ink/[0.02] p-0.5 md:flex">
               {VIEWPORTS.map((v) => (
                 <button
                   key={v.key}
@@ -361,7 +370,7 @@ export function PreviewFrame({
                   {vp === v.key && (
                     <motion.span
                       layoutId={reduce ? undefined : `preview-vp-${slug}`}
-                      className="absolute inset-0 rounded-md bg-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                      className="absolute inset-0 rounded-md site-chosen"
                       transition={{ type: "spring", stiffness: 500, damping: 40 }}
                     />
                   )}
@@ -378,7 +387,7 @@ export function PreviewFrame({
               onClick={replay}
               aria-label="Replay demo"
               title="Replay demo"
-              className="group/replay flex h-11 items-center gap-1.5 rounded-md px-2 text-site-fg-3 transition duration-150 hover:bg-white/[0.05] hover:text-site-fg active:scale-95 motion-reduce:!scale-100"
+              className="group/replay flex h-11 items-center gap-1.5 rounded-md px-2 text-site-fg-3 transition duration-150 hover:bg-site-ink/[0.05] hover:text-site-fg active:scale-95 motion-reduce:!scale-100"
             >
               <svg viewBox="0 0 16 16" className="size-4" fill="none" aria-hidden="true">
                 <path d="M5.25 3.9v8.2a.6.6 0 0 0 .92.5l6.3-4.1a.6.6 0 0 0 0-1l-6.3-4.1a.6.6 0 0 0-.92.5Z" fill="currentColor" className={playing ? "opacity-40" : ""} />
@@ -391,7 +400,7 @@ export function PreviewFrame({
             onClick={retry}
             aria-label="Reload preview"
             title="Reload"
-            className="flex size-11 items-center justify-center rounded-md text-site-fg-3 transition duration-150 hover:bg-white/[0.05] hover:text-site-fg active:scale-95 motion-reduce:!scale-100"
+            className="flex size-11 items-center justify-center rounded-md text-site-fg-3 transition duration-150 hover:bg-site-ink/[0.05] hover:text-site-fg active:scale-95 motion-reduce:!scale-100"
           >
             <svg
               viewBox="0 0 16 16"
@@ -404,12 +413,12 @@ export function PreviewFrame({
             </svg>
           </button>
           <a
-            href={`${href(`/preview/${slug}`)}${visualStyleQuery(styleLocked ? "original" : visualStyle)}`}
+            href={previewAddress(href(`/preview/${slug}`), visualStyleQuery(styleLocked ? "original" : visualStyle), day)}
             target="_blank"
             rel="noreferrer"
             aria-label="Open preview in a new tab"
             title="Open in new tab"
-            className="group/open flex size-11 items-center justify-center rounded-md text-site-fg-3 transition duration-150 hover:bg-white/[0.05] hover:text-site-fg active:scale-95 motion-reduce:!scale-100"
+            className="group/open flex size-11 items-center justify-center rounded-md text-site-fg-3 transition duration-150 hover:bg-site-ink/[0.05] hover:text-site-fg active:scale-95 motion-reduce:!scale-100"
           >
             <svg viewBox="0 0 16 16" className="size-4 transition-transform duration-150 ease-site group-hover/open:-translate-y-px group-hover/open:translate-x-px motion-reduce:!translate-none" fill="none" aria-hidden="true">
               <path d="M9 2.5h4.5V7M13.5 2.5L7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -425,7 +434,7 @@ export function PreviewFrame({
             {loadError ? <>
               <p className="text-sm text-site-fg-2">The preview couldn’t load. Please try again.</p>
               <button type="button" onClick={retry} className="site-btn site-btn-secondary h-11 px-5 text-sm">Retry preview</button>
-            </> : <span className="size-5 animate-spin rounded-full border-2 border-white/10 border-t-white/50 motion-reduce:animate-none" role="status" aria-label="Loading preview" />}
+            </> : <span className="size-5 animate-spin rounded-full border-2 border-site-ink/10 border-t-site-ink/50 motion-reduce:animate-none" role="status" aria-label="Loading preview" />}
           </div>
         )}
         {/* The film's first frame holds the place of the live Glass preview, so the page opens in one style. */}
@@ -444,7 +453,7 @@ export function PreviewFrame({
         />
       </div>
       {glass && styleLocked && (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/[0.06] px-3 py-2.5 sm:px-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-site-ink/[0.06] px-3 py-2.5 sm:px-4">
           <p role="status" className="text-[13px] text-site-fg-2">{filming ? "Recorded in Glass, which comes with Pro." : "You're trying the original. Glass comes with Pro."}</p>
           {film && <button type="button" onClick={() => { if (filming) tryLive(); else { send({ type: "demo", action: "stop" }); setLive(false); } }} className="site-btn site-btn-secondary h-8 px-3.5 text-xs pointer-coarse:min-h-11">{filming ? "Try it live in Original" : "Watch it in Glass"}</button>}
         </div>
@@ -458,6 +467,7 @@ export function PreviewFrame({
           tier={tier}
           controls={controls}
           values={values}
+          changed={Object.keys(diffValues(controls, { ...defaultValues(controls), ...tuned })).length}
           actions={actions}
           onChange={onChange}
           onAction={onAction}
@@ -482,7 +492,7 @@ function GlassFilm({ film, name, playing, onTry }: { film: { poster: string; vid
       // eslint-disable-next-line @next/next/no-img-element
       : <img src={film.poster} alt={playing ? `${name} in Glass` : ""} className="size-full object-cover" />}
     {onTry && <button type="button" onClick={onTry} className="group/try absolute inset-0 flex cursor-pointer items-end justify-center pb-6 focus-visible:-outline-offset-4">
-      <span className="site-glass rounded-full px-5 py-3 text-[14px] font-medium text-white transition-transform duration-200 ease-site group-hover/try:scale-[1.04] group-active/try:scale-[0.98] motion-reduce:!scale-100">Try it live</span>
+      <span className="site-btn site-btn-primary h-11 px-5 text-[14px] duration-200 ease-site group-hover/try:scale-[1.04] group-active/try:scale-[0.98] motion-reduce:!scale-100">Try it live</span>
     </button>}
   </div>);
 }

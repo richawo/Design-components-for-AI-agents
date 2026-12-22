@@ -47,7 +47,7 @@ export function Toc({ headings, label = "On this page" }: { headings: Heading[];
   return (
     localize(<nav aria-label={label}>
       <p className="text-[13px] text-site-fg-3">{label}</p>
-      <ol className="mt-4 space-y-1 border-l border-white/[0.08]">
+      <ol className="mt-4 space-y-1 border-l border-site-ink/[0.08]">
         {headings.map((h) => (
           <li key={h.id} className="relative">
             {active === h.id && (

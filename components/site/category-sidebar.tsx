@@ -291,7 +291,7 @@ export function CategorySidebar({
     localize(<aside
       ref={asideRef}
       aria-label="Categories"
-      className="site-in relative min-w-0 [--i:3] lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:flex lg:max-h-[calc(100dvh-8rem)] lg:flex-col lg:self-start lg:border-r lg:border-white/[0.08] lg:pr-5"
+      className="site-in relative min-w-0 [--i:3] lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:flex lg:max-h-[calc(100dvh-8rem)] lg:flex-col lg:self-start lg:border-r lg:border-site-ink/[0.08] lg:pr-5"
     >
       <p className="hidden text-[13px] text-site-fg-3 lg:block">Categories</p>
       <button
@@ -300,7 +300,7 @@ export function CategorySidebar({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-11 w-full items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 text-left text-[14px] text-site-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition duration-200 hover:border-white/[0.14] lg:hidden ${FOCUS}`}
+        className={`flex h-11 w-full items-center justify-between gap-3 rounded-xl site-field px-4 text-left text-[14px] text-site-fg transition duration-200 lg:hidden ${FOCUS}`}
       >
         <span className="flex min-w-0 items-baseline gap-3">
           <span className="text-[13px] text-site-fg-3">Category</span>
@@ -314,7 +314,7 @@ export function CategorySidebar({
       <div
         ref={panelRef}
         id={panelId}
-        className={`${open ? "mt-3 flex" : "hidden"} max-h-[min(70dvh,34rem)] min-h-0 flex-col rounded-xl border border-white/[0.08] bg-white/[0.02] p-2 lg:mt-4 lg:flex lg:max-h-none lg:flex-1 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0`}
+        className={`${open ? "mt-3 flex" : "hidden"} max-h-[min(70dvh,34rem)] min-h-0 flex-col rounded-xl border border-site-ink/[0.08] bg-site-ink/[0.02] p-2 lg:mt-4 lg:flex lg:max-h-none lg:flex-1 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0`}
       >
         <FilterInput
           value={filter}
@@ -423,7 +423,7 @@ function FilterInput({
           }
         }}
         placeholder="Filter categories"
-        className="h-9 w-full rounded-lg border border-white/[0.08] bg-white/[0.03] pl-9 pr-9 text-[13px] text-site-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] outline-none transition duration-200 placeholder:text-site-fg-3 hover:border-white/[0.14] focus:border-white/25 focus:bg-white/[0.05] focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+        className="h-9 w-full rounded-lg site-field pl-9 pr-9 text-[13px] text-site-fg outline-none transition duration-200 placeholder:text-site-fg-3 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
       />
       {value && (
         <button
@@ -433,7 +433,7 @@ function FilterInput({
             input.current?.focus();
           }}
           aria-label="Clear category filter"
-          className={`site-pop absolute right-2 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.08] text-site-fg-2 transition-colors duration-150 hover:bg-white/[0.14] hover:text-site-fg active:scale-95 motion-reduce:!scale-100 ${FOCUS}`}
+          className={`site-pop absolute right-2 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-full bg-site-ink/[0.08] text-site-fg-2 transition-colors duration-150 hover:bg-site-ink/[0.14] hover:text-site-fg active:scale-95 motion-reduce:!scale-100 ${FOCUS}`}
         >
           <svg viewBox="0 0 12 12" className="size-2" fill="none" aria-hidden="true">
             <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -591,12 +591,12 @@ function CatItem({
         tabIndex={tabIndex}
         onClick={onSelect}
         aria-pressed={active}
-        className={`group relative flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-[14px] transition-colors duration-150 ${FOCUS} ${active ? "text-site-fg" : "text-site-fg-2 hover:bg-white/[0.04] hover:text-site-fg"}`}
+        className={`group relative flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-[14px] transition-colors duration-150 ${FOCUS} ${active ? "text-site-fg" : "text-site-fg-2 hover:bg-site-ink/[0.04] hover:text-site-fg"}`}
       >
         {active && (
           <motion.span
             layoutId={reduce ? undefined : "browser-cat"}
-            className="absolute inset-0 rounded-lg bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+            className="absolute inset-0 rounded-lg site-chosen"
             transition={{ type: "spring", stiffness: 500, damping: 40 }}
           />
         )}

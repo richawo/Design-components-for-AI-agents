@@ -18,6 +18,7 @@ import {
   resultsScrollTop,
   sidebarScrollRoom,
 } from "@/lib/gallery-sidebar";
+import { useSiteTheme } from "@/lib/site-theme";
 import { SegmentedControl } from "@/registry/free/segmented-control/segmented-control";
 import { CategorySidebar } from "./category-sidebar";
 import { cardEntrance, ComponentCard, FIRST_VIEW_CARDS } from "./component-card";
@@ -39,6 +40,7 @@ const DISCOVERY_CATEGORIES = ["glass", "hero", "features", "ai", "three-d"] as c
 
 export function ComponentBrowser({ cards, categories, introduction }: { cards: CardData[]; categories: Cat[]; introduction: ReactNode }) {
   const { localize, href, t } = useSiteI18n();
+  const theme = useSiteTheme();
   const categoryLabels = useMemo(() => new Map(categories.map((category) => [category.key, t(category.label)])), [categories, t]);
 
   const [q, setQ] = useState("");
@@ -252,7 +254,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
       <div className="lg:col-start-2">{introduction}</div>
       <CategorySidebar categories={categories} total={cards.length} active={cat} onSelect={setCat} />
       <div className="min-w-0 lg:col-start-2">
-        <div ref={toolbarRef} className="site-in sticky top-16 z-20 flex flex-col gap-3 border-b border-white/[0.07] bg-site-bg/95 py-3 backdrop-blur-xl [--i:3] sm:flex-row">
+        <div ref={toolbarRef} className="site-in sticky top-16 z-20 flex flex-col gap-3 py-3 [--i:3] sm:flex-row">
           <div className="group/search relative flex-1">
             <label htmlFor="component-search" className="sr-only">Search components</label>
             <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-site-fg-3 transition-colors group-focus-within/search:text-site-fg-2" fill="none" aria-hidden="true">
@@ -272,7 +274,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
                 }
               }}
               placeholder="Search charts, three.js, pricing, chat…"
-              className="h-11 w-full rounded-xl border border-white/[0.08] bg-white/[0.03] pl-11 pr-12 text-base sm:text-[14px] text-site-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] outline-none transition duration-200 placeholder:text-site-fg-3 hover:border-white/[0.14] focus:border-white/25 focus:bg-white/[0.05] focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-[50px] w-full rounded-xl site-glass pl-11 pr-12 text-base sm:text-[14px] text-site-fg outline-none transition duration-200 placeholder:text-site-fg-3 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
             {q ? (
               <button
@@ -282,20 +284,21 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
                   input.current?.focus();
                 }}
                 aria-label="Clear search"
-                className="site-pop absolute right-0 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.08] text-site-fg-2 transition-colors duration-150 hover:bg-white/[0.14] hover:text-site-fg active:scale-95 motion-reduce:!scale-100"
+                className="site-pop absolute right-0 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-site-ink/[0.08] text-site-fg-2 transition-colors duration-150 hover:bg-site-ink/[0.14] hover:text-site-fg active:scale-95 motion-reduce:!scale-100"
               >
                 <svg viewBox="0 0 12 12" className="size-2.5" fill="none" aria-hidden="true">
                   <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                 </svg>
               </button>
             ) : (
-              <kbd className="pointer-events-none absolute right-3 top-1/2 hidden h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] px-1.5 font-mono text-[11px] text-site-fg-3 transition-opacity group-focus-within/search:opacity-0 sm:flex">
+              <kbd className="pointer-events-none absolute right-3 top-1/2 hidden h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-md border border-site-ink/10 bg-site-ink/[0.04] px-1.5 font-mono text-[11px] text-site-fg-3 transition-opacity group-focus-within/search:opacity-0 sm:flex">
                 /
               </kbd>
             )}
           </div>
           <SegmentedControl
             label="Tier"
+            theme={theme}
             value={tier}
             onValueChange={(value) => setTier(value as "all" | "free" | "pro")}
             options={[{ value: "all", label: "All" }, { value: "free", label: "Free" }, { value: "pro", label: "Pro" }]}
@@ -343,7 +346,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
             </AnimatePresence>
           </motion.div>
         ) : (
-          <div className="site-rise mt-4 rounded-[18px] border border-dashed border-white/10 p-6 text-center sm:p-12">
+          <div className="site-rise mt-4 rounded-[18px] border border-dashed border-site-ink/10 p-6 text-center sm:p-12">
             <p className="break-words text-lg font-medium tracking-[-0.02em]">{q ? <>Nothing matches “{q}”.</> : "Nothing in this combination yet."}</p>
             <p className="mt-2 text-[14px] text-site-fg-3">Try a broader word, or ask for it on GitHub.</p>
             <button

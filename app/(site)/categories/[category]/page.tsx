@@ -89,7 +89,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           );
         })}
       </div>
-      <section className="site-reveal mt-20 border-t border-white/[0.07] pt-10">
+      <section className="site-reveal mt-20 border-t border-site-ink/[0.07] pt-10">
         <h2 className="text-[13px] text-site-fg-3">Other categories</h2>
         <ul className="mt-5 flex flex-wrap gap-2">
           {others.map((o) => (

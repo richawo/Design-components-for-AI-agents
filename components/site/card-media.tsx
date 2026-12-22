@@ -3,6 +3,8 @@ import { useSiteI18n } from "@/components/site/site-i18n";
 
 import { useEffect, useRef, useState } from "react";
 import { registerCard, videoAllowed } from "./card-playback";
+import { useSiteTheme } from "@/lib/site-theme";
+import type { CardData } from "@/lib/registry";
 import { useComponentStyle } from "./component-style";
 import { focusedSizes, focusTransform, type CardFocus } from "@/lib/card-focus";
 import { shownStyle } from "@/lib/visual-styles";
@@ -23,16 +25,18 @@ type CardMediaProps = {
   styleFocus?: CardFocus;
   stylePreviews?: CardStylePosters;
   styleMedia?: CardStylePreviews;
+  daylight?: CardData["daylight"];
 };
 
 export function CardMedia(props: CardMediaProps) {
   const { choice } = useComponentStyle();
   const styles = props.styleMedia ?? props.stylePreviews;
   const visualStyle = shownStyle(choice, { tier: props.tier, recorded: isRecorded(styles) });
-  const selected = cardStyleMedia(props, styles, visualStyle);
-  // Changing material retires the old decoder and its asynchronous events.
-  const restyled = selected.thumb !== props.thumb;
-  return <RecordedCardMedia key={visualStyle} {...props} {...selected} focus={restyled ? props.styleFocus : props.focus} restyled={restyled} video={props.playback === false ? null : selected.video} />;
+  const day = useSiteTheme() === "light" ? props.daylight?.[visualStyle] : undefined;
+  const selected = cardStyleMedia(props, styles, visualStyle, day);
+  const restyled = visualStyle !== "original";
+  // Changing material or light retires the old decoder and its asynchronous events.
+  return <RecordedCardMedia key={`${visualStyle}${day ? "-day" : ""}`} {...props} {...selected} focus={restyled ? props.styleFocus : day && props.focus ? { ...props.focus, lift: undefined } : props.focus} restyled={restyled} video={props.playback === false ? null : selected.video} />;
 }
 
 function restoreOriginalPoster(image: HTMLImageElement) {

@@ -19,7 +19,7 @@ const CHIP = "inline-flex h-[22px] items-center rounded-full px-2.5 text-[12px] 
 
 /** Small quiet label. */
 export function Chip({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <span className={`${CHIP} bg-white/[0.06] text-site-fg-2 ${className}`}><SiteText>{children}</SiteText></span>;
+  return <span className={`${CHIP} bg-site-ink/[0.06] text-site-fg-2 ${className}`}><SiteText>{children}</SiteText></span>;
 }
 
 export function TierBadge({ tier, className = "" }: { tier: "free" | "pro"; className?: string }) {
@@ -37,7 +37,7 @@ export function ComponentCard({ c, priority = false, imageSizes = "100vw" }: { c
       className="component-card group relative flex w-full flex-col rounded-[22px] transition-[scale] duration-200 ease-site focus-visible:outline-offset-4 active:scale-[0.985] motion-reduce:!scale-100 active:duration-75"
     >
       <div className="card-stage relative aspect-[16/10] overflow-hidden rounded-[22px]">
-        <CardMedia tier={c.tier} name={c.name} thumb={c.thumb} srcSet={c.thumbSrcSet} sizes={imageSizes} video={c.video} focus={c.focus} styleFocus={c.styleFocus} platform={c.platform} priority={priority} stylePreviews={c.stylePreviews} styleMedia={c.styleMedia} />
+        <CardMedia tier={c.tier} name={c.name} thumb={c.thumb} srcSet={c.thumbSrcSet} sizes={imageSizes} video={c.video} focus={c.focus} styleFocus={c.styleFocus} platform={c.platform} priority={priority} stylePreviews={c.stylePreviews} styleMedia={c.styleMedia} daylight={c.daylight} />
       </div>
       <div className="flex items-start justify-between gap-3 px-1.5 pb-1 pt-3.5">
         <div className="min-w-0">

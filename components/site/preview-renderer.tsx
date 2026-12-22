@@ -1,7 +1,7 @@
 "use client";
 import { useSiteI18n } from "@/components/site/site-i18n";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType } from "react";
 import { useAccent } from "@/lib/accent-client";
 import { accentInk, parseAccent } from "@/lib/accent";
 import type { PreviewAccent } from "@/lib/preview-accent";
@@ -19,6 +19,16 @@ const LOOP_GAP_MS = 1600;
 /** Let a remounted component paint before the script starts. */
 const MOUNT_SETTLE_MS = 120;
 
+/** Embedded, a preview takes the light of the page around it. On its own, `?surface=light` asks for it. */
+function useDaylight() {
+  return useSyncExternalStore((notify) => {
+    if (window.parent === window) return () => {};
+    const watch = new MutationObserver(notify);
+    watch.observe(window.parent.document.documentElement, { attributeFilter: ["data-theme"] });
+    return () => watch.disconnect();
+  }, () => (window.parent === window ? new URLSearchParams(window.location.search).get("surface") === "light" : window.parent.document.documentElement.dataset.theme !== "dark"), () => false);
+}
+
 type AnyComponent = ComponentType<Record<string, ControlValue>>;
 
 /**
@@ -31,7 +41,7 @@ type AnyComponent = ComponentType<Record<string, ControlValue>>;
  * demo's own, and the parent can play, stop or replay the demo script. Opened
  * on its own (screenshots, a new tab) nothing autoplays.
  */
-export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, demo, accentConfig, initialLocale }: { accentConfig: PreviewAccent; slug: string; platform: "web" | "mobile"; theme: "light" | "dark"; glassTheme?: "light"; demo?: DemoScript; initialLocale?: string }) {
+export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, surface, demo, accentConfig, initialLocale }: { surface?: string; accentConfig: PreviewAccent; slug: string; platform: "web" | "mobile"; theme: "light" | "dark"; glassTheme?: "light"; demo?: DemoScript; initialLocale?: string }) {
   const { localize, locale } = useSiteI18n();
 
   const accent = useAccent();
@@ -62,6 +72,7 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, d
     }).catch((error) => { if (live && error.name !== "AbortError") { window.clearTimeout(timeout); setStyleStatus("error"); } });
     return () => { live = false; window.clearTimeout(timeout); controller.abort(); };
   }, [slug, styleAttempt]);
+  const daylit = useDaylight(), day = daylit && !!surface;
   const [Comp, setComp] = useState<AnyComponent | null>(null);
   const [overrides, setOverrides] = useState<Record<string, ControlValue>>({});
   const [mount, setMount] = useState(0);
@@ -178,9 +189,10 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, d
     `[class~="bg-(${token})"],[class~="bg-[var(${token})]"]{color:${accentInk(effectiveAccent)}!important;}`
   ).join("\n") : "";
   // Glass follows the component's own light or dark surface, and opens some of them light.
-  const theme = styleMaterial ? glassTheme ?? ownTheme : ownTheme;
+  const theme = day ? "light" : styleMaterial ? glassTheme ?? ownTheme : ownTheme;
+  const surfaceProps = day && surface ? { [surface]: "light" } : {};
   const tone = overrides.theme === "light" || overrides.theme === "dark" ? overrides.theme : theme;
-  const node = <>{styleMaterial && <style data-licensed-visual-style>{styleMaterial}</style>}{accentCss && <style data-preview-accent>{accentCss}</style>}{Comp ? <Comp key={mount} locale={initialLocale ?? formatLocale(locale === "en" ? "en-US" : locale)} {...accentProps} {...(theme !== ownTheme ? { theme } : {})} {...overrides} /> : null}</>;
+  const node = <>{styleMaterial && <style data-licensed-visual-style>{styleMaterial}</style>}{accentCss && <style data-preview-accent>{accentCss}</style>}{Comp ? <Comp key={mount} locale={initialLocale ?? formatLocale(locale === "en" ? "en-US" : locale)} {...accentProps} {...(theme !== ownTheme && !day ? { theme } : {})} {...surfaceProps} {...overrides} /> : null}</>;
 
   // Inside a component page a locked style leaves the component working in its own look; the page says so.
   if(styleStatus === "locked" && window.parent === window || styleStatus === "error" || styleStatus === "loading") {
@@ -190,10 +202,10 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, d
   }
   if (platform === "mobile") {
     return (
-      localize(<div data-preview-slug={slug} data-preview-ready={!!Comp} className="flex min-h-dvh items-center justify-center bg-black p-0 sm:p-8">
+      localize(<div data-preview-slug={slug} data-preview-ready={!!Comp} className={`flex min-h-dvh items-center justify-center p-0 sm:p-8 ${daylit ? "bg-[linear-gradient(160deg,#f1f3f9,#dfe5f1_55%,#f2e9e6)]" : "bg-black"}`}>
         <div
           data-preview-device="mobile"
-          className="relative w-full overflow-hidden bg-white sm:rounded-[54px] sm:shadow-[0_0_0_10px_#1a1a1c,0_0_0_11px_#2e2e33,0_40px_120px_-20px_rgba(0,0,0,0.9)]"
+          className={`relative w-full overflow-hidden bg-white sm:rounded-[54px] ${daylit ? "sm:shadow-[0_0_0_10px_#16161a,0_0_0_11px_#3a3a42,0_44px_90px_-28px_rgba(40,52,92,0.5)]" : "sm:shadow-[0_0_0_10px_#1a1a1c,0_0_0_11px_#2e2e33,0_40px_120px_-20px_rgba(0,0,0,0.9)]"}`}
           // Registry utilities use a later CSS layer; keep the device bounds independent of them.
           style={{ maxWidth: 390, height: "min(844px, 100dvh)" }}
         >

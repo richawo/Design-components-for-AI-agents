@@ -13,8 +13,8 @@ export async function SiteShell({ children, locale = "en" }: { children: React.R
   const copy = await siteCopy(locale);
   const t = (text: string) => copy[text] ?? text;
   return (
-    <SiteI18n locale={locale} dictionary={copy}><SiteMotion><SiteStyleProvider><div className="site-grain flex min-h-dvh flex-col bg-site-bg text-site-fg">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-black">
+    <SiteI18n locale={locale} dictionary={copy}><SiteMotion><SiteStyleProvider><div className="site-day site-grain flex min-h-dvh flex-col text-site-fg">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-site-accent focus:px-4 focus:py-2 focus:text-site-on-accent">
         {t("Skip to content")}
       </a>
       <MarkdownAlternate />

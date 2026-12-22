@@ -3,6 +3,8 @@
 import { Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { shownStyle } from "@/lib/visual-styles";
+import { useSiteTheme } from "@/lib/site-theme";
+import type { CardData } from "@/lib/registry";
 import { cardStyleMedia, isRecorded, type CardMediaSource, type CardStylePreviews } from "@/lib/card-style-media";
 import { useComponentStyle } from "./component-style";
 import { useBlogExampleControls } from "./blog-example-controls";
@@ -11,17 +13,19 @@ type Props = {
   tier: "free" | "pro";
   media: CardMediaSource;
   styles?: CardStylePreviews;
+  daylight?: CardData["daylight"];
   name: string;
   labels: { play: string; retry: string; error: string };
 };
 
-export function BlogRecording({ tier, media, styles, name, labels }: Props) {
+export function BlogRecording({ tier, media, styles, daylight, name, labels }: Props) {
   const { choice } = useComponentStyle();
-  const selected = cardStyleMedia(media, styles, shownStyle(choice, { tier, recorded: isRecorded(styles) }));
+  const style = shownStyle(choice, { tier, recorded: isRecorded(styles) });
+  const selected = cardStyleMedia(media, styles, style, useSiteTheme() === "light" ? daylight?.[style] : undefined);
   return <Recording key={selected.video?.mp4 ?? selected.thumb} media={selected} name={name} labels={labels} />;
 }
 
-function Recording({ media, name, labels }: Omit<Props, "styles" | "tier">) {
+function Recording({ media, name, labels }: Omit<Props, "styles" | "tier" | "daylight">) {
   const ready = useBlogExampleControls();
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);

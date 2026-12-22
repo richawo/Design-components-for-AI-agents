@@ -47,15 +47,15 @@ export function OAuthConsent({ query, client, destination, email, pro }: { query
       <p className="site-in mt-4 max-w-prose text-[15px] leading-relaxed text-site-fg-2 [--i:2]">Sign in with the email you used for Design for AI. There's no key to copy: your agent receives its own access, which you can remove from your account at any time.</p>
       <div className="mt-8"><AccountSignIn onSignedIn={async () => router.refresh()} onBusyChange={() => {}} /></div>
     </> : done ? <div className="site-surface site-in mt-8 rounded-[24px] p-7 sm:p-8">
-      <span className="flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]" aria-hidden="true"><Check className="size-5 text-site-ok" /></span>
+      <span className="flex size-10 items-center justify-center rounded-xl border border-site-ink/10 bg-site-ink/[0.04]" aria-hidden="true"><Check className="size-5 text-site-ok" /></span>
       <h2 className="mt-6 text-[26px] font-semibold leading-tight tracking-[-0.04em]">{client} is connected.</h2>
       <p role="status" className="mt-3 text-[15px] leading-relaxed text-site-fg-2">Return to your agent to continue. You can close this tab.</p>
     </div> : <div className="site-surface site-in mt-8 min-w-0 rounded-[24px] p-7 sm:p-8 [--i:2]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="min-w-0 break-words text-sm text-site-fg-2">Signed in as <span className="font-medium text-site-fg">{email}</span></p>
-        <button type="button" disabled={!!busy} onClick={() => void switchAccount()} className="min-h-11 text-sm text-site-fg-2 underline decoration-white/20 underline-offset-4 hover:text-site-fg disabled:opacity-40">Use another email</button>
+        <button type="button" disabled={!!busy} onClick={() => void switchAccount()} className="min-h-11 text-sm text-site-fg-2 underline decoration-site-ink/20 underline-offset-4 hover:text-site-fg disabled:opacity-40">Use another email</button>
       </div>
-      <div className={`mt-5 flex gap-3 rounded-2xl border p-4 ${pro ? "border-white/[0.1] bg-white/[0.03]" : "border-white/[0.08] bg-transparent"}`}>
+      <div className={`mt-5 flex gap-3 rounded-2xl border p-4 ${pro ? "border-site-ink/[0.1] bg-site-ink/[0.03]" : "border-site-ink/[0.08] bg-transparent"}`}>
         <KeyRound aria-hidden="true" className={`mt-0.5 size-4 shrink-0 ${pro ? "text-site-ok" : "text-site-fg-3"}`} />
         <p className="text-sm leading-relaxed text-site-fg-2">{pro ? "Your Pro licence is active. Your agent can install every Pro component." : "This account has no active Pro licence, so your agent will get the free components. If you upgrade later, this connection picks it up automatically."}</p>
       </div>
@@ -65,7 +65,7 @@ export function OAuthConsent({ query, client, destination, email, pro }: { query
         <li className="flex gap-3"><Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-site-fg-3" />Read the source of components your plan includes</li>
         <li className="flex gap-3"><ShieldCheck aria-hidden="true" className="mt-1 size-4 shrink-0 text-site-fg-3" />It can't see billing details or change your account</li>
       </ul>
-      <p className="mt-6 border-t border-white/[0.08] pt-5 text-[13px] leading-relaxed text-site-fg-3">After you approve, you'll return to <span className="break-all text-site-fg-2">{destination}</span>. Only continue if you started this from your own agent.</p>
+      <p className="mt-6 border-t border-site-ink/[0.08] pt-5 text-[13px] leading-relaxed text-site-fg-3">After you approve, you'll return to <span className="break-all text-site-fg-2">{destination}</span>. Only continue if you started this from your own agent.</p>
       <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
         <button type="button" disabled={!!busy} onClick={() => void decide(false)} className="site-btn site-btn-secondary h-12 px-6 text-sm disabled:opacity-50">{busy === "deny" ? "Cancelling…" : "Cancel"}</button>
         <button type="button" disabled={!!busy} aria-busy={busy === "approve"} onClick={() => void decide(true)} className="site-btn site-btn-primary h-12 px-6 text-sm disabled:opacity-60">{busy === "approve" ? "Connecting…" : "Approve and connect"}</button>
@@ -81,6 +81,6 @@ export function OAuthProblem({ message }: { message: string }) {
     <p className="text-[13px] text-site-fg-3">Connect your agent</p>
     <h1 className="mt-4 text-[clamp(2rem,1.5rem+2.4vw,3.25rem)] font-semibold leading-[1] tracking-[-0.05em]"><span className="site-silver-text">We couldn't start sign-in.</span></h1>
     <p role="alert" className="mt-4 max-w-prose text-[15px] leading-relaxed text-site-fg-2">{message}</p>
-    <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-site-fg-2">Nothing was shared. Start again from your agent, or read <a href="/docs/agents" className="text-site-fg underline decoration-white/20 underline-offset-4">the setup guide</a>.</p>
+    <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-site-fg-2">Nothing was shared. Start again from your agent, or read <a href="/docs/agents" className="text-site-fg underline decoration-site-ink/20 underline-offset-4">the setup guide</a>.</p>
   </div>);
 }

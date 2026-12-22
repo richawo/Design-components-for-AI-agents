@@ -56,7 +56,7 @@ export function LanguageOffer() {
   const target = translated ? new URL(translated, "https://design.yaps.ai").pathname
     : localizePath(path.startsWith("/blog/") && !/^\/blog\/(?:category|page)\//.test(path) ? "/blog" : path, edition);
   return (
-    <aside lang={language.htmlLang} dir={language.direction} translate="no" className="site-in fixed inset-x-0 bottom-5 z-[60] mx-auto flex w-max max-w-[calc(100vw-2rem)] items-center gap-1 rounded-full bg-[#1a1a1d]/90 p-1.5 text-[14px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12),0_18px_50px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl [--i:8]">
+    <aside lang={language.htmlLang} dir={language.direction} translate="no" className="site-in fixed inset-x-0 bottom-5 z-[60] mx-auto flex w-max max-w-[calc(100vw-2rem)] items-center gap-1 rounded-full site-sheet p-1.5 text-[14px] [--i:8]">
       <a
         href={target}
         hrefLang={language.hreflang}

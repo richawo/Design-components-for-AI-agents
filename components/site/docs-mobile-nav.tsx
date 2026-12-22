@@ -26,6 +26,6 @@ export function DocsMobileNav({ groups }: { groups: { section: string; docs: { s
       <span><span className="me-2 text-site-fg-3">Docs</span>{" "}{current?.title ?? "Documentation"}</span>
       <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-site-fg-2 transition-transform duration-200 motion-reduce:transition-none group-open:rotate-180" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
     </summary>
-    <div className="border-t border-white/[0.06] px-3 pb-4 pt-4"><DocsNav groups={groups} scope="mobile" /></div>
+    <div className="border-t border-site-ink/[0.06] px-3 pb-4 pt-4"><DocsNav groups={groups} scope="mobile" /></div>
   </details>);
 }

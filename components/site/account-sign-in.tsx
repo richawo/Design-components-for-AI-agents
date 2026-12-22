@@ -117,7 +117,7 @@ export function AccountSignIn({ buying = false, onSignedIn, onBusyChange }: { bu
   return (
     localize(<form ref={form} onSubmit={submit} className="site-surface site-in min-w-0 rounded-[24px] p-6 sm:p-8" aria-label="Sign in to your account">
       <div className="flex items-center justify-between gap-4">
-        <span className="flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]" aria-hidden="true">{verified ? <Check className="size-5 text-site-ok" /> : <Mail className="size-5" />}</span>
+        <span className="flex size-10 items-center justify-center rounded-xl border border-site-ink/10 bg-site-ink/[0.04]" aria-hidden="true">{verified ? <Check className="size-5 text-site-ok" /> : <Mail className="size-5" />}</span>
         <p className="text-[13px] text-site-fg-3">{sent ? "02 / Verify" : "01 / Your email"}</p>
       </div>
       <MeasuredHeight>
@@ -128,13 +128,13 @@ export function AccountSignIn({ buying = false, onSignedIn, onBusyChange }: { bu
         </p>
         {!sent ? <div className="mt-7">
           <label htmlFor="account-email" className="mb-2 block text-sm text-site-fg-2">Email address</label>
-          <input ref={emailInput} id="account-email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required readOnly={!!busy} value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} placeholder="you@example.com" aria-describedby="signin-description signin-feedback" className="h-12 w-full rounded-xl border border-white/15 bg-site-bg px-4 text-base outline-none transition-colors placeholder:text-site-fg-3 focus:border-site-accent" />
+          <input ref={emailInput} id="account-email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required readOnly={!!busy} value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} placeholder="you@example.com" aria-describedby="signin-description signin-feedback" className="h-12 w-full rounded-xl border border-site-ink/15 bg-site-bg px-4 text-base outline-none transition-colors placeholder:text-site-fg-3 focus:border-site-accent" />
         </div> : !verified && <div className="mt-7">
           <label htmlFor="account-code" className="mb-3 block text-sm text-site-fg-2">Six-digit code</label>
           <div className="relative">
             <div aria-hidden="true" className="pointer-events-none grid grid-cols-6 gap-2">
-              {Array.from({ length: 6 }, (_, index) => <span key={index} className={`flex h-14 min-w-0 items-center justify-center rounded-xl border bg-white/[0.025] font-mono text-2xl tabular-nums transition-colors duration-150 ${error ? "border-site-danger/60" : focused && active === index ? "border-site-accent ring-2 ring-site-accent/15" : code[index] ? "border-white/25" : "border-white/10"}`}>
-                {code[index] || (focused && active === index ? <span className="h-5 w-px bg-site-accent" /> : <span className="size-1 rounded-full bg-white/20" />)}
+              {Array.from({ length: 6 }, (_, index) => <span key={index} className={`flex h-14 min-w-0 items-center justify-center rounded-xl border bg-site-ink/[0.025] font-mono text-2xl tabular-nums transition-colors duration-150 ${error ? "border-site-danger/60" : focused && active === index ? "border-site-accent ring-2 ring-site-accent/15" : code[index] ? "border-site-ink/25" : "border-site-ink/10"}`}>
+                {code[index] || (focused && active === index ? <span className="h-5 w-px bg-site-accent" /> : <span className="size-1 rounded-full bg-site-ink/20" />)}
               </span>)}
             </div>
             <input ref={codeInput} id="account-code" name="code" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required readOnly={!!busy} value={code} aria-invalid={!!error || undefined} aria-describedby="signin-description signin-feedback" onChange={(e) => changeCode(e.target.value)}
@@ -159,7 +159,7 @@ export function AccountSignIn({ buying = false, onSignedIn, onBusyChange }: { bu
         {busy === "send" ? "Sending code…" : busy === "verify" ? "Signing in…" : verified ? "Open your account" : sent ? "Verify and sign in" : "Continue with email"}
         {!busy && <ArrowRight aria-hidden="true" className="size-4" />}
       </button>
-      {sent && !verified && <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 border-t border-white/10 pt-3 text-[13px]">
+      {sent && !verified && <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 border-t border-site-ink/10 pt-3 text-[13px]">
         <button type="button" disabled={!!busy} onClick={() => { returned.current = true; setSent(false); setCode(""); setError(null); setNotice(""); }} className="min-h-11 text-site-fg-2 transition-colors hover:text-site-fg disabled:opacity-40">Change email</button>
         <button type="button" disabled={!!busy || seconds > 0} onClick={() => void send()} className="min-h-11 text-site-fg transition-colors disabled:opacity-40"><span className="tabular-nums">{seconds > 0 ? `Resend in ${seconds}s` : "Resend code"}</span></button>
       </div>}

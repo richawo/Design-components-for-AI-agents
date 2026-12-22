@@ -26,14 +26,14 @@ export const setupPrompt = (url = MCP_URL) =>
 type Client = { id: string; label: string; body: ReactNode };
 
 function Code({ text, label = "Copy" }: { text: string; label?: string }) {
-  return <div className="mt-3 flex min-w-0 items-start gap-3 rounded-xl border border-white/[0.08] bg-black/30 p-3">
+  return <div className="mt-3 flex min-w-0 items-start gap-3 rounded-xl border border-site-ink/[0.08] bg-site-well p-3">
     <pre className="min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-[12px] leading-relaxed text-site-fg"><code>{text}</code></pre>
     <CopyButton text={text} label={label} className="shrink-0" />
   </div>;
 }
 
 function Step({ n, children }: { n: number; children: ReactNode }) {
-  return <li className="flex gap-3"><span aria-hidden="true" className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-white/15 font-mono text-[10px] text-site-fg-3">{n}</span><div className="min-w-0 flex-1 text-[15px] leading-relaxed text-site-fg-2">{children}</div></li>;
+  return <li className="flex gap-3"><span aria-hidden="true" className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-site-ink/15 font-mono text-[10px] text-site-fg-3">{n}</span><div className="min-w-0 flex-1 text-[15px] leading-relaxed text-site-fg-2">{children}</div></li>;
 }
 
 function InstallLink({ href, children }: { href: string; children: ReactNode }) {
@@ -103,10 +103,10 @@ export function AgentConnect({ licenceKey }: { licenceKey?: string | null }) {
     </div>
     <div role="tablist" aria-label="Agent" onKeyDown={onKey} className="-mx-1 mt-5 flex gap-1 overflow-x-auto px-1 pb-1">
       {list.map((client) => <button key={client.id} id={`${id}-${client.id}-tab`} type="button" role="tab" aria-selected={client.id === active} aria-controls={`${id}-panel`} tabIndex={client.id === active ? 0 : -1} onClick={() => setActive(client.id)}
-        className={`min-h-10 shrink-0 rounded-full border px-3.5 text-[13px] transition-colors ${client.id === active ? "border-white/25 bg-white/[0.09] text-site-fg" : "border-transparent text-site-fg-2 hover:bg-white/[0.04] hover:text-site-fg"}`}>{client.label}</button>)}
+        className={`min-h-10 shrink-0 rounded-full border px-3.5 text-[13px] transition-colors ${client.id === active ? "border-site-ink/25 bg-site-ink/[0.09] text-site-fg" : "border-transparent text-site-fg-2 hover:bg-site-ink/[0.04] hover:text-site-fg"}`}>{client.label}</button>)}
     </div>
     <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${current.id}-tab`} className="mt-5 min-w-0">{current.body}</div>
-    <p className="mt-6 border-t border-white/[0.08] pt-4 text-[13px] leading-relaxed text-site-fg-3">Without Pro, the same connection gives your agent every free component. For free components with no sign-in at all, use <span className="break-words font-mono text-site-fg-2">{site.url}/mcp</span>.</p>
+    <p className="mt-6 border-t border-site-ink/[0.08] pt-4 text-[13px] leading-relaxed text-site-fg-3">Without Pro, the same connection gives your agent every free component. For free components with no sign-in at all, use <span className="break-words font-mono text-site-fg-2">{site.url}/mcp</span>.</p>
     {licenceKey && <KeyRoutes licenceKey={licenceKey} />}
   </section>);
 }
@@ -120,12 +120,12 @@ function KeyRoutes({ licenceKey }: { licenceKey: string }) {
     { title: "Claude Code with a key", shown: `claude mcp add --transport http ${MCP_NAME} ${site.url}/mcp --header "Authorization: Bearer ${masked}"`, copy: `claude mcp add --transport http ${MCP_NAME} ${site.url}/mcp --header "Authorization: Bearer ${licenceKey}"`, note: "For headless machines. The key is saved in your Claude Code settings, so keep them private." },
     { title: "shadcn registry", shown: `npx shadcn@latest add @design-for-ai-pro/<slug>`, copy: `npx shadcn@latest add @design-for-ai-pro/<slug>`, note: "Add the Pro registry to components.json first. The installation guide has the full example." },
   ];
-  return localize(<details className="site-disclosure mt-5 border-t border-white/[0.08] pt-4">
+  return localize(<details className="site-disclosure mt-5 border-t border-site-ink/[0.08] pt-4">
     <summary className="min-h-11 cursor-pointer text-sm leading-[44px] text-site-fg-2">Use your licence key instead</summary>
     <div className="mt-3 grid gap-4">
       {routes.map((route) => <div key={route.title} className="min-w-0">
         <h3 className="text-[13px] text-site-fg-3">{route.title}</h3>
-        <div className="mt-2 flex min-w-0 items-start gap-3 rounded-xl border border-white/[0.08] bg-black/30 p-3">
+        <div className="mt-2 flex min-w-0 items-start gap-3 rounded-xl border border-site-ink/[0.08] bg-site-well p-3">
           <pre className="min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-[12px] leading-relaxed text-site-fg"><code>{route.shown}</code></pre>
           <CopyButton text={route.copy} label="Copy" className="shrink-0" />
         </div>

@@ -8,6 +8,7 @@ import "@/app/globals.css";
 import { ASSET_RECOVERY_BOOTSTRAP } from "@/lib/asset-recovery";
 import { GALLERY_FILTER_BOOTSTRAP } from "@/lib/gallery-sidebar";
 import { site } from "@/lib/site";
+import { SITE_THEME_BOOTSTRAP } from "@/lib/site-theme-bootstrap";
 import { localeByCode } from "@/lib/blog/locales.mjs";
 
 export const rootMetadata: Metadata = {
@@ -23,15 +24,15 @@ export const rootMetadata: Metadata = {
   alternates: { types: { "application/rss+xml": "/rss.xml", "text/plain": "/llms.txt" } },
 };
 
-export const rootViewport: Viewport = { themeColor: "#000000", width: "device-width", initialScale: 1 };
+export const rootViewport: Viewport = { themeColor: "#f5f5f8", width: "device-width", initialScale: 1 };
 
-export function RootDocument({ children, locale = "en" }: { children: React.ReactNode; locale?: string }) {
+export function RootDocument({ children, locale = "en", preview = false }: { children: React.ReactNode; locale?: string; preview?: boolean }) {
   const language = localeByCode(locale) ?? localeByCode("en")!;
   return (
-    // The bootstrap deliberately adds one browser-only attribute to <html>.
+    // The bootstrap deliberately adds browser-only attributes to <html>.
     // All content below it still uses normal hydration mismatch checks.
-    <html lang={language.htmlLang} dir={language.direction} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: ASSET_RECOVERY_BOOTSTRAP + ";\n" + GALLERY_FILTER_BOOTSTRAP }} /></head>
+    <html lang={language.htmlLang} dir={language.direction} data-scroll-behavior="smooth" data-theme={preview ? "dark" : undefined} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: (preview ? "" : SITE_THEME_BOOTSTRAP + ";\n") + ASSET_RECOVERY_BOOTSTRAP + ";\n" + GALLERY_FILTER_BOOTSTRAP }} /></head>
       <body>{children}</body>
     </html>
   );

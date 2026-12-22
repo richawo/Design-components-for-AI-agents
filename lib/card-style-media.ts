@@ -6,6 +6,8 @@ export type CardMediaSource = {
   video: { mp4: string; webm: string | null } | null;
   compact?: boolean;
 };
+/** A light edition of one recording, shown while the site is light. */
+export type DaylightMedia = { thumb: string; mp4: string; /** A smaller take for the moving rows. */ conveyor?: string };
 export type CardStylePosters = Partial<Record<VisualStyle, string>>;
 export type RecordedStyleMedia = {
   thumb: string | null;
@@ -17,7 +19,11 @@ export const isRecorded = (styles: CardStylePreviews | undefined) => Boolean(sty
 export type CardStylePreviews = Partial<Record<VisualStyle, string | RecordedStyleMedia>>;
 
 /** Select a matched poster and recording. Original media must not cover a styled card. */
-export function cardStyleMedia(original: CardMediaSource, styles: CardStylePreviews | undefined, style: VisualStyle): CardMediaSource {
+export function cardStyleMedia(original: CardMediaSource, styles: CardStylePreviews | undefined, style: VisualStyle, day?: DaylightMedia): CardMediaSource {
+  if (day) {
+    const small = original.compact ? day.conveyor : undefined;
+    return { thumb: day.thumb, srcSet: undefined, video: { mp4: small ?? day.mp4, webm: null }, compact: Boolean(small) };
+  }
   const selected = style !== "original" && styles?.[style];
   if (!selected) return original;
   // A prefetched catalogue can contain the previous deployment's poster map.

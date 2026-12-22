@@ -52,11 +52,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
     ]} />
 
     <HeroStage>
-      <h1 id="home-title" className="site-in text-[clamp(2.9rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.058em] text-white">The beautiful part is already built.</h1>
-      <p className="site-in mt-6 max-w-[31rem] text-[17px] leading-[1.55] tracking-[-0.012em] text-white/85 sm:text-[18px] [--i:1]">{s.total} React and native components with the motion, states and small details already worked out. Your agent installs them. You keep your tokens, and the time.</p>
+      <h1 id="home-title" className="site-in text-[clamp(2.9rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.058em] text-site-fg">The beautiful part is already built.</h1>
+      <p className="site-in mt-6 max-w-[31rem] text-[17px] leading-[1.55] tracking-[-0.012em] text-site-lit sm:text-[18px] [--i:1]">{s.total} React and native components with the motion, states and small details already worked out. Your agent installs them. You keep your tokens, and the time.</p>
       <div className="site-in mt-8 flex flex-wrap items-center gap-3 [--i:2]">
         <Link href="/components" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]">Explore the library</Link>
-        <Link href="/docs/agents" className="site-btn site-glass h-[52px] px-6 text-[16px] text-white">Set up your agent</Link>
+        <Link href="/docs/agents" className="site-btn site-btn-secondary h-[52px] px-6 text-[16px]">Set up your agent</Link>
       </div>
     </HeroStage>
 
@@ -74,7 +74,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
           { figure: `${Math.floor(totals.tokens / 100_000) / 10}M`, label: "tokens of finished source, by our estimate, that your agent doesn't have to write" },
           { figure: totals.lines.toLocaleString(formatLocale(locale === "en" ? "en-GB" : locale)), label: "lines of React and React Native, each component in one readable file" },
           { figure: "3", label: "ways into every component: the code, a design prompt and a JSON brief" },
-        ].map((item) => <div key={item.label} className="site-reveal border-t border-white/10 pt-6"><dd className="text-[clamp(2.6rem,4.6vw,4rem)] font-semibold leading-none tabular-nums tracking-[-0.05em]">{item.figure}</dd><dt className="mt-4 max-w-[30ch] text-[15px] leading-relaxed text-site-fg-2">{item.label}</dt></div>)}
+        ].map((item) => <div key={item.label} className="site-reveal border-t border-site-ink/10 pt-6"><dd className="text-[clamp(2.6rem,4.6vw,4rem)] font-semibold leading-none tabular-nums tracking-[-0.05em]">{item.figure}</dd><dt className="mt-4 max-w-[30ch] text-[15px] leading-relaxed text-site-fg-2">{item.label}</dt></div>)}
       </dl>
     </section>
 
@@ -103,9 +103,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
 
     <section aria-labelledby="pro-title" className="mx-auto max-w-[86rem] px-5 pb-24 sm:px-8 lg:pb-32">
       <div className="site-reveal site-light relative isolate overflow-hidden rounded-[32px] px-7 py-16 text-center sm:px-12 lg:py-28">
-        <h2 id="pro-title" className="mx-auto max-w-[16ch] text-[clamp(2.3rem,5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.052em] text-white">A design team, for ${lifetime.price}.</h2>
-        <p className="mx-auto mt-6 max-w-[44ch] text-[17px] leading-[1.6] text-white/85">Pay once for every Pro component, its prompts and everything we add next. Or start with {s.free} free ones.</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3"><Link href="/pricing" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]">Get Pro</Link><Link href="/components?tier=free" className="site-btn site-glass h-[52px] px-6 text-[16px] text-white">Start free</Link></div>
+        <h2 id="pro-title" className="mx-auto max-w-[16ch] text-[clamp(2.3rem,5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.052em] text-site-fg">A design team, for ${lifetime.price}.</h2>
+        <p className="mx-auto mt-6 max-w-[44ch] text-[17px] leading-[1.6] text-site-lit">Pay once for every Pro component, its prompts and everything we add next. Or start with {s.free} free ones.</p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3"><Link href="/pricing" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]">Get Pro</Link><Link href="/components?tier=free" className="site-btn site-btn-secondary h-[52px] px-6 text-[16px]">Start free</Link></div>
       </div>
     </section>
 
@@ -124,7 +124,7 @@ function SectionHead({ id, title, href, action, children }: { id: string; title:
 }
 
 function Command({ title, text, label }: { title: string; text: string; label: string }) {
-  return <div className="min-w-0 rounded-[20px] bg-black/35 p-5 shadow-[inset_0_0_0_1px_rgb(255_255_255/.07)]">
+  return <div className="min-w-0 rounded-[20px] bg-site-well p-5 shadow-[inset_0_0_0_1px_var(--site-stage-line)]">
     <div className="flex items-center justify-between gap-3"><span className="text-[14px] font-medium text-site-fg">{title}</span><CopyButton text={text} label={label} /></div>
     <code dir="ltr" className="mt-3 block overflow-x-auto whitespace-nowrap font-mono text-[13px] leading-relaxed text-site-fg-2 [scrollbar-width:none]">{text}</code>
   </div>;

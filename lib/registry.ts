@@ -14,9 +14,11 @@ import {
   cardThumbnails,
   videos,
   conveyorVideos,
+  daylight,
   stylePreviews,
 } from "@/registry/__generated__/server-data";
-import type { CardStylePreviews, CardStylePosters } from "./card-style-media";
+import type { CardStylePreviews, CardStylePosters, DaylightMedia } from "./card-style-media";
+import type { VisualStyle } from "./visual-styles";
 import { frameFocus, type CardFocus } from "./card-focus";
 import cardFocus from "@/content/card-focus.json";
 import styleFrames from "@/content/style-frames.json";
@@ -124,6 +126,8 @@ export type CardData = Pick<
   thumbSrcSet?: string;
   stylePreviews?: CardStylePosters;
   styleMedia?: CardStylePreviews;
+  /** Light editions of its recordings, by style. */
+  daylight?: Partial<Record<VisualStyle, DaylightMedia>>;
   video: { mp4: string; webm: string | null } | null;
   conveyorVideo?: { mp4: string; webm: null } | null;
   focus?: CardFocus;
@@ -160,6 +164,7 @@ export function toCard(e: RegistryEntry): CardData {
     // Keep poster URLs usable by a card loaded before this deployment.
     stylePreviews: media ? Object.fromEntries(Object.entries(media).map(([id, preview]) => [id, preview.thumb])) : undefined,
     styleMedia: media,
+    ...(daylight[e.slug] ? { daylight: daylight[e.slug] } : {}),
     video: videoFor(e.slug),
     focus: focusFor(e.slug),
     ...(media && styleFrame(e.slug) ? { styleFocus: frameFocus(styleFrame(e.slug)!) } : {}),

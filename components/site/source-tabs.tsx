@@ -92,9 +92,9 @@ export function SourceTabs({
     : "";
 
   return (
-    localize(<div ref={container} className="overflow-hidden rounded-[20px] border border-white/[0.08] bg-site-raised text-site-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+    localize(<div ref={container} className="overflow-hidden rounded-[20px] border border-site-ink/[0.08] bg-site-raised text-site-fg">
       <MeasuredHeight>
-      <div className="flex flex-col gap-3 border-b border-white/[0.06] px-3 pt-2 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+      <div className="flex flex-col gap-3 border-b border-site-ink/[0.06] px-3 pt-2 sm:flex-row sm:items-center sm:justify-between sm:px-4">
         <div role="tablist" aria-label="Component source" aria-orientation="horizontal" className="-mb-px flex gap-1 overflow-x-auto [scrollbar-width:none]">
           {TABS.map((t) => (
             <button
@@ -156,7 +156,7 @@ export function SourceTabs({
           visualStyle === "original" ? <Scroll html={installHtml} /> : <pre className="overflow-auto p-5 font-mono text-xs leading-relaxed">{selectedInstall}</pre>
         ) : status === "loading" ? (
           <div className="flex h-64 items-center justify-center">
-            <span role="status" className="size-5 animate-spin rounded-full border-2 border-white/10 border-t-white/50" aria-label="Loading source" />
+            <span role="status" className="size-5 animate-spin rounded-full border-2 border-site-ink/10 border-t-site-ink/50" aria-label="Loading source" />
           </div>
         ) : status === "error" ? (
           <div className="flex min-h-64 flex-col items-center justify-center gap-4 p-6 text-center">
@@ -176,7 +176,7 @@ export function SourceTabs({
         )}
       </div>)}
       {tier === "pro" && status === "ready" && (
-        <p className="flex items-center gap-2 border-t border-white/[0.06] px-5 py-3 text-[13px] text-site-fg-3">
+        <p className="flex items-center gap-2 border-t border-site-ink/[0.06] px-5 py-3 text-[13px] text-site-fg-3">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-site-accent" />
           Pro licence active
         </p>

@@ -103,8 +103,8 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
       ? { label: BLOCK_LABELS[e.blockType] }
       : CATEGORIES[e.category];
   const thumb = thumbnailFor(slug);
-  const glass = toCard(e).styleMedia?.glass;
-  const film = glass && typeof glass !== "string" && glass.thumb && glass.video ? { poster: glass.thumb, video: glass.video.mp4 } : null;
+  const card = toCard(e), glass = card.styleMedia?.glass, day = card.daylight?.glass;
+  const film = glass && typeof glass !== "string" && glass.thumb && glass.video ? { poster: glass.thumb, video: glass.video.mp4, day: day && { poster: day.thumb, video: day.mp4 } } : null;
 
   return (
     localize(<SiteI18n locale={locale} inherit dictionary={{ ...await siteCopy(locale, "detail", [e.name, ...related.map(entry => entry.name), ...(e.components ?? []).flatMap(slug => { const entry = getComponent(slug); return entry ? [entry.name] : []; })]), ...Object.fromEntries((e.controls ?? []).flatMap((control) => [control.label, control.group, ...(control.options ?? []).map((option) => typeof option === "object" ? option.label : typeof option === "string" ? option : undefined)]).filter((key): key is string => !!key).map((key) => [key, selectedCopy[key] ?? key])) }}><ComponentStyleProvider slug={slug} styles={e.visualStyles} tier={e.tier} recorded={!!glass}><div className="mx-auto max-w-[86rem] px-5 pb-28 sm:px-8">
@@ -241,7 +241,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
             prompt={prompt}
           />
         ) : (
-          <div className="relative overflow-hidden rounded-[20px] border border-white/[0.08] bg-site-raised">
+          <div className="relative overflow-hidden rounded-[20px] border border-site-ink/[0.08] bg-site-raised">
             {thumb ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={thumb} alt={`${e.name} preview`} className="w-full" />

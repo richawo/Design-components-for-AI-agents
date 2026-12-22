@@ -33,11 +33,67 @@ html[dir="rtl"] :is(pre, code, kbd) {
 
 /* ------------------------------------------------------------------ */
 /* Site tokens, prefixed `site-` so they never leak into components.    */
-/* A neutral shell, a little above black so that glass and media have   */
-/* something to sit on. White is the accent. Colour belongs to the      */
-/* components, the light behind them, and the brand mark.               */
+/* Light is the default: frosted white glass over a soft daylight wash,  */
+/* near-black ink, no accent colour of its own. Dark is the same shell   */
+/* at night, chosen by the visitor and kept on <html data-theme>.       */
+/* Preview documents are always `dark`, as components were drawn there.  */
 /* ------------------------------------------------------------------ */
 @theme {
+  --color-site-bg: #f5f5f8;
+  --color-site-sunken: #ececf1;
+  --color-site-raised: #ffffff;
+  --color-site-raised-2: #f7f7fa;
+  --color-site-line: #e2e2e9;
+  --color-site-line-2: #cfcfd8;
+  --color-site-fg: #101014;
+  --color-site-fg-2: #484852;
+  --color-site-fg-3: #595963;
+  /* Running text over coloured light, where the quieter greys would sink. */
+  --color-site-lit: #34343d;
+  --color-site-mark: #ff7a45;
+  /* Hairlines, fills and hovers: this at a few percent. Black by day, white by night. */
+  --color-site-ink: #000000;
+  --color-site-accent: #101014;
+  --color-site-on-accent: #ffffff;
+  --color-site-accent-readable: #101014;
+  --color-site-ok: #0a7a4b;
+  --color-site-danger: #c42b2b;
+  /* A recess in a panel: code, an input's track. */
+  --color-site-well: rgb(16 16 30 / 0.045);
+  /* Menus and sheets, opaque enough to read over anything. */
+  --color-site-sheet: rgb(252 252 254 / 0.97);
+
+  /* Motion tokens from docs/COMPONENT_SPEC.md §3. */
+  --ease-site: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+  --site-pane: linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.56));
+  --site-pane-edge: inset 0 0 0 1px rgb(255 255 255 / 0.9), inset 0 1px 0 #fff, 0 0 0 0.5px rgb(16 16 40 / 0.1), 0 1px 2px rgb(16 16 40 / 0.04), 0 24px 48px -28px rgb(24 24 60 / 0.22);
+  --site-clear: rgb(255 255 255 / 0.5);
+  --site-clear-edge: inset 0 0 0 1px rgb(255 255 255 / 0.75), inset 0 1px 0 #fff, 0 0 0 0.5px rgb(16 16 40 / 0.12), 0 12px 32px -14px rgb(24 24 60 / 0.28);
+  --site-stage: radial-gradient(120% 95% at 50% -12%, #ffffff 0%, #f3f3f8 52%, #e8e8f0 100%);
+  --site-stage-line: rgb(16 16 40 / 0.08);
+  --site-stage-line-hover: rgb(16 16 40 / 0.2);
+  --site-button-shade: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(16 16 40 / 0.2), 0 10px 24px -12px rgb(16 16 40 / 0.45);
+  --site-hover: #2c2c34;
+  --site-silver: linear-gradient(180deg, #101014 0%, #101014 40%, #5d5d69 100%);
+  --site-light: #fbe9e4 url("/site/light-day.webp") center / cover;
+  --site-plan-light: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.74)), url("/site/light-day.webp") 60% 30% / cover no-repeat;
+  --site-leak-a: rgb(255 196 164 / 0.34);
+  --site-leak-b: rgb(160 202 255 / 0.34);
+  --site-chosen: rgb(255 255 255 / 0.82);
+  --site-chosen-edge: 0 0 0 0.5px rgb(16 16 40 / 0.1), 0 1px 2px rgb(16 16 40 / 0.08), 0 6px 16px -8px rgb(24 24 60 / 0.22);
+  --site-field: rgb(255 255 255 / 0.6);
+  --site-hero-near: rgb(255 255 255 / 0.88);
+  --site-hero-mid: rgb(255 255 255 / 0.6);
+  --site-header: rgb(247 247 250 / 0.84);
+  --site-dim: #f5f5f8;
+  --site-dim-amount: 0.5;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
   --color-site-bg: #09090a;
   --color-site-sunken: #060607;
   --color-site-raised: #101012;
@@ -46,16 +102,38 @@ html[dir="rtl"] :is(pre, code, kbd) {
   --color-site-line-2: #2a2a2e;
   --color-site-fg: #f3f3f5;
   --color-site-fg-2: #aeaeb6;
-  --color-site-fg-3: #92929c;
-  --color-site-mark: #ff7a45;
+  --color-site-fg-3: #9b9ba5;
+  --color-site-lit: #e2e2e7;
+  --color-site-ink: #ffffff;
   --color-site-accent: #ffffff;
   --color-site-on-accent: #000000;
   --color-site-accent-readable: #ffffff;
   --color-site-ok: #3ecf8e;
   --color-site-danger: #ff6b6b;
-
-  /* Motion tokens from docs/COMPONENT_SPEC.md §3. */
-  --ease-site: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-site-well: rgb(0 0 0 / 0.35);
+  --color-site-sheet: rgb(18 18 21 / 0.97);
+  --site-pane: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012) 60%);
+  --site-pane-edge: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.5), 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  --site-clear: rgb(18 18 21 / 0.42);
+  --site-clear-edge: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.24), 0 12px 32px -12px rgb(0 0 0 / 0.5);
+  --site-stage: radial-gradient(120% 95% at 50% -12%, #2b2b31 0%, #1a1a1e 46%, #121214 100%);
+  --site-stage-line: rgb(255 255 255 / 0.07);
+  --site-stage-line-hover: rgb(255 255 255 / 0.18);
+  --site-button-shade: inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.4);
+  --site-hover: #e4e4e7;
+  --site-silver: linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #8e8e96 100%);
+  --site-light: #14080a url("/site/light-dawn.webp") center / cover;
+  --site-plan-light: linear-gradient(rgb(14 12 20 / 0.6), rgb(14 12 20 / 0.86)), url("/site/light-dawn.webp") 60% 30% / cover no-repeat;
+  --site-chosen: rgb(255 255 255 / 0.08);
+  --site-chosen-edge: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --site-field: rgb(255 255 255 / 0.03);
+  --site-leak-a: transparent;
+  --site-leak-b: transparent;
+  --site-hero-near: rgb(0 0 0 / 0.66);
+  --site-hero-mid: rgb(0 0 0 / 0.4);
+  --site-header: rgb(9 9 10 / 0.82);
+  --site-dim: #000000;
+  --site-dim-amount: 0.18;
 }
 
 @layer base {
@@ -64,7 +142,6 @@ html[dir="rtl"] :is(pre, code, kbd) {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    color-scheme: dark;
     background: var(--color-site-bg);
   }
   body {
@@ -72,8 +149,7 @@ html[dir="rtl"] :is(pre, code, kbd) {
     font-feature-settings: "ss01", "ss02", "cv11";
   }
   ::selection {
-    background: color-mix(in oklab, var(--color-site-accent) 38%, transparent);
-    color: #fff;
+    background: color-mix(in oklab, var(--color-site-accent) 22%, transparent);
   }
   :focus-visible {
     outline: 2px solid var(--color-site-accent-readable);
@@ -89,110 +165,86 @@ html[dir="rtl"] :is(pre, code, kbd) {
 @layer utilities {
   /* Display type: white ink that falls off to grey, like light on metal. */
   .site-silver-text {
-    background: linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #8e8e96 100%);
+    background: var(--site-silver);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  /* Raised surface: faint top light, hairline edge, inner highlight. */
-  .site-surface {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012) 60%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 1px 2px rgba(0, 0, 0, 0.5),
-      0 24px 48px -24px rgba(0, 0, 0, 0.8);
-  }
-  /* The stage behind every recording: graphite, lit from above. */
-  .card-stage {
-    background: radial-gradient(120% 95% at 50% -12%, #2b2b31 0%, #1a1a1e 46%, #121214 100%);
-  }
+  /* A pane of the shell: milk glass by day, smoked by night. The wash behind it is
+     already smooth, so there is nothing to blur and nothing to pay for. */
+  .site-surface { background: var(--site-pane); box-shadow: var(--site-pane-edge); }
+  /* The stage behind every recording, lit from above. */
+  .card-stage { background: var(--site-stage); }
   .card-stage::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px var(--site-stage-line);
     transition: box-shadow 260ms var(--ease-site);
   }
-  .group:hover > .card-stage::after {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  }
+  .group:hover > .card-stage::after { box-shadow: inset 0 0 0 1px var(--site-stage-line-hover); }
   /* A near-black recording gives way to the lit stage wherever it is empty. */
-  .card-lift { mix-blend-mode: lighten; }
-  /* Clear glass for site chrome over light: the blur is the browser's, the rim is ours. */
+  html[data-theme="dark"] .card-lift { mix-blend-mode: lighten; }
+  /* Clear glass over moving light: the blur is the browser's, the rim is ours. */
   .site-glass {
-    background: rgba(18, 18, 21, 0.42);
+    background: var(--site-clear);
     backdrop-filter: blur(22px) saturate(170%);
     -webkit-backdrop-filter: blur(22px) saturate(170%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--site-clear-edge);
   }
-  /* Folded light, still, for panels that sell something. The image is a frame of our own optics scene. */
-  .site-light { background: #14080a url("/site/light-dawn.webp") center / cover; }
-  .site-plan, .site-plan-pro {
-    background: rgba(16, 16, 19, 0.72);
-    backdrop-filter: blur(30px) saturate(160%);
-    -webkit-backdrop-filter: blur(30px) saturate(160%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  /* The chosen one in a list or a switch: a small pane lying on the big one. */
+  .site-chosen { background: var(--site-chosen); box-shadow: var(--site-chosen-edge); }
+  .site-field {
+    background: var(--site-field);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-site-ink) 9%, transparent);
+    transition: box-shadow 150ms var(--ease-site), background-color 150ms var(--ease-site);
   }
-  .site-plan-pro {
-    background: linear-gradient(rgba(14, 12, 20, 0.6), rgba(14, 12, 20, 0.86)), url("/site/light-dawn.webp") 60% 30% / 240%;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  .site-field:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-site-ink) 16%, transparent); }
+  .site-field:focus-visible { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-site-ink) 45%, transparent); }
+  /* Menus and sheets, which open over anything. */
+  .site-sheet {
+    background: var(--color-site-sheet);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    box-shadow: var(--site-clear-edge), 0 32px 64px -24px rgb(10 10 30 / 0.35);
   }
+  /* Folded light, still, for panels that sell something. Both images are frames of our own optics scene. */
+  .site-light { background: var(--site-light); }
+  .site-plan { background: var(--site-pane); box-shadow: var(--site-pane-edge); }
+  .site-plan-pro { background: var(--site-plan-light); box-shadow: var(--site-pane-edge); }
   .site-pro {
     color: var(--color-site-fg);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09));
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    background: color-mix(in srgb, var(--color-site-ink) 7%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-site-ink) 9%, transparent);
   }
-  .site-hairline {
-    border-color: rgba(255, 255, 255, 0.08);
-  }
+  .site-hairline { border-color: color-mix(in srgb, var(--color-site-ink) 8%, transparent); }
   .site-dots {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-image: radial-gradient(color-mix(in srgb, var(--color-site-ink) 12%, transparent) 1px, transparent 1px);
     background-size: 22px 22px;
   }
 }
 
-/* Light leaks: two huge, very soft pools of white light that drift over 70–90s.
-   Transform-only animation, so it composites for free. */
-.site-leaks {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.site-leaks::before,
-.site-leaks::after {
+/* Daylight behind the glass: soft pools of warm and cool light, fixed to the
+   window so panes slide over them. One flat paint, and nothing at night. */
+.site-day { isolation: isolate; }
+.site-day::before {
   content: "";
-  position: absolute;
-  width: 70vmax;
-  height: 70vmax;
-  border-radius: 9999px;
-  filter: blur(60px);
-  will-change: transform;
-}
-.site-leaks::before {
-  left: -25vmax;
-  top: -40vmax;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02) 55%, transparent 72%);
-  animation: site-leak-a 84s ease-in-out infinite alternate;
-}
-.site-leaks::after {
-  right: -30vmax;
-  top: -30vmax;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015) 55%, transparent 72%);
-  animation: site-leak-b 72s ease-in-out infinite alternate;
-}
-@keyframes site-leak-a {
-  to { transform: translate3d(22vmax, 10vmax, 0) scale(1.15); }
-}
-@keyframes site-leak-b {
-  to { transform: translate3d(-18vmax, 14vmax, 0) scale(0.92); }
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52vmax 40vmax at 4% 8%, var(--site-leak-a), transparent 72%),
+    radial-gradient(58vmax 46vmax at 100% 22%, var(--site-leak-b), transparent 72%),
+    radial-gradient(60vmax 40vmax at 30% 108%, var(--site-leak-b), transparent 72%),
+    radial-gradient(46vmax 36vmax at 88% 100%, var(--site-leak-a), transparent 72%),
+    var(--color-site-bg);
 }
 
 /* Film grain over everything. A fixed SVG turbulence tile, 3.5% opacity. */
-.site-grain::after {
+html[data-theme="dark"] .site-grain::after {
   content: "";
   position: fixed;
   inset: -50%;
@@ -278,14 +330,15 @@ html[dir="rtl"] :is(pre, code, kbd) {
 .site-hero {
   --hero-copy: 27rem;
   height: calc(var(--hero-copy) + 42rem);
-  background: var(--color-site-bg);
 }
+.site-hero-light { background: var(--day); }
+html[data-theme="dark"] .site-hero-light { background: var(--night); }
 .site-hero-piece { padding-top: var(--hero-copy); padding-bottom: 9.5rem; }
 .site-hero-copy { padding-top: 7rem; }
 .site-hero-light {
   mask-image: linear-gradient(#000 calc(100% - 9rem), transparent);
 }
-.site-hero-shade { background: linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.34) 24rem, transparent 34rem); }
+.site-hero-shade { background: linear-gradient(var(--site-hero-near), var(--site-hero-mid) 24rem, transparent 34rem); }
 @media (min-width: 40rem) {
   .site-hero { --hero-copy: 29rem; }
 }
@@ -293,7 +346,7 @@ html[dir="rtl"] :is(pre, code, kbd) {
   .site-hero { height: clamp(44rem, 100svh, 58rem); }
   .site-hero-piece { padding: 3rem 0 4rem 50%; }
   .site-hero-copy { height: 100%; justify-content: center; padding: 3rem 2rem 6rem; }
-  .site-hero-shade { background: linear-gradient(90deg, rgb(0 0 0 / 0.66), rgb(0 0 0 / 0.4) 34%, transparent 58%); }
+  .site-hero-shade { background: linear-gradient(90deg, var(--site-hero-near), var(--site-hero-mid) 34%, transparent 58%); }
   [dir="rtl"] .site-hero-piece { padding: 3rem 50% 4rem 0; }
   [dir="rtl"] .site-hero-shade { transform: scaleX(-1); }
 }
@@ -377,7 +430,6 @@ details.site-disclosure[open]::details-content {
 
 @media (prefers-reduced-motion: reduce) {
   .site-beam::before { animation: none; }
-  .site-leaks::before, .site-leaks::after { animation: none; }
   .site-pop, .site-draw, .site-rise { animation: none; }
   .site-btn:active:not(:disabled) { transform: none; }
   /* Meaning survives as a short fade; movement and blur go. */
@@ -416,29 +468,19 @@ details.site-disclosure[open]::details-content {
   .site-btn:disabled:not([aria-busy="true"]) { opacity: 0.4; }
   .site-btn[aria-busy="true"] { cursor: progress; }
 
-  .site-btn-primary {
-    background: #fff;
-    color: #000;
-    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.4);
-  }
-  /* Buying Pro: the brightest thing on the page. */
-  .site-btn-accent {
+  /* One loud button per view: ink by day, white by night. */
+  .site-btn-primary, .site-btn-accent {
     background: var(--color-site-accent);
     color: var(--color-site-on-accent);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--site-button-shade);
   }
-  .site-btn-secondary {
-    color: var(--color-site-fg);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.02);
-  }
+  .site-btn-secondary { color: var(--color-site-fg); background: var(--site-clear); box-shadow: var(--site-clear-edge); }
   .site-btn-ghost { color: var(--color-site-fg-2); }
 
   @media (hover: hover) {
-    .site-btn-primary:hover:not(:disabled) { background: #e4e4e7; }
-    .site-btn-accent:hover:not(:disabled) { background: color-mix(in oklab, var(--color-site-accent) 86%, white); }
-    .site-btn-secondary:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.05); }
-    .site-btn-ghost:hover:not(:disabled) { color: var(--color-site-fg); background: rgba(255, 255, 255, 0.05); }
+    :is(.site-btn-primary, .site-btn-accent):hover:not(:disabled) { background: var(--site-hover); }
+    .site-btn-secondary:hover:not(:disabled) { background: color-mix(in srgb, var(--color-site-raised) 82%, transparent); }
+    .site-btn-ghost:hover:not(:disabled) { color: var(--color-site-fg); background: color-mix(in srgb, var(--color-site-ink) 5%, transparent); }
   }
 }
 
@@ -471,12 +513,12 @@ details.site-disclosure[open]::details-content {
   .site-prose a {
     color: var(--color-site-fg);
     text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.28);
+    text-decoration-color: color-mix(in srgb, var(--color-site-ink) 28%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     transition: text-decoration-color 150ms var(--ease-site);
   }
-  .site-prose a:hover { text-decoration-color: rgba(255, 255, 255, 0.8); }
+  .site-prose a:hover { text-decoration-color: color-mix(in srgb, var(--color-site-ink) 80%, transparent); }
   .site-prose strong { color: var(--color-site-fg); font-weight: 600; }
   .site-prose ul, .site-prose ol { padding-inline-start: 1.25em; }
   .site-prose ul { list-style: none; }
@@ -496,22 +538,22 @@ details.site-disclosure[open]::details-content {
   .site-prose li::marker { color: var(--color-site-fg-3); font-family: var(--font-mono); font-size: 0.85em; }
   .site-prose blockquote {
     color: var(--color-site-fg);
-    border-inline-start: 2px solid rgba(255, 255, 255, 0.2);
+    border-inline-start: 2px solid color-mix(in srgb, var(--color-site-ink) 20%, transparent);
     padding-inline-start: 1.1em;
     font-size: 1.15rem;
   }
   .site-prose code:not(pre code) {
     font-family: var(--font-mono);
     font-size: 0.85em;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--color-site-ink) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-site-ink) 8%, transparent);
     border-radius: 6px;
     padding: 0.12em 0.4em;
     color: var(--color-site-fg);
   }
   .site-prose pre {
     background: var(--color-site-raised);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid color-mix(in srgb, var(--color-site-ink) 8%, transparent);
     border-radius: 14px;
     padding: 1.1rem 1.25rem;
     overflow-x: auto;
@@ -521,8 +563,14 @@ details.site-disclosure[open]::details-content {
   .site-prose pre code { font-family: var(--font-mono); }
   .site-prose table { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
   .site-prose th { text-align: start; font-weight: 500; color: var(--color-site-fg); }
-  .site-prose th, .site-prose td { min-width: 10rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-block: 0.65em; padding-inline: 0 0.9em; vertical-align: top; }
-  .site-prose hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); margin: 2.5em 0; }
+  .site-prose th, .site-prose td { min-width: 10rem; border-bottom: 1px solid color-mix(in srgb, var(--color-site-ink) 8%, transparent); padding-block: 0.65em; padding-inline: 0 0.9em; vertical-align: top; }
+  .site-prose hr { border: 0; border-top: 1px solid color-mix(in srgb, var(--color-site-ink) 8%, transparent); margin: 2.5em 0; }
 }
 
 .shiki, .shiki span { background-color: transparent !important; }
+/* Source is highlighted once, in light greys for the dark shell. By day the
+   same greys turn over, which keeps every step of contrast. */
+html:not([data-theme="dark"]) .shiki { filter: invert(1) hue-rotate(180deg); }
+
+/* The new theme spreads from its button over a still of the old one. */
+html[data-theme-changing]::view-transition-old(root), html[data-theme-changing]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

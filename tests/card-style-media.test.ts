@@ -37,3 +37,10 @@ it("uses the smaller styled take in a conveyor and accounts full-size fallbacks 
   });
   expect(cardStyleMedia(original, { glass: { ...glass, conveyorVideo } }, "glass").video).toBe(glass.video);
 });
+
+it("plays the light edition by day, smaller in a moving row when one exists", () => {
+  const day = { thumb: "/light.webp", mp4: "/light.mp4", conveyor: "/light-small.mp4" };
+  expect(cardStyleMedia(original, { glass }, "glass", day)).toEqual({ thumb: "/light.webp", srcSet: undefined, video: { mp4: "/light.mp4", webm: null }, compact: false });
+  expect(cardStyleMedia({ ...original, compact: true }, { glass }, "glass", day)).toMatchObject({ video: { mp4: "/light-small.mp4" }, compact: true });
+  expect(cardStyleMedia({ ...original, compact: true }, { glass }, "glass", { ...day, conveyor: undefined })).toMatchObject({ video: { mp4: "/light.mp4" }, compact: false });
+});

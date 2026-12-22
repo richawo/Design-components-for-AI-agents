@@ -85,7 +85,7 @@ export function ComponentShelf({ title, cards, onBrowse, priority = false, entra
               aria-controls={`${id}-track`}
               disabled={direction === -1 ? !canScroll.back : !canScroll.forward}
               onClick={() => move(direction)}
-              className="flex size-11 items-center justify-center rounded-lg border border-white/10 text-site-fg-2 transition-[background-color,color,scale] duration-150 hover:bg-white/[0.06] hover:text-site-fg active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent motion-reduce:!scale-100 sm:size-8"
+              className="flex size-11 items-center justify-center rounded-lg border border-site-ink/10 text-site-fg-2 transition-[background-color,color,scale] duration-150 hover:bg-site-ink/[0.06] hover:text-site-fg active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent motion-reduce:!scale-100 sm:size-8"
             >
               <svg viewBox="0 0 16 16" fill="none" className="size-4" aria-hidden="true"><path d={direction === -1 ? "m10 4-4 4 4 4" : "m6 4 4 4-4 4"} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>

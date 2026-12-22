@@ -10,6 +10,7 @@ import { Logo } from "./logo";
 import { site } from "@/lib/site";
 import { SiteStyleSelector } from "./component-style";
 import { LanguageSwitcher } from "./language-switcher";
+import { ThemeSwitch } from "./theme-switch";
 import { unlocalizePath, localizePath } from "@/lib/i18n/routing";
 
 const NAV = [
@@ -89,7 +90,7 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
   return (
     <div ref={scope} className="sticky top-0 z-50" role={open ? "dialog" : undefined} aria-modal={open ? true : undefined} aria-label={open ? t("Main navigation") : undefined}>
       <header
-        className={`relative z-50 border-b transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-white/[0.07] bg-site-bg/75 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent"}`}
+        className={`relative z-50 border-b transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-site-ink/[0.06] bg-(--site-header) backdrop-blur-xl backdrop-saturate-[1.8]" : "border-transparent bg-transparent"}`}
       >
         {/* Finite limits let the header interpolate between the reading width and the catalogue width. */}
         <div className={`site-header-content mx-auto flex h-16 w-full items-center justify-between gap-3 px-5 transition-[max-width] duration-500 ease-site motion-reduce:transition-none sm:px-8 ${unlocalizePath(pathname) === "/components" ? "max-w-full" : "max-w-[86rem]"}`}>
@@ -106,13 +107,13 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
                     onMouseEnter={() => setHovered(item.href)}
                     onFocus={() => setHovered(item.href)}
                     onBlur={() => setHovered(null)}
-                    className={`relative isolate rounded-full px-3.5 py-1.5 text-[14px] transition-[color,scale] duration-200 active:scale-[0.96] motion-reduce:!scale-100 ${active ? "text-site-fg" : "text-site-fg-2 hover:text-site-fg"}`}
+                    className={`relative isolate rounded-full px-3.5 py-1.5 text-[14px] transition-[color,scale] duration-200 active:scale-[0.96] motion-reduce:!scale-100 ${active ? "text-site-fg" : "text-site-lit hover:text-site-fg"}`}
                   >
                     <AnimatePresence>
                       {hovered === item.href && (
                         <motion.span
                           layoutId={reduce ? undefined : "site-nav-hover"}
-                          className="absolute inset-0 -z-10 rounded-full bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                          className="absolute inset-0 -z-10 rounded-full site-chosen"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0, transition: { duration: 0.18 } }}
@@ -137,15 +138,16 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
           <div className="ml-auto flex items-center gap-2">
           <SiteStyleSelector />
           <LanguageSwitcher />
+          <ThemeSwitch />
           <div className="hidden items-center gap-2 xl:flex">
             <a
               href={site.github}
-              className="site-btn site-btn-ghost h-9 px-3 text-[14px] font-normal"
+              className="site-btn site-btn-ghost h-9 px-3 text-[14px] font-normal text-site-lit"
             >
               <GitHubMark className="size-4" />
               GitHub
             </a>
-            <Link href="/account" className="site-btn site-btn-ghost h-9 px-3 text-[14px] font-normal">
+            <Link href="/account" className="site-btn site-btn-ghost h-9 px-3 text-[14px] font-normal text-site-lit">
               {t("Account")}
             </Link>
             <Link
@@ -158,7 +160,7 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
           <button
             ref={trigger}
             type="button"
-            className="relative flex size-11 items-center justify-center rounded-full border border-white/10 transition duration-150 active:scale-95 motion-reduce:!scale-100 active:bg-white/[0.06] xl:hidden"
+            className="relative flex size-11 items-center justify-center rounded-full border border-site-ink/10 transition duration-150 active:scale-95 motion-reduce:!scale-100 active:bg-site-ink/[0.06] xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t("Close menu") : t("Open menu")}
@@ -185,7 +187,7 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
               href={item.href}
               aria-current={isActive(pathname, item.href) ? "page" : undefined}
               style={{ transitionDelay: open ? `${40 + i * 50}ms` : "0ms" }}
-              className={`flex items-center justify-between border-b border-white/[0.07] py-4 text-2xl font-medium tracking-[-0.03em] transition-[translate,opacity,filter,color] duration-500 ease-site active:text-site-fg-2 aria-[current=page]:text-site-fg ${open ? "translate-y-0 text-site-fg opacity-100 blur-0" : "translate-y-3 text-site-fg-2 opacity-0 blur-[4px]"}`}
+              className={`flex items-center justify-between border-b border-site-ink/[0.07] py-4 text-2xl font-medium tracking-[-0.03em] transition-[translate,opacity,filter,color] duration-500 ease-site active:text-site-fg-2 aria-[current=page]:text-site-fg ${open ? "translate-y-0 text-site-fg opacity-100 blur-0" : "translate-y-3 text-site-fg-2 opacity-0 blur-[4px]"}`}
             >
               {item.label}
               {isActive(pathname, item.href) && <span aria-hidden="true" className="size-1.5 rounded-full bg-site-accent" />}

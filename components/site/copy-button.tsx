@@ -33,7 +33,7 @@ export function CopyButton({
     return () => { mounted.current = false; clearTimeout(timer.current); };
   }, []);
   const styles = {
-    dark: "bg-white/[0.07] text-site-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:bg-white/[0.11]",
+    dark: "site-chosen text-site-fg hover:bg-site-ink/[0.11]",
     light: "site-btn-primary",
     accent: "site-btn-accent",
   }[variant];

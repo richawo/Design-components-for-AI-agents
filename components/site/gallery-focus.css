@@ -6,7 +6,7 @@
   z-index: 2;
   pointer-events: none;
   border-radius: inherit;
-  background: #000;
+  background: var(--site-dim);
   opacity: 0;
   /* Hold the emphasis across the narrow gaps between cards. A new hovered
      card cancels this pending release before its neighbours can flash. */
@@ -14,12 +14,12 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .component-grid:has(.component-card:hover) .component-card:not(:hover):not(:focus-visible)::after {
-    opacity: 0.18;
+    opacity: var(--site-dim-amount);
     transition-delay: 0ms;
   }
 }
 .component-grid:has(.component-card:focus-visible) .component-card:not(:hover):not(:focus-visible)::after {
-  opacity: 0.18;
+  opacity: var(--site-dim-amount);
   transition-delay: 0ms;
 }
 /* A selected card clears promptly; only releasing the whole gallery waits. */

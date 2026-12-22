@@ -57,6 +57,7 @@ export async function blogExample(sourceSlug: string, markdown: string, locale: 
           media={{ thumb: component.thumb, srcSet: component.thumbSrcSet, video: component.video }}
           tier={component.tier}
           styles={component.styleMedia}
+          daylight={component.daylight}
           labels={{ play: t("Play recording"), retry: t("Retry"), error: t("Video unavailable") }}
         />
       )}

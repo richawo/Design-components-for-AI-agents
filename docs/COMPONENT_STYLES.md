@@ -22,6 +22,10 @@ frame, labelled as a recording, with the original component live behind it. The
 licensed CSS never leaves the server for them.
 
 Glass has no theme of its own. It follows each component's light or dark surface.
+The site is light by default, so a component that comes in both opens light there
+and dark on the dark site. Cards do the same from two recordings: the usual one and
+a light edition in `public/style-previews/glass/v<n>/light/` (`public/previews/light/`
+for Original). A card with no light edition plays the usual one.
 About a third of components (calendars, documents, forms, shops, tables) open light
 in Glass, listed in the private `open-light.json`: the shipped source defaults
 `theme` to light, and the public style manifest tells previews to open that way.

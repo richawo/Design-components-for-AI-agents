@@ -7,7 +7,7 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 import { motion } from "motion/react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { configuredPrompt, configuredSnippet, diffValues, isReplay } from "@/lib/demo/protocol";
+import { configuredPrompt, configuredSnippet, isReplay } from "@/lib/demo/protocol";
 import { optionOf } from "@/lib/demo/schema.mjs";
 import { fetchProSource } from "@/lib/pro-source-client";
 import type { ComponentControl, ControlValue, PropDoc } from "@/lib/registry-types";
@@ -15,8 +15,8 @@ import { CopyButton } from "./copy-button";
 import { ProLink } from "./pro-offer";
 import { planById } from "@/lib/pricing";
 
-const SURFACE = "rounded-[10px] bg-white/[0.025] ring-1 ring-inset ring-white/[0.07] transition-[box-shadow,background-color] duration-150 ease-site";
-const ROW = `${SURFACE} flex min-h-10 items-center justify-between gap-3 px-3.5 [@media(hover:hover)]:hover:ring-white/[0.12]`;
+const SURFACE = "rounded-[10px] bg-site-raised/60 ring-1 ring-inset ring-site-ink/[0.07] transition-[box-shadow,background-color] duration-150 ease-site";
+const ROW = `${SURFACE} flex min-h-10 items-center justify-between gap-3 px-3.5 [@media(hover:hover)]:hover:ring-site-ink/[0.12]`;
 const LABEL = "truncate text-[13px] text-site-fg-2";
 const SPRING_UI = { type: "spring", stiffness: 500, damping: 40 } as const;
 
@@ -27,6 +27,8 @@ export type ControlsPanelProps = {
   tier: "free" | "pro";
   controls: ComponentControl[];
   values: Record<string, ControlValue>;
+  /** How many the visitor has moved. Following the site's light is not one. */
+  changed: number;
   actions: Record<string, ControlValue>;
   onChange: (c: ComponentControl, v: ControlValue) => void;
   onAction: (c: ComponentControl, v: ControlValue | null) => void;
@@ -75,13 +77,13 @@ export function ControlsPanel(p: ControlsPanelProps) {
   const prompt = (visualStyle === "original" ? p.prompt : null) ?? (promptStyle === selection && typeof proPrompt === "string" && proPrompt !== "locked" ? proPrompt : null);
   // Without the source, a copied snippet would import a file the visitor does not have.
   const locked = effectiveTier === "pro" && proPrompt === "locked";
-  const tuned = Object.keys(diffValues(p.controls, p.values)).length;
+  const tuned = p.changed;
   const groups = groupControls(p.controls);
   const snippet = configuredSnippet(p.usage, p.controls, p.values, p.props);
   const selectedSnippet = visualStyle === "glass" ? styleInstallText({slug:p.slug}).split("\n").map(line => "// " + line).join("\n") + "\n\n" + snippet : snippet;
 
   return (
-    localize(<section ref={container} aria-labelledby={`${uid}-h`} className="border-t border-white/[0.06] px-3 pb-4 pt-3.5 sm:px-4 sm:pb-5">
+    localize(<section ref={container} aria-labelledby={`${uid}-h`} className="border-t border-site-ink/[0.06] px-3 pb-4 pt-3.5 sm:px-4 sm:pb-5">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
         <div className="flex items-center gap-2.5">
           <h2 id={`${uid}-h`} className="text-[13px] text-site-fg-3">
@@ -276,7 +278,7 @@ function Wide({ children, options }: { children: ReactNode; options: { label: st
   const { localize } = useSiteI18n();
 
   const wide = options.length > 3 || options.reduce((n, o) => n + o.label.length, 0) > 18;
-  return localize(<div className={`${SURFACE} flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 py-1 pl-3.5 pr-1 [@media(hover:hover)]:hover:ring-white/[0.12] ${wide ? "sm:col-span-2" : ""}`}>{children}</div>);
+  return localize(<div className={`${SURFACE} flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 py-1 pl-3.5 pr-1 [@media(hover:hover)]:hover:ring-site-ink/[0.12] ${wide ? "sm:col-span-2" : ""}`}>{children}</div>);
 }
 
 function Slider({ id, c, value, onChange }: { id: string; c: ComponentControl; value: number; onChange: (v: number) => void }) {
@@ -288,10 +290,10 @@ function Slider({ id, c, value, onChange }: { id: string; c: ComponentControl; v
   const decimals = String(c.step ?? 1).split(".")[1]?.length ?? 0;
   const shown = `${value.toLocaleString(locale === "en" ? "en-US" : locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${c.unit ? ` ${c.unit}` : ""}`;
   return (
-    localize(<div className={`${SURFACE} group relative h-10 overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-site-accent [@media(hover:hover)]:hover:ring-white/[0.12]`}>
+    localize(<div className={`${SURFACE} group relative h-10 overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-site-accent [@media(hover:hover)]:hover:ring-site-ink/[0.12]`}>
       {/* The fill is the value. Its leading edge only shows while the slider is in use, so it never cuts through the label at rest. */}
-      <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-white/[0.07] transition-[width] duration-100 ease-site motion-reduce:transition-none" style={{ width: `${pct}%` }}>
-        <span className="absolute inset-y-0 right-0 w-px bg-white/50 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100" />
+      <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-site-ink/[0.07] transition-[width] duration-100 ease-site motion-reduce:transition-none" style={{ width: `${pct}%` }}>
+        <span className="absolute inset-y-0 right-0 w-px bg-site-ink/50 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100" />
       </span>
       <span aria-hidden="true" className="pointer-events-none relative flex h-full items-center justify-between gap-3 px-3.5">
         <span className={LABEL}>{c.label}</span>
@@ -324,11 +326,11 @@ function Switch({ on, onChange, labelledBy }: { on: boolean; onChange: (v: boole
       aria-checked={on}
       aria-labelledby={labelledBy}
       onClick={() => onChange(!on)}
-      className={`relative h-5 w-9 shrink-0 rounded-full transition-colors duration-150 ease-site before:absolute before:-inset-2.5 before:content-[''] active:scale-[0.96] motion-reduce:!scale-100 ${on ? "bg-site-fg" : "bg-white/[0.12]"}`}
+      className={`relative h-5 w-9 shrink-0 rounded-full transition-colors duration-150 ease-site before:absolute before:-inset-2.5 before:content-[''] active:scale-[0.96] motion-reduce:!scale-100 ${on ? "bg-site-fg" : "bg-site-ink/[0.12]"}`}
     >
       <motion.span
         aria-hidden="true"
-        className={`absolute left-0 top-0.5 size-4 rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.4)] ${on ? "bg-black" : "bg-site-fg-2"}`}
+        className={`absolute left-0 top-0.5 size-4 rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.4)] ${on ? "bg-site-on-accent" : "bg-site-raised"}`}
         animate={{ x: on ? 18 : 2 }}
         initial={false}
         transition={reduce ? { duration: 0 } : SPRING_UI}
@@ -354,7 +356,7 @@ function Segmented({ id, labelledBy, options, value, onChange }: { id: string; l
         onChange(options[n].value);
         e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=radio]")[n]?.focus();
       }}
-      className="flex rounded-[8px] bg-black/40 p-0.5 ring-1 ring-inset ring-white/[0.06]"
+      className="flex rounded-[8px] bg-site-well p-0.5 ring-1 ring-inset ring-site-ink/[0.06]"
     >
       {options.map((o, k) => {
         const on = k === i;
@@ -368,7 +370,7 @@ function Segmented({ id, labelledBy, options, value, onChange }: { id: string; l
             onClick={() => onChange(o.value)}
             className={`relative h-7 rounded-[6px] px-2.5 text-[12px] font-medium transition-colors duration-150 active:scale-[0.97] motion-reduce:!scale-100 ${on ? "text-site-fg" : "text-site-fg-3 [@media(hover:hover)]:hover:text-site-fg-2"}`}
           >
-            {on && <motion.span layoutId={reduce ? undefined : `${id}-thumb`} className="absolute inset-0 rounded-[6px] bg-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]" transition={SPRING_UI} />}
+            {on && <motion.span layoutId={reduce ? undefined : `${id}-thumb`} className="absolute inset-0 rounded-[6px] site-chosen" transition={SPRING_UI} />}
             <span className="relative">{o.label}</span>
           </button>
         );
@@ -403,19 +405,19 @@ function ColorControl({ id, c, value, onChange }: { id: string; c: ComponentCont
               onClick={() => onChange(hex)}
               className="relative grid size-6 place-items-center rounded-full before:absolute before:-inset-1 before:content-[''] active:scale-[0.92] motion-reduce:!scale-100"
             >
-              <span className={`size-4 rounded-full ring-1 ring-inset ring-white/20 transition-transform duration-150 ${on ? "scale-100" : "scale-[0.8]"}`} style={{ background: hex }} />
-              {on && <motion.span layoutId={reduce ? undefined : `${id}-ring`} className="absolute inset-0 rounded-full ring-1 ring-white/70" transition={SPRING_UI} />}
+              <span className={`size-4 rounded-full ring-1 ring-inset ring-site-ink/20 transition-transform duration-150 ${on ? "scale-100" : "scale-[0.8]"}`} style={{ background: hex }} />
+              {on && <motion.span layoutId={reduce ? undefined : `${id}-ring`} className="absolute inset-0 rounded-full ring-1 ring-site-ink/70" transition={SPRING_UI} />}
             </button>
           );
         })}
         {/* Any colour: the native picker behind a small dashed swatch. */}
         <label className="relative grid size-6 cursor-pointer place-items-center rounded-full has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-site-accent" title="Custom colour">
           <span
-            className={`size-4 rounded-full ${custom ? "ring-1 ring-inset ring-white/20" : "border border-dashed border-white/30"}`}
+            className={`size-4 rounded-full ${custom ? "ring-1 ring-inset ring-site-ink/20" : "border border-dashed border-site-ink/30"}`}
             style={custom ? { background: value } : undefined}
             aria-hidden="true"
           />
-          {custom && <span aria-hidden="true" className="absolute inset-0 rounded-full ring-1 ring-white/70" />}
+          {custom && <span aria-hidden="true" className="absolute inset-0 rounded-full ring-1 ring-site-ink/70" />}
           <input type="color" value={value} aria-label={`${c.label}: custom colour`} onChange={(e) => onChange(e.target.value)} className="absolute inset-0 size-full cursor-pointer opacity-0" />
         </label>
       </div>
@@ -432,7 +434,7 @@ function ActionButton({ pressed, onClick, children }: { pressed: boolean; onClic
       aria-pressed={pressed}
       onClick={onClick}
       className={`h-7 rounded-[7px] px-2.5 text-[12px] font-medium transition-[background-color,color,box-shadow,scale] duration-150 active:scale-[0.97] motion-reduce:!scale-100 ${
-        pressed ? "bg-white/[0.1] text-site-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]" : "text-site-fg-2 ring-1 ring-inset ring-white/[0.08] [@media(hover:hover)]:hover:bg-white/[0.05] [@media(hover:hover)]:hover:text-site-fg"
+        pressed ? "site-chosen text-site-fg" : "text-site-fg-2 ring-1 ring-inset ring-site-ink/[0.08] [@media(hover:hover)]:hover:bg-site-ink/[0.05] [@media(hover:hover)]:hover:text-site-fg"
       }`}
     >
       {children}
