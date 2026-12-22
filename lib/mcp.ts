@@ -410,6 +410,8 @@ const fail = (id: JsonRpcId, code: number, message: string) => ({
   error: { code, message },
 });
 
+export const TOOL_NAMES: ReadonlySet<string> = new Set(TOOLS.map(({ name }) => name));
+
 /** Handles one JSON-RPC message. Returns null for notifications. */
 export async function handleMessage(msg: Req, ctx: Ctx) {
   const id = msg.id ?? null;

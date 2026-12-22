@@ -2,7 +2,8 @@ import "server-only";
 import { commerceEnv } from "@/lib/commerce/env";
 import { requireCommerceLicense } from "@/lib/commerce/licences";
 import { ACCESS_PREFIX, accessTokenUser, accountLicence, oauthOrigin } from "@/lib/commerce/oauth";
-import { handleMessage, type Ctx, type KeyIssue } from "@/lib/mcp";
+import { handleMessage, TOOL_NAMES, type Ctx, type KeyIssue } from "@/lib/mcp";
+import { trackMcp, trackSignInRequired } from "@/lib/analytics/agents";
 
 /**
  * Streamable HTTP (stateless, JSON responses) for both MCP endpoints:
@@ -23,7 +24,7 @@ export const CORS = {
 };
 
 type Mode = "open" | "signed-in";
-type Auth = { ctx: Ctx } | { challenge: Response };
+type Auth = { ctx: Ctx; userId?: string } | { challenge: Response };
 
 function challenge(req: Request, error?: { code: string; description: string }) {
   const path = new URL(req.url).pathname.replace(/\/+$/, "");
@@ -58,7 +59,7 @@ async function authenticate(req: Request, mode: Mode): Promise<Auth> {
     const user = await accessTokenUser(env, bearer);
     // Expired tokens must fail with 401 on either endpoint so the client refreshes them.
     if (!user) return { challenge: challenge(req, { code: "invalid_token", description: "The access token is invalid or expired." }) };
-    return { ctx: { license: await accountLicence(env, user), account: { email: user.email } } };
+    return { ctx: { license: await accountLicence(env, user), account: { email: user.email } }, userId: user.id };
   }
   if (mode === "signed-in" && !bearer) return { challenge: challenge(req) };
   // Session cookies are ignored here: this endpoint is cross-origin and bearer-only.
@@ -81,7 +82,10 @@ export async function mcpGet(req: Request, mode: Mode) {
 
 export async function mcpPost(req: Request, mode: Mode) {
   const auth = await authenticate(req, mode);
-  if ("challenge" in auth) return auth.challenge;
+  if ("challenge" in auth) {
+    await trackSignInRequired(req, req.headers.has("authorization") ? "rejected" : "missing");
+    return auth.challenge;
+  }
   let body: unknown;
   try {
     body = await req.json();
@@ -90,6 +94,7 @@ export async function mcpPost(req: Request, mode: Mode) {
   }
   const batch = Array.isArray(body);
   const messages = (batch ? body : [body]) as Parameters<typeof handleMessage>[0][];
+  await trackMcp(req, { license: auth.ctx.license, userId: auth.userId }, messages, TOOL_NAMES);
   const replies = (await Promise.all(messages.map((m) => handleMessage(m, auth.ctx)))).filter((r) => r !== null);
   if (!replies.length) return new Response(null, { status: 202, headers: CORS });
   return Response.json(batch ? replies : replies[0], { headers: { ...CORS, "Cache-Control": "no-store" } });

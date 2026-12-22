@@ -1,4 +1,5 @@
 import { requireCommerceLicense } from "@/lib/commerce/licences";
+import { trackRegistry } from "@/lib/analytics/agents";
 import { unauthorized } from "@/lib/license";
 import { getComponent } from "@/lib/registry";
 import { readVisualSource, styleRegistryItem } from "@/lib/visual-style-source";
@@ -12,8 +13,12 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   const theme = parseStyleTheme(new URL(req.url).searchParams.get("theme"));
   if (!theme) return Response.json({error:"Theme not available"},{status:400,headers:{"Cache-Control":"private, no-store"}});
   const access = await requireCommerceLicense(req);
-  if (!access.ok) return unauthorized(access.reason);
+  if (!access.ok) {
+    await trackRegistry(req, slug, access, false);
+    return unauthorized(access.reason);
+  }
   const source = await readVisualSource(slug,"crayon",theme);
   if (!source) return Response.json({ error: "Style not available in this build" }, { status: 404, headers: { "Cache-Control": "private, no-store" } });
+  await trackRegistry(req, slug, access, true);
   return Response.json(styleRegistryItem(entry,source), { headers: { "Cache-Control": "private, no-store" } });
 }

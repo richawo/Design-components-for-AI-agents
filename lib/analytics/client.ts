@@ -14,7 +14,7 @@ import { COLLECT_PATH, DEVICE_HEADER, KEPT_QUERY, UTM_KEYS, classifyPath, referr
 const SESSION_IDLE = 30 * 60 * 1000;
 const KEYS = { device: "dfa.did", user: "dfa.uid", session: "dfa.ses", first: "dfa.ft", debug: "dfa.debug" } as const;
 
-type Session = { id: string; last: number; pages: number; landing: string; referrer: string | null; utm: Props };
+type Session = { id: string; last: number; pages: number; landing: string; referrer: string | null; utm: Props; active?: boolean };
 type Queued = { e: ClientEvent; t: number; id: string; p: Props };
 
 let queue: Queued[] = [];
@@ -104,6 +104,7 @@ function context(): Props {
     locale,
     session_page_index: current.pages,
     landing_page_type: current.landing,
+    visitor_active: current.active === true,
     $referring_domain: current.referrer,
     ...current.utm,
     initial_referring_domain: first?.referrer ?? null,
@@ -149,6 +150,19 @@ export function track(event: ClientEvent, props: Props = {}, options: { newPage?
   } catch {
     // Tracking must never break the page.
   }
+}
+
+/**
+ * Record that a person is using this visit, once per session. Callers pass only
+ * real input events: crawlers load pages, wait and scroll by script, but they
+ * rarely move a pointer, touch or type.
+ */
+export function confirmVisitor(input: string) {
+  if (!analyticsEnabled()) return;
+  const current = session(false);
+  if (current.active) return;
+  write(KEYS.session, JSON.stringify({ ...current, active: true }));
+  track("visitor_confirmed", { input });
 }
 
 /** Link this browser's journey to an account. Only the internal account id is sent. */

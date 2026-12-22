@@ -65,6 +65,7 @@ export function dataPoint(record: FunnelRecord) {
       num(p.revenue), //          double4 USD
       num(p.session_page_index), // double5
       record.time, //             double6
+      p.visitor_active === true ? 1 : 0, // double7 a person has used this visit
     ],
   };
 }

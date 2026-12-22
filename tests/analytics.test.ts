@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { collect, parseBatch } from "@/lib/analytics/collector";
-import { classifyPath, describeAgent, isBot, sanitizeProps } from "@/lib/analytics/events";
+import { classifyPath, agentName, describeAgent, isBot, sanitizeProps } from "@/lib/analytics/events";
 import { dataPoint, deliver, mixpanelEvent, type FunnelRecord } from "@/lib/analytics/sink";
 import { proxy } from "@/proxy";
 
@@ -93,7 +93,8 @@ describe("sinks", () => {
     expect(point.blobs[12]).toBe("pro-lifetime");
     expect(point.blobs[16]).toBe("server");
     expect(point.blobs).toHaveLength(20);
-    expect(point.doubles).toEqual([1, 0, 0, 179, 0, 1_800_000_000_000]);
+    expect(point.doubles).toEqual([1, 0, 0, 179, 0, 1_800_000_000_000, 0]);
+    expect(dataPoint({ ...record, props: { visitor_active: true } }).doubles[6]).toBe(1);
     expect(point.indexes).toEqual(["usr_123"]);
   });
 
@@ -123,6 +124,13 @@ describe("helpers", () => {
     expect(isBot(null)).toBe(true);
     expect(isBot("Mozilla/5.0 (compatible; bingbot/2.0)")).toBe(true);
     expect(isBot(UA)).toBe(false);
+  });
+  it("reduces an agent's user agent to its product name", () => {
+    expect(agentName("claude-code/2.1 (cli)")).toBe("claude-code");
+    expect(agentName("codex-mcp-client/0.60")).toBe("codex-mcp-client");
+    expect(agentName(UA)).toBe("browser-like");
+    expect(agentName(null)).toBe("unknown");
+    expect(agentName("<script>/1")).toBe("unknown");
   });
   it("sanitizes non-objects to nothing", () => {
     expect(sanitizeProps(null)).toEqual({});

@@ -1,5 +1,6 @@
 import { unauthorized } from "@/lib/license";
 import { requireCommerceLicense } from "@/lib/commerce/licences";
+import { trackRegistry } from "@/lib/analytics/agents";
 import { getComponent, readProItem } from "@/lib/registry";
 
 /** shadcn registry items for Pro components: `npx shadcn add @design-for-ai-pro/<slug>`. */
@@ -15,8 +16,12 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     });
   }
   const v = await requireCommerceLicense(req);
-  if (!v.ok) return unauthorized(v.reason);
+  if (!v.ok) {
+    await trackRegistry(req, name, v, false);
+    return unauthorized(v.reason);
+  }
   const item = await readProItem(name);
   if (!item) return Response.json({ error: "Not found" }, { status: 404 });
+  await trackRegistry(req, name, v, true);
   return Response.json(item, { headers: { "Cache-Control": "private, no-store" } });
 }

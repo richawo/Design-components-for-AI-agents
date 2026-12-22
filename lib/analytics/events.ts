@@ -15,6 +15,7 @@ export const CLIENT_EVENTS = [
   "page_view",
   "page_engagement",
   "content_engaged",
+  "visitor_confirmed",
   "blog_read_progress",
   "link_clicked",
   "copied",
@@ -43,6 +44,12 @@ export const SERVER_EVENTS = [
   "checkout_session_created",
   "checkout_session_expired",
   "purchase_completed",
+  // Agents: the MCP endpoints and the registry API
+  "agent_connected",
+  "agent_tool_used",
+  "agent_sign_in_required",
+  "registry_item_served",
+  "registry_item_refused",
 ] as const;
 
 export type ClientEvent = (typeof CLIENT_EVENTS)[number];
@@ -128,6 +135,12 @@ export function describeAgent(userAgent: string | null): { browser: string; os: 
     : /Windows/.test(ua) ? "Windows" : /CrOS/.test(ua) ? "Chrome OS" : /Linux/.test(ua) ? "Linux" : "Other";
   const deviceType = /iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua)) ? "tablet" : /Mobi|iPhone|Android/.test(ua) ? "mobile" : "desktop";
   return { browser, os, deviceType };
+}
+
+/** The product name an agent or installer sends, such as `claude-code` or `codex-mcp-client`. */
+export function agentName(userAgent: string | null): string {
+  const name = /^[A-Za-z][A-Za-z0-9 ._-]{0,47}/.exec(userAgent?.split("/")[0].trim() ?? "")?.[0].toLowerCase();
+  return !name ? "unknown" : name === "mozilla" ? "browser-like" : name;
 }
 
 /** Hostname of a referrer URL, or null when it is missing or malformed. */

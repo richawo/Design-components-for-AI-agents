@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { analyticsEnabled, flush, track } from "@/lib/analytics/client";
+import { analyticsEnabled, confirmVisitor, flush, track } from "@/lib/analytics/client";
 import { classifyPath } from "@/lib/analytics/events";
 
 /**
@@ -12,6 +12,7 @@ import { classifyPath } from "@/lib/analytics/events";
 
 const ENGAGED_MS = 10_000;
 const BLOG_DEPTHS = [25, 50, 75, 90];
+const INPUTS = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"] as const;
 
 type PageState = {
   path: string;
@@ -116,6 +117,19 @@ export function SiteAnalytics() {
       window.clearTimeout(settle);
       clearTimeout(trailing);
     };
+  }, [pathname]);
+
+  // The first real input on a page settles whether a person is here; then stop listening.
+  useEffect(() => {
+    if (!analyticsEnabled()) return;
+    const stop = () => { for (const name of INPUTS) document.removeEventListener(name, onInput, true); };
+    const onInput = (event: Event) => {
+      if (!event.isTrusted) return;
+      stop();
+      confirmVisitor(event.type);
+    };
+    for (const name of INPUTS) document.addEventListener(name, onInput, { capture: true, passive: true });
+    return stop;
   }, [pathname]);
 
   useEffect(() => {

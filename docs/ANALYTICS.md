@@ -78,6 +78,7 @@ Every browser event also carries: `path`, `$current_url`, `page_type`, `slug`,
 | --- | --- | --- |
 | `page_view` | each page, including client-side navigation | `previous_path` |
 | `page_engagement` | page hidden, closed or navigated away from | `engaged_ms` (since the last report; sum it), `total_engaged_ms`, `max_scroll_pct` |
+| `visitor_confirmed` | first real pointer, touch, wheel or key input of a session (once per session) | `input` |
 | `content_engaged` | 10 s of visible time on a page (once per page) | `engaged_ms`, `max_scroll_pct` |
 | `blog_read_progress` | blog post scrolled past 25/50/75/90% | `depth` |
 | `link_clicked` | any link click | `target`, `target_page_type` (`outbound` for other sites), `outbound`, `label`, `section` (`header`, `footer`, `nav`, `main` or a `data-track-section` value) |
@@ -99,6 +100,17 @@ Every browser event also carries: `path`, `$current_url`, `page_type`, `slug`,
 | `checkout_session_created` *(server)* | Stripe Checkout session issued | `plan`, `price`, `mode` |
 | `purchase_completed` *(server)* | webhook created an active licence (once per Checkout session) | `plan`, `mode`, `seats`, `revenue` (USD after discounts), `currency`, `discounted` |
 | `checkout_session_expired` *(server)* | Checkout abandoned at Stripe or async payment failed | `plan`, `reason` |
+
+| `agent_connected` *(server)* | an MCP client initialized on `/mcp` or `/mcp/pro` | `path`, `label` (client name), `plan` |
+| `agent_tool_used` *(server)* | an MCP tool call | `target` (tool), `slug`, `label`, `plan` |
+| `agent_sign_in_required` *(server)* | an MCP client got 401 | `label`, `error` (`missing` / `rejected`) |
+| `registry_item_served` *(server)* | component source returned by `/api/registry`, `/r/pro` or `/r/styles/crayon` | `path`, `slug`, `label`, `plan` |
+| `registry_item_refused` *(server)* | the same request without a valid licence | `path`, `slug`, `label`, `error` |
+
+Agent events carry the account id when the client signed in. They never carry
+search text, keys or addresses. Tools that identify themselves as crawlers or
+scanners are left out. `plan` is `free` for anyone without a licence, so a
+`get_component` call for a Pro slug with `plan = free` is a locked request.
 
 Adding an event: add it to `CLIENT_EVENTS` (or `SERVER_EVENTS`) in
 `lib/analytics/events.ts`, call `track()` / `trackServer()`, and document it
@@ -151,8 +163,36 @@ Query with the [SQL API](https://developers.cloudflare.com/analytics/analytics-e
 | double2 | engaged_ms | blob20 | label |
 | double3 | max_scroll_pct | double4 | revenue (USD) |
 | double5 | session_page_index | double6 | event time (ms) |
+| double7 | 1 once the visit had real input | | |
 
 Analytics Engine samples at high volume. Always weight with `_sample_interval`.
+
+### People and bots
+
+Most page views come from crawlers that run JavaScript, use ordinary browser
+names, wait and scroll by script. Count people by `visitor_confirmed`, not by
+`page_view`. It needs real input (`event.isTrusted`), which scripts rarely
+send. A visitor who only reads without moving anything is missed, and a bot
+driving a real browser can still pass, so treat it as a close estimate. Data
+before this event existed (22 November to its release in December 2026) needs
+the behaviour rules in the 22 December report instead.
+
+```sql
+-- People per day, and how many of them saw pricing
+SELECT day, COUNT() AS people, SUM(pricing) AS saw_pricing
+FROM (
+  SELECT toStartOfDay(timestamp) AS day, blob4 AS device, MAX(IF(blob2 = 'pricing', 1, 0)) AS pricing
+  FROM design_yaps_funnel
+  WHERE timestamp > NOW() - INTERVAL '14' DAY AND double7 = 1
+  GROUP BY day, device
+) GROUP BY day ORDER BY day;
+
+-- Agent and registry use by client
+SELECT blob20 AS client, blob1 AS event, SUM(_sample_interval) AS calls
+FROM design_yaps_funnel
+WHERE timestamp > NOW() - INTERVAL '14' DAY AND blob2 IN ('mcp', 'registry')
+GROUP BY client, event ORDER BY calls DESC;
+```
 
 ```sql
 -- Daily funnel by step
@@ -190,9 +230,10 @@ history, cohorts and user-level journeys.
 
 ## Not tracked
 
-- The CLI, the MCP servers and registry installs are not in this funnel yet.
-  The licence and registry routes could add server events for "installed a
-  Pro component" if you need activation data.
+- Free `/r/<slug>.json` installs and `cli.tgz` are static files, so no code runs
+  when they are fetched. Cloudflare's zone analytics counts them for 31 days.
+  Free `/api/registry` responses can be served from a cache and undercount.
+- The local stdio MCP server only appears through the registry calls it makes.
 - Cloudflare Web Analytics (the dashboard RUM beacon) is separate. Enabling
   it adds Core Web Vitals and anonymous page counts but no funnels; it is a
   dashboard setting, not code.
