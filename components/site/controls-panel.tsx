@@ -6,13 +6,14 @@ import { useSiteI18n } from "@/components/site/site-i18n";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 import { motion } from "motion/react";
-import { SiteLink as Link } from "@/components/site/site-link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { configuredPrompt, configuredSnippet, diffValues, isReplay } from "@/lib/demo/protocol";
 import { optionOf } from "@/lib/demo/schema.mjs";
 import { fetchProSource } from "@/lib/pro-source-client";
 import type { ComponentControl, ControlValue, PropDoc } from "@/lib/registry-types";
 import { CopyButton } from "./copy-button";
+import { ProLink } from "./pro-offer";
+import { planById } from "@/lib/pricing";
 
 const SURFACE = "rounded-[10px] bg-white/[0.025] ring-1 ring-inset ring-white/[0.07] transition-[box-shadow,background-color] duration-150 ease-site";
 const ROW = `${SURFACE} flex min-h-10 items-center justify-between gap-3 px-3.5 [@media(hover:hover)]:hover:ring-white/[0.12]`;
@@ -72,6 +73,8 @@ export function ControlsPanel(p: ControlsPanelProps) {
   }, [effectiveTier, visualStyle,styleTheme,selection, p.prompt, p.slug, attempt, near]);
 
   const prompt = (visualStyle === "original" ? p.prompt : null) ?? (promptStyle === selection && typeof proPrompt === "string" && proPrompt !== "locked" ? proPrompt : null);
+  // Without the source, a copied snippet would import a file the visitor does not have.
+  const locked = effectiveTier === "pro" && proPrompt === "locked";
   const tuned = Object.keys(diffValues(p.controls, p.values)).length;
   const groups = groupControls(visualStyle === "crayon" ? p.controls.filter(c => c.prop !== "theme") : p.controls);
   const themeValues = visualStyle === "crayon" && p.controls.some(c=>c.prop==="theme") ? {...p.values,theme:styleTheme} : p.values;
@@ -103,22 +106,20 @@ export function ControlsPanel(p: ControlsPanelProps) {
             </svg>
             <span className="hidden sm:inline">Reset</span>
           </button>
-          <ControlActionSlot label="Copy configured" shortLabel="Copy failed">
+          {locked && (
+            <ProLink slug={p.slug} surface="controls" className="site-btn site-btn-primary h-8 gap-1.5 px-4 text-xs font-semibold pointer-coarse:min-h-11">
+              <span>Get the code</span>
+              <span className="opacity-55">{`$${planById("pro-lifetime")!.price} once`}</span>
+            </ProLink>
+          )}
+          {(effectiveTier === "free" || prompt) && <ControlActionSlot label="Copy configured" shortLabel="Copy failed">
             <CopyButton text={selectedSnippet} label="Copy configured" shortLabel="Copy code" />
-          </ControlActionSlot>
-          {(effectiveTier === "pro" || prompt) && <ControlActionSlot label="Copy configured prompt" shortLabel="Configured prompt">
+          </ControlActionSlot>}
+          {!locked && (effectiveTier === "pro" || prompt) && <ControlActionSlot label="Copy configured prompt" shortLabel="Configured prompt">
           {prompt ? (
             <CopyButton text={configuredPrompt(prompt, p.name, p.controls, themeValues)} label="Copy configured prompt" shortLabel="Copy prompt" />
           ) : promptError ? (
             <button type="button" className="site-btn site-btn-secondary min-h-11 px-3 text-xs" onClick={() => setAttempt((value) => value + 1)}>Retry prompt</button>
-          ) : effectiveTier === "pro" && proPrompt === "locked" ? (
-            <Link href="/pricing" className="site-btn site-btn-secondary h-8 gap-1.5 px-3.5 text-xs font-semibold" title="The configured prompt needs a Pro licence">
-              <svg viewBox="0 0 16 16" className="size-3.5" fill="none" aria-hidden="true">
-                <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M5.5 7V5.25a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" strokeWidth="1.4" />
-              </svg>
-              Configured prompt
-            </Link>
           ) : <span className="site-btn h-8 px-3.5 text-xs text-site-fg-3" role="status">Loading prompt…</span>}
           </ControlActionSlot>}
         </div>
@@ -126,7 +127,7 @@ export function ControlsPanel(p: ControlsPanelProps) {
 
       {effectiveTier === "pro" && <div className="mt-3 grid text-sm text-site-fg-2">
         <p aria-hidden="true" className="invisible col-start-1 row-start-1">The configured prompt couldn't be loaded. Please try again.</p>
-        <p role="status" className="col-start-1 row-start-1">{promptError ? "The configured prompt couldn't be loaded. Please try again." : "Copied code reflects the settings below."}</p>
+        <p role="status" className="col-start-1 row-start-1">{promptError ? "The configured prompt couldn't be loaded. Please try again." : locked ? "Try every setting. Pro includes the code and both prompts." : "Copied code reflects the settings below."}</p>
       </div>}
 
       <div className="mt-3.5 space-y-4">

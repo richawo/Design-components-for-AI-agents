@@ -82,8 +82,11 @@ Every browser event also carries: `path`, `$current_url`, `page_type`, `slug`,
 | `blog_read_progress` | blog post scrolled past 25/50/75/90% | `depth` |
 | `link_clicked` | any link click | `target`, `target_page_type` (`outbound` for other sites), `outbound`, `label`, `section` (`header`, `footer`, `nav`, `main` or a `data-track-section` value) |
 | `copied` | a copy button succeeded (install commands, prompts, code) | `label`, `chars`, `command` |
+| `preview_used` | a visitor clicked, tabbed into or took over a live preview (once per page) | `component`, `tier` |
+| `pro_offer_clicked` | a "Get Pro" or "Get the code" link on a component page | `component`, `surface` (`header` / `controls`) |
+| `language_offer_accepted` | the "Read this in…" offer on a page in another language | `from`, `to` |
 | `plan_cadence_changed` | pricing toggle | `cadence` |
-| `checkout_clicked` | a buy button (pricing or account) | `plan`, `cadence`, `price`, `surface` |
+| `checkout_clicked` | a buy button (pricing or account) | `plan`, `cadence`, `price`, `surface`, `component` (the Pro component last viewed in this tab) |
 | `checkout_redirected` | sent to Stripe or to sign in first | `plan`, `destination` (`stripe` / `sign_in`), `surface` |
 | `checkout_error` | Checkout could not start | `plan`, `status`, `error`, `surface` |
 | `checkout_cancelled` | returned from Stripe with `?cancelled=1` | |

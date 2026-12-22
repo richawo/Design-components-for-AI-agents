@@ -83,8 +83,7 @@ export function planFeatures(
     ],
     team: [
       "Everything in Pro",
-      "Up to 10 seats",
-      "One shared licence key for your agents and CI",
+      "Up to 10 seats, each with a personal licence key",
       "Invoice and VAT receipt",
       "Priority requests for new components",
     ],

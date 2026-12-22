@@ -15,6 +15,15 @@ export class SourceLoadError extends Error {
 
 const cache = new Map<string, Promise<SourcePayload | null>>();
 
+/** True once the server has released Pro source to this visitor. */
+let licence = false;
+const listeners = new Set<() => void>();
+export const licenceSeen = () => licence;
+export function onLicenceSeen(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
+
 /**
  * A Pro component's source for the signed-in visitor, or null when they have
  * no licence. The server checks the licence (/api/pro/source); this only makes
@@ -40,6 +49,7 @@ function fetchSource(slug: string, tier: "free" | "pro", visualStyle: VisualStyl
         if (data && typeof data === "object" && "locked" in data && data.locked === true) return null;
         const fields = ["code", "codeHtml", "prompt", "promptJson", "promptJsonHtml"] as const;
         if (!data || typeof data !== "object" || !fields.every((field) => field in data && typeof (data as Record<string, unknown>)[field] === "string")) throw new SourceLoadError();
+        if (tier === "pro" && !licence) { licence = true; listeners.forEach((listener) => listener()); }
         return data as SourcePayload;
       }).catch(() => { throw new SourceLoadError(); });
     cache.set(key, p);

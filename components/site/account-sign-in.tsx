@@ -12,7 +12,7 @@ import { identify, track } from "@/lib/analytics/client";
  * One native field keeps autofill, paste and keyboard selection intact. Six visual
  * cells make progress legible. Verification never waits for decorative animation.
  */
-export function AccountSignIn({ onSignedIn, onBusyChange }: { onSignedIn: () => Promise<void>; onBusyChange: (busy: boolean) => void }) {
+export function AccountSignIn({ buying = false, onSignedIn, onBusyChange }: { buying?: boolean; onSignedIn: () => Promise<void>; onBusyChange: (busy: boolean) => void }) {
   const { localize } = useSiteI18n();
 
   const [email, setEmail] = useState("");
@@ -122,7 +122,7 @@ export function AccountSignIn({ onSignedIn, onBusyChange }: { onSignedIn: () => 
       </div>
       <MeasuredHeight>
       <div className="site-rise">
-        <h2 className="mt-6 text-[28px] font-semibold leading-tight tracking-[-0.04em]">{verified ? "You're signed in." : sent ? "Check your inbox." : "Welcome to your library."}</h2>
+        <h2 className="mt-6 text-[28px] font-semibold leading-tight tracking-[-0.04em]">{verified ? "You're signed in." : sent ? "Check your inbox." : buying ? "Where should your licence go?" : "Welcome to your library."}</h2>
         <p id="signin-description" className="mt-3 text-[15px] leading-relaxed text-site-fg-2">
           {verified ? "Your email is verified. Open your account to continue." : sent ? <>We sent a six-digit code to<span className="mt-1 block break-words font-medium text-site-fg">{email}</span></> : "Enter your email to access your licence and connect your agents. No password to remember."}
         </p>

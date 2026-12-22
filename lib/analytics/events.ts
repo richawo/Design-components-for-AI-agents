@@ -18,6 +18,9 @@ export const CLIENT_EVENTS = [
   "blog_read_progress",
   "link_clicked",
   "copied",
+  "preview_used",
+  "pro_offer_clicked",
+  "language_offer_accepted",
   // Pricing and checkout
   "plan_cadence_changed",
   "checkout_clicked",

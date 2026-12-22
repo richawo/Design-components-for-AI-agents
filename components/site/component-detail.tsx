@@ -18,13 +18,14 @@ import { PreviewFrame } from "@/components/site/preview-frame";
 import { SourceTabs } from "@/components/site/source-tabs";
 import { highlight } from "@/lib/highlight";
 import { fileNameFor, installText } from "@/lib/install";
-import { getComponent, readSource, thumbnailFor, toCard } from "@/lib/registry";
+import { getComponent, readSource, stats, thumbnailFor, toCard } from "@/lib/registry";
 import { CATEGORIES } from "@/lib/registry-types";
 import { absoluteUrl, site } from "@/lib/site";
 import { siteCopy, siteDictionary } from "@/lib/i18n/server";
 import { entryCopy } from "@/lib/i18n/server";
 import { treeLocalizer } from "@/lib/i18n/tree";
 import { SiteI18n } from "./site-i18n";
+import { ProOffer } from "./pro-offer";
 
 function seoTitle(e: NonNullable<ReturnType<typeof getComponent>>) {
   if (e.kind === "block")
@@ -203,10 +204,15 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
             {e.description}
           </p>
         </div>
-        <div className="site-in flex shrink-0 flex-wrap items-center gap-1.5 [--i:3]">
-          <TierBadge tier={e.tier} />
-          <Chip>{e.platform === "mobile" ? "React Native" : "React"}</Chip>
-          <Chip>{e.tier === "free" ? "MIT licence" : "Pro licence"}</Chip>
+        <div className="site-in shrink-0 [--i:3]">
+          {e.tier === "pro" ? (
+            <ProOffer slug={slug} name={t(e.name)} others={stats().pro - 1} />
+          ) : (
+            <div className="flex flex-col items-start gap-2.5 lg:items-end">
+              <CopyButton text={install} label="Copy install command" variant="light" className="!h-11 !px-6 !text-[14px]" />
+              <p className="text-[13px] text-site-fg-3">Free and MIT licensed. No account.</p>
+            </div>
+          )}
         </div>
       </header>
 

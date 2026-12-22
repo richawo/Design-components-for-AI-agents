@@ -5,11 +5,12 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 import { AnimatePresence, motion } from "motion/react";
 import { SiteLink as Link } from "@/components/site/site-link";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { SegmentedControl } from "@/registry/free/segmented-control/segmented-control";
 import { CountUp } from "./count-up";
 import { planFeatures } from "@/lib/copy";
 import { deviceHeaders, flush, track } from "@/lib/analytics/client";
+import { readWanted, type Wanted } from "@/lib/wanted-component";
 
 type Counts = { free: number; pro: number; mobile: number; total: number };
 
@@ -21,8 +22,11 @@ const FEATURE_LAG = 3;
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function PricingPlans({ counts, prices }: { counts: Counts; prices: Record<string, number> }) {
-  const { localize, href } = useSiteI18n();
+  const { localize, href, locale } = useSiteI18n();
 
+  // Arriving from a Pro component, the plan names it. Other editions keep the translated line.
+  const [wanted, setWanted] = useState<Wanted | null>(null);
+  useEffect(() => { if (locale === "en") setWanted(readWanted()); }, [locale]);
   const [cadence, setCadence] = useState<"lifetime" | "yearly">("lifetime");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -30,7 +34,7 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
   async function checkout(plan: string) {
     setBusy(plan);
     setError(null);
-    track("checkout_clicked", { plan, cadence, surface: "pricing", price: prices[plan] ?? null });
+    track("checkout_clicked", { plan, cadence, surface: "pricing", price: prices[plan] ?? null, component: readWanted()?.slug ?? null });
     try {
       const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json", ...deviceHeaders() }, body: JSON.stringify({ plan }) });
       const json = (await res.json()) as { url?: string; signInUrl?: string; error?: string };
@@ -71,7 +75,7 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
         />
       </div>
 
-      <div className="mt-12 grid gap-4 lg:grid-cols-3 lg:items-stretch">
+      <div className="mt-9 grid gap-4 lg:grid-cols-3 lg:items-stretch">
         <Card
           order={0}
           name="Free"
@@ -91,7 +95,7 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
           name="Pro"
           price={prices[pro]}
           suffix={suffix}
-          blurb="Every component, including the showpieces. For one person."
+          blurb={wanted ? `${wanted.name} and every other component, for one person.` : "Every component, including the showpieces. For one person."}
           features={features.pro}
           cta={
             <button
@@ -160,7 +164,7 @@ function Card({
   const reduce = useReducedMotion();
   return (
     localize(<div
-      className={`site-in relative flex flex-col rounded-[28px] p-7 sm:p-9 ${featured ? "site-plan-pro" : "site-plan"}`}
+      className={`site-in relative flex flex-col rounded-[28px] p-7 sm:p-9 ${featured ? "site-plan-pro max-lg:order-first" : "site-plan"}`}
       style={step(CARD_STEP + order)}
     >
       {featured && (
@@ -188,6 +192,7 @@ function Card({
         </AnimatePresence>
       </p>
       <p className="mt-3 text-[14px] leading-relaxed text-site-fg-2 lg:min-h-[2lh]">{blurb}</p>
+      <div className="mt-7">{cta}</div>
       <ul className="mt-7 flex-1 space-y-3 border-t border-white/[0.07] pt-7">
         {/* Lines are keyed by position so a cadence switch cross-fades the one that changes, in place. */}
         {features.map((f, j) => (
@@ -201,7 +206,6 @@ function Card({
           </li>
         ))}
       </ul>
-      <div className="mt-8">{cta}</div>
     </div>)
   );
 }

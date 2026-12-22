@@ -15,6 +15,7 @@ import { previewAccent } from "@/lib/preview-accent";
 import { AccentPicker } from "./accent-picker";
 import { ControlsPanel } from "./controls-panel";
 import { previewControls } from "@/lib/i18n/preview";
+import { track } from "@/lib/analytics/client";
 
 const VIEWPORTS = [
   { key: "desktop", label: "Desktop", width: "100%", icon: "M2 3h12v8H2zM6 14h4" },
@@ -117,6 +118,15 @@ export function PreviewFrame({
     if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(window.history.state, "", url);
   }, [values, tuned, actions, controls, accentProp, send]);
 
+  // Counted once per page, however the visitor starts.
+  const used = useRef(false);
+  const playingRef = useRef(false);
+  const reportUse = useCallback(() => {
+    if (used.current) return;
+    used.current = true;
+    track("preview_used", { component: slug, tier });
+  }, [slug, tier]);
+
   const tryAutoplay = useCallback(() => {
     if (hasDemo && autoplay.current && visible.current && ready.current) send({ type: "demo", action: "play" });
   }, [hasDemo, send]);
@@ -134,7 +144,8 @@ export function PreviewFrame({
         tryAutoplay();
       } else {
         setPlaying(msg.playing);
-        if (msg.reason === "user") autoplay.current = false;
+        playingRef.current = msg.playing;
+        if (msg.reason === "user") { autoplay.current = false; reportUse(); }
       }
     };
     window.addEventListener("message", onMessage);
@@ -146,7 +157,7 @@ export function PreviewFrame({
       // Not ours yet (still navigating); it will announce itself when it loads.
     }
     return () => window.removeEventListener("message", onMessage);
-  }, [controls, accentProp, send, tryAutoplay]);
+  }, [controls, accentProp, send, tryAutoplay, reportUse]);
 
   // Play when the preview is mostly on screen; stop when it leaves.
   useEffect(() => {
@@ -173,6 +184,16 @@ export function PreviewFrame({
       reduce.removeEventListener("change", motionPreference);
     };
   }, [hasDemo, send, tryAutoplay]);
+
+  // Clicking or tabbing into the frame moves focus out of this window.
+  useEffect(() => {
+    const onBlur = () => setTimeout(() => {
+      // A demo that types focuses its own field; that isn't a visitor.
+      if (!playingRef.current && document.activeElement === ref.current) reportUse();
+    });
+    window.addEventListener("blur", onBlur);
+    return () => window.removeEventListener("blur", onBlur);
+  }, [reportUse]);
 
   const replay = () => {
     setActions({});
