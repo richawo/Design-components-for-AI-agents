@@ -29108,6 +29108,12 @@
         "description": "Writes times as 17:00 or 5 pm."
       },
       {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass with white ink over the hour's own light, or milk glass with dark ink over a daylight version of it."
+      },
+      {
         "name": "frost",
         "type": "number",
         "default": "0.74",
@@ -29188,6 +29194,22 @@
           }
         ],
         "default": 24
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
       },
       {
         "prop": "$replay",
@@ -29308,6 +29330,12 @@
         "description": "Colours of the built-in folded light."
       },
       {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass with white ink over night light, or milk glass with dark ink over daylight."
+      },
+      {
         "name": "seed",
         "type": "number",
         "default": "5",
@@ -29351,6 +29379,22 @@
         "label": "Fanned out",
         "kind": "toggle",
         "default": false
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
       },
       {
         "prop": "frost",
@@ -29751,6 +29795,12 @@
         "description": "A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Defaults to an hour before sunrise."
       },
       {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass with white ink over night light, or milk glass with dark ink over daylight."
+      },
+      {
         "name": "backdrop",
         "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
         "default": "null",
@@ -29805,6 +29855,22 @@
           }
         ],
         "default": 5
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
       },
       {
         "prop": "magnify",
@@ -30204,6 +30270,12 @@
         "description": "Colours of the built-in folded light."
       },
       {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass with white ink over night light, or milk glass with dark ink over daylight."
+      },
+      {
         "name": "seed",
         "type": "number",
         "default": "3",
@@ -30253,6 +30325,22 @@
             "label": "Idle"
           }
         ]
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
       },
       {
         "prop": "energy",

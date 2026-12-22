@@ -30,6 +30,8 @@ export type GlassActionMenuProps = {
   /** How far apart droplets can be and still run together, in px. */
   fuse?: number;
   palette?: GlassPaletteName;
+  /** Clear glass over night light, or milk glass over daylight. */
+  tone?: "dark" | "light";
   /** Your own image, video or canvas behind the glass. */
   backdrop?: GlassSource | null;
   className?: string;
@@ -47,6 +49,10 @@ const LAUNCH = { type: "spring", stiffness: 260, damping: 19, mass: 0.9 } as con
 const RETURN = { type: "spring", stiffness: 340, damping: 32 } as const;
 const STAGGER = 0.045;
 const CONFIRM_MS = 1500;
+const INK = {
+  dark: { button: "text-white hover:bg-white/15 focus-visible:ring-white", label: "text-white [text-shadow:0_1px_10px_rgb(0_0_0/.55)]" },
+  light: { button: "text-neutral-900 hover:bg-white/40 focus-visible:ring-neutral-900", label: "text-neutral-900" },
+} as const;
 
 const DEFAULT_ACTIONS: GlassAction[] = [
   { id: "note", label: "Note", icon: <FileText /> },
@@ -82,6 +88,20 @@ const GLASS_PALETTES = {
 } satisfies Record<string, GlassPalette>;
 
 type GlassPaletteName = keyof typeof GLASS_PALETTES;
+/** The same light by day: each hue at full strength, thinned with white, so the shadows keep their colour. */
+const daylight = ({ body, light }: GlassPalette): GlassPalette => {
+  const thin = ([r, g, b]: Rgb, white: number, level = 1): Rgb => {
+    const peak = Math.max(r, g, b, 1), at = (value: number) => Math.round(((value / peak) * (1 - white) + white) * 255 * level);
+    return [at(r), at(g), at(b)];
+  };
+  const middle: Rgb = [body[0] + light[0], body[1] + light[1], body[2] + light[2]];
+  return { deep: thin(body, 0.5, 0.94), body: thin(middle, 0.6), light: thin(light, 0.84), glint: [255, 255, 255] };
+};
+/** What a shadow falls to: black at night, the scene's own deep colour by day. */
+const duskOf = ([r, g, b]: number[]) => {
+  const day = Math.min(Math.max((r * 0.21 + g * 0.72 + b * 0.07 - 0.3) / 0.3, 0), 1);
+  return [r * day, g * day, b * day] as const;
+};
 type GlassTone = "dark" | "light" | "clear";
 type GlassSource = HTMLImageElement | HTMLVideoElement | HTMLCanvasElement;
 
@@ -127,7 +147,7 @@ in vec2 p; out vec2 uv; void main(){ uv = p * .5 + .5; gl_Position = vec4(p, 0.,
 /** Folded light: overlapping sheets, each lit along its crest and shading the one beneath. */
 const SCENE = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o;
-uniform vec2 size; uniform float time; uniform vec2 pointer; uniform vec3 deep, body, light, glint; uniform float seed;
+uniform vec2 size; uniform float time; uniform vec2 pointer; uniform vec3 deep, body, light, glint, dusk; uniform float seed;
 float hash(vec2 v){ return fract(sin(dot(v, vec2(127.1, 311.7))) * 43758.5453); }
 void main(){
   float aspect = size.x / size.y;
@@ -155,7 +175,7 @@ void main(){
     lit = mix(lit, deep, smoothstep(.45, 1.5, fall + (1. - turn) * .5) * .88);
     lit += glint * exp(-below * 52.) * (.1 + .42 * turn * turn);
     float shade = exp(-max(-below, 0.) * 11.) * .62;
-    col *= 1. - shade * (1. - sheet);
+    col *= mix(vec3(1.), dusk, shade * (1. - sheet));
     col = mix(col, lit, sheet);
   }
   col += (hash(gl_FragCoord.xy + time) - .5) / 90.;
@@ -168,7 +188,7 @@ void main(){ vec2 st = (uv - .5) * cover + .5; o = vec4(texture(source, vec2(st.
 
 const GLASS = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o;
-uniform sampler2D scene; uniform vec2 size; uniform float ratio, fuse, dispersion; uniform int count; uniform vec2 lamp;
+uniform sampler2D scene; uniform vec2 size; uniform float ratio, fuse, dispersion; uniform vec3 dusk; uniform int count; uniform vec2 lamp;
 uniform vec4 box[${MAX_PANELS}]; uniform vec4 shape[${MAX_PANELS}]; uniform vec4 tone[${MAX_PANELS}]; uniform vec4 extra[${MAX_PANELS}];
 float slab(vec2 p, int i){
   vec2 b = box[i].zw * extra[i].x; float r = min(shape[i].x, min(b.x, b.y));
@@ -221,7 +241,7 @@ vec3 inked(vec3 c, vec2 p){
 /* What a lens sees when it looks at the slab, with its edge and shadow, the marks and the bare scene below. */
 vec3 beneath(vec2 p){
   float d = field(p, 0.);
-  vec3 c = textureLod(scene, p / size, 0.).rgb * (1. - (smoothstep(34., -10., d) * .28) * step(0., d));
+  vec3 c = textureLod(scene, p / size, 0.).rgb * mix(vec3(1.), dusk, smoothstep(34., -10., d) * .28 * step(0., d));
   if (d < 1.5) {
     vec4 sh, tn; material(p, 0., sh, tn);
     vec3 pane = mix(vivid(frosted(p / size, sh.w), 1.22), tn.rgb, tn.a);
@@ -261,7 +281,7 @@ void main(){
   if (count > 0 && d < 90.) {
     float under = field(p + vec2(0., 12.), 0.);
     float contact = exp(-max(d, 0.) / 7.) * .16;
-    col *= 1. - (smoothstep(46., -16., under) * .34 + contact) * smoothstep(-1., 1., d);
+    col *= mix(vec3(1.), dusk, (smoothstep(46., -16., under) * .34 + contact) * smoothstep(-1., 1., d));
     if (d < 1.) {
       vec2 slope = vec2(field(p + vec2(1., 0.), 0.) - field(p - vec2(1., 0.), 0.), field(p + vec2(0., 1.), 0.) - field(p - vec2(0., 1.), 0.));
       slope /= max(length(slope), .001);
@@ -274,7 +294,7 @@ void main(){
   float l = field(p, 1.);
   if (l < 24.) {
     float under = field(p + vec2(0., 4.), 1.);
-    col *= 1. - smoothstep(16., -8., under) * .22 * smoothstep(-1., 1., l);
+    col *= mix(vec3(1.), dusk, smoothstep(16., -8., under) * .22 * smoothstep(-1., 1., l));
     if (l < 1.) {
       vec2 slope = vec2(field(p + vec2(1., 0.), 1.) - field(p - vec2(1., 0.), 1.), field(p + vec2(0., 1.), 1.) - field(p - vec2(0., 1.), 1.));
       slope /= max(length(slope), .001);
@@ -515,6 +535,7 @@ class OpticsRenderer {
       this.colours = this.colours && !settings.still ? this.colours.map((value, i) => value + (goal[i] - value) * 0.06) : goal;
       const c = this.colours.map((value) => value / 255);
       ["deep", "body", "light", "glint"].forEach((name, i) => gl.uniform3f(this.scene.at(name), c[i * 3], c[i * 3 + 1], c[i * 3 + 2]));
+      gl.uniform3f(this.scene.at("dusk"), ...duskOf(c));
       gl.uniform2f(this.scene.at("size"), width, height);
       gl.uniform1f(this.scene.at("time"), this.clock);
       gl.uniform1f(this.scene.at("seed"), settings.seed);
@@ -568,6 +589,8 @@ class OpticsRenderer {
     gl.uniform2f(glass.at("size"), width, height);
     gl.uniform1f(glass.at("ratio"), ratio);
     gl.uniform1f(glass.at("fuse"), settings.fuse);
+    const deep = settings.source ? [0, 0, 0] : (this.colours ?? [0, 0, 0]).map((value) => value / 255);
+    gl.uniform3f(glass.at("dusk"), ...duskOf(deep));
     gl.uniform1f(glass.at("dispersion"), settings.dispersion);
     gl.uniform2f(glass.at("lamp"), -0.55 + this.pointer.x * 0.5, 0.85 + this.pointer.y * 0.25);
     gl.uniform1i(glass.at("count"), count);
@@ -595,6 +618,8 @@ const StageContext = createContext<Stage | null>(null);
 type GlassStageProps = {
   children?: ReactNode;
   palette?: GlassPaletteName | GlassPalette;
+  /** Light the scene like day: pale, for light glass and dark text. */
+  day?: boolean;
   /** Picks a different arrangement of folds. */
   seed?: number;
   /** Your own backdrop. Cross-origin media needs CORS headers. */
@@ -612,12 +637,13 @@ type GlassStageProps = {
 const css = (c: Rgb, alpha = 1) => `rgb(${c.join(" ")} / ${alpha})`;
 
 /** The scene, and the light that every `useGlass` element inside it bends. */
-function GlassStage({ children, palette = "graphite", seed = 0, source = null, fuse = 0, dispersion = 0.8, speed = 1, className = "", style }: GlassStageProps) {
+function GlassStage({ children, palette = "graphite", day = false, seed = 0, source = null, fuse = 0, dispersion = 0.8, speed = 1, className = "", style }: GlassStageProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<OpticsRenderer | null>(null);
   const waiting = useRef(new Set<Panel>());
   const [ready, setReady] = useState(false);
-  const colours = typeof palette === "string" ? GLASS_PALETTES[palette] : palette;
+  const night = typeof palette === "string" ? GLASS_PALETTES[palette] : palette;
+  const colours = day ? daylight(night) : night;
   const settings = useRef<SceneSettings>(null!);
   settings.current = { palette: colours, seed, source, fuse, dispersion, speed, still: settings.current?.still ?? true };
 
@@ -735,8 +761,9 @@ function landing(index: number, count: number, reach: number) {
   return { x: Math.cos(angle) * reach, y: Math.sin(angle) * reach };
 }
 
-function Droplet({ action, index, count, open, reach, itemRef, onChoose }: {
+function Droplet({ action, index, count, open, reach, tone, itemRef, onChoose }: {
   action: GlassAction;
+  tone: "dark" | "light";
   index: number;
   count: number;
   open: boolean;
@@ -745,7 +772,7 @@ function Droplet({ action, index, count, open, reach, itemRef, onChoose }: {
   onChoose: () => void;
 }) {
   const reduce = useReducedMotion();
-  const glass = useGlass<HTMLDivElement>({ radius: DROPLET / 2, bezel: 30, depth: 58, frost: 0.2, tint: 0.16 });
+  const glass = useGlass<HTMLDivElement>({ radius: DROPLET / 2, bezel: 30, depth: 58, frost: 0.2, tone, tint: tone === "dark" ? 0.16 : 0.44 });
   const { x, y } = landing(index, count, reach);
   // Droplets leave from the middle outwards and come home in the opposite order.
   const order = Math.abs(index - (count - 1) / 2);
@@ -767,7 +794,7 @@ function Droplet({ action, index, count, open, reach, itemRef, onChoose }: {
         data-demo={`action-${action.id}`}
         aria-disabled={action.disabled || undefined}
         onClick={() => !action.disabled && onChoose()}
-        className="group relative grid size-full cursor-pointer place-items-center rounded-full text-white outline-none transition-[scale,background-color] duration-150 ease-out hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 active:scale-90 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 motion-reduce:active:scale-100 [&_svg]:size-6"
+        className={`group relative grid size-full cursor-pointer place-items-center rounded-full outline-none transition-[scale,background-color] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 active:scale-90 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 motion-reduce:active:scale-100 [&_svg]:size-6 ${INK[tone].button}`}
       >
         <motion.span initial={false} animate={{ opacity: open ? 1 : 0, filter: open || reduce ? "blur(0px)" : "blur(6px)" }} transition={{ duration: 0.2, delay: open ? delay + 0.08 : 0 }} className="contents">
           <motion.span className="grid place-items-center" animate={{ opacity: open ? 1 : 0, scale: open || reduce ? 1 : 0.6 }} transition={{ duration: 0.22, delay: open ? delay + 0.08 : 0 }}>
@@ -775,7 +802,7 @@ function Droplet({ action, index, count, open, reach, itemRef, onChoose }: {
           </motion.span>
         </motion.span>
         <motion.span
-          className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-[13px] font-medium tracking-[-0.01em] text-white [text-shadow:0_1px_10px_rgb(0_0_0/.55)]"
+          className={`pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-[13px] font-medium tracking-[-0.01em] ${INK[tone].label}`}
           initial={false}
           animate={{ opacity: open ? 1 : 0, y: open || reduce ? 0 : -6 }}
           transition={{ duration: 0.2, delay: open ? delay + 0.16 : 0 }}
@@ -787,14 +814,14 @@ function Droplet({ action, index, count, open, reach, itemRef, onChoose }: {
   );
 }
 
-function Menu({ actions, label, open, setOpen, reach, onAction }: Required<Pick<GlassActionMenuProps, "actions" | "label" | "reach">> & { open: boolean; setOpen: (open: boolean) => void; onAction?: (id: string) => void }) {
+function Menu({ actions, label, open, setOpen, reach, tone, onAction }: Required<Pick<GlassActionMenuProps, "actions" | "label" | "reach" | "tone">> & { open: boolean; setOpen: (open: boolean) => void; onAction?: (id: string) => void }) {
   const reduce = useReducedMotion();
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const [done, setDone] = useState<GlassAction | null>(null);
-  const button = useGlass<HTMLDivElement>({ radius: BUTTON / 2, bezel: 36, depth: 66, frost: 0.2, tint: 0.16 });
+  const button = useGlass<HTMLDivElement>({ radius: BUTTON / 2, bezel: 36, depth: 66, frost: 0.2, tone, tint: tone === "dark" ? 0.16 : 0.44 });
 
   useEffect(() => {
     if (!done) return;
@@ -846,6 +873,7 @@ function Menu({ actions, label, open, setOpen, reach, onAction }: Required<Pick<
             count={actions.length}
             open={open}
             reach={reach}
+            tone={tone}
             itemRef={(el) => { items.current[index] = el; }}
             onChoose={() => { setDone(action); close(); onAction?.(action.id); }}
           />
@@ -861,7 +889,7 @@ function Menu({ actions, label, open, setOpen, reach, onAction }: Required<Pick<
           aria-expanded={open}
           aria-controls={id}
           onClick={(event) => toggle(event.detail === 0)}
-          className="grid size-full cursor-pointer place-items-center rounded-full text-white outline-none transition-[scale,background-color] duration-150 ease-out hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 active:scale-90 motion-reduce:active:scale-100"
+          className={`grid size-full cursor-pointer place-items-center rounded-full outline-none transition-[scale,background-color] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 active:scale-90 motion-reduce:active:scale-100 ${INK[tone].button}`}
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {done ? (
@@ -882,14 +910,14 @@ function Menu({ actions, label, open, setOpen, reach, onAction }: Required<Pick<
 }
 
 /** A round glass button that pulls apart into droplets, one per action. */
-export function GlassActionMenu({ actions = DEFAULT_ACTIONS, label = "Add", onAction, open, defaultOpen = false, onOpenChange, reach = 156, fuse = 54, palette = "ember", backdrop = null, className = "" }: GlassActionMenuProps) {
+export function GlassActionMenu({ actions = DEFAULT_ACTIONS, label = "Add", onAction, open, defaultOpen = false, onOpenChange, reach = 156, fuse = 54, palette = "ember", tone = "dark", backdrop = null, className = "" }: GlassActionMenuProps) {
   const [inner, setInner] = useState(defaultOpen);
   const shown = open ?? inner;
   const setOpen = useCallback((next: boolean) => { setInner(next); onOpenChange?.(next); }, [onOpenChange]);
   return (
-    <GlassStage palette={palette} source={backdrop} seed={11} fuse={fuse} className={`grid place-items-center font-sans antialiased ${className}`}>
+    <GlassStage palette={palette} day={tone === "light"} source={backdrop} seed={11} fuse={fuse} className={`grid place-items-center font-sans antialiased ${className}`}>
       <div className="translate-y-[78px]">
-        <Menu actions={actions} label={label} open={shown} setOpen={setOpen} reach={reach} onAction={onAction} />
+        <Menu actions={actions} label={label} open={shown} setOpen={setOpen} reach={reach} tone={tone} onAction={onAction} />
       </div>
     </GlassStage>
   );

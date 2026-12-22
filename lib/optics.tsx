@@ -29,6 +29,20 @@ export const GLASS_PALETTES = {
 } satisfies Record<string, GlassPalette>;
 
 export type GlassPaletteName = keyof typeof GLASS_PALETTES;
+/** The same light by day: each hue at full strength, thinned with white, so the shadows keep their colour. */
+export const daylight = ({ body, light }: GlassPalette): GlassPalette => {
+  const thin = ([r, g, b]: Rgb, white: number, level = 1): Rgb => {
+    const peak = Math.max(r, g, b, 1), at = (value: number) => Math.round(((value / peak) * (1 - white) + white) * 255 * level);
+    return [at(r), at(g), at(b)];
+  };
+  const middle: Rgb = [body[0] + light[0], body[1] + light[1], body[2] + light[2]];
+  return { deep: thin(body, 0.5, 0.94), body: thin(middle, 0.6), light: thin(light, 0.84), glint: [255, 255, 255] };
+};
+/** What a shadow falls to: black at night, the scene's own deep colour by day. */
+const duskOf = ([r, g, b]: number[]) => {
+  const day = Math.min(Math.max((r * 0.21 + g * 0.72 + b * 0.07 - 0.3) / 0.3, 0), 1);
+  return [r * day, g * day, b * day] as const;
+};
 export type GlassTone = "dark" | "light" | "clear";
 export type GlassSource = HTMLImageElement | HTMLVideoElement | HTMLCanvasElement;
 
@@ -74,7 +88,7 @@ in vec2 p; out vec2 uv; void main(){ uv = p * .5 + .5; gl_Position = vec4(p, 0.,
 /** Folded light: overlapping sheets, each lit along its crest and shading the one beneath. */
 const SCENE = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o;
-uniform vec2 size; uniform float time; uniform vec2 pointer; uniform vec3 deep, body, light, glint; uniform float seed;
+uniform vec2 size; uniform float time; uniform vec2 pointer; uniform vec3 deep, body, light, glint, dusk; uniform float seed;
 float hash(vec2 v){ return fract(sin(dot(v, vec2(127.1, 311.7))) * 43758.5453); }
 void main(){
   float aspect = size.x / size.y;
@@ -102,7 +116,7 @@ void main(){
     lit = mix(lit, deep, smoothstep(.45, 1.5, fall + (1. - turn) * .5) * .88);
     lit += glint * exp(-below * 52.) * (.1 + .42 * turn * turn);
     float shade = exp(-max(-below, 0.) * 11.) * .62;
-    col *= 1. - shade * (1. - sheet);
+    col *= mix(vec3(1.), dusk, shade * (1. - sheet));
     col = mix(col, lit, sheet);
   }
   col += (hash(gl_FragCoord.xy + time) - .5) / 90.;
@@ -115,7 +129,7 @@ void main(){ vec2 st = (uv - .5) * cover + .5; o = vec4(texture(source, vec2(st.
 
 const GLASS = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o;
-uniform sampler2D scene; uniform vec2 size; uniform float ratio, fuse, dispersion; uniform int count; uniform vec2 lamp;
+uniform sampler2D scene; uniform vec2 size; uniform float ratio, fuse, dispersion; uniform vec3 dusk; uniform int count; uniform vec2 lamp;
 uniform vec4 box[${MAX_PANELS}]; uniform vec4 shape[${MAX_PANELS}]; uniform vec4 tone[${MAX_PANELS}]; uniform vec4 extra[${MAX_PANELS}];
 float slab(vec2 p, int i){
   vec2 b = box[i].zw * extra[i].x; float r = min(shape[i].x, min(b.x, b.y));
@@ -168,7 +182,7 @@ vec3 inked(vec3 c, vec2 p){
 /* What a lens sees when it looks at the slab, with its edge and shadow, the marks and the bare scene below. */
 vec3 beneath(vec2 p){
   float d = field(p, 0.);
-  vec3 c = textureLod(scene, p / size, 0.).rgb * (1. - (smoothstep(34., -10., d) * .28) * step(0., d));
+  vec3 c = textureLod(scene, p / size, 0.).rgb * mix(vec3(1.), dusk, smoothstep(34., -10., d) * .28 * step(0., d));
   if (d < 1.5) {
     vec4 sh, tn; material(p, 0., sh, tn);
     vec3 pane = mix(vivid(frosted(p / size, sh.w), 1.22), tn.rgb, tn.a);
@@ -208,7 +222,7 @@ void main(){
   if (count > 0 && d < 90.) {
     float under = field(p + vec2(0., 12.), 0.);
     float contact = exp(-max(d, 0.) / 7.) * .16;
-    col *= 1. - (smoothstep(46., -16., under) * .34 + contact) * smoothstep(-1., 1., d);
+    col *= mix(vec3(1.), dusk, (smoothstep(46., -16., under) * .34 + contact) * smoothstep(-1., 1., d));
     if (d < 1.) {
       vec2 slope = vec2(field(p + vec2(1., 0.), 0.) - field(p - vec2(1., 0.), 0.), field(p + vec2(0., 1.), 0.) - field(p - vec2(0., 1.), 0.));
       slope /= max(length(slope), .001);
@@ -221,7 +235,7 @@ void main(){
   float l = field(p, 1.);
   if (l < 24.) {
     float under = field(p + vec2(0., 4.), 1.);
-    col *= 1. - smoothstep(16., -8., under) * .22 * smoothstep(-1., 1., l);
+    col *= mix(vec3(1.), dusk, smoothstep(16., -8., under) * .22 * smoothstep(-1., 1., l));
     if (l < 1.) {
       vec2 slope = vec2(field(p + vec2(1., 0.), 1.) - field(p - vec2(1., 0.), 1.), field(p + vec2(0., 1.), 1.) - field(p - vec2(0., 1.), 1.));
       slope /= max(length(slope), .001);
@@ -462,6 +476,7 @@ class OpticsRenderer {
       this.colours = this.colours && !settings.still ? this.colours.map((value, i) => value + (goal[i] - value) * 0.06) : goal;
       const c = this.colours.map((value) => value / 255);
       ["deep", "body", "light", "glint"].forEach((name, i) => gl.uniform3f(this.scene.at(name), c[i * 3], c[i * 3 + 1], c[i * 3 + 2]));
+      gl.uniform3f(this.scene.at("dusk"), ...duskOf(c));
       gl.uniform2f(this.scene.at("size"), width, height);
       gl.uniform1f(this.scene.at("time"), this.clock);
       gl.uniform1f(this.scene.at("seed"), settings.seed);
@@ -515,6 +530,8 @@ class OpticsRenderer {
     gl.uniform2f(glass.at("size"), width, height);
     gl.uniform1f(glass.at("ratio"), ratio);
     gl.uniform1f(glass.at("fuse"), settings.fuse);
+    const deep = settings.source ? [0, 0, 0] : (this.colours ?? [0, 0, 0]).map((value) => value / 255);
+    gl.uniform3f(glass.at("dusk"), ...duskOf(deep));
     gl.uniform1f(glass.at("dispersion"), settings.dispersion);
     gl.uniform2f(glass.at("lamp"), -0.55 + this.pointer.x * 0.5, 0.85 + this.pointer.y * 0.25);
     gl.uniform1i(glass.at("count"), count);
@@ -542,6 +559,8 @@ const StageContext = createContext<Stage | null>(null);
 export type GlassStageProps = {
   children?: ReactNode;
   palette?: GlassPaletteName | GlassPalette;
+  /** Light the scene like day: pale, for light glass and dark text. */
+  day?: boolean;
   /** Picks a different arrangement of folds. */
   seed?: number;
   /** Your own backdrop. Cross-origin media needs CORS headers. */
@@ -559,12 +578,13 @@ export type GlassStageProps = {
 const css = (c: Rgb, alpha = 1) => `rgb(${c.join(" ")} / ${alpha})`;
 
 /** The scene, and the light that every `useGlass` element inside it bends. */
-export function GlassStage({ children, palette = "graphite", seed = 0, source = null, fuse = 0, dispersion = 0.8, speed = 1, className = "", style }: GlassStageProps) {
+export function GlassStage({ children, palette = "graphite", day = false, seed = 0, source = null, fuse = 0, dispersion = 0.8, speed = 1, className = "", style }: GlassStageProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<OpticsRenderer | null>(null);
   const waiting = useRef(new Set<Panel>());
   const [ready, setReady] = useState(false);
-  const colours = typeof palette === "string" ? GLASS_PALETTES[palette] : palette;
+  const night = typeof palette === "string" ? GLASS_PALETTES[palette] : palette;
+  const colours = day ? daylight(night) : night;
   const settings = useRef<SceneSettings>(null!);
   settings.current = { palette: colours, seed, source, fuse, dispersion, speed, still: settings.current?.still ?? true };
 
