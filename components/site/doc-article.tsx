@@ -11,7 +11,7 @@ function PageLink({ href, title, direction }: { href: string; title: string; dir
       href={href}
       className={`site-surface group block rounded-[18px] p-5 transition-[border-color,background-color,scale] duration-150 ease-site hover:border-white/[0.16] hover:bg-white/[0.03] active:scale-[0.98] motion-reduce:!scale-100 active:duration-75 ${next ? "text-right" : ""}`}
     >
-      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-site-fg-3">
+      <span className="inline-flex items-center gap-1.5 text-[13px] text-site-fg-3">
         {!next && <span className="transition-transform duration-150 ease-site group-hover:-translate-x-0.5 motion-reduce:!translate-none">←</span>}
         {next ? "Next" : "Previous"}
         {next && <span className="transition-transform duration-150 ease-site group-hover:translate-x-0.5 motion-reduce:!translate-none">→</span>}
@@ -28,7 +28,7 @@ export async function DocArticle({ locale = "en", meta, html, headings, prev, ne
   return (
     localize(<div className="grid gap-12 xl:grid-cols-9">
       <article className="min-w-0 xl:col-span-7">
-        <p className="site-in font-mono text-[11px] uppercase tracking-[0.16em] text-site-fg-3 [--i:1]">{meta.section}</p>
+        <p className="site-in text-[13px] text-site-fg-3 [--i:1]">{meta.section}</p>
         <h1 tabIndex={-1} className="site-in mt-3 text-[clamp(2.4rem,1.6rem+3vw,4rem)] font-semibold leading-[0.95] tracking-[-0.05em] [--i:2]">
           <span className="site-silver-text">{meta.title}</span>
         </h1>

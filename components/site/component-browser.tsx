@@ -35,7 +35,7 @@ const FIRST_CARD_STEP = 4;
 const CARD_BATCH = 12;
 const GRID_IMAGE_SIZES = "(min-width: 1680px) calc((100vw - 368px) / 4), (min-width: 1280px) calc((100vw - 352px) / 3), (min-width: 1024px) calc((100vw - 336px) / 2), (min-width: 640px) calc((100vw - 80px) / 2), calc(100vw - 40px)";
 const BrowserCard = memo(ComponentCard);
-const DISCOVERY_CATEGORIES = ["hero", "features", "ai", "three-d"] as const;
+const DISCOVERY_CATEGORIES = ["glass", "hero", "features", "ai", "three-d"] as const;
 
 export function ComponentBrowser({ cards, categories, introduction }: { cards: CardData[]; categories: Cat[]; introduction: ReactNode }) {
   const { localize, href, t } = useSiteI18n();
@@ -317,7 +317,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
         <section ref={catalogueRef} aria-labelledby={catalogueId} className="mt-7 sm:mt-9">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
           <h2 ref={catalogueHeading} id={catalogueId} tabIndex={-1} className="text-[20px] font-medium tracking-[-0.025em]">{resultTitle}</h2>
-          <p ref={resultsRef} className="font-mono text-[11px] uppercase tracking-[0.14em] text-site-fg-3" aria-live="polite">
+          <p ref={resultsRef} className="text-[13px] text-site-fg-3" aria-live="polite">
             <span className="sr-only">{filtered.length} {filtered.length === 1 ? "component" : "components"}</span>
             <span aria-hidden="true"><CountUp value={filtered.length} initialAnimation={false} /> {filtered.length === 1 ? "component" : "components"}</span>
           </p>

@@ -124,7 +124,7 @@ function KeyRoutes({ licenceKey }: { licenceKey: string }) {
     <summary className="min-h-11 cursor-pointer text-sm leading-[44px] text-site-fg-2">Use your licence key instead</summary>
     <div className="mt-3 grid gap-4">
       {routes.map((route) => <div key={route.title} className="min-w-0">
-        <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-site-fg-3">{route.title}</h3>
+        <h3 className="text-[13px] text-site-fg-3">{route.title}</h3>
         <div className="mt-2 flex min-w-0 items-start gap-3 rounded-xl border border-white/[0.08] bg-black/30 p-3">
           <pre className="min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-[12px] leading-relaxed text-site-fg"><code>{route.shown}</code></pre>
           <CopyButton text={route.copy} label="Copy" className="shrink-0" />

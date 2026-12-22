@@ -39,7 +39,7 @@ export function OAuthConsent({ query, client, destination, email, pro }: { query
   }
 
   return localize(<div>
-    <p className="site-in font-mono text-[11px] uppercase tracking-[0.18em] text-site-fg-3">Connect your agent</p>
+    <p className="site-in text-[13px] text-site-fg-3">Connect your agent</p>
     <h1 className="site-in mt-4 text-[clamp(2rem,1.5rem+2.4vw,3.25rem)] font-semibold leading-[1] tracking-[-0.05em] [--i:1]">
       <span className="site-silver-text">Connect {client}</span> <span className="text-site-fg-3">to Design for AI.</span>
     </h1>
@@ -78,7 +78,7 @@ export function OAuthConsent({ query, client, destination, email, pro }: { query
 export function OAuthProblem({ message }: { message: string }) {
   const { localize } = useSiteI18n();
   return localize(<div>
-    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-site-fg-3">Connect your agent</p>
+    <p className="text-[13px] text-site-fg-3">Connect your agent</p>
     <h1 className="mt-4 text-[clamp(2rem,1.5rem+2.4vw,3.25rem)] font-semibold leading-[1] tracking-[-0.05em]"><span className="site-silver-text">We couldn't start sign-in.</span></h1>
     <p role="alert" className="mt-4 max-w-prose text-[15px] leading-relaxed text-site-fg-2">{message}</p>
     <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-site-fg-2">Nothing was shared. Start again from your agent, or read <a href="/docs/agents" className="text-site-fg underline decoration-white/20 underline-offset-4">the setup guide</a>.</p>

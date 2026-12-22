@@ -51,6 +51,18 @@ Read `docs/SITE_PERFORMANCE.md` and `docs/DEPLOY.md` before changing these paths
 - Make the working content the focal point. Do not repeat a large editorial headline and flat outlined wells across every workflow. Review composition, typography, density, movement and small details independently of functional checks.
 - Refresh and inspect representative media after visual changes. Existing state proofs remain useful when behaviour is unchanged; target checks to actual affected boundaries.
 
+## Glass, light and site direction (22 December 2026)
+
+Richard asked for the site and the components to stand far above the competition: smooth, polished motion and glass done better than anyone else, at the standard of the largest product companies.
+
+- **The engine is `lib/optics.tsx`.** It draws and refracts a lit scene in WebGL2, works in Chromium, Safari and Firefox, and falls back to `backdrop-filter`. Each glass component carries a copy between the `@optics` markers. Edit only the original, then run `node scripts/sync-optics.mjs`; `tests/optics-kit.test.ts` fails on drift. Read `docs/optics/README.md` before building with it.
+- **Glass and light** (`glass`) leads the catalogue. Its components sit in their own coloured light: this is the exception to neutral stages. The interface on the glass stays white or near-black.
+- **The site is neutral, slightly lifted from black, and white is its accent.** Orange survives only in the logo (`--color-site-mark`). Colour comes from components and from the light behind them. No uppercase monospace labels as decoration.
+- **The home page's hero is the product**: free glass components, live, loaded after the words. Only MIT source may be embedded there. Never put Pro source in a site page.
+- **Cards show the interface, not the stage.** `scripts/build-card-focus.mjs` measures each recording and writes `content/card-focus.json`. Run it after recording media. It lights near-black stages and brings small interfaces forward.
+- **Motion bar**: springs for anything held, given as stiffness and damping so release velocity survives; interruptible at any frame; shared elements travel instead of fading in twice; text never stretches; check frames 40 to 160ms into every transition, not only the resting states.
+- A component whose motion depends on its original look can set `"originalOnly": true` in `meta.json` to opt out of the Crayon style.
+
 ## The project
 
 Design for AI (https://design.yaps.ai) is a premium component library for AI coding agents. Every component ships as code, a design prompt and a JSON prompt.

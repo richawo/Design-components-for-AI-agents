@@ -5,6 +5,7 @@ import { serverI18n, siteCopy } from "@/lib/i18n/server";
 import { SiteLink as Link } from "@/components/site/site-link";
 import type { Metadata } from "next";
 import { ComponentCard } from "@/components/site/component-card";
+import { HeroStage } from "@/components/site/hero-stage";
 import { HomeCatalogue } from "@/components/site/home-catalogue";
 import { CopyButton } from "@/components/site/copy-button";
 import { Faq, faqJsonLd } from "@/components/site/faq";
@@ -13,8 +14,8 @@ import { JsonLd } from "@/components/site/json-ld";
 import { PLANS } from "@/lib/pricing";
 import { getComponent, stats, toCard } from "@/lib/registry";
 import { absoluteUrl, site } from "@/lib/site";
-import { ChartPortfolio } from "@/registry/free/chart-portfolio/chart-portfolio";
-import { showcaseCollections } from "@/lib/showcase-collections.mjs";
+import totals from "@/registry/__generated__/totals.json";
+import { homeFeature, showcaseCollections } from "@/lib/showcase-collections.mjs";
 
 export const metadata: Metadata = {
   title: { absolute: "Design for AI: design components for AI agents" },
@@ -38,80 +39,93 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
   const s = stats();
   const lifetime = PLANS.find((plan) => plan.id === "pro-lifetime")!;
   const collections = showcaseCollections.map((collection) => ({ ...collection, cards: cardsFor(collection.slugs) }));
+  const featured = cardsFor(homeFeature);
   const blocks = cardsFor(["block-music-workspace", "block-team-workspace", "block-meetings-workspace"]);
-  const install = `npx shadcn@latest add ${site.url}/r/chart-portfolio.json`;
+  const install = `npx shadcn@latest add ${site.url}/r/glass-control-panel.json`;
   const mcp = `claude mcp add --transport http design-for-ai ${site.url}/mcp`;
 
-  return localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "home", [...collections.flatMap(group => group.cards.map(card => card.name)), ...blocks.map(card => card.name)])}><>
+  return localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "home", [...collections.flatMap(group => group.cards.map(card => card.name)), ...featured.map(card => card.name), ...blocks.map(card => card.name)])}><>
     <JsonLd data={[
       { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url, description: site.description, potentialAction: { "@type": "SearchAction", target: `${absoluteUrl("/components")}?q={query}`, "query-input": "required name=query" } },
       { "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, logo: absoluteUrl("/icon.svg"), sameAs: [site.github] },
       faqJsonLd(HOME_FAQ),
     ]} />
 
-    <section aria-labelledby="home-title" className="mx-auto max-w-[80rem] px-5 pb-14 pt-8 sm:px-8 sm:pt-14 lg:pb-20">
-      <div className="mb-7 grid gap-5 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
-        <div>
-          <p className="site-in font-mono text-[11px] uppercase tracking-[0.14em] text-site-fg-3">{s.total} components · {s.blocks} complete blocks</p>
-          <h1 id="home-title" className="site-in mt-4 max-w-[18ch] text-[clamp(2.6rem,5.8vw,5.2rem)] font-semibold leading-[0.98] tracking-[-0.055em] [--i:1]">Good design.<br /><span className="text-site-fg-2">Ready to build.</span></h1>
-        </div>
-        <div className="site-in [--i:2]">
-          <p className="max-w-[44ch] text-[15px] sm:text-[16px] leading-relaxed text-site-fg-2">React components, complete blocks and native screens. Take the code and design briefs into your project, with your AI agent.</p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Link href="/components" className="site-btn site-btn-primary min-h-12 px-4 text-sm sm:px-5">Explore library <span aria-hidden="true">↗</span></Link>
-            <Link href="/docs/agents" className="inline-flex min-h-12 items-center rounded-md text-[13px] text-site-fg-2 transition-colors hover:text-site-fg sm:px-2 sm:text-sm">Agent setup <span aria-hidden="true" className="ml-2">→</span></Link>
-          </div>
-        </div>
+    <HeroStage>
+      <h1 id="home-title" className="site-in text-[clamp(2.9rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.058em] text-white">The beautiful part is already built.</h1>
+      <p className="site-in mt-6 max-w-[31rem] text-[17px] leading-[1.55] tracking-[-0.012em] text-white/85 sm:text-[18px] [--i:1]">{s.total} React and native components with the motion, states and small details already worked out. Your agent installs them. You keep your tokens, and the time.</p>
+      <div className="site-in mt-8 flex flex-wrap items-center gap-3 [--i:2]">
+        <Link href="/components" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]">Explore the library</Link>
+        <Link href="/docs/agents" className="site-btn site-glass h-[52px] px-6 text-[16px] text-white">Set up your agent</Link>
       </div>
-      <HomeCatalogue groups={collections} />
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[13px] text-site-fg-3">
-        <p>Code. Design prompt. JSON brief. Every component.</p>
-        <Link href="/components?tier=free" className="inline-flex min-h-11 items-center gap-2 rounded-md text-site-fg-2 hover:text-site-fg">Start with a free component <span aria-hidden="true">→</span></Link>
-      </div>
-    </section>
+    </HeroStage>
 
-    <section aria-labelledby="try-title" className="border-y border-white/[0.07] bg-site-raised/40">
-      <div className="mx-auto max-w-[80rem] px-5 py-14 sm:px-8 lg:py-20">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <div><h2 id="try-title" className="text-[clamp(1.8rem,3.2vw,2.75rem)] font-semibold leading-tight tracking-[-0.045em]">Try the details.</h2><p className="mt-2 text-[15px] leading-relaxed text-site-fg-2">Scrub the line. Change the period. This is the code you can install.</p></div>
-          <Link href="/components" className="inline-flex min-h-11 items-center rounded-md text-sm text-site-fg-2 hover:text-site-fg">More to explore <span aria-hidden="true" className="ml-2">↗</span></Link>
-        </div>
-        <div className="mx-auto max-w-[64rem]">
-          <div className="min-w-0">
-            <div className="flex min-h-[360px] items-center rounded-[22px] bg-[#0a0a0b] p-3 sm:p-6 [&_section]:w-full"><ChartPortfolio height={220} locale={formatLocale(locale === "en" ? "en-US" : locale)} /></div>
-            <PreviewCaption locale={locale} name="Portfolio Chart" hint="Scrub the line or change the period." href="/components/chart-portfolio" />
-          </div>
-        </div>
-        <div className="mt-6 flex min-w-0 flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-site-bg p-3 sm:p-4">
-          <span className="text-sm text-site-fg-2">Make the chart yours</span><code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs text-site-fg-2">{install}</code><CopyButton text={install} label="Copy install command" />
-        </div>
+    {featured.length > 0 && <section aria-labelledby="new-title" className="mx-auto max-w-[86rem] px-5 pt-20 sm:px-8 lg:pt-28">
+      <SectionHead id="new-title" title="Every detail, already argued over." href="/components" action="See everything">Springs that keep your velocity. Text that never stretches. Loading, empty and failed states that someone cared about. This is the newest work.</SectionHead>
+      <div className="mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-6 lg:mt-14">
+        {featured.map((card, index) => <div key={card.slug} className={`site-reveal ${index % 5 < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}><ComponentCard c={card} imageSizes={index % 5 < 2 ? "(min-width: 1440px) 660px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1440px) 430px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"} /></div>)}
       </div>
-    </section>
-
-    {blocks.length > 0 && <section aria-labelledby="blocks-title" className="mx-auto max-w-[80rem] px-5 py-14 sm:px-8 lg:py-20">
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-        <div><h2 id="blocks-title" className="text-[clamp(1.8rem,3.2vw,2.75rem)] font-semibold leading-tight tracking-[-0.045em]">The whole workflow.</h2><p className="mt-2 text-[15px] text-site-fg-2">Complete blocks, composed with the same care.</p></div>
-        <Link href="/blocks" className="inline-flex min-h-11 items-center rounded-md text-sm text-site-fg-2 hover:text-site-fg">Explore all {s.blocks} blocks <span aria-hidden="true" className="ml-2">↗</span></Link>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{blocks.map((card) => <ComponentCard key={card.slug} c={card} imageSizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw" />)}</div>
     </section>}
 
-    <section className="border-y border-white/[0.07]">
-      <div className="mx-auto grid max-w-[80rem] gap-8 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-20">
-        <div><h2 className="text-[clamp(1.8rem,3.2vw,2.75rem)] font-semibold leading-tight tracking-[-0.045em]">See it. Choose it. Ship it.</h2><p className="mt-4 max-w-[46ch] text-base leading-relaxed text-site-fg-2">Install the source, or give your agent the design prompt to adapt it to your brand. Works with Claude Code, Cursor, Codex and any MCP client.</p><Link href="/docs/agents" className="mt-4 inline-flex min-h-11 items-center rounded-md text-sm text-site-fg hover:text-white">Set up your agent <span aria-hidden="true" className="ml-2">→</span></Link></div>
-        <div className="min-w-0 self-center rounded-2xl border border-white/10 bg-site-raised p-5"><div className="mb-4 flex items-center justify-between gap-3"><span className="font-mono text-xs text-site-fg-3">Remote MCP</span><CopyButton text={mcp} label="Copy setup command" /></div><code className="block overflow-x-auto whitespace-nowrap font-mono text-[13px] leading-relaxed text-site-fg-2">{mcp}</code><p className="mt-4 text-[13px] leading-relaxed text-site-fg-3">Pro access connects with your licence key. <Link href="/docs/agents" className="underline underline-offset-4 hover:text-site-fg">Setup instructions</Link></p></div>
+    <section aria-labelledby="saved-title" className="mx-auto max-w-[86rem] px-5 py-24 sm:px-8 lg:py-36">
+      <h2 id="saved-title" className="site-reveal max-w-[19ch] text-[clamp(2.3rem,5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.052em]">Spend your tokens on what only you can build.</h2>
+      <dl className="mt-12 grid gap-10 sm:grid-cols-3 lg:mt-16">
+        {[
+          { figure: `${Math.floor(totals.tokens / 100_000) / 10}M`, label: "tokens of finished source, by our estimate, that your agent doesn't have to write" },
+          { figure: totals.lines.toLocaleString(formatLocale(locale === "en" ? "en-GB" : locale)), label: "lines of React and React Native, each component in one readable file" },
+          { figure: "3", label: "ways into every component: the code, a design prompt and a JSON brief" },
+        ].map((item) => <div key={item.label} className="site-reveal border-t border-white/10 pt-6"><dd className="text-[clamp(2.6rem,4.6vw,4rem)] font-semibold leading-none tabular-nums tracking-[-0.05em]">{item.figure}</dd><dt className="mt-4 max-w-[30ch] text-[15px] leading-relaxed text-site-fg-2">{item.label}</dt></div>)}
+      </dl>
+    </section>
+
+    <section aria-label="More from the library" className="pb-24 lg:pb-32">
+      <HomeCatalogue groups={collections} />
+    </section>
+
+    <section aria-labelledby="agent-title" className="mx-auto max-w-[86rem] px-5 pb-24 sm:px-8 lg:pb-32">
+      <div className="site-reveal card-stage relative grid gap-10 overflow-hidden rounded-[32px] p-7 sm:p-12 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-16">
+        <div>
+          <h2 id="agent-title" className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.048em]">Ask for it by name.</h2>
+          <p className="mt-5 max-w-[42ch] text-[17px] leading-[1.6] text-site-fg-2">Connect the library once. Your agent finds the right component, installs the source and adapts it to your brand. Works with Claude Code, Cursor, Codex and any MCP client.</p>
+          <Link href="/docs/agents" className="site-btn site-btn-primary mt-8 h-[52px] px-7 text-[16px]">Set up your agent</Link>
+        </div>
+        <div className="grid min-w-0 gap-3">
+          <Command title="Connect your agent" text={mcp} label="Copy" />
+          <Command title="Or install one yourself" text={install} label="Copy" />
+        </div>
       </div>
     </section>
 
-    <section className="mx-auto flex max-w-[80rem] flex-col justify-between gap-6 px-5 py-14 sm:px-8 lg:flex-row lg:items-center lg:py-20">
-      <div><p className="text-[13px] text-site-fg-3">{s.free} free components to start with</p><h2 className="mt-3 text-[clamp(1.8rem,3.2vw,2.75rem)] font-semibold tracking-[-0.045em]">Make something worth shipping.</h2></div>
-      <div className="flex flex-wrap gap-3"><Link href="/pricing" className="site-btn site-btn-primary min-h-12 px-6 text-sm">Get Pro · ${lifetime.price} once</Link><Link href="/components?tier=free" className="site-btn site-btn-secondary min-h-12 px-6 text-sm">Explore free components</Link></div>
+    {blocks.length > 0 && <section aria-labelledby="blocks-title" className="mx-auto max-w-[86rem] px-5 pb-24 sm:px-8 lg:pb-32">
+      <SectionHead id="blocks-title" title="Whole screens, too." href="/blocks" action={`See all ${s.blocks} blocks`}>Workspaces, dashboards and flows, composed from the same parts.</SectionHead>
+      <div className="mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">{blocks.map((card) => <div key={card.slug} className="site-reveal"><ComponentCard c={card} imageSizes="(min-width: 1280px) 430px, (min-width: 640px) 50vw, 100vw" /></div>)}</div>
+    </section>}
+
+    <section aria-labelledby="pro-title" className="mx-auto max-w-[86rem] px-5 pb-24 sm:px-8 lg:pb-32">
+      <div className="site-reveal site-light relative isolate overflow-hidden rounded-[32px] px-7 py-16 text-center sm:px-12 lg:py-28">
+        <h2 id="pro-title" className="mx-auto max-w-[16ch] text-[clamp(2.3rem,5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.052em] text-white">A design team, for ${lifetime.price}.</h2>
+        <p className="mx-auto mt-6 max-w-[44ch] text-[17px] leading-[1.6] text-white/85">Pay once for every Pro component, its prompts and everything we add next. Or start with {s.free} free ones.</p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3"><Link href="/pricing" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]">Get Pro</Link><Link href="/components?tier=free" className="site-btn site-glass h-[52px] px-6 text-[16px] text-white">Start free</Link></div>
+      </div>
     </section>
 
-    <section className="mx-auto grid max-w-[80rem] gap-7 px-5 pb-20 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-16"><h2 className="text-2xl font-semibold tracking-[-0.035em]">Questions, answered.</h2><Faq locale={locale} items={HOME_FAQ} /></section>
+    <section className="mx-auto grid max-w-[86rem] gap-8 px-5 pb-28 sm:px-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16"><h2 className="text-[clamp(2rem,3.2vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.045em]">Questions</h2><Faq locale={locale} items={HOME_FAQ} /></section>
   </></SiteI18n>);
 }
 
-async function PreviewCaption({ name, hint, href, locale }: { name: string; hint: string; href: string; locale: string }) {
-  return (await serverI18n(locale)).localize(<div className="flex items-start justify-between gap-3 px-1 py-4"><div className="min-w-0"><h3 className="text-[15px] font-medium text-site-fg">{name}</h3><p className="mt-1 text-[13px] leading-relaxed text-site-fg-3">{hint}</p></div><Link href={href} aria-label={`Explore ${name}`} className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/10 text-site-fg-2 hover:border-white/25 hover:text-site-fg"><span aria-hidden="true">↗</span></Link></div>);
+function SectionHead({ id, title, href, action, children }: { id: string; title: string; href: string; action: string; children: React.ReactNode }) {
+  return <div className="site-reveal flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+    <div>
+      <h2 id={id} className="max-w-[18ch] text-[clamp(2.1rem,4.2vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.05em]">{title}</h2>
+      <p className="mt-5 max-w-[52ch] text-[17px] leading-[1.6] text-site-fg-2">{children}</p>
+    </div>
+    <Link href={href} className="site-btn site-btn-secondary h-11 px-5 text-[15px]">{action}</Link>
+  </div>;
+}
+
+function Command({ title, text, label }: { title: string; text: string; label: string }) {
+  return <div className="min-w-0 rounded-[20px] bg-black/35 p-5 shadow-[inset_0_0_0_1px_rgb(255_255_255/.07)]">
+    <div className="flex items-center justify-between gap-3"><span className="text-[14px] font-medium text-site-fg">{title}</span><CopyButton text={text} label={label} /></div>
+    <code dir="ltr" className="mt-3 block overflow-x-auto whitespace-nowrap font-mono text-[13px] leading-relaxed text-site-fg-2 [scrollbar-width:none]">{text}</code>
+  </div>;
 }

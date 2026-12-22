@@ -262,14 +262,14 @@ export function PreviewFrame({
   }, []);
 
   return (
-    localize(<div className="rounded-[20px] border border-white/[0.08] bg-site-raised shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_40px_100px_-40px_rgba(0,0,0,0.9)]">
-      <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-3 py-2 sm:px-4">
+    localize(<div className="rounded-[26px] bg-site-raised shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),inset_0_1px_0_rgba(255,255,255,0.07),0_40px_100px_-40px_rgba(0,0,0,0.9)]">
+      <div className="flex items-center justify-between gap-3 px-3 py-2 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="relative flex size-2" aria-hidden="true">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-site-ok opacity-50 motion-reduce:hidden" />
             <span className="relative inline-flex size-2 rounded-full bg-site-ok" />
           </span>
-          <span className="truncate font-mono text-[11px] uppercase tracking-[0.14em] text-site-fg-3" aria-live="polite">
+          <span className="truncate text-[13px] text-site-fg-3" aria-live="polite">
             {playing ? (
               <span key="demo" className="site-rise inline-block">
                 Demo<span className="text-site-fg-3/70 normal-case tracking-normal"> · move to take over</span>
@@ -329,7 +329,7 @@ export function PreviewFrame({
               <svg viewBox="0 0 16 16" className="size-4" fill="none" aria-hidden="true">
                 <path d="M5.25 3.9v8.2a.6.6 0 0 0 .92.5l6.3-4.1a.6.6 0 0 0 0-1l-6.3-4.1a.6.6 0 0 0-.92.5Z" fill="currentColor" className={playing ? "opacity-40" : ""} />
               </svg>
-              <span className="hidden font-mono text-[11px] uppercase tracking-[0.12em] sm:inline">Replay</span>
+              <span className="hidden text-[13px] sm:inline">Replay</span>
             </button>
           )}
           <button
@@ -361,11 +361,11 @@ export function PreviewFrame({
               <path d="M9 2.5h4.5V7M13.5 2.5L7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
-          <AccentPicker defaultColor={parseAccent(controls.find(c => c.prop === accentProp)?.default) ?? undefined} />
+          {accentProp && <AccentPicker defaultColor={parseAccent(controls.find(c => c.prop === accentProp)?.default) ?? undefined} />}
         </div>
       </div>
       <ComponentStyleSelector />
-      <div ref={box} aria-busy={!loaded && !loadError} className={`site-dots relative flex justify-center overflow-hidden bg-site-sunken ${controls.length ? "" : "rounded-b-[19px]"}`}>
+      <div ref={box} aria-busy={!loaded && !loadError} className={`site-dots relative flex justify-center overflow-hidden bg-site-sunken ${controls.length ? "" : "rounded-b-[26px]"}`}>
         {!loaded && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-6 text-center" role={loadError ? "status" : undefined}>
             {loadError ? <>

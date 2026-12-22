@@ -147,7 +147,7 @@ export function SourceTabs({
         </div>
       </div>
 
-      <p className="px-4 pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-site-fg-3 sm:px-5">
+      <p className="px-4 pt-3 text-[13px] text-site-fg-3 sm:px-5">
         {visualStyle === "crayon" ? "Crayon · Pro · " : ""}{tab === "code" ? fileName : TABS.find((t) => t.key === tab)!.hint}
       </p>
 
@@ -176,7 +176,7 @@ export function SourceTabs({
         )}
       </div>)}
       {tier === "pro" && status === "ready" && (
-        <p className="flex items-center gap-2 border-t border-white/[0.06] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-site-fg-3">
+        <p className="flex items-center gap-2 border-t border-white/[0.06] px-5 py-3 text-[13px] text-site-fg-3">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-site-accent" />
           Pro licence active
         </p>

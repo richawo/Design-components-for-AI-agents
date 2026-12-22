@@ -18,7 +18,7 @@ export function DocsNav({ groups, scope }: { groups: { section: string; docs: { 
     localize(<nav aria-label="Docs" className="space-y-7">
       {groups.map((g) => (
         <div key={g.section}>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-site-fg-3">{g.section}</p>
+          <p className="text-[13px] text-site-fg-3">{g.section}</p>
           <ul className="mt-3 space-y-0.5">
             {g.docs.map((d) => {
               const href = d.slug === "introduction" ? "/docs" : `/docs/${d.slug}`;

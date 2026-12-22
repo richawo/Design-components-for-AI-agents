@@ -3,7 +3,6 @@ import { siteAlternates } from "@/lib/i18n/metadata";
 import { serverI18n, siteCopy } from "@/lib/i18n/server";
 import type { Metadata } from "next";
 import { CountUp } from "@/components/site/count-up";
-import { DitherGlow } from "@/components/site/dither-glow";
 import { Faq, faqJsonLd } from "@/components/site/faq";
 import { PRICING_FAQ } from "@/lib/copy";
 import { JsonLd } from "@/components/site/json-ld";
@@ -26,10 +25,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const s = stats();
   const prices = Object.fromEntries(PLANS.map((p) => [p.id, p.price]));
   return (
-    localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "pricing")}><div className="relative isolate mx-auto max-w-[80rem] px-5 pb-28 sm:px-8">
-      <div aria-hidden="true" className="absolute inset-x-0 -top-16 -z-10 h-[36rem]">
-        <DitherGlow className="[mask-image:linear-gradient(180deg,#000_40%,transparent)]" />
-      </div>
+    localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "pricing")}><div className="relative isolate mx-auto max-w-[86rem] px-5 pb-28 sm:px-8">
+      <div aria-hidden="true" className="site-light absolute -top-16 left-1/2 -z-10 h-[46rem] w-screen -translate-x-1/2 opacity-70 [mask-image:linear-gradient(180deg,#000_30%,transparent)]" />
       <JsonLd
         data={[
           faqJsonLd(PRICING_FAQ),
@@ -52,22 +49,21 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         ]}
       />
       <section className="mx-auto max-w-3xl pb-14 pt-16 text-center lg:pt-24">
-        <p className="site-in font-mono text-[11px] uppercase tracking-[0.18em] text-site-fg-3">Pricing</p>
-        <h1 className="site-in mt-5 text-balance text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.055em] [--i:1]">
-          <span className="site-silver-text">Free to start.</span> <span className="text-site-fg-3">Pay once for the rest.</span>
+        <h1 className="site-in text-balance text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.055em] [--i:1]">
+          Free to start. Pay once for the rest.
         </h1>
-        <p className="site-in mx-auto mt-6 max-w-[54ch] text-balance text-[16px] leading-relaxed text-site-fg-2 [--i:2]">
+        <p className="site-in mx-auto mt-6 max-w-[54ch] text-balance text-[16px] leading-relaxed text-white/85 [--i:2]">
           <CountUp value={s.free} delay={0.3} /> components are free and always will be. Pro unlocks the other <CountUp value={s.pro} delay={0.35} />, their prompts and the private registry, yearly or with one payment that covers every future release.
         </p>
       </section>
 
       <PricingPlans counts={s} prices={prices} />
 
-      <p className="site-in mt-10 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-site-fg-3 [--i:8]">Prices in USD · VAT where applicable · 14-day refunds</p>
+      <p className="site-in mt-10 text-center text-[13px] text-site-fg-3 [--i:8]">Prices in USD · VAT where applicable · 14-day refunds</p>
 
       <section className="mx-auto mt-28 grid max-w-6xl gap-12 lg:grid-cols-12">
         <div className="site-reveal lg:col-span-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-site-fg-3">FAQ</p>
+          <p className="text-[13px] text-site-fg-3">FAQ</p>
           <h2 className="mt-4 text-[clamp(1.75rem,1.2rem+2vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.045em]">Questions, answered.</h2>
         </div>
         <div className="lg:col-span-8">

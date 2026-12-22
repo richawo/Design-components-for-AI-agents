@@ -82,7 +82,7 @@ export function ControlsPanel(p: ControlsPanelProps) {
     localize(<section ref={container} aria-labelledby={`${uid}-h`} className="border-t border-white/[0.06] px-3 pb-4 pt-3.5 sm:px-4 sm:pb-5">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
         <div className="flex items-center gap-2.5">
-          <h2 id={`${uid}-h`} className="font-mono text-[11px] uppercase tracking-[0.14em] text-site-fg-3">
+          <h2 id={`${uid}-h`} className="text-[13px] text-site-fg-3">
             Customize
           </h2>
           <span className="grid font-mono text-[11px] tabular-nums text-site-fg-3">
@@ -132,7 +132,7 @@ export function ControlsPanel(p: ControlsPanelProps) {
       <div className="mt-3.5 space-y-4">
         {groups.map(([group, list]) => (
           <div key={group ?? "_"} role="group" aria-label={group ?? undefined}>
-            {group && <p className="mb-2 px-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-site-fg-3">{group}</p>}
+            {group && <p className="mb-2 px-0.5 text-[13px] text-site-fg-3">{group}</p>}
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((c) => (
                 <Control key={`${c.kind}:${c.prop}`} c={c} value={c.kind === "action" ? p.actions[c.prop] : p.values[c.prop]} onChange={p.onChange} onAction={p.onAction} uid={uid} />

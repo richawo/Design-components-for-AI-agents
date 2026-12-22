@@ -49,8 +49,12 @@ export function SiteStyleProvider({children}:{children:ReactNode}){
  useEffect(()=>{writeUrl(visualStyle,styleTheme);},[pathname,visualStyle,styleTheme]);
  return <Context.Provider value={{styleTheme,chooseTheme,visualStyle,supported:true,access,busy,upsell,choose,checkAccess}}>{children}</Context.Provider>;
 }
-/** Retained as the component boundary for future per-platform style capabilities. */
-export function ComponentStyleProvider({children}:{slug:string;styles?:VisualStyle[];children:ReactNode}){return <>{children}</>;}
+/** A component made in one material keeps it, whatever the reader prefers elsewhere. */
+export function ComponentStyleProvider({styles,children}:{slug:string;styles?:VisualStyle[];children:ReactNode}){
+ const site=useComponentStyle();
+ if(!styles||styles.length>1)return <>{children}</>;
+ return <Context.Provider value={{...site,visualStyle:"original",supported:false,upsell:false,busy:false}}>{children}</Context.Provider>;
+}
 
 function Lock(){return <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V4a3 3 0 0 1 6 0v3"/></svg>;}
 function ProMessage(){const{localize}=useSiteI18n();const{access}=useComponentStyle();return localize(<div role="status" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-site-fg-2"><p>{access==="error"?"We couldn't check your Pro access. Please try again.":"Preview the look. Pro unlocks Crayon components, prompts and MCP access."}</p><Link href="/pricing" className="underline underline-offset-4 hover:text-site-fg">Get Pro access</Link><Link href="/account" className="underline underline-offset-4 hover:text-site-fg">Sign in</Link></div>);}
@@ -72,6 +76,7 @@ export function SiteStyleSelector(){
  </div>);
 }
 export function ComponentStyleSelector(){
- const{localize}=useSiteI18n();const{visualStyle,access,busy,upsell,choose}=useComponentStyle();
- return localize(<div className="border-b border-white/[0.06] px-3 py-2 sm:px-4"><div className="flex flex-wrap items-center gap-x-4 gap-y-2"><span className="font-mono text-[10px] uppercase tracking-[0.12em] text-site-fg-3">Style</span><div role="group" aria-label="Component style" className="inline-flex items-center gap-1 rounded-lg border border-site-line p-1">{VISUAL_STYLES.map(style=><button key={style.id} type="button" aria-label={style.name+" style"} aria-pressed={visualStyle===style.id} aria-busy={busy&&style.tier==="pro"} onClick={()=>choose(style.id)} className={`flex min-h-11 items-center gap-2 rounded-md px-3 text-[13px] transition-colors ${visualStyle===style.id?"bg-white/[0.1] text-site-fg":"text-site-fg-3 hover:text-site-fg"}`}><span translate="no">{style.name}</span>{style.tier==="pro"&&<><span className="font-mono text-[9px] uppercase tracking-[0.08em] text-site-fg-3">Pro</span>{access!=="active"&&<Lock/>}</>}</button>)}</div>{visualStyle==="crayon"&&<CrayonThemeSelector/>}{busy&&<span role="status" className="text-xs text-site-fg-3">Checking Pro access</span>}</div>{upsell&&<div className="mt-3 border-t border-site-line pt-3"><ProMessage/></div>}</div>);
+ const{localize}=useSiteI18n();const{visualStyle,supported,access,busy,upsell,choose}=useComponentStyle();
+ if(!supported)return null;
+ return localize(<div className="border-b border-white/[0.06] px-3 py-2 sm:px-4"><div className="flex flex-wrap items-center gap-x-4 gap-y-2"><span className="text-[13px] text-site-fg-3">Style</span><div role="group" aria-label="Component style" className="inline-flex items-center gap-1 rounded-lg border border-site-line p-1">{VISUAL_STYLES.map(style=><button key={style.id} type="button" aria-label={style.name+" style"} aria-pressed={visualStyle===style.id} aria-busy={busy&&style.tier==="pro"} onClick={()=>choose(style.id)} className={`flex min-h-11 items-center gap-2 rounded-md px-3 text-[13px] transition-colors ${visualStyle===style.id?"bg-white/[0.1] text-site-fg":"text-site-fg-3 hover:text-site-fg"}`}><span translate="no">{style.name}</span>{style.tier==="pro"&&<><span className="text-[13px] text-site-fg-3">Pro</span>{access!=="active"&&<Lock/>}</>}</button>)}</div>{visualStyle==="crayon"&&<CrayonThemeSelector/>}{busy&&<span role="status" className="text-xs text-site-fg-3">Checking Pro access</span>}</div>{upsell&&<div className="mt-3 border-t border-site-line pt-3"><ProMessage/></div>}</div>);
 }

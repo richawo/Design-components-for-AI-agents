@@ -4,9 +4,9 @@ import { useEffect } from "react";
 
 /** Gap between blocks that land together, and the most a batch will wait. */
 const STAGGER_MS = 60;
-const MAX_STAGGER_STEPS = 8;
-/** A block lands once a fifth of it, or a fifth of the viewport, is showing. */
-const VISIBLE_FRACTION = 0.2;
+const MAX_STAGGER_STEPS = 5;
+/** A block starts to land just before its edge arrives, so fast scrolling never meets a blank. */
+const LEAD = "0px 0px 6% 0px";
 
 /**
  * Scroll reveals for the whole site, mounted once in the layout. Any element
@@ -21,7 +21,7 @@ export function RevealObserver() {
     const io = new IntersectionObserver(
       (entries) => {
         const landing = entries
-          .filter((e) => e.isIntersecting && (e.intersectionRatio >= VISIBLE_FRACTION || e.intersectionRect.height >= window.innerHeight * VISIBLE_FRACTION))
+          .filter((e) => e.isIntersecting)
           .map((e) => e.target as HTMLElement)
           .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
         landing.forEach((el, i) => {
@@ -38,7 +38,7 @@ export function RevealObserver() {
           el.addEventListener("transitionend", settle);
         });
       },
-      { threshold: [0, VISIBLE_FRACTION] },
+      { rootMargin: LEAD },
     );
 
     // Blocks parked by an earlier observer (a remount, or Strict Mode's double

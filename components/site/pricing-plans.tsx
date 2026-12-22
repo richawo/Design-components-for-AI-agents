@@ -160,11 +160,11 @@ function Card({
   const reduce = useReducedMotion();
   return (
     localize(<div
-      className={`site-surface site-in relative flex flex-col rounded-[24px] p-7 sm:p-8 ${featured ? "site-beam" : ""}`}
+      className={`site-in relative flex flex-col rounded-[28px] p-7 sm:p-9 ${featured ? "site-plan-pro" : "site-plan"}`}
       style={step(CARD_STEP + order)}
     >
       {featured && (
-        <span className="absolute right-6 top-7 rounded-full bg-site-accent px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-site-on-accent sm:right-8 sm:top-8">
+        <span className="absolute right-6 top-7 site-pro rounded-full px-3 py-1 text-[13px] font-medium sm:right-8 sm:top-8">
           Most popular
         </span>
       )}

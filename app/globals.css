@@ -6,8 +6,11 @@
 @source "../components";
 @source "../lib";
 @source "../registry/free/segmented-control";
-@source "../registry/free/chart-portfolio";
 @source "../registry/free/date-booking-slots";
+@source "../registry/free/glass-control-panel";
+@source "../registry/free/glass-now-playing";
+@source "../registry/free/glass-action-menu";
+@source "../registry/free/glass-tab-bar";
 
 /* Code retains its reading direction across language editions. */
 html[dir="rtl"] :is(pre, code, kbd) {
@@ -30,23 +33,24 @@ html[dir="rtl"] :is(pre, code, kbd) {
 
 /* ------------------------------------------------------------------ */
 /* Site tokens, prefixed `site-` so they never leak into components.    */
-/* A monochrome shell on true black. Colour is a divergence with a job: */
-/* one brand accent (Pro, the primary purchase, selection, focus) and   */
-/* two semantic states. Everything else is a grey.                      */
+/* A neutral shell, a little above black so that glass and media have   */
+/* something to sit on. White is the accent. Colour belongs to the      */
+/* components, the light behind them, and the brand mark.               */
 /* ------------------------------------------------------------------ */
 @theme {
-  --color-site-bg: #000000;
-  --color-site-sunken: #050505;
-  --color-site-raised: #0a0a0b;
-  --color-site-raised-2: #111113;
+  --color-site-bg: #09090a;
+  --color-site-sunken: #060607;
+  --color-site-raised: #101012;
+  --color-site-raised-2: #17171a;
   --color-site-line: #1d1d20;
   --color-site-line-2: #2a2a2e;
-  --color-site-fg: #ededef;
-  --color-site-fg-2: #a0a0a8;
-  --color-site-fg-3: #8a8a94;
-  --color-site-accent: #ff7a45;
+  --color-site-fg: #f3f3f5;
+  --color-site-fg-2: #aeaeb6;
+  --color-site-fg-3: #92929c;
+  --color-site-mark: #ff7a45;
+  --color-site-accent: #ffffff;
   --color-site-on-accent: #000000;
-  --color-site-accent-readable: #ff7a45;
+  --color-site-accent-readable: #ffffff;
   --color-site-ok: #3ecf8e;
   --color-site-danger: #ff6b6b;
 
@@ -98,6 +102,48 @@ html[dir="rtl"] :is(pre, code, kbd) {
       inset 0 1px 0 rgba(255, 255, 255, 0.06),
       0 1px 2px rgba(0, 0, 0, 0.5),
       0 24px 48px -24px rgba(0, 0, 0, 0.8);
+  }
+  /* The stage behind every recording: graphite, lit from above. */
+  .card-stage {
+    background: radial-gradient(120% 95% at 50% -12%, #2b2b31 0%, #1a1a1e 46%, #121214 100%);
+  }
+  .card-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: box-shadow 260ms var(--ease-site);
+  }
+  .group:hover > .card-stage::after {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  /* A near-black recording gives way to the lit stage wherever it is empty. */
+  .card-lift { mix-blend-mode: lighten; }
+  /* Clear glass for site chrome over light: the blur is the browser's, the rim is ours. */
+  .site-glass {
+    background: rgba(18, 18, 21, 0.42);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+  }
+  /* Folded light, still, for panels that sell something. The image is a frame of our own optics scene. */
+  .site-light { background: #14080a url("/site/light-dawn.webp") center / cover; }
+  .site-plan, .site-plan-pro {
+    background: rgba(16, 16, 19, 0.72);
+    backdrop-filter: blur(30px) saturate(160%);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  .site-plan-pro {
+    background: linear-gradient(rgba(14, 12, 20, 0.6), rgba(14, 12, 20, 0.86)), url("/site/light-dawn.webp") 60% 30% / 240%;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  }
+  .site-pro {
+    color: var(--color-site-fg);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.24);
   }
   .site-hairline {
     border-color: rgba(255, 255, 255, 0.08);
@@ -224,6 +270,37 @@ html[dir="rtl"] :is(pre, code, kbd) {
   animation: site-in 0.7s var(--ease-site) calc(var(--i, 0) * 60ms + 40ms) backwards;
 }
 
+/* ------------------------------------------------------------------ */
+/* The home page's first screen: live components in their own light.   */
+/* On wide screens the piece sits right of the words; on narrow ones,  */
+/* below them. Its stage always fills the whole section.               */
+/* ------------------------------------------------------------------ */
+.site-hero {
+  --hero-copy: 27rem;
+  height: calc(var(--hero-copy) + 40rem);
+  background: var(--color-site-bg);
+}
+.site-hero-piece { padding-top: var(--hero-copy); padding-bottom: 7rem; }
+.site-hero-copy { padding-top: 7rem; }
+.site-hero-light {
+  mask-image: linear-gradient(#000 calc(100% - 9rem), transparent);
+}
+.site-hero-shade { background: linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.34) 24rem, transparent 34rem); }
+@media (min-width: 40rem) {
+  .site-hero { --hero-copy: 29rem; }
+}
+@media (min-width: 64rem) {
+  .site-hero { height: clamp(44rem, 100svh, 58rem); }
+  .site-hero-piece { padding: 3rem 0 4rem 50%; }
+  .site-hero-copy { height: 100%; justify-content: center; padding: 3rem 2rem 6rem; }
+  .site-hero-shade { background: linear-gradient(90deg, rgb(0 0 0 / 0.66), rgb(0 0 0 / 0.4) 34%, transparent 58%); }
+  [dir="rtl"] .site-hero-piece { padding: 3rem 50% 4rem 0; }
+  [dir="rtl"] .site-hero-shade { transform: scaleX(-1); }
+}
+@media (min-width: 90rem) {
+  .site-hero-piece { padding-left: 46%; padding-right: 4%; }
+}
+
 /* Filtered links share the static gallery. Preserve its geometry while the
    browser restores the requested selection, without exposing unrelated cards. */
 html[data-gallery-query-pending="true"] [data-gallery-ready="false"] > :not([data-gallery-loading]) {
@@ -344,7 +421,7 @@ details.site-disclosure[open]::details-content {
     color: #000;
     box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.4);
   }
-  /* The one coloured button: buying Pro. */
+  /* Buying Pro: the brightest thing on the page. */
   .site-btn-accent {
     background: var(--color-site-accent);
     color: var(--color-site-on-accent);

@@ -7,7 +7,7 @@ import { MarkdownLink } from "./markdown-link";
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Components",
-    links: (["charts", "three-d", "pixel", "ai", "hero", "mobile"] as Category[]).map((c) => ({ href: `/categories/${c}`, label: CATEGORIES[c].label })),
+    links: (["glass", "charts", "three-d", "ai", "hero", "mobile"] as Category[]).map((c) => ({ href: `/categories/${c}`, label: CATEGORIES[c].label })),
   },
   {
     title: "For agents",
@@ -36,14 +36,14 @@ export function SiteFooter({ locale = "en", copy = {} }: { locale?: string; copy
   const t = (text: string) => copy[text] ?? text;
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.07] bg-site-bg">
-      <div className="mx-auto max-w-[80rem] px-5 pt-16 sm:px-8 lg:pt-20">
+      <div className="mx-auto max-w-[86rem] px-5 pt-16 sm:px-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="site-reveal lg:col-span-5">
             <LogoMark className="size-8" />
             <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-site-fg-2">
               {t("Design components for AI agents. Code, prompt and JSON prompt for every one, so what your agent ships looks designed.")}
             </p>
-            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-site-fg-3">{t("A Yaps project")}</p>
+            <p className="mt-6 text-[13px] text-site-fg-3">{t("A Yaps project")}</p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
             {COLUMNS.map((col) => (
@@ -72,7 +72,7 @@ export function SiteFooter({ locale = "en", copy = {} }: { locale?: string; copy
         </nav>
         <div className="mt-8 flex flex-col justify-between gap-3 border-t border-white/[0.07] py-6 text-[13px] text-site-fg-3 sm:flex-row">
           <p>© 2026 Design for AI. {t("Free components MIT licensed.")}</p>
-          <MarkdownLink label={t("View as Markdown")} className="rounded-sm font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-150 hover:text-site-fg" />
+          <MarkdownLink label={t("View as Markdown")} className="rounded-sm text-[13px] transition-colors duration-150 hover:text-site-fg" />
         </div>
       </div>
       <p

@@ -51,7 +51,7 @@ export default async function BlocksPage({ params }: { params: Promise<{ locale?
         }}
       />
       <header className="pb-12 pt-14 lg:pb-16 lg:pt-20">
-        <p className="site-in font-mono text-[11px] uppercase tracking-[0.18em] text-site-fg-3">
+        <p className="site-in text-[13px] text-site-fg-3">
           Composed pages / Pro
         </p>
         <h1 className="site-in mt-5 max-w-[20ch] text-[clamp(2.6rem,2rem+3vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.055em] [--i:1]">

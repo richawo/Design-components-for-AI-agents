@@ -10,6 +10,6 @@ export function BlogLanguages({ locale = "en", sourceSlug, page = 1, category, f
     </a>
   ));
   if (links.length < 2) return null;
-  if (footer) return <nav aria-label={blogText("Language editions", locale)} className="mx-auto mt-16 max-w-4xl border-t border-white/10 pt-6 text-[13px]"><p className="mb-4 font-mono text-[11px] uppercase tracking-[0.12em] text-site-fg-3">{blogText("Language editions", locale)}</p><div className="flex flex-wrap gap-x-5 gap-y-3">{links}</div></nav>;
+  if (footer) return <nav aria-label={blogText("Language editions", locale)} className="mx-auto mt-16 max-w-4xl border-t border-white/10 pt-6 text-[13px]"><p className="mb-4 text-[13px] text-site-fg-3">{blogText("Language editions", locale)}</p><div className="flex flex-wrap gap-x-5 gap-y-3">{links}</div></nav>;
   return <SiteLanguageLinks links={alternates} />;
 }

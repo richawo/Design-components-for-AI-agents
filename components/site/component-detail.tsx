@@ -104,7 +104,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
   const thumb = thumbnailFor(slug);
 
   return (
-    localize(<SiteI18n locale={locale} inherit dictionary={{ ...await siteCopy(locale, "detail", [e.name, ...related.map(entry => entry.name), ...(e.components ?? []).flatMap(slug => { const entry = getComponent(slug); return entry ? [entry.name] : []; })]), ...Object.fromEntries((e.controls ?? []).flatMap((control) => [control.label, control.group, ...(control.options ?? []).map((option) => typeof option === "object" ? option.label : typeof option === "string" ? option : undefined)]).filter((key): key is string => !!key).map((key) => [key, selectedCopy[key] ?? key])) }}><ComponentStyleProvider slug={slug} styles={e.visualStyles}><div className="mx-auto max-w-[80rem] px-5 pb-28 sm:px-8">
+    localize(<SiteI18n locale={locale} inherit dictionary={{ ...await siteCopy(locale, "detail", [e.name, ...related.map(entry => entry.name), ...(e.components ?? []).flatMap(slug => { const entry = getComponent(slug); return entry ? [entry.name] : []; })]), ...Object.fromEntries((e.controls ?? []).flatMap((control) => [control.label, control.group, ...(control.options ?? []).map((option) => typeof option === "object" ? option.label : typeof option === "string" ? option : undefined)]).filter((key): key is string => !!key).map((key) => [key, selectedCopy[key] ?? key])) }}><ComponentStyleProvider slug={slug} styles={e.visualStyles}><div className="mx-auto max-w-[86rem] px-5 pb-28 sm:px-8">
       <JsonLd
         data={[
           {
@@ -163,7 +163,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
 
       <nav
         aria-label="Breadcrumb"
-        className="site-in pt-10 text-[13px] text-site-fg-3"
+        className="site-in pt-8 text-[13px] text-site-fg-3"
       >
         <ol className="flex flex-wrap items-center gap-2">
           <li>
@@ -196,58 +196,24 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
         </ol>
       </nav>
 
-      <header className="grid gap-8 pb-10 pt-6 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <div className="site-in flex flex-wrap items-center gap-1.5 [--i:1]">
-            <TierBadge tier={e.tier} />
-            <Chip className="text-site-fg-3">
-              {e.platform === "mobile" ? "React Native" : "React · Tailwind v4"}
-            </Chip>
-            {e.dependencies.map((d) => (
-              <Chip
-                key={d}
-                className="normal-case tracking-normal text-site-fg-3"
-              >
-                {d}
-              </Chip>
-            ))}
-          </div>
-          <h1 className="site-in mt-5 text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] font-semibold leading-[1] tracking-[-0.05em] [--i:2]">
-            <span className="site-silver-text">{e.name}</span>
-          </h1>
-          <p className="site-in mt-4 max-w-[62ch] text-[16px] leading-relaxed text-site-fg-2 [--i:3]">
+      <header className="flex flex-col gap-6 pb-8 pt-5 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+        <div className="min-w-0">
+          <h1 className="site-in text-[clamp(2.25rem,1.5rem+2.6vw,3.5rem)] font-semibold leading-[1] tracking-[-0.052em] [--i:1]">{e.name}</h1>
+          <p className="site-in mt-4 max-w-[58ch] text-[17px] leading-[1.55] text-site-fg-2 [--i:2]">
             {e.description}
           </p>
         </div>
-        <dl className="site-in grid grid-cols-3 gap-px overflow-hidden rounded-[16px] border border-white/[0.08] bg-white/[0.08] [--i:4] lg:col-span-4">
-          {[
-            ["Category", cat.label],
-            [
-              "Added",
-              new Date(e.added).toLocaleDateString(locale === "en" ? "en-GB" : locale, {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              }),
-            ],
-            ["Licence", e.tier === "free" ? "MIT" : "Pro"],
-          ].map(([k, v]) => (
-            <div key={k} className="min-w-0 bg-site-raised px-4 py-3.5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-site-fg-3">
-                {k}
-              </dt>
-              <dd className="mt-1.5 text-[14px] font-medium leading-snug text-site-fg">
-                {v}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="site-in flex shrink-0 flex-wrap items-center gap-1.5 [--i:3]">
+          <TierBadge tier={e.tier} />
+          <Chip>{e.platform === "mobile" ? "React Native" : "React"}</Chip>
+          <Chip>{e.tier === "free" ? "MIT licence" : "Pro licence"}</Chip>
+        </div>
       </header>
 
       <section
         id="preview"
         aria-label={`${e.name} live preview`}
-        className="site-in scroll-mt-24 [--i:5]"
+        className="site-in scroll-mt-24 [--i:4]"
       >
         {e.hasSource ? (
           <PreviewFrame
@@ -498,7 +464,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
                   Browse {cat.label.toLowerCase()} ↗
                 </Link>
               </div>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
                 {related.map((r) => (
                   <ComponentCard key={r.slug} c={toCard(r)} />
                 ))}
@@ -531,6 +497,10 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
                 : "Source included with Pro."}{" "}
               Code, design brief and JSON prompt.
             </p>
+            <dl className="mt-4 space-y-1.5 text-xs text-site-fg-3">
+              <div className="flex gap-2"><dt>Added</dt><dd className="text-site-fg-2">{new Date(e.added).toLocaleDateString(locale === "en" ? "en-GB" : locale, { day: "numeric", month: "short", year: "numeric" })}</dd></div>
+              {e.dependencies.length > 0 && <div className="flex gap-2"><dt>Needs</dt><dd translate="no" className="text-site-fg-2">{e.dependencies.join(", ")}</dd></div>}
+            </dl>
             <Link
               href="/docs/license"
               className="mt-3 inline-block rounded-sm text-xs text-site-fg-2 underline decoration-site-line-2 underline-offset-4"

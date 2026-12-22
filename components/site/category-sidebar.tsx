@@ -293,7 +293,7 @@ export function CategorySidebar({
       aria-label="Categories"
       className="site-in relative min-w-0 [--i:3] lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:flex lg:max-h-[calc(100dvh-8rem)] lg:flex-col lg:self-start lg:border-r lg:border-white/[0.08] lg:pr-5"
     >
-      <p className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-site-fg-3 lg:block">Categories</p>
+      <p className="hidden text-[13px] text-site-fg-3 lg:block">Categories</p>
       <button
         ref={disclosureRef}
         type="button"
@@ -303,7 +303,7 @@ export function CategorySidebar({
         className={`flex h-11 w-full items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 text-left text-[14px] text-site-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition duration-200 hover:border-white/[0.14] lg:hidden ${FOCUS}`}
       >
         <span className="flex min-w-0 items-baseline gap-3">
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-site-fg-3">Category</span>
+          <span className="text-[13px] text-site-fg-3">Category</span>
           <span className="truncate">{current?.label}</span>
         </span>
         <span className="flex shrink-0 items-center gap-3">
@@ -518,7 +518,7 @@ function Group({
         aria-expanded={open}
         aria-controls={id}
         onClick={onToggle}
-        className={`group flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 hover:text-site-fg-2 ${FOCUS} ${hasActive && !open ? "text-site-fg-2" : "text-site-fg-3"}`}
+        className={`group flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-[13px] transition-colors duration-150 hover:text-site-fg-2 ${FOCUS} ${hasActive && !open ? "text-site-fg-2" : "text-site-fg-3"}`}
       >
         <span className="flex min-w-0 items-center gap-2">
           <span className="whitespace-nowrap tracking-[0.06em]">{label}</span>
