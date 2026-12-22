@@ -33,6 +33,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import sharp from "sharp";
+import { phoneStage } from "./lib/phone-stage.mjs";
 import { createHash } from "node:crypto";
 import { glassCss } from "./lib/glass/css.mjs";
 import { captureQuality, gallerySteps, concatFrameList, framedCropFilter, fitViewportFrame } from "./lib/recording-quality.mjs";
@@ -58,6 +59,8 @@ const flag = (name, dflt) => {
 };
 const base = flag("base", process.env.PREVIEW_BASE || "http://localhost:3100");
 const visualStyle = flag("visual-style", "original");
+const surface = flag("surface", "");
+if (surface && surface !== "light") throw new Error("--surface takes light: a component's daylight edition");
 const styled = visualStyle !== "original";
 const catalogue = styled ? JSON.parse(fs.readFileSync(path.join(root, "registry/__generated__/index.json"), "utf8")) : [];
 if (styled && !catalogue.some(entry => entry.visualStyles?.includes(visualStyle))) throw new Error("Unknown visual style");
@@ -65,7 +68,7 @@ const license = styled ? process.env.DESIGN_FOR_AI_LICENSE : null;
 if (styled && !license) throw new Error("Set DESIGN_FOR_AI_LICENSE to record licensed style previews. The key is scoped to the selected base URL.");
 const stylePin=styled?styleSourcePin(root):null,stylePack=styled?loadStylePack(root):null;
 const previewVersion=stylePin?.previewVersion??1;
-const out = path.resolve(root, flag("out", styled ? `public/style-previews/${visualStyle}/v${previewVersion}` : "public/previews"));
+const out = path.resolve(root, flag("out", styled ? `public/style-previews/${visualStyle}/v${previewVersion}${surface && "/light"}` : `public/previews${surface && "/light"}`));
 const sheetDir = flag("sheet", "");
 const reportDir = flag("report", "");
 const gallery = !args.includes("--original-timing");
@@ -195,14 +198,10 @@ async function fixedUnionFrame(page, selector, padding, bg) {
   return { cw, ch, cx: (bounds.left + bounds.right - cw) / 2, cy: (bounds.top + bounds.bottom - ch) / 2, bg, selector, padding, union: bounds };
 }
 
-/** Mobile posters are the phone at 700px tall with 44px corners on #050505; this is the mask that frames the video the same way. */
+/** The mask that frames a phone's video the way its poster is framed. */
 async function phoneMask(file, vw, vh) {
-  const h = 700;
-  const w = Math.round((vw / vh) * h);
-  const x = Math.round((OUT_W - w) / 2);
-  const y = Math.round((OUT_H - h) / 2);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${OUT_W}" height="${OUT_H}"><defs><mask id="m"><rect width="100%" height="100%" fill="#fff"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="44" fill="#000"/></mask></defs><rect width="100%" height="100%" fill="#050505" mask="url(#m)"/></svg>`;
-  await sharp(Buffer.from(svg)).png().toFile(file);
+  const h = 700, w = Math.round((vw / vh) * h);
+  await sharp(Buffer.from(phoneStage({ width: OUT_W, height: OUT_H, w, h, day: Boolean(surface) }))).png().toFile(file);
   return { w, h };
 }
 
@@ -254,7 +253,7 @@ async function record(browser, slug) {
         else process.env.PREVIEW_BASE = previousBase;
       }
     } else {
-      const response = await page.goto(`${base}${pagePath || `/preview/${slug}${styled ? `?visualStyle=${visualStyle}` : ""}`}`, { waitUntil: "load", timeout: 120000 });
+      const response = await page.goto(`${base}${pagePath || `/preview/${slug}?${new URLSearchParams({ ...(styled && { visualStyle }), ...(surface && { surface }) })}`}`, { waitUntil: "load", timeout: 120000 });
       if (!response?.ok()) throw new Error(`Preview returned HTTP ${response?.status()}`);
       if (!pagePath) await waitForPreview(page, slug);
       if (styled) {
@@ -273,6 +272,14 @@ async function record(browser, slug) {
 
     // The branded cursor, following the real mouse.
     await page.addStyleTag({ content: CURSOR_CSS });
+    // By day the page is white, which shows under a component with a warmer ground of its own.
+    if (surface && !styled) await page.evaluate(() => {
+      for (let at = document.elementFromPoint(3, 3); at; at = at.parentElement) {
+        const ground = getComputedStyle(at);
+        if (ground.backgroundImage !== "none") return;
+        if (/^rgb\(/.test(ground.backgroundColor)) { document.querySelector("[data-preview-slug]").style.background = ground.backgroundColor; return; }
+      }
+    });
     await page.evaluate(
       ({ html, start }) => {
         const c = document.createElement("div");
@@ -588,7 +595,7 @@ async function record(browser, slug) {
     }
     const interfaceFrame = frame ? framedPercent(interfaceBoxes, frame) : null;
     if (interfaceFrame) {
-      if (flag("out", undefined) === undefined) saveStyleFrame(root, slug, interfaceFrame);
+      if (flag("out", undefined) === undefined && !surface) saveStyleFrame(root, slug, interfaceFrame);
       written.push(`interface at ${interfaceFrame.join(", ")} percent`);
     }
 

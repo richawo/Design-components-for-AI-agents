@@ -26,3 +26,19 @@ export function stylePreviewManifest(root, variants, { required = false, preview
   if (required && missing.length) throw new Error(`Missing style preview media (${missing.length}): ${missing.join(", ")}. Capture matched recordings and posters with scripts/record-demos.mjs --visual-style=${Object.keys(variants)[0]}.`);
   return result;
 }
+
+/** Light editions, by component and style. Optional: a card without one keeps its only recording. */
+export function daylightManifest(root, slugs, { previewVersion = 1 } = {}) {
+  const result = {};
+  for (const [style, folder] of [["original", "previews/light"], ["glass", `style-previews/glass/v${previewVersion}/light`]]) {
+    const conveyors = conveyorVideoManifest(root, slugs, { visualStyle: style, previewVersion, light: true });
+    for (const slug of slugs) {
+      const [thumb, mp4] = ["webp", "mp4"].map((extension) => {
+        const file = path.join(root, "public", folder, `${slug}.${extension}`);
+        return fs.existsSync(file) ? `/${folder}/${slug}.${extension}?v=${createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 16)}` : null;
+      });
+      if (thumb && mp4) (result[slug] ??= {})[style] = { thumb, mp4, ...(conveyors[slug] ? { conveyor: conveyors[slug] } : {}) };
+    }
+  }
+  return result;
+}

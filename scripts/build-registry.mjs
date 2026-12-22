@@ -46,7 +46,7 @@ import { loadStylePack, styleSourceIdentity, styleSourcePin } from "./lib/style-
 import { writePublicContentRuntime } from "./lib/public-content-runtime.mjs";
 import { packPublicContent } from "./lib/public-content-partitions.mjs";
 import { verifyPublicationRequest } from "./lib/publication-request.mjs";
-import { stylePreviewManifest } from "./lib/style-previews.mjs";
+import { daylightManifest, stylePreviewManifest } from "./lib/style-previews.mjs";
 import { renameRetired } from "./lib/retired-names.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -527,6 +527,7 @@ const previewsDir = path.join(root, "public", "previews");
 const previewFiles = fs.existsSync(previewsDir) ? fs.readdirSync(previewsDir).sort() : [];
 const thumbs = previewFiles.filter((f) => f.endsWith(".webp"));
 const cardThumbnails = await buildCardImages(root, thumbs);
+const daylight = daylightManifest(root, entries.map((entry) => entry.slug), { previewVersion: styleSourcePin(root)?.previewVersion ?? 1 });
 const stylePreviews = stylePreviewManifest(root, { glass: publishedStyles.glass }, { required: STRICT && styleSourceAvailable, previewVersion: styleSourcePin(root)?.previewVersion ?? 1 });
 // Hover videos recorded by scripts/record-demos.mjs from meta.demo.
 const videos = previewFiles.filter((f) => f.endsWith(".mp4") || f.endsWith(".webm"));
@@ -556,6 +557,8 @@ export const thumbnails: ReadonlySet<string> = new Set(${JSON.stringify(thumbs)}
 
 export const cardThumbnails: Readonly<Record<string, string>> = ${JSON.stringify(cardThumbnails)};
 
+/** The same recordings by day, for components that come in light and dark. */
+export const daylight: Readonly<Record<string, Partial<Record<import("@/lib/visual-styles").VisualStyle, import("@/lib/card-style-media").DaylightMedia>>>> = ${JSON.stringify(daylight)};
 export const stylePreviews: Readonly<Record<string, Record<string, import("@/lib/card-style-media").RecordedStyleMedia & {thumb:string}>>> = ${JSON.stringify(stylePreviews)};
 
 export const videos: ReadonlySet<string> = new Set(${JSON.stringify(videos)});

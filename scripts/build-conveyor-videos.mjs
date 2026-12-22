@@ -10,11 +10,13 @@ const visualStyle = process.argv.find(arg => arg.startsWith("--visual-style="))?
 const styled = visualStyle !== "original";
 const previewVersion=Number(process.argv.find(arg=>arg.startsWith("--preview-version="))?.slice("--preview-version=".length) ?? styleSourcePin(root)?.previewVersion ?? 1);
 if (!Number.isSafeInteger(previewVersion) || previewVersion < 1) throw new Error("Invalid preview version");
-const suffix = `/v${previewVersion}`;
+// The light editions sit in a folder beside the recordings they pair with.
+const light = process.argv.includes("--surface=light") ? "/light" : "";
+const suffix = `/v${previewVersion}${light}`;
 const catalogue = styled ? JSON.parse(fs.readFileSync(path.join(root, "registry/__generated__/index.json"), "utf8")) : [];
 if (styled && !catalogue.some(entry => entry.visualStyles?.includes(visualStyle))) throw new Error("Unknown visual style");
-const sourceDir = path.join(root, "public", styled ? `style-previews/${visualStyle}${suffix}` : "previews");
-const output = path.join(root, "public", styled ? `style-previews/${visualStyle}${suffix}/conveyor` : "conveyor-previews");
+const sourceDir = path.join(root, "public", styled ? `style-previews/${visualStyle}${suffix}` : `previews${light}`);
+const output = path.join(root, "public", styled ? `style-previews/${visualStyle}${suffix}/conveyor` : `conveyor-previews${light}`);
 fs.mkdirSync(output, { recursive: true });
 const keep = new Set();
 for (const slug of new Set(showcaseCollections.flatMap(c => c.slugs))) {
