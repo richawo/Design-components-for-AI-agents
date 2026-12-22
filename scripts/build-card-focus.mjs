@@ -26,6 +26,11 @@ const W = 160, H = 100;
  * A tall one may run off the bottom, as long as KEEP of its height stays in view.
  */
 const FILL = 0.86, MAX = 1.8, KEEP = 0.6, FRAMES = 8;
+/**
+ * Where the interface sits when the light behind it moves too, so pixels can't
+ * tell: left, top, right, bottom in percent of the recording.
+ */
+const FRAMED = JSON.parse(readFileSync(path.join(root, "content/card-frames.json"), "utf8"));
 const args = process.argv.slice(2);
 const known = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
 const slugs = readdirSync(previews).filter((name) => /^[a-z0-9-]+\.webp$/.test(name)).map((name) => name.slice(0, -5)).sort();
@@ -53,6 +58,13 @@ function frames(slug) {
       resolve(Array.from({ length: Math.min(FRAMES, count) }, (_, i) => all.subarray(Math.floor(i * step) * size, (Math.floor(i * step) + 1) * size)));
     });
   });
+}
+
+function fit(left, top, right, bottom) {
+  const wide = right - left, tall = bottom - top;
+  const s = Math.max(1, Math.min(MAX, (W * FILL) / wide, (H * FILL) / tall));
+  const room = ((s - 1) / 2) * 100, place = (centre, size) => Number(Math.max(-room, Math.min(room, (0.5 - centre / size) * 100 * s)).toFixed(1));
+  return { s: Number(s.toFixed(3)), x: place((left + right) / 2, W), y: place((top + bottom) / 2, H) };
 }
 
 function measure(images) {
@@ -104,7 +116,8 @@ await Promise.all(Array.from({ length: Math.max(2, Math.min(4, availableParallel
   while (next < todo.length) {
     const slug = todo[next++];
     const poster = await sharp(path.join(previews, `${slug}.webp`)).resize(W, H, { fit: "cover", position: "top" }).removeAlpha().raw().toBuffer();
-    known[slug] = { ...measure([poster, ...(await frames(slug))]), v: version(slug) };
+    const frame = FRAMED[slug]?.map((value, i) => (value / 100) * (i % 2 ? H : W));
+    known[slug] = { ...(frame ? fit(...frame) : measure([poster, ...(await frames(slug))])), v: version(slug) };
   }
 }));
 const sorted = Object.fromEntries(slugs.map((slug) => [slug, known[slug]]).filter(([, entry]) => entry));

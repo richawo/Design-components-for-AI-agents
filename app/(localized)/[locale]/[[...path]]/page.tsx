@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalizedPage({ params }: Props) {
   const { locale, path = [] } = await params;
   const [section, slug] = path;
-  if (path.length > 2) notFound();
+  if (path.length > 2 || !localeByCode(locale)) notFound();
   const parameters = Promise.resolve({ locale, slug, category: slug }) as Promise<{ slug: string; category: string; locale: string }>;
   if (!section) return <HomePage params={parameters} />;
   if (section === "components") return slug ? <ComponentPage params={parameters} /> : <ComponentsPage params={parameters} />;

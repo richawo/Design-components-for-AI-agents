@@ -1,0 +1,13 @@
+{
+  "glass-action-menu": [36, 36, 64, 65],
+  "glass-agent-island": [27, 4, 73, 66],
+  "glass-command-bar": [27, 20, 73, 72],
+  "glass-control-panel": [32, 6, 68, 94],
+  "glass-daylight-dial": [27, 19, 73, 81],
+  "glass-notification-stack": [30, 4, 70, 88],
+  "glass-now-playing": [34, 8, 66, 92],
+  "glass-pay-sheet": [32, 13, 68, 88],
+  "glass-tab-bar": [25, 40, 75, 60],
+  "glass-time-wheel": [30, 18, 70, 82],
+  "glass-voice-session": [28, 5, 72, 98]
+}

@@ -30,6 +30,7 @@ it("replaces only what sits between the markers, without exporting it", () => {
   expect(block).not.toMatch(/^export /m);
   const code = "before\n/* @optics start */\nold\n/* @optics end */\nafter\n";
   const next = embedOptics(code, block);
+  if (next === null) throw new Error("markers not found");
   expect(next.startsWith("before\n/* @optics start */")).toBe(true);
   expect(next.endsWith("/* @optics end */\nafter\n")).toBe(true);
   expect(next).not.toContain("\nold\n");
