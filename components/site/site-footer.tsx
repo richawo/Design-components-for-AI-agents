@@ -68,6 +68,7 @@ export function SiteFooter({ locale = "en", copy = {} }: { locale?: string; copy
             <li><a href="https://www.yaps.ai/" translate="no" className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-site-fg">Yaps</a></li>
             <li><a href="https://study.yaps.ai/" translate="no" className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-site-fg">Study Yaps</a></li>
             <li><a href="https://post.yaps.ai/" translate="no" className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-site-fg">Post Yaps</a></li>
+            <li><a href="https://support.yaps.ai/" translate="no" className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-site-fg">Support Yaps</a></li>
           </ul>
         </nav>
         <div className="mt-8 flex flex-col justify-between gap-3 border-t border-white/[0.07] py-6 text-[13px] text-site-fg-3 sm:flex-row">
