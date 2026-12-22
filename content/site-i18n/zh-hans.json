@@ -10,7 +10,6 @@
   "2025": "2025",
   "2026": "2026",
   "\"{{0}}\" is a Pro component. {{1}} Free alternatives: search_components with tier \"free\".": "“{{0}}”是 Pro 组件。 {{1}} 免费替代品：search_components 等级为“免费”。",
-  "\"{{0}}\",cursive": "“{{0}}”，草书",
   "# \"Add the Design for AI component {{0}}\"": "#“添加Design for AI组件{{0}}”",
   "# 1. Once per project, add the Pro registry to components.json:": "# 1. 每个项目一次，将 Pro 注册表添加到 components.json：",
   "# Complete Pro blocks": "# 完整的 Pro 块",
@@ -927,7 +926,6 @@
   "How do my AI agents get Pro components?": "我的 AI 代理如何获取 Pro 组件？",
   "How to propose and build a free component that meets the Design for AI bar, from the four-file contract to the visual QA loop.": "如何提出并构建一个满足 Design for AI 标准的免费组件，从四文件合同到可视化 QA 循环。",
   "I have a licence": "我有执照",
-  "IMG": "免疫组化",
   "ISO currency for all money formatting.": "适用于所有货币格式的 ISO 货币。",
   "Icon Workbench": "图标工作台",
   "Idempotency-Key": "幂等性密钥",
@@ -1396,9 +1394,7 @@
   "Runway Scenario Forecast": "跑道情景预报",
   "S256": "S256",
   "SANDBOX": "沙盒",
-  "SCRIPT": "脚本",
   "SSO-Aware Sign-in": "SSO 感知登录",
-  "STYLE": "风格",
   "SaaS Metrics Dashboard": "SaaS 指标仪表板",
   "SaaS Product Landing Page": "SaaS 产品登陆页面",
   "Safari": "狩猎之旅",
@@ -1686,7 +1682,6 @@
   "Use with an AI agent": "与 AI 代理一起使用",
   "Use your licence key instead": "请使用您的许可证密钥",
   "Use {{0}}": "使用{{0}}",
-  "VIDEO": "视频",
   "VS Code": "VS Code",
   "Variant Exchange Selector": "变体交换选择器",
   "Variant Stock Matrix": "Variant Stock Matrix",
@@ -26445,5 +26440,8 @@
   "⌥Space": "⌥空间",
   "⌥⌘M on a selection": "⌥⌘M 选择一个",
   "◂ Original": "◂ 原创",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Recorded preview": "录制预览",
+  "Support Yaps": "支持Yaps",
+  "Try it live": "现场尝试一下"
 }

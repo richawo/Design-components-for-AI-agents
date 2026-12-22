@@ -70,7 +70,11 @@
     "Interrupt reply": "Interrompre la réponse",
     "Reset example": "Réinitialiser l’exemple",
     "Playback stopped": "Lecture interrompue",
-    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Découvrez le style. Pro donne accès aux composants Glass, aux prompts et à MCP."
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Découvrez le style. Pro donne accès aux composants Glass, aux prompts et à MCP.",
+    "You're trying the original. Glass comes with Pro.": "Vous essayez la version Original. Glass est inclus dans Pro.",
+    "Recorded in Glass, which comes with Pro.": "Enregistré en style Glass, inclus dans Pro.",
+    "Watch it in Glass": "Voir en Glass",
+    "Try it live in Original": "Essayer la version Original"
   },
   "it": {
     "A monochrome, dark-first React Native inbox: rows rise from blur, swipe actions fill at their thresholds, a full swipe archives with glass undo, and new mail lands.": "Una casella di posta React Native monocromatica, scura per impostazione predefinita: le righe emergono dalla sfocatura, le azioni di scorrimento si riempiono alle rispettive soglie, uno scorrimento completo archivia con un comando Annulla dall’effetto vetro e i nuovi messaggi arrivano.",
@@ -91,7 +95,11 @@
     "Reply transcript": "Trascrizione della risposta",
     "Interrupt reply": "Interrompi la risposta",
     "Reset example": "Reimposta l’esempio",
-    "Playback stopped": "La riproduzione è stata interrotta"
+    "Playback stopped": "La riproduzione è stata interrotta",
+    "You're trying the original. Glass comes with Pro.": "Stai provando la versione Original. Glass è incluso in Pro.",
+    "Recorded in Glass, which comes with Pro.": "Registrato in stile Glass, incluso in Pro.",
+    "Watch it in Glass": "Guarda in Glass",
+    "Try it live in Original": "Prova la versione Original"
   },
   "sv": {
     "Kestrel Bank partner portal": "Partnerportal för Kestrel Bank",
@@ -114,7 +122,11 @@
     "Reply transcript": "Svarsavskrift",
     "Interrupt reply": "Avbryt svar",
     "Reset example": "Återställ exemplet",
-    "Playback stopped": "Uppspelningen stoppades"
+    "Playback stopped": "Uppspelningen stoppades",
+    "You're trying the original. Glass comes with Pro.": "Du testar Original-versionen. Glass ingår i Pro.",
+    "Recorded in Glass, which comes with Pro.": "Inspelad i stilen Glass, som ingår i Pro.",
+    "Watch it in Glass": "Se i Glass",
+    "Try it live in Original": "Testa Original-versionen live"
   },
   "da": {
     "Kestrel Bank partner portal": "Partnerportal til Kestrel Bank",
@@ -137,7 +149,11 @@
     "Reply transcript": "Svarudskrift",
     "Interrupt reply": "Afbryd svar",
     "Reset example": "Nulstil eksemplet",
-    "Playback stopped": "Afspilning stoppet"
+    "Playback stopped": "Afspilning stoppet",
+    "You're trying the original. Glass comes with Pro.": "Du prøver Original-versionen. Glass følger med Pro.",
+    "Recorded in Glass, which comes with Pro.": "Optaget i stilen Glass, som følger med Pro.",
+    "Watch it in Glass": "Se i Glass",
+    "Try it live in Original": "Prøv Original-versionen live"
   },
   "de": {
     "Underline Tabs": "Tabs mit Unterstreichung",
@@ -168,7 +184,11 @@
     "Interrupt reply": "Antwort unterbrechen",
     "Reset example": "Beispiel zurücksetzen",
     "Playback stopped": "Wiedergabe gestoppt",
-    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Stil in der Vorschau ansehen. Pro schaltet Glass-Komponenten, Prompts und den MCP-Zugriff frei."
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Stil in der Vorschau ansehen. Pro schaltet Glass-Komponenten, Prompts und den MCP-Zugriff frei.",
+    "You're trying the original. Glass comes with Pro.": "Du testest die Original-Version. Glass ist in Pro enthalten.",
+    "Recorded in Glass, which comes with Pro.": "Aufgenommen im Stil Glass, in Pro enthalten.",
+    "Watch it in Glass": "In Glass ansehen",
+    "Try it live in Original": "Original live testen"
   },
   "cs": {
     "Deep work: onboarding flow": "Soustředěná práce: průběh úvodního nastavení",
@@ -189,7 +209,11 @@
     "Reply transcript": "Přepis odpovědi",
     "Interrupt reply": "Přerušit odpověď",
     "Reset example": "Obnovit výchozí stav příkladu",
-    "Playback stopped": "Přehrávání se zastavilo"
+    "Playback stopped": "Přehrávání se zastavilo",
+    "You're trying the original. Glass comes with Pro.": "Zkoušíte verzi Original. Glass je součástí Pro.",
+    "Recorded in Glass, which comes with Pro.": "Nahráno ve stylu Glass, který je součástí Pro.",
+    "Watch it in Glass": "Zobrazit v Glass",
+    "Try it live in Original": "Vyzkoušet verzi Original naživo"
   },
   "sk": {
     "Deep work: onboarding flow": "Sústredená práca: priebeh úvodného nastavenia",
@@ -210,7 +234,11 @@
     "Reply transcript": "Prepis odpovede",
     "Interrupt reply": "Prerušiť odpoveď",
     "Reset example": "Obnoviť pôvodný stav príkladu",
-    "Playback stopped": "Prehrávanie sa zastavilo"
+    "Playback stopped": "Prehrávanie sa zastavilo",
+    "You're trying the original. Glass comes with Pro.": "Skúšate verziu Original. Glass je súčasťou Pro.",
+    "Recorded in Glass, which comes with Pro.": "Nahrané v štýle Glass, ktorý je súčasťou Pro.",
+    "Watch it in Glass": "Pozrieť v Glass",
+    "Try it live in Original": "Vyskúšať verziu Original naživo"
   },
   "hu": {
     "Dependency downgrade: @northwind/search 3.2 → 3.0": "Függőség visszaállítása korábbi verzióra: @northwind/search 3.2 → 3.0",
@@ -234,7 +262,11 @@
     "Reply transcript": "Válasz átirat",
     "Interrupt reply": "Válasz megszakítása",
     "Reset example": "Példa alaphelyzetbe állítása",
-    "Playback stopped": "A lejátszás leállt"
+    "Playback stopped": "A lejátszás leállt",
+    "You're trying the original. Glass comes with Pro.": "Az Original változatot próbálod. A Glass a Pro része.",
+    "Recorded in Glass, which comes with Pro.": "Glass stílusban rögzítve, amely a Pro része.",
+    "Watch it in Glass": "Megnézem Glass stílusban",
+    "Try it live in Original": "Az Original kipróbálása élőben"
   },
   "es": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Estado controlado de la solicitud, con la misma estructura que useChat de AI SDK. Si no se define, simula pensar → transmitir → listo.",
@@ -265,7 +297,11 @@
     "Interrupt reply": "Interrumpir respuesta",
     "Reset example": "Reiniciar ejemplo",
     "Playback stopped": "Reproducción detenida",
-    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Vista previa del estilo. Pro incluye los componentes Glass, los prompts y el acceso a MCP."
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Vista previa del estilo. Pro incluye los componentes Glass, los prompts y el acceso a MCP.",
+    "You're trying the original. Glass comes with Pro.": "Estás probando la versión Original. Glass viene con Pro.",
+    "Recorded in Glass, which comes with Pro.": "Grabado en estilo Glass, incluido en Pro.",
+    "Watch it in Glass": "Ver en Glass",
+    "Try it live in Original": "Probar la versión Original"
   },
   "ro": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Starea controlată a cererii, cu aceeași structură ca useChat din AI SDK. O valoare nedefinită simulează gândire → streaming → gata.",
@@ -286,7 +322,11 @@
     "Reply transcript": "Transcrierea răspunsului",
     "Interrupt reply": "Întrerupeți răspunsul",
     "Reset example": "Resetează exemplul",
-    "Playback stopped": "Redarea sa oprit"
+    "Playback stopped": "Redarea sa oprit",
+    "You're trying the original. Glass comes with Pro.": "Încerci versiunea Original. Glass este inclus în Pro.",
+    "Recorded in Glass, which comes with Pro.": "Înregistrat în stilul Glass, inclus în Pro.",
+    "Watch it in Glass": "Vezi în Glass",
+    "Try it live in Original": "Încearcă live versiunea Original"
   },
   "ja": {
     "Interactive example": "操作できる例",
@@ -316,7 +356,11 @@
     "Interrupt reply": "応答を中断",
     "Reset example": "例をリセット",
     "Playback stopped": "再生を停止しました",
-    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "スタイルをプレビューできます。ProでGlassコンポーネント、プロンプト、MCP連携をご利用いただけます。"
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "スタイルをプレビューできます。ProでGlassコンポーネント、プロンプト、MCP連携をご利用いただけます。",
+    "You're trying the original. Glass comes with Pro.": "Original 版を試しています。Glass は Pro に含まれます。",
+    "Recorded in Glass, which comes with Pro.": "Glass スタイルで録画。Pro に含まれます。",
+    "Watch it in Glass": "Glass で見る",
+    "Try it live in Original": "Original 版をライブで試す"
   },
   "ar": {
     "Interactive example": "مثال تفاعلي",
@@ -346,7 +390,11 @@
     "Interrupt reply": "قاطع الرد",
     "Reset example": "أعد ضبط المثال",
     "Playback stopped": "توقّف التشغيل",
-    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "عاين المظهر. تتيح خطة Pro استخدام مكونات Glass والتوجيهات والوصول إلى MCP."
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "عاين المظهر. تتيح خطة Pro استخدام مكونات Glass والتوجيهات والوصول إلى MCP.",
+    "You're trying the original. Glass comes with Pro.": "أنت تجرّب نسخة Original. نمط Glass متاح مع Pro.",
+    "Recorded in Glass, which comes with Pro.": "مسجّل بنمط Glass المتاح مع Pro.",
+    "Watch it in Glass": "شاهده بنمط Glass",
+    "Try it live in Original": "جرّب نسخة Original مباشرة"
   },
   "vi": {
     "Interactive example": "Ví dụ tương tác",
@@ -376,7 +424,11 @@
     "Interrupt reply": "Ngắt phản hồi",
     "Reset example": "Đặt lại ví dụ",
     "Playback stopped": "Đã dừng phát",
-    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Xem trước giao diện. Pro mở khóa các thành phần Glass, lời nhắc và quyền truy cập MCP."
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Xem trước giao diện. Pro mở khóa các thành phần Glass, lời nhắc và quyền truy cập MCP.",
+    "You're trying the original. Glass comes with Pro.": "Bạn đang thử bản Original. Glass có trong Pro.",
+    "Recorded in Glass, which comes with Pro.": "Được ghi theo phong cách Glass, có trong Pro.",
+    "Watch it in Glass": "Xem ở Glass",
+    "Try it live in Original": "Thử trực tiếp bản Original"
   },
   "pt-br": {
     "Interactive example": "Exemplo interativo",
@@ -405,7 +457,11 @@
     "Reply transcript": "Transcrição da resposta",
     "Interrupt reply": "Interromper resposta",
     "Reset example": "Reiniciar exemplo",
-    "Playback stopped": "Reprodução interrompida"
+    "Playback stopped": "Reprodução interrompida",
+    "You're trying the original. Glass comes with Pro.": "Você está testando a versão Original. O Glass vem com o Pro.",
+    "Recorded in Glass, which comes with Pro.": "Gravado no estilo Glass, incluído no Pro.",
+    "Watch it in Glass": "Ver em Glass",
+    "Try it live in Original": "Testar a versão Original"
   },
   "ru": {
     "Interactive example": "Интерактивный пример",
@@ -426,7 +482,11 @@
     "Interrupt reply": "Прервать ответ",
     "Reset example": "Сбросить пример",
     "Playback stopped": "Воспроизведение остановлено",
-    "AWS": "AWS"
+    "AWS": "AWS",
+    "You're trying the original. Glass comes with Pro.": "Вы пробуете версию Original. Glass входит в Pro.",
+    "Recorded in Glass, which comes with Pro.": "Записано в стиле Glass, который входит в Pro.",
+    "Watch it in Glass": "Посмотреть в Glass",
+    "Try it live in Original": "Попробовать версию Original вживую"
   },
   "nl": {
     "Interactive example": "Interactief voorbeeld",
@@ -446,7 +506,11 @@
     "Reply transcript": "Antwoordtranscriptie",
     "Interrupt reply": "Antwoord onderbreken",
     "Reset example": "Voorbeeld opnieuw instellen",
-    "Playback stopped": "Het afspelen is gestopt"
+    "Playback stopped": "Het afspelen is gestopt",
+    "You're trying the original. Glass comes with Pro.": "Je probeert de Original-versie. Glass zit in Pro.",
+    "Recorded in Glass, which comes with Pro.": "Opgenomen in de stijl Glass, inbegrepen bij Pro.",
+    "Watch it in Glass": "Bekijk in Glass",
+    "Try it live in Original": "Probeer de Original-versie live"
   },
   "pl": {
     "Interactive example": "Interaktywny przykład",
@@ -466,7 +530,11 @@
     "Reply transcript": "Transkrypcja odpowiedzi",
     "Interrupt reply": "Przerwij odpowiedź",
     "Reset example": "Zresetuj przykład",
-    "Playback stopped": "Odtwarzanie zatrzymane"
+    "Playback stopped": "Odtwarzanie zatrzymane",
+    "You're trying the original. Glass comes with Pro.": "Testujesz wersję Original. Glass jest w Pro.",
+    "Recorded in Glass, which comes with Pro.": "Nagrano w stylu Glass, dostępnym w Pro.",
+    "Watch it in Glass": "Zobacz w Glass",
+    "Try it live in Original": "Wypróbuj wersję Original na żywo"
   },
   "fi": {
     "Interactive example": "Interaktiivinen esimerkki",
@@ -486,7 +554,11 @@
     "Reply transcript": "Vastaa transkriptio",
     "Interrupt reply": "Keskeytä vastaus",
     "Reset example": "Nollaa esimerkki",
-    "Playback stopped": "Toisto pysähtyi"
+    "Playback stopped": "Toisto pysähtyi",
+    "You're trying the original. Glass comes with Pro.": "Kokeilet Original-versiota. Glass sisältyy Pro-lisenssiin.",
+    "Recorded in Glass, which comes with Pro.": "Tallennettu Glass-tyylillä, joka sisältyy Pro-lisenssiin.",
+    "Watch it in Glass": "Katso Glass-tyylillä",
+    "Try it live in Original": "Kokeile Original-versiota livenä"
   },
   "hr": {
     "Interactive example": "Interaktivni primjer",
@@ -506,7 +578,11 @@
     "Reply transcript": "Transkript odgovora",
     "Interrupt reply": "Prekinuti odgovor",
     "Reset example": "Vrati primjer na početak",
-    "Playback stopped": "Reprodukcija zaustavljena"
+    "Playback stopped": "Reprodukcija zaustavljena",
+    "You're trying the original. Glass comes with Pro.": "Isprobavate verziju Original. Glass dolazi uz Pro.",
+    "Recorded in Glass, which comes with Pro.": "Snimljeno u stilu Glass, koji dolazi uz Pro.",
+    "Watch it in Glass": "Pogledaj u Glass stilu",
+    "Try it live in Original": "Isprobaj verziju Original uživo"
   },
   "sl": {
     "Interactive example": "Interaktivni primer",
@@ -526,7 +602,11 @@
     "Reply transcript": "Prepis odgovora",
     "Interrupt reply": "Prekini odgovor",
     "Reset example": "Ponastavi primer",
-    "Playback stopped": "Predvajanje ustavljeno"
+    "Playback stopped": "Predvajanje ustavljeno",
+    "You're trying the original. Glass comes with Pro.": "Preizkušate različico Original. Glass je del paketa Pro.",
+    "Recorded in Glass, which comes with Pro.": "Posneto v slogu Glass, ki je del paketa Pro.",
+    "Watch it in Glass": "Oglej si v slogu Glass",
+    "Try it live in Original": "Preizkusi različico Original v živo"
   },
   "uk": {
     "Interactive example": "Інтерактивний приклад",
@@ -546,7 +626,11 @@
     "Reply transcript": "Стенограма відповіді",
     "Interrupt reply": "Перервати відповідь",
     "Reset example": "Скинути приклад",
-    "Playback stopped": "Відтворення зупинено"
+    "Playback stopped": "Відтворення зупинено",
+    "You're trying the original. Glass comes with Pro.": "Ви пробуєте версію Original. Glass входить до Pro.",
+    "Recorded in Glass, which comes with Pro.": "Записано в стилі Glass, який входить до Pro.",
+    "Watch it in Glass": "Переглянути в Glass",
+    "Try it live in Original": "Спробувати версію Original наживо"
   },
   "bg": {
     "Interactive example": "Интерактивен пример",
@@ -566,7 +650,11 @@
     "Reply transcript": "Препис на отговора",
     "Interrupt reply": "Прекъсване на отговора",
     "Reset example": "Върни примера в началото",
-    "Playback stopped": "Възпроизвеждането е спряно"
+    "Playback stopped": "Възпроизвеждането е спряно",
+    "You're trying the original. Glass comes with Pro.": "Изпробвате версията Original. Glass е включен в Pro.",
+    "Recorded in Glass, which comes with Pro.": "Записано в стил Glass, включен в Pro.",
+    "Watch it in Glass": "Вижте в Glass",
+    "Try it live in Original": "Изпробвайте версията Original на живо"
   },
   "el": {
     "Interactive example": "Διαδραστικό παράδειγμα",
@@ -591,7 +679,11 @@
     "Reply transcript": "Μεταγραφή απάντησης",
     "Interrupt reply": "Διακόψτε την απάντηση",
     "Reset example": "Επαναφορά παραδείγματος",
-    "Playback stopped": "Η αναπαραγωγή σταμάτησε"
+    "Playback stopped": "Η αναπαραγωγή σταμάτησε",
+    "You're trying the original. Glass comes with Pro.": "Δοκιμάζετε την έκδοση Original. Το Glass περιλαμβάνεται στο Pro.",
+    "Recorded in Glass, which comes with Pro.": "Εγγραφή στο στυλ Glass, που περιλαμβάνεται στο Pro.",
+    "Watch it in Glass": "Δείτε το σε Glass",
+    "Try it live in Original": "Δοκιμάστε ζωντανά την έκδοση Original"
   },
   "et": {
     "Interactive example": "Interaktiivne näide",
@@ -620,7 +712,11 @@
     "Reply transcript": "Vastuse ärakiri",
     "Interrupt reply": "Katkesta vastus",
     "Reset example": "Lähtesta näide",
-    "Playback stopped": "Taasesitus peatati"
+    "Playback stopped": "Taasesitus peatati",
+    "You're trying the original. Glass comes with Pro.": "Proovid versiooni Original. Glass kuulub Pro paketti.",
+    "Recorded in Glass, which comes with Pro.": "Salvestatud stiilis Glass, mis kuulub Pro paketti.",
+    "Watch it in Glass": "Vaata stiilis Glass",
+    "Try it live in Original": "Proovi versiooni Original otse"
   },
   "lv": {
     "Interactive example": "Interaktīvs piemērs",
@@ -649,7 +745,11 @@
     "Reply transcript": "Atbildes atšifrējums",
     "Interrupt reply": "Pārtraukt atbildi",
     "Reset example": "Atiestatīt piemēru",
-    "Playback stopped": "Atskaņošana apturēta"
+    "Playback stopped": "Atskaņošana apturēta",
+    "You're trying the original. Glass comes with Pro.": "Jūs izmēģināt versiju Original. Glass ir iekļauts Pro.",
+    "Recorded in Glass, which comes with Pro.": "Ierakstīts stilā Glass, kas iekļauts Pro.",
+    "Watch it in Glass": "Skatīt stilā Glass",
+    "Try it live in Original": "Izmēģināt versiju Original tiešraidē"
   },
   "lt": {
     "Interactive example": "Interaktyvus pavyzdys",
@@ -678,7 +778,11 @@
     "Reply transcript": "Atsakyti stenogramą",
     "Interrupt reply": "Pertraukite atsakymą",
     "Reset example": "Atkurti pradinę pavyzdžio būseną",
-    "Playback stopped": "Atkūrimas sustabdytas"
+    "Playback stopped": "Atkūrimas sustabdytas",
+    "You're trying the original. Glass comes with Pro.": "Bandote versiją „Original“. „Glass“ įeina į Pro.",
+    "Recorded in Glass, which comes with Pro.": "Įrašyta stiliumi „Glass“, kuris įeina į Pro.",
+    "Watch it in Glass": "Žiūrėti stiliumi „Glass“",
+    "Try it live in Original": "Išbandyti versiją „Original“ gyvai"
   },
   "mt": {
     "Interactive example": "Eżempju interattiv",
@@ -707,7 +811,11 @@
     "Reply transcript": "Traskrizzjoni tat-tweġiba",
     "Interrupt reply": "Tinterrompi t-tweġiba",
     "Reset example": "Erġa’ ibda l-eżempju",
-    "Playback stopped": "Daqq waqaf"
+    "Playback stopped": "Daqq waqaf",
+    "You're trying the original. Glass comes with Pro.": "Qed tipprova l-verżjoni Original. Glass jiġi ma' Pro.",
+    "Recorded in Glass, which comes with Pro.": "Irrekordjat fl-istil Glass, inkluż ma' Pro.",
+    "Watch it in Glass": "Arah fi Glass",
+    "Try it live in Original": "Ipprova l-verżjoni Original live"
   },
   "ko": {
     "Interactive example": "인터랙티브 예제",
@@ -736,7 +844,11 @@
     "Reply transcript": "응답 텍스트",
     "Interrupt reply": "응답 중단",
     "Reset example": "예제 초기화",
-    "Playback stopped": "재생이 중지됨"
+    "Playback stopped": "재생이 중지됨",
+    "You're trying the original. Glass comes with Pro.": "Original 버전을 체험 중입니다. Glass는 Pro에 포함됩니다.",
+    "Recorded in Glass, which comes with Pro.": "Pro에 포함된 Glass 스타일로 녹화했습니다.",
+    "Watch it in Glass": "Glass로 보기",
+    "Try it live in Original": "Original 버전 라이브 체험"
   },
   "zh-hans": {
     "Interactive example": "交互示例",
@@ -765,6 +877,10 @@
     "Reply transcript": "回复文字稿",
     "Interrupt reply": "打断回复",
     "Reset example": "重置示例",
-    "Playback stopped": "播放已停止"
+    "Playback stopped": "播放已停止",
+    "You're trying the original. Glass comes with Pro.": "你正在试用 Original 版本。Glass 包含在 Pro 中。",
+    "Recorded in Glass, which comes with Pro.": "以 Glass 风格录制，包含在 Pro 中。",
+    "Watch it in Glass": "以 Glass 风格观看",
+    "Try it live in Original": "实时试用 Original 版本"
   }
 }

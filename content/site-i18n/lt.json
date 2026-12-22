@@ -10,7 +10,6 @@
   "2025": "2025",
   "2026": "2026",
   "\"{{0}}\" is a Pro component. {{1}} Free alternatives: search_components with tier \"free\".": "„{{0}}“ yra „Pro“ komponentas. {{1}} Nemokamos alternatyvos: search_components su pakopa „nemokama“.",
-  "\"{{0}}\",cursive": "\"{{0}}\", kursyvus",
   "# \"Add the Design for AI component {{0}}\"": "# \"Pridėti Design for AI komponentą {{0}}",
   "# 1. Once per project, add the Pro registry to components.json:": "# 1. Vieną kartą kiekvienam projektui pridėkite Pro registrą prie components.json:",
   "# Complete Pro blocks": "# Užpildykite „Pro“ blokus",
@@ -926,7 +925,6 @@
   "How do my AI agents get Pro components?": "Kaip mano AI agentai gauna Pro komponentus?",
   "How to propose and build a free component that meets the Design for AI bar, from the four-file contract to the visual QA loop.": "Kaip pasiūlyti ir sukurti nemokamą komponentą, atitinkantį Design for AI juostą, nuo keturių failų sutarties iki vizualinės kokybės užtikrinimo kilpos.",
   "I have a licence": "Turiu licenciją",
-  "IMG": "IMG",
   "ISO currency for all money formatting.": "ISO valiuta visam pinigų formatavimui.",
   "Icon Workbench": "Darbo stalo piktograma",
   "Idempotency-Key": "Idempotencijos raktas",
@@ -1395,9 +1393,7 @@
   "Runway Scenario Forecast": "Kilimo ir tūpimo tako scenarijaus prognozė",
   "S256": "S256",
   "SANDBOX": "SMĖLIŲ DĖŽĖ",
-  "SCRIPT": "SCENARIJAUS",
   "SSO-Aware Sign-in": "SSO žinantis prisijungimas",
-  "STYLE": "STILIUS",
   "SaaS Metrics Dashboard": "SaaS metrikos informacijos suvestinė",
   "SaaS Product Landing Page": "SaaS produkto nukreipimo puslapis",
   "Safari": "Safari",
@@ -1685,7 +1681,6 @@
   "Use with an AI agent": "Naudokite su AI agentu",
   "Use your licence key instead": "Vietoj to naudokite savo licencijos raktą",
   "Use {{0}}": "Naudokite {{0}}",
-  "VIDEO": "VIDEO",
   "VS Code": "VS Code",
   "Variant Exchange Selector": "Variantų mainų parinkiklis",
   "Variant Stock Matrix": "Variant Stock Matrix",
@@ -26444,5 +26439,8 @@
   "⌥Space": "⌥ Erdvė",
   "⌥⌘M on a selection": "⌥⌘M apie pasirinkimą",
   "◂ Original": "◂ Originalas",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Recorded preview": "Įrašyta peržiūra",
+  "Support Yaps": "Palaikymas Yaps",
+  "Try it live": "Išbandykite gyvai"
 }

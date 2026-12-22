@@ -10,7 +10,6 @@
   "2025": "2025",
   "2026": "2026",
   "\"{{0}}\" is a Pro component. {{1}} Free alternatives: search_components with tier \"free\".": "\"{{0}}\" هو مكون احترافي. {{1}} البدائل المجانية: search_components مع الطبقة \"مجانية\".",
-  "\"{{0}}\",cursive": "\"{{0}}\"، مخطوطة",
   "# \"Add the Design for AI component {{0}}\"": "# \"أضف مكون Design for AI {{0}}\"",
   "# 1. Once per project, add the Pro registry to components.json:": "# 1. قم بإضافة سجل Pro إلى components.json مرة واحدة لكل مشروع:",
   "# Complete Pro blocks": "# كتل برو كاملة",
@@ -927,7 +926,6 @@
   "How do my AI agents get Pro components?": "كيف يحصل عملاء الذكاء الاصطناعي على المكونات الاحترافية؟",
   "How to propose and build a free component that meets the Design for AI bar, from the four-file contract to the visual QA loop.": "كيفية اقتراح وبناء مكون مجاني يلبي شريط Design for AI، بدءًا من العقد المكون من أربعة ملفات وحتى حلقة ضمان الجودة المرئية.",
   "I have a licence": "لدي رخصة",
-  "IMG": "آي إم جي",
   "ISO currency for all money formatting.": "عملة ISO لجميع تنسيقات الأموال.",
   "Icon Workbench": "أيقونة منضدة العمل",
   "Idempotency-Key": "العجز-مفتاح",
@@ -1396,9 +1394,7 @@
   "Runway Scenario Forecast": "توقعات سيناريو المدرج",
   "S256": "S256",
   "SANDBOX": "صندوق الرمل",
-  "SCRIPT": "النص",
   "SSO-Aware Sign-in": "تسجيل الدخول الموحّد (SSO).",
-  "STYLE": "ستايل",
   "SaaS Metrics Dashboard": "لوحة معلومات مقاييس SaaS",
   "SaaS Product Landing Page": "الصفحة المقصودة لمنتج SaaS",
   "Safari": "سفاري",
@@ -1686,7 +1682,6 @@
   "Use with an AI agent": "استخدم مع وكيل AI",
   "Use your licence key instead": "استخدم مفتاح الترخيص الخاص بك بدلاً من ذلك",
   "Use {{0}}": "استخدم {{0}}",
-  "VIDEO": "فيديو",
   "VS Code": "VS Code",
   "Variant Exchange Selector": "محدد التبادل المتغير",
   "Variant Stock Matrix": "Variant Stock Matrix",
@@ -26447,5 +26442,8 @@
   "⌥Space": "⌥الفضاء",
   "⌥⌘M on a selection": "⌥⌘M على الاختيار",
   "◂ Original": "◂ أصلي",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Recorded preview": "المعاينة المسجلة",
+  "Support Yaps": "دعم Yaps",
+  "Try it live": "جربه على الهواء مباشرة"
 }

@@ -10,7 +10,6 @@
   "2025": "2025",
   "2026": "2026",
   "\"{{0}}\" is a Pro component. {{1}} Free alternatives: search_components with tier \"free\".": "\"{{0}}\" là thành phần Pro. {{1}} Các lựa chọn thay thế miễn phí: search_components với bậc \"miễn phí\".",
-  "\"{{0}}\",cursive": "\"{{0}}\",chữ thảo",
   "# \"Add the Design for AI component {{0}}\"": "# \"Thêm thành phần Design for AI {{0}}\"",
   "# 1. Once per project, add the Pro registry to components.json:": "# 1. Một lần cho mỗi dự án, hãy thêm sổ đăng ký Pro vào components.json:",
   "# Complete Pro blocks": "# Hoàn thành khối Pro",
@@ -927,7 +926,6 @@
   "How do my AI agents get Pro components?": "Làm cách nào để nhân viên AI của tôi có được các thành phần Pro?",
   "How to propose and build a free component that meets the Design for AI bar, from the four-file contract to the visual QA loop.": "Cách đề xuất và xây dựng một thành phần miễn phí đáp ứng thanh Design for AI, từ hợp đồng bốn tệp đến vòng lặp QA trực quan.",
   "I have a licence": "Tôi có giấy phép",
-  "IMG": "IMG",
   "ISO currency for all money formatting.": "Đơn vị tiền tệ ISO cho tất cả các định dạng tiền.",
   "Icon Workbench": "Bàn làm việc biểu tượng",
   "Idempotency-Key": "Chìa khóa bình thường",
@@ -1396,9 +1394,7 @@
   "Runway Scenario Forecast": "Dự báo kịch bản đường băng",
   "S256": "S256",
   "SANDBOX": "HỘP CÁT",
-  "SCRIPT": "KỊCH BẢN",
   "SSO-Aware Sign-in": "Đăng nhập nhận biết SSO",
-  "STYLE": "PHONG CÁCH",
   "SaaS Metrics Dashboard": "Bảng điều khiển số liệu SaaS",
   "SaaS Product Landing Page": "Trang đích sản phẩm SaaS",
   "Safari": "Safari",
@@ -1686,7 +1682,6 @@
   "Use with an AI agent": "Sử dụng với tác nhân AI",
   "Use your licence key instead": "Thay vào đó hãy sử dụng mã cấp phép của bạn",
   "Use {{0}}": "Sử dụng {{0}}",
-  "VIDEO": "VIDEO",
   "VS Code": "VS Code",
   "Variant Exchange Selector": "Bộ chọn trao đổi biến thể",
   "Variant Stock Matrix": "Variant Stock Matrix",
@@ -26445,5 +26440,8 @@
   "⌥Space": "⌥Không gian",
   "⌥⌘M on a selection": "⌥⌘M trên vùng chọn",
   "◂ Original": "◂ Bản gốc",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Recorded preview": "Bản xem trước đã ghi",
+  "Support Yaps": "Hỗ trợ Yaps",
+  "Try it live": "Hãy thử nó trực tiếp"
 }

@@ -10,7 +10,6 @@
   "2025": "2025",
   "2026": "2026",
   "\"{{0}}\" is a Pro component. {{1}} Free alternatives: search_components with tier \"free\".": "\"{{0}}\" ir Pro komponents. {{1}} Bezmaksas alternatīvas: search_components ar līmeni \"bezmaksas\".",
-  "\"{{0}}\",cursive": "\"{{0}}\", kursīvs",
   "# \"Add the Design for AI component {{0}}\"": "# \"Pievienot Design for AI komponentu {{0}}\"",
   "# 1. Once per project, add the Pro registry to components.json:": "# 1. Vienreiz vienam projektam pievienojiet Pro reģistru components.json:",
   "# Complete Pro blocks": "# Pabeigt Pro blokus",
@@ -925,7 +924,6 @@
   "How do my AI agents get Pro components?": "Kā mani AI aģenti iegūst Pro komponentus?",
   "How to propose and build a free component that meets the Design for AI bar, from the four-file contract to the visual QA loop.": "Kā piedāvāt un izveidot bezmaksas komponentu, kas atbilst Design for AI joslai, sākot no četru failu līguma līdz vizuālajai kvalitātes nodrošināšanas cilpai.",
   "I have a licence": "Man ir licence",
-  "IMG": "IMG",
   "ISO currency for all money formatting.": "ISO valūta visam naudas formatējumam.",
   "Icon Workbench": "Ikona Darbagalds",
   "Idempotency-Key": "Idempotence-Key",
@@ -1394,9 +1392,7 @@
   "Runway Scenario Forecast": "Skrejceļa scenārija prognoze",
   "S256": "S256",
   "SANDBOX": "Smilšu kaste",
-  "SCRIPT": "Skripts",
   "SSO-Aware Sign-in": "SSO apzinoša pierakstīšanās",
-  "STYLE": "STILS",
   "SaaS Metrics Dashboard": "SaaS metrikas informācijas panelis",
   "SaaS Product Landing Page": "SaaS produkta galvenā lapa",
   "Safari": "Safari",
@@ -1684,7 +1680,6 @@
   "Use with an AI agent": "Izmantojiet kopā ar AI aģentu",
   "Use your licence key instead": "Tā vietā izmantojiet licences atslēgu",
   "Use {{0}}": "Izmantot {{0}}",
-  "VIDEO": "VIDEO",
   "VS Code": "VS Code",
   "Variant Exchange Selector": "Variantu maiņas atlasītājs",
   "Variant Stock Matrix": "Variant Stock Matrix",
@@ -26443,5 +26438,8 @@
   "⌥Space": "⌥ Kosmoss",
   "⌥⌘M on a selection": "⌥⌘M par atlasi",
   "◂ Original": "◂ Oriģināls",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Recorded preview": "Ierakstīts priekšskatījums",
+  "Support Yaps": "Atbalsts Yaps",
+  "Try it live": "Izmēģiniet to tiešraidē"
 }

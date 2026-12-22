@@ -10,7 +10,6 @@
   "2025": "2025",
   "2026": "2026",
   "\"{{0}}\" is a Pro component. {{1}} Free alternatives: search_components with tier \"free\".": "\"{{0}}\"는 Pro 구성 요소입니다. {{1}} 무료 대안: search_components 계층이 \"무료\"인 경우.",
-  "\"{{0}}\",cursive": "\"{{0}}\",필기체",
   "# \"Add the Design for AI component {{0}}\"": "# \"Design for AI 구성요소 {{0}} 추가\"",
   "# 1. Once per project, add the Pro registry to components.json:": "# 1. 프로젝트당 한 번씩 Pro 레지스트리를 components.json에 추가합니다.",
   "# Complete Pro blocks": "# 완전한 프로 블록",
@@ -927,7 +926,6 @@
   "How do my AI agents get Pro components?": "내 AI 에이전트는 Pro 구성 요소를 어떻게 얻나요?",
   "How to propose and build a free component that meets the Design for AI bar, from the four-file contract to the visual QA loop.": "4개 파일 계약부터 시각적 QA 루프까지 Design for AI 기준을 충족하는 무료 컴포넌트를 제안하고 구축하는 방법입니다.",
   "I have a licence": "나는 면허를 가지고 있다",
-  "IMG": "IMG",
   "ISO currency for all money formatting.": "모든 화폐 형식에 대한 ISO 통화입니다.",
   "Icon Workbench": "아이콘 작업대",
   "Idempotency-Key": "멱등성 키",
@@ -1396,9 +1394,7 @@
   "Runway Scenario Forecast": "활주로 시나리오 예측",
   "S256": "S256",
   "SANDBOX": "샌드박스",
-  "SCRIPT": "스크립트",
   "SSO-Aware Sign-in": "SSO 인식 로그인",
-  "STYLE": "스타일",
   "SaaS Metrics Dashboard": "SaaS 지표 대시보드",
   "SaaS Product Landing Page": "SaaS 제품 랜딩 페이지",
   "Safari": "사파리",
@@ -1686,7 +1682,6 @@
   "Use with an AI agent": "AI 에이전트와 함께 사용",
   "Use your licence key instead": "대신 라이센스 키를 사용하세요",
   "Use {{0}}": "{{0}} 사용",
-  "VIDEO": "비디오",
   "VS Code": "VS Code",
   "Variant Exchange Selector": "변형 교환 선택기",
   "Variant Stock Matrix": "Variant Stock Matrix",
@@ -26442,5 +26437,8 @@
   "⌥Space": "⌥공간",
   "⌥⌘M on a selection": "⌥⌘M 선택",
   "◂ Original": "◂ 원본",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Recorded preview": "녹화된 미리보기",
+  "Support Yaps": "Yaps 지원",
+  "Try it live": "라이브로 해보세요"
 }

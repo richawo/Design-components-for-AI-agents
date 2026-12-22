@@ -10,7 +10,6 @@
   "2025": "2025",
   "2026": "2026",
   "\"{{0}}\" is a Pro component. {{1}} Free alternatives: search_components with tier \"free\".": "Το \"{{0}}\" είναι ένα Pro στοιχείο. {{1}} Δωρεάν εναλλακτικές: search_components με βαθμίδα \"δωρεάν\".",
-  "\"{{0}}\",cursive": "\"{{0}}\", cursive",
   "# \"Add the Design for AI component {{0}}\"": "# \"Προσθήκη του στοιχείου Design for AI {{0}}\"",
   "# 1. Once per project, add the Pro registry to components.json:": "# 1. Μία φορά ανά έργο, προσθέστε το μητρώο Pro στο components.json:",
   "# Complete Pro blocks": "# Ολοκληρωμένα μπλοκ Pro",
@@ -923,7 +922,6 @@
   "How do my AI agents get Pro components?": "Πώς οι πράκτορες AI μου αποκτούν στοιχεία Pro;",
   "How to propose and build a free component that meets the Design for AI bar, from the four-file contract to the visual QA loop.": "Πώς να προτείνετε και να δημιουργήσετε ένα δωρεάν στοιχείο που πληροί τη γραμμή Design for AI, από τη σύμβαση τεσσάρων αρχείων έως τον οπτικό βρόχο QA.",
   "I have a licence": "Έχω άδεια",
-  "IMG": "IMG",
   "ISO currency for all money formatting.": "Μορφοποίηση νομίσματος ISO για όλα τα χρήματα.",
   "Icon Workbench": "Εικονίδιο πάγκος εργασίας",
   "Idempotency-Key": "Idempotency-Key",
@@ -1392,9 +1390,7 @@
   "Runway Scenario Forecast": "Πρόβλεψη σεναρίου διαδρόμου",
   "S256": "S256",
   "SANDBOX": "SANDBOX",
-  "SCRIPT": "ΣΕΝΑΡΙΟ",
   "SSO-Aware Sign-in": "Είσοδος SSO-Aware",
-  "STYLE": "ΣΤΥΛ",
   "SaaS Metrics Dashboard": "Πίνακας ελέγχου SaaS Metrics",
   "SaaS Product Landing Page": "Σελίδα προορισμού προϊόντος SaaS",
   "Safari": "Σαφάρι",
@@ -1682,7 +1678,6 @@
   "Use with an AI agent": "Χρήση με πράκτορα AI",
   "Use your licence key instead": "Χρησιμοποιήστε το κλειδί άδειας χρήσης",
   "Use {{0}}": "Χρησιμοποιήστε το {{0}}",
-  "VIDEO": "ΒΙΝΤΕΟ",
   "VS Code": "VS Code",
   "Variant Exchange Selector": "Επιλογέας ανταλλαγής παραλλαγής",
   "Variant Stock Matrix": "Variant Stock Matrix",
@@ -26432,5 +26427,8 @@
   "⌥Space": "⌥ Διάστημα",
   "⌥⌘M on a selection": "⌥⌘M σε μια επιλογή",
   "◂ Original": "◂ Πρωτότυπο",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Recorded preview": "Ηχογραφημένη προεπισκόπηση",
+  "Support Yaps": "Υποστήριξη Yaps",
+  "Try it live": "Δοκιμάστε το ζωντανά"
 }

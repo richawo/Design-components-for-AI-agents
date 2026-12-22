@@ -10,7 +10,6 @@
   "2025": "2025",
   "2026": "2026",
   "\"{{0}}\" is a Pro component. {{1}} Free alternatives: search_components with tier \"free\".": "\"{{0}}\" on Pro komponent. {{1}} Tasuta alternatiivid: search_components tasemega \"tasuta\".",
-  "\"{{0}}\",cursive": "\"{{0}}\", kursiiv",
   "# \"Add the Design for AI component {{0}}\"": "# \"Lisa Design for AI komponent {{0}}\"",
   "# 1. Once per project, add the Pro registry to components.json:": "# 1. Üks kord projekti kohta lisage Pro register asukohta components.json:",
   "# Complete Pro blocks": "# Täitke Pro-plokid",
@@ -924,7 +923,6 @@
   "How do my AI agents get Pro components?": "Kuidas saavad minu AI agendid Pro komponente?",
   "How to propose and build a free component that meets the Design for AI bar, from the four-file contract to the visual QA loop.": "Kuidas pakkuda välja ja ehitada tasuta komponent, mis vastab Design for AI ribale, alates nelja faili lepingust kuni visuaalse kvaliteedikontrolli tsüklini.",
   "I have a licence": "Mul on litsents",
-  "IMG": "IMG",
   "ISO currency for all money formatting.": "ISO valuuta kogu raha vormingu jaoks.",
   "Icon Workbench": "Ikoon Töölaud",
   "Idempotency-Key": "Idempotentsuse võti",
@@ -1393,9 +1391,7 @@
   "Runway Scenario Forecast": "Raja stsenaariumi prognoos",
   "S256": "S256",
   "SANDBOX": "LIIVAKAST",
-  "SCRIPT": "stsenaarium",
   "SSO-Aware Sign-in": "SSO-teadlik sisselogimine",
-  "STYLE": "STIIL",
   "SaaS Metrics Dashboard": "SaaS-i mõõdikute juhtpaneel",
   "SaaS Product Landing Page": "SaaS-i toote sihtleht",
   "Safari": "Safari",
@@ -1683,7 +1679,6 @@
   "Use with an AI agent": "Kasutage koos AI agendiga",
   "Use your licence key instead": "Kasutage selle asemel oma litsentsivõtit",
   "Use {{0}}": "Kasutage {{0}}",
-  "VIDEO": "VIDEO",
   "VS Code": "VS Code",
   "Variant Exchange Selector": "Variantide vahetamise valija",
   "Variant Stock Matrix": "Variant Stock Matrix",
@@ -26443,5 +26438,8 @@
   "⌥Space": "⌥ Ruum",
   "⌥⌘M on a selection": "⌥⌘M valikul",
   "◂ Original": "◂ Originaal",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Recorded preview": "Salvestatud eelvaade",
+  "Support Yaps": "Tugi Yaps",
+  "Try it live": "Proovige seda otseülekandes"
 }

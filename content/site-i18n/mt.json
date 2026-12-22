@@ -10,7 +10,6 @@
   "2025": "2025",
   "2026": "2026",
   "\"{{0}}\" is a Pro component. {{1}} Free alternatives: search_components with tier \"free\".": "\"{{0}}\" huwa komponent Pro. {{1}} Alternattivi b'xejn: search_components b'livell \"b'xejn\".",
-  "\"{{0}}\",cursive": "\"{{0}}\",kursiv",
   "# \"Add the Design for AI component {{0}}\"": "# \"Żid il-komponent Design for AI {{0}}\"",
   "# 1. Once per project, add the Pro registry to components.json:": "# 1. Darba għal kull proġett, żid ir-reġistru Pro ma' components.json:",
   "# Complete Pro blocks": "# Imla l-blokki Pro",
@@ -926,7 +925,6 @@
   "How do my AI agents get Pro components?": "Kif l-aġenti AI tiegħi jiksbu komponenti Pro?",
   "How to propose and build a free component that meets the Design for AI bar, from the four-file contract to the visual QA loop.": "Kif tipproponi u tibni komponent b'xejn li jissodisfa l-Design for AI bar, mill-kuntratt ta 'erba' fajls sal-linja tal-QA viżwali.",
   "I have a licence": "Għandi liċenzja",
-  "IMG": "IMG",
   "ISO currency for all money formatting.": "Munita ISO għall-ifformattjar tal-flus kollha.",
   "Icon Workbench": "Ikona Bank tax-Xogħol",
   "Idempotency-Key": "Idempotenza-Ċavetta",
@@ -1395,9 +1393,7 @@
   "Runway Scenario Forecast": "Tbassir tax-Xenarju tar-Runway",
   "S256": "S256",
   "SANDBOX": "SANDBOX",
-  "SCRIPT": "SKRIPT",
   "SSO-Aware Sign-in": "SSO-Konxju Sign-in",
-  "STYLE": "STIL",
   "SaaS Metrics Dashboard": "Dashboard tal-Metriċi SaaS",
   "SaaS Product Landing Page": "SaaS Prodott Landing Page",
   "Safari": "Safari",
@@ -1685,7 +1681,6 @@
   "Use with an AI agent": "Uża ma 'aġent AI",
   "Use your licence key instead": "Uża ċ-ċavetta tal-liċenzja tiegħek minflok",
   "Use {{0}}": "Uża {{0}}",
-  "VIDEO": "VIDEO",
   "VS Code": "VS Code",
   "Variant Exchange Selector": "Selettur tal-Iskambju tal-Varjanti",
   "Variant Stock Matrix": "Variant Stock Matrix",
@@ -26444,5 +26439,8 @@
   "⌥Space": "⌥Ispazju",
   "⌥⌘M on a selection": "⌥⌘M fuq għażla",
   "◂ Original": "◂ Oriġinali",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Recorded preview": "Preview irreġistrat",
+  "Support Yaps": "Appoġġ Yaps",
+  "Try it live": "Ipprova ħaj"
 }
