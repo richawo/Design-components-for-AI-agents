@@ -56,7 +56,7 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://design.yaps.ai").
 
 // Gallery order; keep in sync with CATEGORIES in lib/registry-types.ts.
 const CATEGORIES = [
-  "hero", "ai", "agents",
+  "glass", "hero", "ai", "agents",
   "backgrounds", "features", "diagrams", "pricing", "social-proof", "cta", "headers", "footers", "content", "media", "portfolio", "commerce", "auth",
   "text", "three-d", "pixel", "effects",
   "buttons", "inputs", "selects", "date-time", "forms",
@@ -396,7 +396,9 @@ if (styleSourceAvailable) {
   for (const c of [...free, ...pro]) {
     if (!publishedSlugs.has(c.meta.slug)) continue;
     const source = componentSources.get(c.meta.slug);
-    const variant = makeStyledSource(c.meta, source, material);
+    // Optical glass is its own material: a drawn-paper treatment has nothing to
+    // draw on. Others can opt out when their motion depends on the original look.
+    const variant = c.meta.category === "glass" || c.meta.originalOnly ? null : makeStyledSource(c.meta, source, material);
     if (variant) styled.set(c.meta.slug, packStyleSource(source, variant, sharedMaterial));
   }
   writeJson(styleManifestPath, { crayon: [...styled.keys()].sort() });
@@ -418,8 +420,24 @@ function prune(dir, keep) {
   if (!fs.existsSync(dir)) return;
   for (const f of fs.readdirSync(dir)) if (!keep.has(f) && !f.endsWith(".tmp")) fs.rmSync(path.join(dir, f), { force: true });
 }
+/**
+ * How much finished source the library holds, for the home page. The glass
+ * engine is repeated in every glass component, so it is left out. Tokens are estimated at 3.6 characters each.
+ */
+function sourceTotals() {
+  let characters = 0, lines = 0;
+  for (const entry of entries) {
+    const file = path.join(root, "registry", entry.tier, entry.slug, `${entry.slug}.tsx`);
+    if (!fs.existsSync(file)) continue;
+    const code = fs.readFileSync(file, "utf8").replace(/\/\* @optics start \*\/[\s\S]*?\/\* @optics end \*\//, "");
+    characters += code.length;
+    lines += code.split("\n").length;
+  }
+  return { lines, tokens: Math.round(characters / 3.6) };
+}
 const writeIfChanged = writeAtomic;
 writeJson(path.join(outDir, "index.json"), entries);
+writeJson(path.join(outDir, "totals.json"), sourceTotals());
 prune(path.join(outDir, "sources"), new Set([...free, ...pro].map((c) => `${c.meta.slug}.json`)));
 fs.mkdirSync(path.join(outDir, "source-packs"), { recursive: true });
 prune(path.join(outDir, "source-packs"), new Set([...free, ...pro].map((c) => `${c.meta.slug}.json`)));

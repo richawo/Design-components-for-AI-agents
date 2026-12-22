@@ -1,0 +1,15 @@
+{
+  "component": "GlassControlPanel",
+  "intent": "Room controls in real glass, lit by the light they control.",
+  "platform": "web",
+  "stack": ["React 19", "Tailwind CSS v4", "motion/react", "lucide-react", "WebGL2"],
+  "layout": { "grid": "four 116px columns, 14px gaps", "header": "name, summary and power switch", "sliders": "two vertical, two rows tall", "lamps": "2 by 2 round buttons", "footer": "heating strip with a stepper", "corners": "36% of a column" },
+  "typography": { "name": "21px, 600, -0.03em", "summary": "14px at 74%", "values": "21px tabular", "target": "34px, 600, -0.045em" },
+  "color": { "ink": "#ffffff on smoked glass", "lit": "#f6fbff in daylight to #fff0cc in candlelight, with #141416 on top", "scene": "mixed from daylight, rosy and candlelight palettes by warmth, scaled by brightness" },
+  "material": { "renderer": "one WebGL2 canvas behind the DOM", "shape": "signed distance fields that join within 13px", "refraction": "Snell's law, index 1.5, 30px convex bezel", "switch": "a lens thumb above an inked track", "fallback": "backdrop-filter blur" },
+  "motion": { "slider": "relative drag, stretches 9% past its ends, spring 380/22 home", "lamp": "swells to 112% while pressed, light spreads from the centre", "switch": "thumb swells to 135% and turns clear while held", "figure": "rolls 22px through a 4px blur in 240ms", "scene": "washes to new light over about a second", "reduced": "values change without travel" },
+  "responsive": "Columns shrink together to fit 320px. Type keeps its size.",
+  "accessibility": ["Vertical sliders with spoken values", "Arrows move 5, Page keys 20, Home and End jump", "Lamps use aria-pressed", "Power uses role switch", "Target temperature is a polite live region"],
+  "content": { "room": "Front room", "lamps": ["Ceiling", "Floor", "Desk", "Table"], "heating": "20.5 degrees, 19.4 indoors" },
+  "avoid": ["Glows around lit tiles", "Several accent colours", "Thin horizontal sliders", "Icons without names", "A fake room photograph"]
+}

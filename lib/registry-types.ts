@@ -8,6 +8,7 @@ export const CATEGORIES = {
   // Key order is the gallery order (docs/CATALOGUE_ROADMAP.md section 1). Keep
   // scripts/build-registry.mjs CATEGORIES in sync.
   // Lead
+  glass: { label: "Glass & light", noun: "glass component", blurb: "Optical glass that bends what is behind it: droplets, lenses, panes and controls with real refraction in every browser." },
   hero: { label: "Heroes", noun: "hero section", blurb: "First impressions with a point of view: editorial headlines, live product, kinetic type." },
   ai: { label: "AI chat & assistants", noun: "AI chat interface", blurb: "Chat threads, composers, streaming and reasoning states, citations, model pickers, voice mode." },
   agents: { label: "Agent interfaces", noun: "agent interface", blurb: "Tool calls, plans, approvals, run traces, diffs, task boards and subagent trees." },

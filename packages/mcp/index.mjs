@@ -74,7 +74,7 @@ server.tool(
   {
     query: z.string().optional().describe("Keywords, e.g. 'pricing', 'chart', 'bottom sheet', 'three.js'"),
     visualStyle: z.enum(["original", "crayon"]).optional().describe("Crayon is a Pro style, including for free components."),
-    category: z.string().optional().describe("Category key, e.g. hero, pricing, charts, three-d, pixel, ai, app, mobile"),
+    category: z.string().optional().describe("Category key, e.g. glass, hero, pricing, charts, three-d, pixel, ai, app, mobile"),
     kind: z.enum(["component", "block"]).optional(),
     tier: z.enum(["free", "pro"]).optional(),
     platform: z.enum(["web", "mobile"]).optional(),

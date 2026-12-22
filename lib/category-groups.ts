@@ -2,7 +2,7 @@ import type { Category } from "./registry-types";
 
 /** Gallery sidebar sections, from docs/CATALOGUE_ROADMAP.md section 1. Categories missing here land under "More". */
 export const CATEGORY_GROUPS: { label: string; categories: Category[] }[] = [
-  { label: "Lead", categories: ["hero", "ai", "agents"] },
+  { label: "Lead", categories: ["glass", "hero", "ai", "agents"] },
   {
     label: "Marketing sections",
     categories: ["backgrounds", "features", "diagrams", "pricing", "social-proof", "cta", "headers", "footers", "content", "media", "portfolio", "commerce", "auth"],

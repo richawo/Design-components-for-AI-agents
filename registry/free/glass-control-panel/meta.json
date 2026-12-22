@@ -1,0 +1,33 @@
+{
+  "slug": "glass-control-panel",
+  "name": "Glass Control Panel",
+  "tier": "free",
+  "platform": "web",
+  "category": "glass",
+  "description": "Room controls in real glass, lit by the light they control. Sliders stretch when pulled too far and the power switch has a lens for a thumb.",
+  "tags": ["liquid glass", "control centre", "smart home", "glassmorphism", "vertical slider", "toggle", "webgl"],
+  "dependencies": ["motion", "lucide-react"],
+  "theme": "dark",
+  "previewHeight": 720,
+  "usage": "import { GlassControlPanel } from \"@/components/design-for-ai/glass-control-panel\";\n\n<GlassControlPanel\n  className=\"min-h-[640px] rounded-3xl\"\n  name=\"Front room\"\n  onChange={(room) => home.apply(room)}\n/>",
+  "props": [
+    { "name": "name", "type": "string", "default": "\"Front room\"", "description": "The room's name, also used as the accessible name." },
+    { "name": "lamps", "type": "GlassLamp[]", "description": "Four lamps: { id, label, icon }." },
+    { "name": "value", "type": "GlassRoom", "description": "Controlled state: { on, light, warmth, target, lamps }. Pair it with onChange." },
+    { "name": "defaultValue", "type": "GlassRoom", "description": "Initial state when uncontrolled." },
+    { "name": "onChange", "type": "(room: GlassRoom) => void", "description": "Runs with the whole room on every change, including while a slider moves." },
+    { "name": "indoor", "type": "number", "default": "19.4", "description": "Measured temperature, shown beside the target." },
+    { "name": "tone", "type": "\"dark\" | \"light\"", "default": "\"dark\"", "description": "Smoked or milk glass, with ink to match." },
+    { "name": "frost", "type": "number", "default": "0.5", "description": "0 is clear glass, 1 is fully frosted." },
+    { "name": "backdrop", "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null", "default": "null", "description": "Your own media behind the glass. Without it, the lamps light the scene." },
+    { "name": "className", "type": "string", "default": "\"\"", "description": "Classes for the stage, such as its height and radius." }
+  ],
+  "controls": [
+    { "prop": "tone", "label": "Glass", "kind": "segmented", "options": [{ "value": "dark", "label": "Smoked" }, { "value": "light", "label": "Milk" }], "default": "dark" },
+    { "prop": "frost", "label": "Frost", "kind": "slider", "min": 0, "max": 1, "step": 0.02, "default": 0.5 },
+    { "prop": "name", "label": "Room", "kind": "text", "default": "Front room" },
+    { "prop": "$replay", "label": "Replay", "kind": "action" }
+  ],
+  "demo": { "steps": ["wait:500", "hover:@warmth:0.5,0.5", "down", "drag:0.449,0.62", "wait:300", "up", "wait:400", "click:@lamp-desk", "wait:500", "click:@power", "wait:700", "click:@power", "wait:700"] },
+  "added": "2026-12-22"
+}

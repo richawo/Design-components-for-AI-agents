@@ -1,0 +1,34 @@
+{
+  "slug": "glass-action-menu",
+  "name": "Liquid Action Menu",
+  "tier": "free",
+  "platform": "web",
+  "category": "glass",
+  "description": "A round glass button that pulls apart into droplets, one per action, with real refraction and liquid necks that stretch, thin and snap in every browser.",
+  "tags": ["liquid glass", "glassmorphism", "floating action button", "menu", "metaball", "refraction", "webgl"],
+  "dependencies": ["motion", "lucide-react"],
+  "theme": "dark",
+  "previewHeight": 640,
+  "usage": "import { GlassActionMenu } from \"@/components/design-for-ai/glass-action-menu\";\n\n<GlassActionMenu\n  className=\"h-[480px] rounded-3xl\"\n  palette=\"ember\"\n  onAction={(id) => create(id)}\n/>",
+  "props": [
+    { "name": "actions", "type": "GlassAction[]", "description": "One droplet each: { id, label, icon, disabled? }. Three to five read best." },
+    { "name": "label", "type": "string", "default": "\"Add\"", "description": "Accessible name of the round button and its menu." },
+    { "name": "onAction", "type": "(id: string) => void", "description": "Runs when an action is chosen, as the droplets return." },
+    { "name": "open", "type": "boolean", "description": "Controlled open state. Pair it with onOpenChange." },
+    { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Initial state when uncontrolled." },
+    { "name": "onOpenChange", "type": "(open: boolean) => void", "description": "Reports every open and close." },
+    { "name": "reach", "type": "number", "default": "156", "description": "Distance from the button to each droplet, in px." },
+    { "name": "fuse", "type": "number", "default": "54", "description": "How far apart droplets can be and still run together, in px. 0 keeps them separate." },
+    { "name": "palette", "type": "\"ember\" | \"glacier\" | \"meadow\" | \"dawn\" | \"graphite\"", "default": "\"ember\"", "description": "Colours of the built-in folded light." },
+    { "name": "backdrop", "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null", "default": "null", "description": "Your own media behind the glass. Cross-origin files need CORS headers." },
+    { "name": "className", "type": "string", "default": "\"\"", "description": "Classes for the stage, such as its height and radius." }
+  ],
+  "controls": [
+    { "prop": "palette", "label": "Light", "kind": "select", "options": [{ "value": "ember", "label": "Ember" }, { "value": "glacier", "label": "Glacier" }, { "value": "meadow", "label": "Meadow" }, { "value": "dawn", "label": "Dawn" }, { "value": "graphite", "label": "Graphite" }], "default": "ember" },
+    { "prop": "fuse", "label": "Liquid", "kind": "slider", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 54 },
+    { "prop": "reach", "label": "Reach", "kind": "slider", "min": 120, "max": 176, "step": 4, "unit": "px", "default": 156 },
+    { "prop": "$replay", "label": "Replay", "kind": "action" }
+  ],
+  "demo": { "steps": ["wait:700", "click:@trigger", "wait:1300", "click:@action-photo", "wait:1700"] },
+  "added": "2026-12-22"
+}

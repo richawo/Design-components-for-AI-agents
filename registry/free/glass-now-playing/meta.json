@@ -1,0 +1,36 @@
+{
+  "slug": "glass-now-playing",
+  "name": "Glass Now Playing",
+  "tier": "free",
+  "platform": "web",
+  "category": "glass",
+  "description": "A music player in a pane of real glass. The scrubber's thumb is a lens that forms under your finger, and each track changes the light behind it.",
+  "tags": ["liquid glass", "music player", "now playing", "glassmorphism", "scrubber", "audio", "webgl"],
+  "dependencies": ["motion", "lucide-react"],
+  "theme": "dark",
+  "previewHeight": 760,
+  "usage": "import { GlassNowPlaying } from \"@/components/design-for-ai/glass-now-playing\";\n\n<GlassNowPlaying\n  className=\"min-h-[760px] rounded-3xl\"\n  tracks={[{ id: \"1\", title: \"Saltwater Radio\", artist: \"Nell Okafor\", duration: 214, palette: \"dawn\" }]}\n  onSeek={(seconds) => (audio.currentTime = seconds)}\n/>",
+  "props": [
+    { "name": "tracks", "type": "GlassTrack[]", "description": "The queue: { id, title, artist, duration, palette?, artwork? }. Artwork takes any node, such as an <img>." },
+    { "name": "trackId", "type": "string", "description": "Controlled track. Pair it with onTrackChange." },
+    { "name": "onTrackChange", "type": "(id: string) => void", "description": "Runs on next, previous and when a track ends." },
+    { "name": "playing", "type": "boolean", "description": "Controlled playback. Pair it with onPlayingChange." },
+    { "name": "defaultPlaying", "type": "boolean", "default": "false", "description": "Initial playback when uncontrolled." },
+    { "name": "onPlayingChange", "type": "(playing: boolean) => void", "description": "Runs when the listener plays or pauses." },
+    { "name": "startAt", "type": "number", "default": "0", "description": "Starting position of the first track, in seconds." },
+    { "name": "onSeek", "type": "(seconds: number) => void", "description": "Runs as the listener scrubs. Set your audio element's currentTime here." },
+    { "name": "defaultLiked", "type": "string[]", "default": "[]", "description": "Track ids already in the library." },
+    { "name": "onLike", "type": "(id: string, liked: boolean) => void", "description": "Runs when the heart is pressed." },
+    { "name": "frost", "type": "number", "default": "0.62", "description": "0 is clear glass, 1 is fully frosted." },
+    { "name": "tone", "type": "\"dark\" | \"light\"", "default": "\"dark\"", "description": "Smoked or milk glass, with ink to match." },
+    { "name": "backdrop", "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null", "default": "null", "description": "Your own media behind the glass. Cross-origin files need CORS headers." },
+    { "name": "className", "type": "string", "default": "\"\"", "description": "Classes for the stage, such as its height and radius." }
+  ],
+  "controls": [
+    { "prop": "tone", "label": "Glass", "kind": "segmented", "options": [{ "value": "dark", "label": "Smoked" }, { "value": "light", "label": "Milk" }], "default": "dark" },
+    { "prop": "frost", "label": "Frost", "kind": "slider", "min": 0, "max": 1, "step": 0.02, "default": 0.62 },
+    { "prop": "$replay", "label": "Replay", "kind": "action" }
+  ],
+  "demo": { "steps": ["wait:500", "hover:@scrubber:0.34,0.5", "down", "drag:0.6,0.68", "wait:300", "up", "wait:300", "click:@next", "wait:1400"] },
+  "added": "2026-12-22"
+}

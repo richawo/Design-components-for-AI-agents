@@ -1,0 +1,15 @@
+{
+  "component": "GlassActionMenu",
+  "intent": "A floating action button of liquid glass that pulls apart into one droplet per action, then draws back together.",
+  "platform": "web",
+  "stack": ["React 19", "Tailwind CSS v4", "motion/react", "lucide-react", "WebGL2"],
+  "layout": { "button": "88px circle", "droplets": "76px circles, 156px from the button's centre, spread over a 132 degree arc centred upwards", "labels": "8px under each droplet", "count": "3 to 5 actions" },
+  "typography": { "label": "13px, 500, -0.01em, white with a 10px soft shadow", "icons": "24px in droplets, 32px in the button" },
+  "color": { "ink": "#ffffff", "glass": "16% #0e0e11 tint, 0.2 frost", "scene": { "deep": "#1e0706", "body": "#cc3a16", "light": "#ff9e5c", "glint": "#ffecd0" } },
+  "material": { "renderer": "one WebGL2 canvas behind the DOM", "shape": "signed distance fields joined with a polynomial smooth minimum of 54px", "refraction": "Snell's law, index 1.5, convex bezel, slight dispersion", "rim": "1.5px, lit from the top left", "fallback": "backdrop-filter blur" },
+  "motion": { "open": "spring 260/19, 45ms stagger from the middle out, scale 0.62 to 1", "close": "spring 340/32, reverse order", "trigger": "plus turns 135 degrees", "confirm": "check for 1.5s", "reduced": "states swap in place" },
+  "responsive": "The fan needs 320px of width; lower reach to 128 for narrower containers.",
+  "accessibility": ["Menu button pattern with aria-haspopup and aria-expanded", "Arrow keys, Home and End move between actions", "Escape closes and returns focus", "The closed menu is inert", "A status region names the chosen action"],
+  "content": { "actions": ["Note", "Photo", "Voice", "Place"] },
+  "avoid": ["backdrop-filter: url(), which only works in Chromium", "A gooey SVG filter that softens the icons", "Coloured droplets or glows", "Bounce on close"]
+}

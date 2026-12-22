@@ -1,0 +1,15 @@
+{
+  "component": "GlassNowPlaying",
+  "intent": "A music player in a pane of real glass, lit by the track that is playing, with a scrubber whose thumb is a lens.",
+  "platform": "web",
+  "stack": ["React 19", "Tailwind CSS v4", "motion/react", "lucide-react", "WebGL2"],
+  "layout": { "pane": "384px wide, 44px corners, 20px padding", "cover": "square, 26px corners", "order": "cover, title row with heart, scrubber, transport", "transport": "48px previous and next, 76px play lens, 28px gaps" },
+  "typography": { "title": "21px, 600, -0.03em", "artist": "15px at 72%", "times": "13px, tabular, elapsed and remaining" },
+  "color": { "ink": "#ffffff on smoked glass, #141416 on milk glass", "glass": "34% #0e0e11 tint, 0.62 frost", "scene": "four colours per track: deep, body, light, glint" },
+  "material": { "renderer": "one WebGL2 canvas behind the DOM", "refraction": "Snell's law, index 1.5, 34px convex bezel, slight dispersion", "scrubber": "track and fill are marks inside the pane, bent by the lens above", "fallback": "backdrop-filter blur" },
+  "motion": { "thumb": "52x34px lens condenses on hold, spring 480/26, dissolves in 220ms", "track": "7px to 10px while held", "trackChange": "cover crossfade from 108%, title rises 8px through a 6px blur, clock rewinds in 350ms", "pause": "cover settles to 94%", "reduced": "opacity only" },
+  "responsive": "The pane is 100% minus 32px below 416px and keeps its proportions.",
+  "accessibility": ["Scrubber is a slider with a spoken time", "Arrows move five seconds, Home and End jump", "Labelled transport buttons", "Heart uses aria-pressed", "Track title is a polite live region"],
+  "content": { "tracks": ["Saltwater Radio, Nell Okafor", "Cold Front, Slowly, The Marl", "Long Way Round, Ada & the Lanterns"] },
+  "avoid": ["Glows or gradient borders", "A coloured progress bar", "A fake waveform", "A permanent slider thumb"]
+}

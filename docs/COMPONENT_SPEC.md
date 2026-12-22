@@ -103,6 +103,7 @@ component whose page has no guidance.
   "tags": ["hero", "landing page", "editorial"],   // ≥ 3, lowercase, searchable words
   "dependencies": ["motion"],           // npm deps beyond react/react-native
   "theme": "light",                     // dominant surface: "light" | "dark"
+  "originalOnly": true,                // optional: motion depends on this look, so no Crayon version
   "previewHeight": 860,                 // preview frame height at desktop, px
   "usage": "import { X } from \"@/components/design-for-ai/x\";\n\n…",
   "props": [{ "name": "lead", "type": "string", "default": "\"…\"", "description": "…" }],

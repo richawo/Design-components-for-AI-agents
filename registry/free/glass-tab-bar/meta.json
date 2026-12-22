@@ -1,0 +1,35 @@
+{
+  "slug": "glass-tab-bar",
+  "name": "Glass Tab Bar",
+  "tier": "free",
+  "platform": "web",
+  "category": "glass",
+  "description": "A tab bar of real glass. The selection is a lens you can drag from tab to tab, and the search droplet pours open into a field.",
+  "tags": ["liquid glass", "tab bar", "navigation", "glassmorphism", "search", "bottom bar", "webgl"],
+  "dependencies": ["motion", "lucide-react"],
+  "theme": "dark",
+  "previewHeight": 520,
+  "usage": "import { GlassTabBar } from \"@/components/design-for-ai/glass-tab-bar\";\n\n<GlassTabBar\n  className=\"min-h-[320px] rounded-3xl\"\n  defaultValue=\"explore\"\n  onChange={(id) => router.push(`/${id}`)}\n  onSearch={(query) => setQuery(query)}\n/>",
+  "props": [
+    { "name": "tabs", "type": "GlassTab[]", "description": "Three to five destinations: { id, label, icon, badge? }." },
+    { "name": "value", "type": "string", "description": "Controlled destination. Pair it with onChange." },
+    { "name": "defaultValue", "type": "string", "description": "First destination when uncontrolled. Defaults to the first tab." },
+    { "name": "onChange", "type": "(id: string) => void", "description": "Runs when a tab is pressed or the lens is released over it." },
+    { "name": "search", "type": "string | null", "default": "\"Search your library\"", "description": "Placeholder of the search field. Null leaves search out." },
+    { "name": "onSearch", "type": "(query: string) => void", "description": "Runs on every change to the query, and with an empty string on close." },
+    { "name": "label", "type": "string", "default": "\"Main\"", "description": "Accessible name of the navigation." },
+    { "name": "tone", "type": "\"dark\" | \"light\"", "default": "\"dark\"", "description": "Smoked or milk glass, with ink to match." },
+    { "name": "frost", "type": "number", "default": "0.42", "description": "0 is clear glass, 1 is fully frosted." },
+    { "name": "palette", "type": "\"ember\" | \"glacier\" | \"meadow\" | \"dawn\" | \"graphite\"", "default": "\"glacier\"", "description": "Colours of the light behind the glass." },
+    { "name": "backdrop", "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null", "default": "null", "description": "Your own media behind the glass. Cross-origin files need CORS headers." },
+    { "name": "className", "type": "string", "default": "\"\"", "description": "Classes for the stage, such as its height and radius." }
+  ],
+  "controls": [
+    { "prop": "palette", "label": "Light", "kind": "select", "options": [{ "value": "glacier", "label": "Glacier" }, { "value": "ember", "label": "Ember" }, { "value": "meadow", "label": "Meadow" }, { "value": "dawn", "label": "Dawn" }, { "value": "graphite", "label": "Graphite" }], "default": "glacier" },
+    { "prop": "tone", "label": "Glass", "kind": "segmented", "options": [{ "value": "dark", "label": "Smoked" }, { "value": "light", "label": "Milk" }], "default": "dark" },
+    { "prop": "frost", "label": "Frost", "kind": "slider", "min": 0, "max": 1, "step": 0.02, "default": 0.42 },
+    { "prop": "$replay", "label": "Replay", "kind": "action" }
+  ],
+  "demo": { "steps": ["wait:500", "hover:@lens", "down", "wait:150", "drag:0.6,0.5", "wait:250", "up", "wait:500", "click:@search", "wait:900", "click:@back", "wait:700"] },
+  "added": "2026-12-22"
+}

@@ -1,0 +1,15 @@
+{
+  "component": "GlassTabBar",
+  "intent": "A tab bar of real glass whose selection is a draggable lens, beside a search droplet that pours open into a field.",
+  "platform": "web",
+  "stack": ["React 19", "Tailwind CSS v4", "motion/react", "lucide-react", "WebGL2"],
+  "layout": { "bar": "96px tall, 8px inset, round ends", "tabs": "3 to 5, up to 118px wide, icon over label", "search": "96px circle, 16px from the bar", "width": "bar plus search never changes when search opens" },
+  "typography": { "label": "13px, 500, -0.01em; 600 under the lens", "icons": "28px", "search": "19px, 500", "badge": "11px tabular on a 17px white disc" },
+  "color": { "ink": "#ffffff at 74% resting, 100% under the lens", "glass": "34% #0e0e11 tint, 0.42 frost", "scene": { "deep": "#04101e", "body": "#165c8c", "light": "#8acee8", "glint": "#f0fcff" } },
+  "material": { "renderer": "one WebGL2 canvas behind the DOM", "shape": "signed distance fields joined within 26px", "refraction": "Snell's law, index 1.5, 26px convex bezel", "lens": "a second layer that bends the bar beneath it", "magnification": "a clipped, scaled copy of the tabs inside the lens", "fallback": "backdrop-filter blur" },
+  "motion": { "select": "spring 420/32 to the nearest tab", "hold": "lens swells to 116%", "travel": "stretches up to 22% with speed and thins to match", "search": "spring 300/30, contents cross with a 6px blur in 200ms", "reduced": "states swap in place" },
+  "responsive": "Tabs share the width evenly below 640px. The bar keeps its height.",
+  "accessibility": ["Labelled nav with aria-current on the active tab", "Badges are part of the accessible name", "Opening search moves focus to the field", "Escape closes search and returns focus", "The visible duplicate is hidden from assistive technology"],
+  "content": { "tabs": ["Home", "Explore", "Saved, 3 new", "Library"], "search": "Search your library" },
+  "avoid": ["A sliding underline", "A coloured active state", "Glows", "Icons that change shape", "Layout shift around the bar"]
+}
