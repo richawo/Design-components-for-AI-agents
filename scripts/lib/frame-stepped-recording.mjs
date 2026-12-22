@@ -5,6 +5,19 @@ import path from "node:path";
 // navigation so the component's own timers and animation frames share the clock.
 export async function installFrameClock(page) {
   await page.clock.install({time:new Date()});
+  // Browser-run fades follow the document's own timeline, which keeps real
+  // time. Motion pins their start to the page's clock, far behind it while
+  // frames are stepped, so they would finish at once. Hold each one from birth.
+  await page.addInitScript(()=>{
+    const create=Element.prototype.animate,start=Object.getOwnPropertyDescriptor(Animation.prototype,"startTime");
+    Element.prototype.animate=function(...args){
+      const animation=create.apply(this,args);
+      Object.defineProperty(animation,"startTime",{configurable:true,get(){return start.get.call(this);},set(value){if(!window.__dfaOfflineFrames||value===null)start.set.call(this,value);}});
+      const state=window.__dfaOfflineFrames;
+      if(state&&animation.playState!=="idle")state.adopt(animation,state.last,0);
+      return animation;
+    };
+  });
 }
 
 export async function startFrameSteppedRecording(page,{directory,quality=92,fps=60,clip}) {
