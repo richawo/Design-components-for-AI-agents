@@ -50,13 +50,12 @@ async function matched(page, expected) {
   return cards;
 }
 async function movingCard(page, prefix) {
-  const clip = page.locator(".component-card video").first();
-  await clip.scrollIntoViewIfNeeded();
-  await page.locator(".component-card").first().hover();
-  await page.waitForFunction(prefix => {
-    const video = document.querySelector(".component-card video");
-    return video && !video.paused && video.readyState >= 2 && video.currentSrc.includes(prefix);
-  }, prefix);
+  // The Glass & light family keeps its own recordings, so the first card may not wear the chosen style.
+  const href = await page.locator(".component-card").filter({ has: page.locator(prefix === GLASS ? `img[src^="${GLASS}"]` : "img") }).first().getAttribute("href");
+  const card = page.locator(`.component-card[href="${href}"]`).first(), clip = card.locator("video");
+  await card.scrollIntoViewIfNeeded();
+  await card.hover();
+  await page.waitForFunction(([href, prefix]) => [...document.querySelectorAll(".component-card video")].some((video) => video.closest(".component-card").getAttribute("href") === href && !video.paused && video.readyState >= 2 && video.currentSrc.includes(prefix)), [href, prefix]);
   // Timestamp progress alone can pass for an encoded still. Sample decoded pixels too.
   const frames = await clip.evaluate(async video => {
     const canvas = document.createElement("canvas"); canvas.width = 128; canvas.height = 80;
@@ -151,7 +150,8 @@ try {
   for (const query of ["", "?visualStyle=crayon&theme=dark"]) {
     assert.equal((await retiredPage.goto(`${base}/components${query}`)).status(), 200);
     await matched(retiredPage, "glass");
-    assert.equal(await retiredPage.evaluate((key) => localStorage.getItem(key), KEY), "glass");
+    // Pro cards arrive in Glass from the server, so the cards alone don't show that the old choice was read.
+    await retiredPage.waitForFunction((key) => localStorage.getItem(key) === "glass", KEY);
   }
   await retired.close();
 
