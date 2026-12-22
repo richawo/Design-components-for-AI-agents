@@ -31,6 +31,8 @@ try {
   await page.goto(`${base}${article}`, { waitUntil: "domcontentloaded" });
   const englishArticle = new URL(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href")).pathname;
   await page.locator("header").first().locator("[data-language-switcher] button").click();
+  // The article supplies its own addresses once it is interactive, which can be just after the header.
+  await page.locator(`header a[lang="en"][href="${englishArticle}"]`).waitFor({ state: "attached", timeout: 10_000 }).catch(() => {});
   assert.equal(await page.locator('header a[lang="en"]').getAttribute("href"), englishArticle, "The header retains the blog's translated article slugs");
   await page.keyboard.press("Escape");
   await page.goto(`${base}/fr/components/chart-portfolio`, { waitUntil: "domcontentloaded" });
