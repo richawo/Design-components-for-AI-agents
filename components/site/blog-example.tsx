@@ -64,5 +64,5 @@ export async function blogExample(sourceSlug: string, markdown: string, locale: 
       </figcaption>
     </figure>
   );
-  return { masthead: kind !== "recording", element };
+  return { masthead: kind !== "recording", slug: component.slug, element };
 }

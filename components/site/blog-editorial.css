@@ -93,6 +93,9 @@
 
 .blog-reading { display: grid; gap: clamp(1.5rem, 4vw, 3.75rem); }
 .blog-reading-body { min-width: 0; max-width: 50rem; }
+.blog-components { margin-block: 2.2rem 2.6rem; }
+.blog-components ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.blog-components li { min-width: 0; scroll-snap-align: start; }
 .blog-toc-desktop { display: none; }
 .blog-toc-mobile {
   border: 1px solid var(--blog-rule);

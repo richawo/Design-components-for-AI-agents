@@ -11,6 +11,9 @@ import { localeByCode } from "@/lib/blog/locales.mjs";
 import { BlogCover } from "./blog-cover";
 import { blogExample } from "./blog-example";
 import { BlogLanguages } from "./blog-languages";
+import { ComponentCard } from "./component-card";
+import { matchingComponents } from "@/lib/blog/matching-components";
+import { serverI18n } from "@/lib/i18n/server";
 import "./blog-editorial.css";
 
 export default async function BlogPost({ slug, locale = "en" }: { slug: string; locale?: string }) {
@@ -25,6 +28,9 @@ export default async function BlogPost({ slug, locale = "en" }: { slug: string; 
   const source = locale === "en" ? markdown : rawPost(meta.sourceSlug)?.content ?? "";
   const jsonLd = articleJsonLd(meta, locale, markdown.split(/\s+/).length, faqs, howToSteps);
   const example = await blogExample(meta.sourceSlug, source, locale);
+
+  const components = matchingComponents(meta.sourceSlug, example?.slug);
+  const { t: name } = await serverI18n(locale);
 
   return (
     <article className="blog-shell">
@@ -68,6 +74,13 @@ export default async function BlogPost({ slug, locale = "en" }: { slug: string; 
         <div className="blog-reading-body">
           <ProseContent className="blog-prose blog-intro" html={intro} />
           {example && !example.masthead && example.element}
+          <section className="blog-components" aria-label={t("Browse components")}>
+            <ul>
+              {components.map((component) => (
+                <li key={component.slug}><ComponentCard c={{ ...component, name: name(component.name) }} imageSizes="(min-width: 40rem) 18rem, 80vw" /></li>
+              ))}
+            </ul>
+          </section>
           {body && <ProseContent className="blog-prose" html={body} />}
           <section className="blog-author">
             <h2 className="blog-kicker">{t("Written by")}</h2>

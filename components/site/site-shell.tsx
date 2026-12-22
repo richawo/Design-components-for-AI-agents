@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { MarkdownAlternate } from "@/components/site/markdown-link";
 import { RevealObserver } from "@/components/site/reveal-observer";
 import { SiteAnalytics } from "@/components/site/site-analytics";
+import { LanguageOffer } from "@/components/site/language-offer";
 
 export async function SiteShell({ children, locale = "en" }: { children: React.ReactNode; locale?: string }) {
   const copy = await siteCopy(locale);
@@ -23,6 +24,7 @@ export async function SiteShell({ children, locale = "en" }: { children: React.R
       </main>
       <SiteFooter locale={locale} copy={copy} />
       <RevealObserver />
+      <LanguageOffer />
       <SiteAnalytics />
     </div></SiteStyleProvider></SiteMotion></SiteI18n>
   );
