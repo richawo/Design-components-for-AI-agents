@@ -22,7 +22,7 @@ const shellPalette = () => page.evaluate(() => {
   return {
     logo: colours('header svg rect, header svg circle, header svg path'),
     proButton: colours('header .site-btn-accent'),
-    proBadges: colours('main span.text-site-accent-readable'),
+    proBadges: colours('main span.site-pro'),
     navigation: colours('header nav .bg-site-accent'),
   };
 });
@@ -47,7 +47,7 @@ async function choose(hex) {
   await picker().click();
   await page.getByLabel('Hex colour', { exact: true }).fill(hex);
   await page.waitForFunction(hex => localStorage.getItem('dfa:accent') === hex, hex);
-  assert.equal(await rootColor(), '#ff7a45', 'site accent is independent of the component preference');
+  assert.equal(await rootColor(), '#101014', 'site accent is independent of the component preference');
 }
 async function closePicker() {
   await page.keyboard.press('Escape');
@@ -65,7 +65,7 @@ try {
   await closePicker();
   await page.reload();
   await page.frameLocator('iframe').locator('[data-demo]').first().waitFor();
-  assert.equal(await rootColor(), '#ff7a45');
+  assert.equal(await rootColor(), '#101014');
   assert.deepEqual(await shellPalette(), initialShell, 'persisted preference does not change the shell');
   await previewHasColor(color);
 
@@ -103,10 +103,10 @@ try {
   await closePicker();
   await page.goto(base + '/components');
   assert.equal(await picker().count(), 0, 'gallery has no accent setting');
-  assert.equal(await rootColor(), '#ff7a45');
+  assert.equal(await rootColor(), '#101014');
   const galleryShell = await shellPalette();
   assert(galleryShell.proBadges.length > 0);
-  for (const [text] of galleryShell.proBadges) assert.equal(text, 'rgb(255, 122, 69)');
+  for (const [text] of galleryShell.proBadges) assert.equal(text, 'rgb(16, 16, 20)');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await loadPreview('button-press-depth');

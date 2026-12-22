@@ -25,7 +25,7 @@ try {
     await page.locator(".component-card").first().waitFor();
     await page.waitForTimeout(500);
     assert.equal(requests.length, before, "the click reuses the prefetched route");
-    assert.equal(await page.locator(".component-card").count(), 12);
+    assert.equal(await page.locator(".component-grid .component-card").count(), 12);
     if (mobile) assert.equal(await page.locator("#main").evaluate(el => el.inert), false);
     assert.deepEqual(errors, []);
     await page.close();

@@ -148,7 +148,8 @@ before, but overlapping, the click; the first two rows used the older interval.
 Raw reports, profiles and screenshots are in `test-results/site-performance/`.
 The archive is `test-results/frontend-latency-replays/design-gallery-route/`,
 including the previous after-run and the final regression. New browser checks
-are `gallery-prefetch.mjs` and `gallery-background.mjs`; history and progressive
+are `gallery-prefetch.mjs` and `gallery-background.mjs` (retired in December 2026
+with the dithered background it measured); history and progressive
 gallery checks also pass. The production build, strict registry generation,
 TypeScript and all 729 unit tests pass.
 Production build `361e18a` was confirmed through the live build marker; the
@@ -158,7 +159,6 @@ passed against `https://design.yaps.ai`.
 ```sh
 PERF_BASE=http://localhost:3227 PERF_NATIVE=1 PERF_CPU=1 PERF_OUT=test-results/site-performance/gallery-route-native-device.json node tests/browser/gallery-route-performance.mjs
 TEST_BASE=http://localhost:3227 node tests/browser/gallery-prefetch.mjs
-TEST_BASE=http://localhost:3227 node tests/browser/gallery-background.mjs
 ```
 
 ### Growing gallery
