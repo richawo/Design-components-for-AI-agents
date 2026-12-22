@@ -47,7 +47,7 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
         <div className="site-hero-shade pointer-events-none absolute inset-0" />
       </div>
       <div className="site-hero-copy pointer-events-none relative mx-auto flex max-w-[86rem] flex-col px-5 sm:px-8">
-        <div className="pointer-events-auto max-w-[37rem]">{children}</div>
+        <div className="pointer-events-auto max-w-[37rem] lg:max-w-[min(37rem,42vw)]">{children}</div>
       </div>
       <div className="site-hero-foot pointer-events-none absolute inset-x-0 bottom-0">
         <div className="mx-auto flex max-w-[86rem] flex-col items-center gap-4 px-5 pb-7 sm:px-8 lg:flex-row lg:justify-between lg:pb-10">

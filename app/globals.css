@@ -277,10 +277,10 @@ html[dir="rtl"] :is(pre, code, kbd) {
 /* ------------------------------------------------------------------ */
 .site-hero {
   --hero-copy: 27rem;
-  height: calc(var(--hero-copy) + 40rem);
+  height: calc(var(--hero-copy) + 42rem);
   background: var(--color-site-bg);
 }
-.site-hero-piece { padding-top: var(--hero-copy); padding-bottom: 7rem; }
+.site-hero-piece { padding-top: var(--hero-copy); padding-bottom: 9.5rem; }
 .site-hero-copy { padding-top: 7rem; }
 .site-hero-light {
   mask-image: linear-gradient(#000 calc(100% - 9rem), transparent);
