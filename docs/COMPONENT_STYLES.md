@@ -1,106 +1,156 @@
 # Component styles
 
-The header selector and component toolbar share one selection. Original is the
-default. The preview selection is remembered in this browser and follows navigation.
-Catalogue and component URLs also follow the selected style and theme without
-dropping search filters.
-Recorded previews are public. Live Crayon material, source, prompts and installs
-remain Pro-only, including when the original component is free.
-Original browsing does not request account state. Opening the style menu or restoring Crayon checks Pro access. This keeps public cache hits from initializing the licensed server just to display the header.
+Every component has its Original look. **Glass** is an optional Pro style: the
+same component with its surfaces in clear glass over a softly lit scene.
 
-The public menu contains a small illustrative sample, without serving licensed
-component material. Catalogue cards use a matched recording and first-frame
-poster for the selected style. Both Original and Crayon play their actual
-component interactions. The existing viewport scheduler limits active decoders,
-unloads offscreen clips and respects reduced motion and Save-Data. Cards load no
-live component code or style source.
+## Which style is shown
 
-Capture supported style recordings with `scripts/record-demos.mjs --visual-style=crayon`
-and an existing Pro key in `DESIGN_FOR_AI_LICENSE`. Set `--base=` to the intended
-site or local test server. Recording also refreshes the matching first-frame
-poster. Use `--ambient-ms=4000` for an ambient specimen without an input script,
-or `--steps-file=path.json` with one named specimen and a reviewed JSON array of
-demo steps. Neither option changes the shipped component metadata.
-Reviewed gallery recipes in `scripts/recording-recipes.json` make the full Crayon
-pass repeatable, including ambient components and demos without metadata scripts.
-Explicit capture flags and `--steps-file` take precedence.
-The key is scoped to that origin and is never stored in the output. Recordings
-and posters are public pixels; CSS, source, briefs and installation remain
-protected. Strict registry generation rejects missing styled recordings or
-posters. Each URL includes its own content hash, so refreshing after a release
-cannot reuse an older take. `scripts/screenshot.mjs --visual-style=crayon` remains
-available for still-image reviews; refresh the recording afterwards before publishing.
+Until someone picks a style, Pro components open in Glass and free ones in
+Original: the default is what that component's licence gives you. A component
+that Glass does not cover, or whose Glass recording is not published yet, opens
+in Original. `shownStyle` in `lib/visual-styles.ts` is the only place that
+decides, and it needs just the tier and the recordings, so the server's first
+render is already right.
 
-Run `node scripts/build-conveyor-videos.mjs --visual-style=crayon` after recording
-to prepare the homepage's smaller takes. Their fingerprints bind them to the
-full-size recordings. The shared player uses the smaller decoder budget only
-for an available matching derivative, and the homepage Pause control disables
-playback in either style.
+A choice in the header or the component toolbar applies to every component that
+supports it. It is remembered in the browser and carried in catalogue and
+component URLs as `?visualStyle=glass` or `?visualStyle=original`. "Not chosen
+yet" is a state, not a third option in the menu.
 
-The current catalogue offers Original and Crayon. Register future options in
-`lib/visual-styles.ts`, with a name, licence tier and short description. The
-selector renders this collection rather than a fixed pair of controls. Remote
-MCP schemas derive their style IDs from the same collection; update the packaged
-stdio schema alongside it when adding an option.
+A visitor without a licence sees the public recording of Glass in the preview
+frame, labelled as a recording, with the original component live behind it. The
+licensed CSS never leaves the server for them.
 
-Crayon shares Original's neutral light and dark colour family: near-white paper
-and white surfaces in Light, with a true-black canvas and graphite surfaces in Dark.
-Measured wax-pencil contours, card-corner hatching and handwritten type define
-the style. Containers, buttons, selected controls and fields receive their own
-drawn treatment. Headings write on without changing their text or line breaks,
-then finish with a pencil underline. Focus and press draw a fresh trace. Existing
-component animations keep their timing; reduced motion leaves the complete
-drawing and text visible. Purposeful component accents,
-imagery, contracts and interactions are preserved. Fixed receipt paper keeps its authored
-ink and inverse-label colours, including contrasting drawn edges, in both themes.
-Calculated accent labels retain their contrasting foreground. Fixed canvas artwork
-keeps a local dark material for its overlays and controls inside either host theme.
-Nested standalone roots inherit that painted context, with explicit theme overrides
-preserved. Selected controls with a separate bright fill retain dark labels and pencil.
-Scoped web material follows the host `.light` /
-`.dark` class or `data-theme` attribute; `data-dfa-theme` on a component root
-overrides that host. MCP `get_component` and `install_command`, source APIs and
-the licensed registry accept `theme: "light" | "dark"` (a `theme` query string
-for HTTP). Both palettes remain in the returned source. Native source keeps its
-primitives and chooses its installation default with `DFA_CRAYON_THEME`. Existing
-native theme props keep separate light and dark palettes and remain reactive.
-Source metadata, controls and explicit theme values in usage examples describe
-the selected installation.
-Preview URLs accept the same theme query. Record the dark catalogue with
-`scripts/record-demos.mjs --visual-style=crayon --theme=dark`, and its smaller
-homepage takes with `scripts/build-conveyor-videos.mjs --visual-style=crayon --theme=dark`.
-The current material uses `public/style-previews/crayon/v4/light/` and
-`public/style-previews/crayon/v4/dark/`. The public style pin's `previewVersion`
-selects a complete matching movie, poster and compact-media set. Earlier sets
-remain available to open sessions during the release. Source and live material
-retain Pro authorization in both themes.
+Glass has no theme of its own. It follows each component's light or dark surface.
+About a third of components (calendars, documents, forms, shops, tables) open light
+in Glass, listed in the private `open-light.json`: the shipped source defaults
+`theme` to light, and the public style manifest tells previews to open that way.
 
-Each paid option also needs its own private art direction, font assets and
-component material, an immutable source pin, a build compiler and protected
-preview/source/install handlers. Do not publish an active option before those
-pieces work. See DEPLOY.md for the independent private source pin.
+Glass replaced Crayon. `visualStyle=crayon`, a saved Crayon preference and the old
+`/r/styles/crayon/<slug>` address all resolve to Glass, with Glass's licence check.
+Old `theme` parameters are ignored. `RETIRED_STYLES` in `lib/visual-styles.ts`
+holds the mapping.
 
-Crayon compiles the existing source without changing its imports, data contract,
-callbacks or demo scripts. Web exports receive scoped material on their returned
-roots, including SVG, custom roots and portals. React Native exports retain
-native primitives, compose their original layout and press callbacks, and draw
-real `react-native-svg` contours over those same gesture owners. Native headings
-settle into full ink. Native previews adapt the web rendering after authorization;
-they retain gestures and
-leave actual imagery and coloured data alone. Native heading fallbacks are
-Chalkboard SE on iOS and casual on Android. Hosts can load Caveat as DFA Crayon
-when they want the same custom font on every platform.
+## What Glass changes
 
-The base component keeps its existing licence. All styled source, prompts and
-install files require Pro, even for a free base component. The browser selection
-is a preference, never authorization. Every material request rechecks the
-existing commerce entitlement. Responses are private and no-store. Generated
-packs store source-bound edits, retain a hash of the original code, and restore only the requested variant. They stay server-only, compressed and lazy; public registry files and client
-bundles contain neither the licensed material nor styled component source.
+Only the material. Type, layout, shapes, icons, accents, imagery, data colours,
+copy and motion stay as authored.
 
-Verify guest discovery, paid selection across navigation, deep links, source and
-prompt switching, a working web form, native interactions, narrow preview widths
-and standalone downloads. Run the style build, access, source-pin and MCP tests,
-the full suite, strict registry generation and the prepared Worker size guards.
-Review a native and web screenshot for colour and text contrast. Keep the
-existing component navigation and bounded preview recovery checks intact.
+- **Stage.** The outer ground becomes a lit scene: six compositions in thirteen
+  colours, eight dark and five pale, each in two arrangements. The category picks
+  the family and the slug varies it, so neighbours differ. Fine ridges only go
+  behind small, plain components. Each is an inlined AVIF under 4 KB. Replace it by setting `--glass-stage` on any parent.
+- **Panes.** Cards, panels, bars, menus and dialogs blur what is behind them and
+  take a rim and a deep shadow. The tint is the hue of the light behind, smoked on
+  dark surfaces and milky on light ones.
+- **Inner surfaces.** Fields, rows and hover states become thin steps of white or
+  black. They never blur a second time.
+- **Kept.** High-contrast fills, coloured fills, photographs, charts and canvases.
+- **Quiet text.** Secondary text gets its own stronger value on glass, so panes can
+  stay clear. Authored accents keep their hue.
+- **Text on the light.** A short line gets a small capsule, a loose group a pane
+  behind it, and a hero a veil.
+
+The result is scoped CSS and one or two attributes on the root. There is no
+script, font or dependency. Reduced transparency, higher contrast and browsers
+without `backdrop-filter` get near-opaque panes.
+
+## What Glass covers
+
+Web components, unless one of these applies:
+
+- the `glass` category, which is already glass
+- `"originalOnly": true` in `meta.json`
+- `exclude` in the private `hand.json`, with a reason: usually a full-bleed scene
+  with no pane for glass to be
+
+React Native components keep their original look. Their sheets, sticky headers
+and gradient fades need a real backdrop blur on each of those surfaces, which
+cannot be added faithfully by rewriting colours. An excluded component does not
+offer the style in the selector, the API or MCP.
+
+## How it is made
+
+The licensed material is in the private repository, `registry/pro/_styles/glass/`:
+
+| File | Holds |
+| --- | --- |
+| `style.css` | the material: tint, filter, rim, shadows and fallbacks |
+| `lights.json` | the inlined lights, from `scripts/build-glass-lights.mjs` |
+| `map.json` | which authored rule paints what, per component (generated) |
+| `hand.json` | decisions made by eye; these win over the reading |
+| `open-light.json` | components that open on light glass |
+| `prompt.md`, `manifest.json` | the brief agents receive, and its summary |
+
+Surfaces are classified once, at authoring time:
+
+```bash
+# a dev server must be running at http://localhost:3100
+node scripts/classify-glass.mjs <slug>           # reads how the preview paints itself
+node scripts/classify-glass.mjs --inks <slug>    # reads its text colours
+node scripts/build-glass-map.mjs --fresh <slug>  # drafts its map entry
+node scripts/review-glass.mjs <slug> --fit       # finds capsules, veils, densities
+node scripts/build-glass-map.mjs <slug>          # writes the fitted entry
+node scripts/review-glass.mjs --contrast --sheet=20   # look at it, and measure it
+```
+
+`review-glass` compares text with the pixels rendered behind it. Body text needs
+4.5:1 and large text 3:1. `--fit` strengthens quiet text first and makes panes denser only for
+what is left, so panes keep their light's colour. It also
+reports text that moved and pointer targets that changed; both should be none on
+a still component. Correct a wrong reading in `hand.json`:
+
+```json
+"some-slug": {
+  "light": "iris-horizon",
+  "dark": { "density": 0.8 },
+  "drop": [".bg-white"],
+  "rules": { "pane": [".some-surface"] },
+  "exclude": "why Glass has nothing to do here"
+}
+```
+
+A component keeps the light it was given, so adding one never changes its
+neighbours. `--relight` deals the lights again for the whole library, and every
+component then needs a new fit.
+
+`scripts/lib/glass/compile.mjs` turns the map into source. Adding a component
+means adding it to the map; one that is missing from the map has no Glass version.
+After a reviewed change, commit the private files and run
+`node scripts/pin-style.mjs`. See DEPLOY.md.
+
+## Recordings
+
+Gallery cards play a recording of the selected style and never load its source.
+Against a local dev server:
+
+```bash
+node scripts/with-dev-license.mjs node scripts/record-demos.mjs --visual-style=glass --frame-stepped --frame-step-fps=30 --crf=19 <slug>
+node scripts/build-conveyor-videos.mjs --visual-style=glass
+node scripts/build-registry.mjs
+```
+
+`with-dev-license.mjs` signs a one-day key that only a development server
+accepts. Each component opens in the light or dark surface Glass gives it. The
+recorder also saves where the interface sits, in `content/style-frames.json`, so
+gallery cards can bring it forward.
+
+They write to `public/style-previews/glass/v<previewVersion>/`. Raise
+`previewVersion` in the pin for a new complete set, so open pages keep the old
+one. `scripts/recording-recipes.json` holds steps for components without a demo
+of their own. The strict build fails while any recording or poster is missing.
+
+## Access
+
+The base component keeps its own licence. Everything styled needs Pro, even on a
+free component: live preview, source, briefs, installs and MCP. The selection in
+the browser is a preference, never authorisation. Every request rechecks the
+licence and every response is private and no-store. Packs hold edits bound to the
+hash of the original source and stay server-only. Public files and client bundles
+hold no licensed material; the sample in the menu is a separate drawing.
+
+## Adding a style
+
+Register it in `lib/visual-styles.ts`. The selector and the remote MCP schemas
+read that list; update `packages/mcp/index.mjs` alongside it. It also needs its
+own private material, pin, compiler and protected routes before it is published.

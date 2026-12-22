@@ -13,11 +13,7 @@
     "Commerce Operations Workspace",
     "Return Desk",
     "Variant Stock Matrix",
-    "# Crayon headings use native handwritten font fallbacks. Load Caveat as DFA Crayon to use the same custom font as the web preview. # Both themes are included. DFA_CRAYON_THEME selects the installation default.",
-    "# Both themes are included. DFA_CRAYON_THEME selects the installation default.",
-    "# Or ask your connected agent for visualStyle: \"crayon\", theme: \"{{0}}\".",
-    "# Both themes are included. Follow the host .dark/.light class or data-theme attribute.",
-    "Crayon",
+    "Glass",
     "STUDIO / 01"
   ],
   "_preserveInPreviews": {
@@ -47,7 +43,6 @@
     "at 1420 MHz.": "à 1420 MHz.",
     "Signal found at 1420 MHz.": "Signal détecté à 1420 MHz.",
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "État contrôlé de la requête, avec la même structure que useChat de AI SDK. Une valeur non définie simule réflexion → streaming → prêt.",
-    "Preview the look. Pro unlocks Crayon components, prompts and MCP access.": "Découvrez le style. Pro donne accès aux composants Crayon, aux prompts et à MCP.",
     "Interactive example": "Exemple interactif",
     "Component recording": "Enregistrement du composant",
     "Play recording": "Lire l’enregistrement",
@@ -74,7 +69,8 @@
     "Reply transcript": "Transcription de la réponse",
     "Interrupt reply": "Interrompre la réponse",
     "Reset example": "Réinitialiser l’exemple",
-    "Playback stopped": "Lecture interrompue"
+    "Playback stopped": "Lecture interrompue",
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Découvrez le style. Pro donne accès aux composants Glass, aux prompts et à MCP."
   },
   "it": {
     "A monochrome, dark-first React Native inbox: rows rise from blur, swipe actions fill at their thresholds, a full swipe archives with glass undo, and new mail lands.": "Una casella di posta React Native monocromatica, scura per impostazione predefinita: le righe emergono dalla sfocatura, le azioni di scorrimento si riempiono alle rispettive soglie, uno scorrimento completo archivia con un comando Annulla dall’effetto vetro e i nuovi messaggi arrivano.",
@@ -145,7 +141,6 @@
   },
   "de": {
     "Underline Tabs": "Tabs mit Unterstreichung",
-    "Preview the look. Pro unlocks Crayon components, prompts and MCP access.": "Stil in der Vorschau ansehen. Pro schaltet Crayon-Komponenten, Prompts und den MCP-Zugriff frei.",
     "Interactive example": "Interaktives Beispiel",
     "Component recording": "Komponentenaufzeichnung",
     "Play recording": "Aufzeichnung abspielen",
@@ -172,7 +167,8 @@
     "Reply transcript": "Transkript der Antwort",
     "Interrupt reply": "Antwort unterbrechen",
     "Reset example": "Beispiel zurücksetzen",
-    "Playback stopped": "Wiedergabe gestoppt"
+    "Playback stopped": "Wiedergabe gestoppt",
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Stil in der Vorschau ansehen. Pro schaltet Glass-Komponenten, Prompts und den MCP-Zugriff frei."
   },
   "cs": {
     "Deep work: onboarding flow": "Soustředěná práce: průběh úvodního nastavení",
@@ -242,7 +238,6 @@
   },
   "es": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Estado controlado de la solicitud, con la misma estructura que useChat de AI SDK. Si no se define, simula pensar → transmitir → listo.",
-    "Preview the look. Pro unlocks Crayon components, prompts and MCP access.": "Vista previa del estilo. Pro incluye los componentes Crayon, los prompts y el acceso a MCP.",
     "Interactive example": "Ejemplo interactivo",
     "Component recording": "Grabación del componente",
     "Play recording": "Reproducir grabación",
@@ -269,7 +264,8 @@
     "Reply transcript": "Transcripción de la respuesta",
     "Interrupt reply": "Interrumpir respuesta",
     "Reset example": "Reiniciar ejemplo",
-    "Playback stopped": "Reproducción detenida"
+    "Playback stopped": "Reproducción detenida",
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Vista previa del estilo. Pro incluye los componentes Glass, los prompts y el acceso a MCP."
   },
   "ro": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Starea controlată a cererii, cu aceeași structură ca useChat din AI SDK. O valoare nedefinită simulează gândire → streaming → gata.",
@@ -293,7 +289,6 @@
     "Playback stopped": "Redarea sa oprit"
   },
   "ja": {
-    "Preview the look. Pro unlocks Crayon components, prompts and MCP access.": "スタイルをプレビューできます。ProでCrayonコンポーネント、プロンプト、MCP連携をご利用いただけます。",
     "Interactive example": "操作できる例",
     "Component recording": "コンポーネントの録画",
     "Play recording": "録画を再生",
@@ -320,10 +315,10 @@
     "Reply transcript": "応答の文字起こし",
     "Interrupt reply": "応答を中断",
     "Reset example": "例をリセット",
-    "Playback stopped": "再生を停止しました"
+    "Playback stopped": "再生を停止しました",
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "スタイルをプレビューできます。ProでGlassコンポーネント、プロンプト、MCP連携をご利用いただけます。"
   },
   "ar": {
-    "Preview the look. Pro unlocks Crayon components, prompts and MCP access.": "عاين المظهر. تتيح خطة Pro استخدام مكونات Crayon والتوجيهات والوصول إلى MCP.",
     "Interactive example": "مثال تفاعلي",
     "Component recording": "تسجيل للمكوّن",
     "Play recording": "شغّل التسجيل",
@@ -350,10 +345,10 @@
     "Reply transcript": "نص الرد",
     "Interrupt reply": "قاطع الرد",
     "Reset example": "أعد ضبط المثال",
-    "Playback stopped": "توقّف التشغيل"
+    "Playback stopped": "توقّف التشغيل",
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "عاين المظهر. تتيح خطة Pro استخدام مكونات Glass والتوجيهات والوصول إلى MCP."
   },
   "vi": {
-    "Preview the look. Pro unlocks Crayon components, prompts and MCP access.": "Xem trước giao diện. Pro mở khóa các thành phần Crayon, lời nhắc và quyền truy cập MCP.",
     "Interactive example": "Ví dụ tương tác",
     "Component recording": "Bản ghi hình của thành phần",
     "Play recording": "Phát bản ghi hình",
@@ -380,7 +375,8 @@
     "Reply transcript": "Bản chép lời phản hồi",
     "Interrupt reply": "Ngắt phản hồi",
     "Reset example": "Đặt lại ví dụ",
-    "Playback stopped": "Đã dừng phát"
+    "Playback stopped": "Đã dừng phát",
+    "Preview the look. Pro unlocks Glass components, prompts and MCP access.": "Xem trước giao diện. Pro mở khóa các thành phần Glass, lời nhắc và quyền truy cập MCP."
   },
   "pt-br": {
     "Interactive example": "Exemplo interativo",

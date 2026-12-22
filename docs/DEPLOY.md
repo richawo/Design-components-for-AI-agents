@@ -241,24 +241,24 @@ when verifying another pinned publication.
 
 ### Private visual-style source
 
-`registry/style-source.json` independently pins the private Crayon material
+`registry/style-source.json` independently pins the private Glass material
 files by Git commit and SHA-256. Pro sync fetches that commit and materializes only
 those blobs under ignored `registry/__generated__/style-inputs/`. It does not move
 the editorial checkout or include later blog edits. Changing a style requires a
 reviewed private commit followed by a new public pin. The generator rejects a
-hash mismatch before building styled component packs. Drawing material includes
-five pinned files: the manifest, brief, stylesheet, web runtime and native runtime.
-The licensed preview imports its web runtime through the same private/no-store
-entitlement gate as its CSS. Standalone source includes the runtime directly.
-Shared style text is stored once in a source-bound server pack, rather than
-repeating the drawing implementation across every component. Capture verifies
-both the compiled CSS and the exact runtime bytes before replacing a recording.
+hash mismatch before building styled component packs. The pin
+covers five files: the manifest, the brief, the stylesheet, the lights and the
+component map. Commit them in the private repository first, then run
+`node scripts/pin-style.mjs`, which records that commit and the hashes and fails
+if the commit does not hold the same files.
 
-The live marker also reports `visualStyleSource.commit`, `pinSha256` and
-`available`. Production must match the public pin and report `available: true`.
+`previewVersion` names the public recording set, `public/style-previews/glass/v1/`
+and so on. Raise it when recordings change as a set. The strict build needs a
+recording and poster for every component the style covers.
+
 A public clone without private credentials can still build with locked styles.
 Styled packs stay server-only and lazy. Preview material, code, prompts and
-`/r/styles/crayon/*.json` all require a live Pro entitlement and use private,
+`/r/styles/glass/*.json` all require a live Pro entitlement and use private,
 no-store responses, including when the original component is free. Discovery
 metadata and selector labels remain public.
 

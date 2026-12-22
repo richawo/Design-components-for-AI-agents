@@ -25,14 +25,13 @@ it("coalesces panel requests and does not cache a malformed response as licensed
   expect(request).toHaveBeenCalledTimes(1);
 });
 
-it("never coalesces a dark installation with the light source request",async()=>{
- const request=vi.fn().mockImplementation(async(url:string)=>new Response(JSON.stringify({code:url.includes('theme=dark')?'dark':'light',codeHtml:'code',prompt:'brief',promptJson:'{}',promptJsonHtml:'{}'})));
- vi.stubGlobal('fetch',request);
- const light=fetchProSource('theme-cache-fixture','crayon','light');
- expect(fetchProSource('theme-cache-fixture','crayon','light')).toBe(light);
- const dark=fetchProSource('theme-cache-fixture','crayon','dark');
- expect(dark).not.toBe(light);
- expect(await light).toHaveProperty('code','light');expect(await dark).toHaveProperty('code','dark');
- expect(request).toHaveBeenCalledTimes(2);
- for(const[,options]of request.mock.calls)expect(options).toMatchObject({credentials:'same-origin',cache:'no-store'});
+it("never coalesces a styled source with the original", async () => {
+  const request = vi.fn().mockImplementation(async (url: string) => new Response(JSON.stringify({ code: url.includes("visualStyle=glass") ? "glass" : "original", codeHtml: "code", prompt: "brief", promptJson: "{}", promptJsonHtml: "{}" })));
+  vi.stubGlobal("fetch", request);
+  const original = fetchProSource("style-cache-fixture"), glass = fetchProSource("style-cache-fixture", "glass");
+  expect(fetchProSource("style-cache-fixture", "glass")).toBe(glass);
+  expect(glass).not.toBe(original);
+  expect(await original).toHaveProperty("code", "original"); expect(await glass).toHaveProperty("code", "glass");
+  expect(request).toHaveBeenCalledTimes(2);
+  for (const [, options] of request.mock.calls) expect(options).toMatchObject({ credentials: "same-origin", cache: "no-store" });
 });

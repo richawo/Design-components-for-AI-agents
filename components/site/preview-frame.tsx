@@ -15,6 +15,7 @@ import { previewAccent } from "@/lib/preview-accent";
 import { AccentPicker } from "./accent-picker";
 import { ControlsPanel } from "./controls-panel";
 import { previewControls } from "@/lib/i18n/preview";
+import { videoAllowed } from "./card-playback";
 import { track } from "@/lib/analytics/client";
 
 const VIEWPORTS = [
@@ -31,9 +32,11 @@ export function PreviewFrame({
   name,
   height,
   platform,
-  theme,
+  theme: ownTheme,
+  glassTheme,
   tier = "free",
   hasDemo = false,
+  film = null,
   controls: suppliedControls = [],
   usage = "",
   props = [],
@@ -44,9 +47,13 @@ export function PreviewFrame({
   height: number;
   platform: "web" | "mobile";
   theme: "light" | "dark";
+  /** The surface it opens with in Glass, when that differs. */
+  glassTheme?: "light";
   tier?: "free" | "pro";
   /** The component has a demo script: autoplay it when visible and offer Replay. */
   hasDemo?: boolean;
+  /** The public Glass recording, for visitors whose licence does not open the live one. */
+  film?: { poster: string; video: string } | null;
   controls?: ComponentControl[];
   usage?: string;
   props?: PropDoc[];
@@ -54,14 +61,23 @@ export function PreviewFrame({
   prompt?: string | null;
 }) {
   const { localize, href, locale } = useSiteI18n();
-  const controls = useMemo(() => previewControls(suppliedControls, locale), [suppliedControls, locale]);
 
-  const { visualStyle,styleTheme } = useComponentStyle();
+  const { visualStyle } = useComponentStyle();
+  const [styleLocked, setStyleLocked] = useState(false);
+  const [live, setLive] = useState(false);
+  const glass = visualStyle === "glass";
+  const opensLight = glass && !styleLocked && glassTheme === "light", theme = opensLight ? "light" : ownTheme;
+  const controls = useMemo(() => previewControls(suppliedControls, locale).map((control) => (opensLight && control.prop === "theme" ? { ...control, default: "light" } : control)), [suppliedControls, locale, opensLight]);
+  const filming = glass && styleLocked && !live && !!film;
+  const filmingRef = useRef(false);
+  useEffect(() => { filmingRef.current = filming; }, [filming]);
   const reduce = useReducedMotion();
   const [vp, setVp] = useState<(typeof VIEWPORTS)[number]["key"]>("desktop");
   const [key, setKey] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  // A film has its own shape. Stretching it over a tall live frame would crop most of it away.
+  const filmed = !!film && glass && (!loaded || filming) && !loadError;
   const automaticRetries = useRef(0);
   const failedFrame = useRef<number | null>(null);
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -128,7 +144,7 @@ export function PreviewFrame({
   }, [slug, tier]);
 
   const tryAutoplay = useCallback(() => {
-    if (hasDemo && autoplay.current && visible.current && ready.current) send({ type: "demo", action: "play" });
+    if (hasDemo && autoplay.current && visible.current && ready.current && !filmingRef.current) send({ type: "demo", action: "play" });
   }, [hasDemo, send]);
 
   useEffect(() => {
@@ -140,6 +156,8 @@ export function PreviewFrame({
         ready.current = true;
         setLoaded(true);
         setLoadError(false);
+        setStyleLocked(!!msg.styleLocked);
+        filmingRef.current = !!msg.styleLocked && glass && !!film && !live;
         if (controls.length) send({ type: "props", props: { ...diffValues(controls, valuesRef.current), ...(accentProp && valuesRef.current[accentProp] !== undefined ? { [accentProp]: valuesRef.current[accentProp] } : {}), ...actionsRef.current } });
         tryAutoplay();
       } else {
@@ -157,7 +175,7 @@ export function PreviewFrame({
       // Not ours yet (still navigating); it will announce itself when it loads.
     }
     return () => window.removeEventListener("message", onMessage);
-  }, [controls, accentProp, send, tryAutoplay, reportUse]);
+  }, [controls, accentProp, send, tryAutoplay, reportUse, glass, film, live]);
 
   // Play when the preview is mostly on screen; stop when it leaves.
   useEffect(() => {
@@ -195,17 +213,30 @@ export function PreviewFrame({
     return () => window.removeEventListener("blur", onBlur);
   }, [reportUse]);
 
+  const goLive = () => {
+    filmingRef.current = false;
+    setLive(true);
+  };
+  /** From the Glass film to the component itself, already moving. */
+  const tryLive = () => {
+    goLive();
+    reportUse();
+    autoplay.current = true;
+    send({ type: "demo", action: "play" });
+  };
   const replay = () => {
+    goLive();
     setActions({});
     send({ type: "demo", action: "replay" });
   };
 
   const takeOver = () => {
+    goLive();
     autoplay.current = false;
     send({ type: "demo", action: "stop" });
   };
   const setViewport = (next: (typeof VIEWPORTS)[number]["key"]) => {
-    takeOver();
+    if (!filming) takeOver();
     setVp(next);
   };
   const onChange = (c: ComponentControl, v: ControlValue) => {
@@ -239,9 +270,9 @@ export function PreviewFrame({
     setPlaying(false);
     setKey(current => current + 1);
   }, []);
-  const selection = `${visualStyle}:${styleTheme}`;
+  const selection = visualStyle;
   const lastStyle = useRef(selection);
-  useEffect(() => { if(lastStyle.current !== selection){lastStyle.current=selection;reload();}},[selection,reload]);
+  useEffect(() => { if(lastStyle.current !== selection){lastStyle.current=selection;setStyleLocked(false);setLive(false);reload();}},[selection,reload]);
   const retry = () => {
     if (retryTimer.current) clearTimeout(retryTimer.current);
     automaticRetries.current = 0;
@@ -295,6 +326,8 @@ export function PreviewFrame({
               <span key="demo" className="site-rise inline-block">
                 Demo<span className="text-site-fg-3/70 normal-case tracking-normal"> · move to take over</span>
               </span>
+            ) : filming ? (
+              "Recorded preview"
             ) : platform === "mobile" ? (
               "Live · React Native via react-native-web"
             ) : (
@@ -371,7 +404,7 @@ export function PreviewFrame({
             </svg>
           </button>
           <a
-            href={`${href(`/preview/${slug}`)}${visualStyleQuery(visualStyle,styleTheme)}`}
+            href={`${href(`/preview/${slug}`)}${visualStyleQuery(styleLocked ? "original" : visualStyle)}`}
             target="_blank"
             rel="noreferrer"
             aria-label="Open preview in a new tab"
@@ -386,7 +419,7 @@ export function PreviewFrame({
         </div>
       </div>
       <ComponentStyleSelector />
-      <div ref={box} aria-busy={!loaded && !loadError} className={`site-dots relative flex justify-center overflow-hidden bg-site-sunken ${controls.length ? "" : "rounded-b-[26px]"}`}>
+      <div ref={box} aria-busy={!loaded && !loadError} className={`site-dots relative flex justify-center overflow-hidden bg-site-sunken ${filmed ? "aspect-[16/10]" : ""} ${controls.length ? "" : "rounded-b-[26px]"}`}>
         {!loaded && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-6 text-center" role={loadError ? "status" : undefined}>
             {loadError ? <>
@@ -395,19 +428,27 @@ export function PreviewFrame({
             </> : <span className="size-5 animate-spin rounded-full border-2 border-white/10 border-t-white/50 motion-reduce:animate-none" role="status" aria-label="Loading preview" />}
           </div>
         )}
+        {/* The film's first frame holds the place of the live Glass preview, so the page opens in one style. */}
+        {filmed && <GlassFilm film={film} name={name} playing={filming} onTry={filming && loaded ? tryLive : undefined} />}
         <iframe
           key={key}
           ref={ref}
-          src={`${href(`/preview/${slug}`)}${visualStyleQuery(visualStyle,styleTheme)}`}
+          src={`${href(`/preview/${slug}`)}${visualStyleQuery(visualStyle)}`}
           title={`${name} live preview`}
           allow="microphone; clipboard-write"
           onLoad={onFrameLoad}
           aria-hidden={!loaded}
           tabIndex={loaded ? 0 : -1}
           style={{ width, height: frameHeight, maxWidth: "100%" }}
-          className={`block transition-[width,opacity] duration-500 ease-site motion-reduce:transition-none ${theme === "dark" ? "bg-black" : "bg-white"} ${loaded ? "opacity-100" : "pointer-events-none opacity-0"} ${vp !== "desktop" && platform === "web" ? "border-x border-white/10" : ""}`}
+          className={`${filmed ? "absolute top-0" : ""} block transition-[width,opacity] duration-500 ease-site motion-reduce:transition-none ${theme === "dark" ? "bg-black" : "bg-white"} ${loaded ? "opacity-100" : "pointer-events-none opacity-0"} ${vp !== "desktop" && platform === "web" ? "border-x border-white/10" : ""}`}
         />
       </div>
+      {glass && styleLocked && (
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/[0.06] px-3 py-2.5 sm:px-4">
+          <p role="status" className="text-[13px] text-site-fg-2">{filming ? "Recorded in Glass, which comes with Pro." : "You're trying the original. Glass comes with Pro."}</p>
+          {film && <button type="button" onClick={() => { if (filming) tryLive(); else { send({ type: "demo", action: "stop" }); setLive(false); } }} className="site-btn site-btn-secondary h-8 px-3.5 text-xs pointer-coarse:min-h-11">{filming ? "Try it live in Original" : "Watch it in Glass"}</button>}
+        </div>
+      )}
       {controls.length > 0 && (
         <ControlsPanel
           platform={platform}
@@ -428,4 +469,20 @@ export function PreviewFrame({
       )}
     </div>)
   );
+}
+
+/** The public recording of a component in Glass. It holds its first frame for anyone who asked for less motion or data. */
+function GlassFilm({ film, name, playing, onTry }: { film: { poster: string; video: string }; name: string; playing: boolean; /** Pressing the film swaps in the live component. */ onTry?: () => void }) {
+  const { localize } = useSiteI18n();
+  const [allowed, setAllowed] = useState(false);
+  useEffect(() => { setAllowed(videoAllowed()); }, []);
+  return localize(<div className="absolute inset-0 z-[5] bg-black">
+    {playing && allowed
+      ? <video src={film.video} poster={film.poster} autoPlay muted loop playsInline disablePictureInPicture aria-label={`${name} recorded in Glass`} className="size-full object-cover" />
+      // eslint-disable-next-line @next/next/no-img-element
+      : <img src={film.poster} alt={playing ? `${name} in Glass` : ""} className="size-full object-cover" />}
+    {onTry && <button type="button" onClick={onTry} className="group/try absolute inset-0 flex cursor-pointer items-end justify-center pb-6 focus-visible:-outline-offset-4">
+      <span className="site-glass rounded-full px-5 py-3 text-[14px] font-medium text-white transition-transform duration-200 ease-site group-hover/try:scale-[1.04] group-active/try:scale-[0.98] motion-reduce:!scale-100">Try it live</span>
+    </button>}
+  </div>);
 }

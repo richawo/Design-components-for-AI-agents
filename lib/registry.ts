@@ -17,8 +17,9 @@ import {
   stylePreviews,
 } from "@/registry/__generated__/server-data";
 import type { CardStylePreviews, CardStylePosters } from "./card-style-media";
-import type { CardFocus } from "./card-focus";
+import { frameFocus, type CardFocus } from "./card-focus";
 import cardFocus from "@/content/card-focus.json";
+import styleFrames from "@/content/style-frames.json";
 
 const entries = index as RegistryEntry[];
 
@@ -116,6 +117,7 @@ export type CardData = Pick<
   | "description"
   | "tags"
   | "theme"
+  | "glassTheme"
   | "added"
 > & {
   thumb: string | null;
@@ -125,6 +127,8 @@ export type CardData = Pick<
   video: { mp4: string; webm: string | null } | null;
   conveyorVideo?: { mp4: string; webm: null } | null;
   focus?: CardFocus;
+  /** The same for its Glass recording, which is framed on its own stage. */
+  styleFocus?: CardFocus;
 };
 
 function focusFor(slug: string): CardFocus | undefined {
@@ -133,6 +137,8 @@ function focusFor(slug: string): CardFocus | undefined {
   const { v: _version, ...focus } = found;
   return focus;
 }
+
+const styleFrame = (slug: string) => (styleFrames as Record<string, number[]>)[slug];
 
 export function toCard(e: RegistryEntry): CardData {
   const media = stylePreviews[e.slug];
@@ -147,6 +153,7 @@ export function toCard(e: RegistryEntry): CardData {
     description: e.description,
     tags: e.tags,
     theme: e.theme,
+    glassTheme: e.glassTheme,
     added: e.added,
     thumb: thumbnailFor(e.slug),
     thumbSrcSet: cardThumbnails[`${e.slug}.webp`],
@@ -155,6 +162,7 @@ export function toCard(e: RegistryEntry): CardData {
     styleMedia: media,
     video: videoFor(e.slug),
     focus: focusFor(e.slug),
+    ...(media && styleFrame(e.slug) ? { styleFocus: frameFocus(styleFrame(e.slug)!) } : {}),
     conveyorVideo: conveyorVideos[e.slug] ? { mp4: conveyorVideos[e.slug], webm: null } : null,
   };
 }

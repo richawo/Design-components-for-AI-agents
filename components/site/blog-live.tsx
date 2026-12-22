@@ -27,7 +27,7 @@ export function BlogLive({ slug, name, height, theme, hasDemo }: { slug: string;
   return (
     <div ref={box} data-blog-live={slug} style={{ minHeight: height + TOOLBAR }}>
       {near && (
-        <ComponentStyleProvider slug={slug} styles={["original"]}>
+        <ComponentStyleProvider slug={slug} tier="free" styles={["original"]}>
           <Suspense fallback={null}>
             <PreviewFrame slug={slug} name={name} height={height} platform="web" theme={theme} hasDemo={hasDemo} />
           </Suspense>

@@ -1,27 +1,27 @@
 {
   "repository": "richawo/Design-for-AI",
-  "commit": "9d847ac3ba5f12abe421c421d180ca669ebab45a",
+  "commit": "54a96bd404af752adb00ad9d97ad65a4db61a264",
   "files": [
     {
-      "path": "_styles/crayon/manifest.json",
-      "sha256": "07525fec82f76d72a972863fcac36673bf4ccc986ca29a449b8a687a5db0ccaf"
+      "path": "_styles/glass/manifest.json",
+      "sha256": "8a3b77a4371b9bea2d63a59be1299ba8d3f6cf9b6bd11e0db219f9007920c2da"
     },
     {
-      "path": "_styles/crayon/prompt.md",
-      "sha256": "0a33187950e96d1daa616ec14b1028861f08663e36e8ca1bcf8032ad03cba8ef"
+      "path": "_styles/glass/prompt.md",
+      "sha256": "8055ee18422a2375234811752b098716fcbcf47e58627521ab1914af8a17c143"
     },
     {
-      "path": "_styles/crayon/style.css",
-      "sha256": "0ca6e034be319c30a8bfb8049cb75aae71995d63acca44bf150701f886021c4b"
+      "path": "_styles/glass/style.css",
+      "sha256": "36ce102f4921fa63c534823aa3a7dcb876054ef91c7a78abdb8222da78533646"
     },
     {
-      "path": "_styles/crayon/web.ts",
-      "sha256": "4a07967be4bedd2a2f882caf52846aa11449456ef2ce7e80912a5dab39460dac"
+      "path": "_styles/glass/lights.json",
+      "sha256": "9c0a977be7103d4a9d59e8041fa31a42fc3307ab403e15d943d3524280d1af26"
     },
     {
-      "path": "_styles/crayon/native.tsx",
-      "sha256": "c5ee9bb36111df4a62ba33b9b87864e28323e038eb0b991405d7096946353dfc"
+      "path": "_styles/glass/map.json",
+      "sha256": "61237c024349cc83d590c74867aa51f570e9865ccd24a07a22dee743b5fdc245"
     }
   ],
-  "previewVersion": 4
+  "previewVersion": 1
 }

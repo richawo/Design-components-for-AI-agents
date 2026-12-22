@@ -1,7 +1,7 @@
 "use client";
 import { useSiteI18n } from "@/components/site/site-i18n";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useLayoutEffect, type ComponentType } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { useAccent } from "@/lib/accent-client";
 import { accentInk, parseAccent } from "@/lib/accent";
 import type { PreviewAccent } from "@/lib/preview-accent";
@@ -11,9 +11,7 @@ import { DemoAborted, DemoPlayer, whenSmooth, type CursorHandle } from "@/lib/de
 import { PREVIEW_CHANNEL, parseToPreview, type Body, type FromPreview } from "@/lib/demo/protocol";
 import { parseSteps } from "@/lib/demo/schema.mjs";
 import type { ControlValue, DemoScript } from "@/lib/registry-types";
-import { applyNativePreviewStyle } from "@/lib/preview-native-style";
-import { materialDefaultProps } from "@/lib/visual-style-props";
-import { parseStyleTheme, type StyleTheme } from "@/lib/visual-styles";
+import { parseVisualStyle } from "@/lib/visual-styles";
 import { DemoCursor } from "./demo-cursor";
 
 /** Pause between loops of a looping demo. */
@@ -22,7 +20,6 @@ const LOOP_GAP_MS = 1600;
 const MOUNT_SETTLE_MS = 120;
 
 type AnyComponent = ComponentType<Record<string, ControlValue>>;
-type InkRuntime = (root:Element,options?:Record<string,string>)=>(()=>void);
 
 /**
  * Renders one registry component on a bare page. The component page embeds
@@ -34,49 +31,41 @@ type InkRuntime = (root:Element,options?:Record<string,string>)=>(()=>void);
  * demo's own, and the parent can play, stop or replay the demo script. Opened
  * on its own (screenshots, a new tab) nothing autoplays.
  */
-export function PreviewRenderer({ slug, platform, theme, demo, accentConfig, initialLocale }: { accentConfig: PreviewAccent; slug: string; platform: "web" | "mobile"; theme: "light" | "dark"; demo?: DemoScript; initialLocale?: string }) {
+export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, demo, accentConfig, initialLocale }: { accentConfig: PreviewAccent; slug: string; platform: "web" | "mobile"; theme: "light" | "dark"; glassTheme?: "light"; demo?: DemoScript; initialLocale?: string }) {
   const { localize, locale } = useSiteI18n();
 
   const accent = useAccent();
-  const [styleMaterial,setStyleMaterial] = useState<{css:string;palette:Record<string,string>;themes?:Record<StyleTheme,Record<string,string>>;font:string;ink?:InkRuntime;inkOptions?:Record<string,string>;runtimeHash?:string}|null>(null);
-  const [styleTheme,setStyleTheme] = useState<StyleTheme>("light");
-  const [styleStatus,setStyleStatus] = useState<"original"|"loading"|"active"|"locked"|"error">("original");
-  const [styleAttempt,setStyleAttempt] = useState(0);
-  useEffect(()=>{
-    const params=new URLSearchParams(window.location.search);
-    if(params.get("visualStyle")!=="crayon")return;
-    setStyleTheme(parseStyleTheme(params.get("theme"))??"light");
-    const controller=new AbortController();let live=true;setStyleStatus("loading");
-    const timeout=window.setTimeout(()=>{if(live){live=false;setStyleStatus("error");controller.abort();}},8000);
-    fetch(`/api/styles/${encodeURIComponent(slug)}`,{credentials:"same-origin",cache:"no-store",signal:controller.signal}).then(async response=>{
-      if(response.status===401||response.status===403)return null;
-      if(!response.ok)throw new Error("Style could not be loaded");
-      const data=await response.json();if(data.locked===true)return null;
-      if(data.visualStyle!=="crayon"||typeof data.css!=="string"||typeof data.font?.family!=="string"||typeof data.font?.url!=="string")throw new Error("Invalid style material");
-      const fontUrl=new URL(new URL(data.font.url).pathname,window.location.origin).href;
-      const font=new FontFace(data.font.family,`url("${fontUrl}")`,{weight:data.font.weight});
-      await font.load();document.fonts.add(font);
-      let ink:InkRuntime|undefined;
-      if(data.runtimeUrl){
-        const runtimeUrl=new URL(data.runtimeUrl,window.location.origin);
-        if(runtimeUrl.origin!==window.location.origin||runtimeUrl.pathname!=="/api/styles/"+encodeURIComponent(slug)||!/^[a-f0-9]{64}$/.test(data.runtimeSha256)||runtimeUrl.searchParams.get("v")!==data.runtimeSha256)throw new Error("style_runtime_origin_mismatch");
-        if(styleAttempt>0)runtimeUrl.searchParams.set("attempt",String(styleAttempt));
-        const module=await import(/* webpackIgnore: true */ runtimeUrl.href);
-        if(typeof module.DFAMountCrayon!=="function")throw new Error("style_runtime_missing_entry");
-        ink=module.DFAMountCrayon;
-      }
-      return {css:data.css.replaceAll(data.font.url,fontUrl),palette:data.palette,themes:data.themes,font:data.font.family,ink,inkOptions:data.runtimeOptions,runtimeHash:data.runtimeSha256};
-    }).then(material=>{if(!live)return;window.clearTimeout(timeout);if(!material){setStyleStatus("locked");return;}setStyleMaterial(material);setStyleStatus("active");}).catch(error=>{if(live&&error.name!=="AbortError"){window.clearTimeout(timeout);setStyleStatus("error");}});
-    return()=>{live=false;window.clearTimeout(timeout);controller.abort();};
-  },[slug,styleAttempt]);
+  const [styleMaterial, setStyleMaterial] = useState<string | null>(null);
+  const [styleStatus, setStyleStatus] = useState<"original" | "loading" | "active" | "locked" | "error">("original");
+  const [styleAttempt, setStyleAttempt] = useState(0);
+  useEffect(() => {
+    if (parseVisualStyle(new URLSearchParams(window.location.search).get("visualStyle")) !== "glass") return;
+    const controller = new AbortController();
+    let live = true;
+    setStyleStatus("loading");
+    const timeout = window.setTimeout(() => { if (live) { live = false; setStyleStatus("error"); controller.abort(); } }, 8000);
+    fetch(`/api/styles/${encodeURIComponent(slug)}`, { credentials: "same-origin", cache: "no-store", signal: controller.signal }).then(async (response) => {
+      if (response.status === 401 || response.status === 403) return "locked" as const;
+      // A component outside the style simply keeps its own look.
+      if (response.status === 404) return "original" as const;
+      if (!response.ok) throw new Error("Style could not be loaded");
+      const data = await response.json();
+      if (data.locked === true) return "locked" as const;
+      if (data.visualStyle !== "glass" || typeof data.css !== "string") throw new Error("Invalid style material");
+      return { css: data.css as string };
+    }).then((result) => {
+      if (!live) return;
+      window.clearTimeout(timeout);
+      if (typeof result === "string") return setStyleStatus(result);
+      setStyleMaterial(result.css);
+      setStyleStatus("active");
+    }).catch((error) => { if (live && error.name !== "AbortError") { window.clearTimeout(timeout); setStyleStatus("error"); } });
+    return () => { live = false; window.clearTimeout(timeout); controller.abort(); };
+  }, [slug, styleAttempt]);
   const [Comp, setComp] = useState<AnyComponent | null>(null);
   const [overrides, setOverrides] = useState<Record<string, ControlValue>>({});
   const [mount, setMount] = useState(0);
   const cursor = useRef<CursorHandle>(null);
-  const nativeStyleRoot = useRef<HTMLDivElement>(null);
-  const webStyleRoot = useRef<HTMLDivElement>(null);
-  useLayoutEffect(()=>{if(platform!=="mobile"||!styleMaterial||!Comp||!nativeStyleRoot.current)return;return applyNativePreviewStyle(nativeStyleRoot.current,styleMaterial.themes?.[styleTheme]??styleMaterial.palette,styleMaterial.font);},[platform,styleMaterial,styleTheme,Comp,mount]);
-  useLayoutEffect(()=>{const root=platform==="mobile"?nativeStyleRoot.current:webStyleRoot.current;if(!root||!styleMaterial?.ink||!Comp)return;return styleMaterial.ink(root,styleMaterial.inkOptions);},[platform,styleMaterial,styleTheme,Comp,mount]);
   const run = useRef<AbortController | null>(null);
   const steps = useMemo(() => (demo ? parseSteps(demo.steps) : null), [demo]);
 
@@ -144,7 +133,7 @@ export function PreviewRenderer({ slug, platform, theme, demo, accentConfig, ini
       const msg = parseToPreview(e.data);
       if (!msg) return;
       if (msg.type === "hello") {
-        if (Comp && styleStatus !== "loading") post({ type: "ready", hasDemo: !!steps });
+        if (Comp && styleStatus !== "loading") post({ type: "ready", hasDemo: !!steps, ...(styleStatus === "locked" ? { styleLocked: true } : {}) });
       }
       else if (msg.type === "props") {
         setOverrides(msg.props);
@@ -156,7 +145,7 @@ export function PreviewRenderer({ slug, platform, theme, demo, accentConfig, ini
       } else void play(true);
     };
     window.addEventListener("message", onMessage);
-    if (Comp && styleStatus !== "loading") post({ type: "ready", hasDemo: !!steps });
+    if (Comp && styleStatus !== "loading") post({ type: "ready", hasDemo: !!steps, ...(styleStatus === "locked" ? { styleLocked: true } : {}) });
     const motionPreference = () => { if (reduce.matches) stop("stopped"); };
     reduce.addEventListener("change", motionPreference);
     return () => {
@@ -188,12 +177,15 @@ export function PreviewRenderer({ slug, platform, theme, demo, accentConfig, ini
     `[style*="${token}"]{${token}:${effectiveAccent}!important;${token === "--accent" ? `--on:${accentInk(effectiveAccent)}!important;` : ""}}` +
     `[class~="bg-(${token})"],[class~="bg-[var(${token})]"]{color:${accentInk(effectiveAccent)}!important;}`
   ).join("\n") : "";
-  const materialProps=styleMaterial?materialDefaultProps(styleMaterial.inkOptions?.defaults,styleMaterial.themes?.[styleTheme]??styleMaterial.palette,overrides):{};
-  const node = <>{styleMaterial && <style data-licensed-visual-style>{styleMaterial.css}</style>}{accentCss && <style data-preview-accent>{accentCss}</style>}{Comp ? <Comp key={mount} locale={initialLocale ?? formatLocale(locale === "en" ? "en-US" : locale)} {...accentProps} {...overrides} {...materialProps} {...(styleMaterial ? {theme:styleTheme} : {})} /> : null}</>;
+  // Glass follows the component's own light or dark surface, and opens some of them light.
+  const theme = styleMaterial ? glassTheme ?? ownTheme : ownTheme;
+  const tone = overrides.theme === "light" || overrides.theme === "dark" ? overrides.theme : theme;
+  const node = <>{styleMaterial && <style data-licensed-visual-style>{styleMaterial}</style>}{accentCss && <style data-preview-accent>{accentCss}</style>}{Comp ? <Comp key={mount} locale={initialLocale ?? formatLocale(locale === "en" ? "en-US" : locale)} {...accentProps} {...(theme !== ownTheme ? { theme } : {})} {...overrides} /> : null}</>;
 
-  if(styleStatus === "locked" || styleStatus === "error" || styleStatus === "loading") {
+  // Inside a component page a locked style leaves the component working in its own look; the page says so.
+  if(styleStatus === "locked" && window.parent === window || styleStatus === "error" || styleStatus === "loading") {
     return localize(<div data-preview-slug={slug} data-preview-ready={styleStatus!=="loading"} className="flex min-h-dvh items-center justify-center bg-black p-8 text-white"><div className="max-w-md text-center">
-      {styleStatus==="loading"?<p role="status" className="text-sm text-white/60">Loading Crayon</p>:styleStatus==="locked"?<><p className="text-xl font-medium">Crayon is a Pro style.</p><p className="mt-3 text-sm leading-relaxed text-white/60">Sign in with an active Pro licence to use this style.</p><a href="/account" target="_top" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm text-black">Sign in</a></>:<><p role="status" className="text-sm text-white/70">We couldn't load Crayon. Please try again.</p><button type="button" onClick={()=>setStyleAttempt(n=>n+1)} className="mt-5 min-h-11 rounded-full border border-white/20 px-5 text-sm">Retry Crayon</button></>}
+      {styleStatus==="loading"?<p role="status" className="text-sm text-white/60">Loading Glass</p>:styleStatus==="locked"?<><p className="text-xl font-medium">Glass is a Pro style.</p><p className="mt-3 text-sm leading-relaxed text-white/60">Sign in with an active Pro licence to use this style.</p><a href="/account" target="_top" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm text-black">Sign in</a></>:<><p role="status" className="text-sm text-white/70">We couldn't load Glass. Please try again.</p><button type="button" onClick={()=>setStyleAttempt(n=>n+1)} className="mt-5 min-h-11 rounded-full border border-white/20 px-5 text-sm">Retry Glass</button></>}
     </div></div>);
   }
   if (platform === "mobile") {
@@ -205,7 +197,7 @@ export function PreviewRenderer({ slug, platform, theme, demo, accentConfig, ini
           // Registry utilities use a later CSS layer; keep the device bounds independent of them.
           style={{ maxWidth: 390, height: "min(844px, 100dvh)" }}
         >
-          <div ref={nativeStyleRoot} data-dfa-runtime={styleMaterial?.runtimeHash} data-dfa-style={styleMaterial ? "crayon" : undefined} data-dfa-theme={styleMaterial?styleTheme:undefined} data-dfa-native="true" className="flex h-full w-full flex-col">{node}</div>
+          <div className="flex h-full w-full flex-col">{node}</div>
           <div className="pointer-events-none absolute left-1/2 top-[11px] hidden h-[34px] w-[122px] -translate-x-1/2 rounded-full bg-black sm:block" />
         </div>
         {steps && <DemoCursor ref={cursor} />}
@@ -214,7 +206,7 @@ export function PreviewRenderer({ slug, platform, theme, demo, accentConfig, ini
   }
 
   return (
-    localize(<div ref={webStyleRoot} data-dfa-runtime={styleMaterial?.runtimeHash} data-preview-slug={slug} data-preview-ready={!!Comp} data-dfa-style={styleMaterial ? "crayon" : undefined} data-dfa-theme={styleMaterial?styleTheme:undefined} className={theme === "dark" ? "min-h-dvh bg-black" : "min-h-dvh bg-white"}>
+    localize(<div data-preview-slug={slug} data-preview-ready={!!Comp} {...(styleMaterial ? { "data-dfa-style": "glass", "data-dfa-stage": "", "data-dfa-tone": tone } : {})} className={theme === "dark" ? "min-h-dvh bg-black" : "min-h-dvh bg-white"}>
       {node}
       {steps && <DemoCursor ref={cursor} />}
     </div>)

@@ -19,7 +19,7 @@ export type ToPreview =
 
 /** Preview → parent. */
 export type FromPreview =
-  | { channel: typeof PREVIEW_CHANNEL; type: "ready"; hasDemo: boolean }
+  | { channel: typeof PREVIEW_CHANNEL; type: "ready"; hasDemo: boolean; styleLocked?: boolean }
   | { channel: typeof PREVIEW_CHANNEL; type: "demo-state"; playing: boolean; reason?: "finished" | "user" | "stopped" };
 
 /** A message without its channel tag (distributes over the union). */
@@ -48,7 +48,7 @@ export function parseToPreview(data: unknown): ToPreview | null {
 /** Validate a message the page received from its preview frame. */
 export function parseFromPreview(data: unknown): FromPreview | null {
   if (!isRecord(data) || data.channel !== PREVIEW_CHANNEL) return null;
-  if (data.type === "ready" && typeof data.hasDemo === "boolean") return { channel: PREVIEW_CHANNEL, type: "ready", hasDemo: data.hasDemo };
+  if (data.type === "ready" && typeof data.hasDemo === "boolean") return { channel: PREVIEW_CHANNEL, type: "ready", hasDemo: data.hasDemo, ...(data.styleLocked === true ? { styleLocked: true } : {}) };
   if (data.type === "demo-state" && typeof data.playing === "boolean") {
     const reason = data.reason === "finished" || data.reason === "user" || data.reason === "stopped" ? data.reason : undefined;
     return { channel: PREVIEW_CHANNEL, type: "demo-state", playing: data.playing, reason };

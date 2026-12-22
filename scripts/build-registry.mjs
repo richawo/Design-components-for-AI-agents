@@ -40,13 +40,14 @@ import { showcaseCollections } from "../lib/showcase-collections.mjs";
 import { validateControls, validateDemo } from "../lib/demo/schema.mjs";
 import { packContent } from "./lib/content-pack.mjs";
 import { packCachedContent } from "./lib/content-pack-cache.mjs";
-import { makeStyledSource } from "./lib/component-styles.mjs";
+import { makeStyledSource } from "./lib/glass/compile.mjs";
 import { packStyleSource, sharedStyleText } from "./lib/style-delta.mjs";
 import { loadStylePack, styleSourceIdentity, styleSourcePin } from "./lib/style-source.mjs";
 import { writePublicContentRuntime } from "./lib/public-content-runtime.mjs";
 import { packPublicContent } from "./lib/public-content-partitions.mjs";
 import { verifyPublicationRequest } from "./lib/publication-request.mjs";
 import { stylePreviewManifest } from "./lib/style-previews.mjs";
+import { renameRetired } from "./lib/retired-names.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const registryDir = path.join(root, "registry");
@@ -397,17 +398,20 @@ if (styleSourceAvailable) {
   for (const c of [...free, ...pro]) {
     if (!publishedSlugs.has(c.meta.slug)) continue;
     const source = componentSources.get(c.meta.slug);
-    // Optical glass is its own material: a drawn-paper treatment has nothing to
-    // draw on. Others can opt out when their motion depends on the original look.
+    // Optical glass is already glass. Others opt out in their own metadata, or
+    // are left out of the reviewed map because glass has nothing to do there.
     const variant = c.meta.category === "glass" || c.meta.originalOnly ? null : makeStyledSource(c.meta, source, material);
     if (variant) styled.set(c.meta.slug, packStyleSource(source, variant, sharedMaterial));
   }
-  writeJson(styleManifestPath, { crayon: [...styled.keys()].sort() });
+  writeJson(styleManifestPath, { glass: [...styled.keys()].sort(), light: [...styled.keys()].filter(slug => material.map[slug].prefer === "light").sort() });
 }
 const publishedStyles = styleSourceAvailable
-  ? { crayon: [...styled.keys()] }
-  : fs.existsSync(styleManifestPath) ? JSON.parse(fs.readFileSync(styleManifestPath, "utf8")) : { crayon: [] };
-for (const entry of entries) entry.visualStyles = publishedStyles.crayon.includes(entry.slug) ? ["original", "crayon"] : ["original"];
+  ? { glass: [...styled.keys()], light: [...styled.keys()].filter(slug => styleMaterial.map[slug].prefer === "light") }
+  : fs.existsSync(styleManifestPath) ? { glass: [], light: [], ...JSON.parse(fs.readFileSync(styleManifestPath, "utf8")) } : { glass: [], light: [] };
+for (const entry of entries) {
+  entry.visualStyles = publishedStyles.glass.includes(entry.slug) ? ["original", "glass"] : ["original"];
+  if (publishedStyles.light.includes(entry.slug)) entry.glassTheme = "light";
+}
 const stylePacksDir = path.join(outDir, "style-packs");
 fs.mkdirSync(stylePacksDir, { recursive: true });
 prune(stylePacksDir, new Set([...styled.keys()].map(slug => `${slug}.json`)));
@@ -493,7 +497,7 @@ if (editorial.posts.length) {
   blogImages = await buildBlogImages(root, editorial);
   console.log(`blog: ${editorial.posts.length} articles in ${Object.keys(editorialBundle.localizedBlog).length + 1} complete languages`);
 }
-const siteContent = { ...editorialBundle, blogImages, docs: mdFiles("docs") };
+const siteContent = { ...renameRetired(editorialBundle), blogImages, docs: mdFiles("docs") };
 buildSiteI18n(root);
 // The readable bundle supports audits; request-time code imports only its pack.
 writeJson(path.join(outDir, "content.json"), siteContent);
@@ -523,7 +527,7 @@ const previewsDir = path.join(root, "public", "previews");
 const previewFiles = fs.existsSync(previewsDir) ? fs.readdirSync(previewsDir).sort() : [];
 const thumbs = previewFiles.filter((f) => f.endsWith(".webp"));
 const cardThumbnails = await buildCardImages(root, thumbs);
-const stylePreviews = stylePreviewManifest(root, publishedStyles, { required: STRICT && styleSourceAvailable, themes: styleMaterial?.themes ? ["light", "dark"] : ["light"], previewVersion: styleSourcePin(root)?.previewVersion ?? 2 });
+const stylePreviews = stylePreviewManifest(root, { glass: publishedStyles.glass }, { required: STRICT && styleSourceAvailable, previewVersion: styleSourcePin(root)?.previewVersion ?? 1 });
 // Hover videos recorded by scripts/record-demos.mjs from meta.demo.
 const videos = previewFiles.filter((f) => f.endsWith(".mp4") || f.endsWith(".webm"));
 const conveyorVideos = conveyorVideoManifest(root, showcaseCollections.flatMap(c => c.slugs));
@@ -552,7 +556,7 @@ export const thumbnails: ReadonlySet<string> = new Set(${JSON.stringify(thumbs)}
 
 export const cardThumbnails: Readonly<Record<string, string>> = ${JSON.stringify(cardThumbnails)};
 
-export const stylePreviews: Readonly<Record<string, Record<string, import("@/lib/card-style-media").ThemedStyleMedia & {thumb:string}>>> = ${JSON.stringify(stylePreviews)};
+export const stylePreviews: Readonly<Record<string, Record<string, import("@/lib/card-style-media").RecordedStyleMedia & {thumb:string}>>> = ${JSON.stringify(stylePreviews)};
 
 export const videos: ReadonlySet<string> = new Set(${JSON.stringify(videos)});
 

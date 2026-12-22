@@ -4,31 +4,23 @@ import { createHash } from "node:crypto";
 import { conveyorVideoManifest } from "./conveyor-videos.mjs";
 
 /** Public pixels only. The licensed material and source stay in private packs. */
-export function stylePreviewManifest(root, variants, { required = false, themes = ["light"], previewVersion = 2 } = {}) {
-  if (themes.some(theme => !["light", "dark"].includes(theme))) throw new Error("Invalid preview theme");
-  if (!Number.isSafeInteger(previewVersion) || previewVersion < 2) throw new Error("Invalid preview version");
+export function stylePreviewManifest(root, variants, { required = false, previewVersion = 1 } = {}) {
+  if (!Number.isSafeInteger(previewVersion) || previewVersion < 1) throw new Error("Invalid preview version");
   const result = {}, missing = [];
   for (const [style, slugs] of Object.entries(variants)) {
     if (!/^[a-z][a-z0-9-]*$/.test(style)) throw new Error("Invalid preview style");
-    const conveyors = Object.fromEntries(["light", "dark"].map(theme => [theme, conveyorVideoManifest(root, slugs, { visualStyle: style, theme, previewVersion })]));
+    const conveyors = conveyorVideoManifest(root, slugs, { visualStyle: style, previewVersion });
     for (const slug of slugs) {
       if (!/^[a-z][a-z0-9-]*$/.test(slug)) throw new Error("Invalid preview slug");
-      const material = theme => {
-        const suffix = previewVersion >= 3 ? `/v${previewVersion}/${theme}` : theme === "dark" ? "/dark" : "";
-        const asset = extension => {
-          const relative = `/style-previews/${style}${suffix}/${slug}.${extension}`;
-          const file = path.join(root, "public", relative);
-          if (!fs.existsSync(file)) { if (themes.includes(theme)) missing.push(`${style}${suffix}/${slug}.${extension}`); return null; }
-          const bytes = fs.readFileSync(file);
-          if (!bytes.length) throw new Error(`Empty style preview: ${style}${suffix}/${slug}.${extension}`);
-          const version = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
-          return `${relative}?v=${version}`;
-        };
-        const thumb = asset("webp"), mp4 = asset("mp4"), conveyor = conveyors[theme][slug];
-        return thumb ? { thumb, video: mp4 ? { mp4, webm: null } : null, ...(conveyor ? { conveyorVideo: { mp4: conveyor, webm: null } } : {}) } : null;
+      const asset = extension => {
+        const name = `${style}/v${previewVersion}/${slug}.${extension}`, file = path.join(root, "public/style-previews", name);
+        if (!fs.existsSync(file)) { missing.push(name); return null; }
+        const bytes = fs.readFileSync(file);
+        if (!bytes.length) throw new Error(`Empty style preview: ${name}`);
+        return `/style-previews/${name}?v=${createHash("sha256").update(bytes).digest("hex").slice(0, 16)}`;
       };
-      const light = material("light"), dark = material("dark");
-      if (light) (result[slug] ??= {})[style] = { ...light, ...(dark ? { themes: { dark } } : {}) };
+      const thumb = asset("webp"), mp4 = asset("mp4"), conveyor = conveyors[slug];
+      if (thumb) (result[slug] ??= {})[style] = { thumb, video: mp4 ? { mp4, webm: null } : null, ...(conveyor ? { conveyorVideo: { mp4: conveyor, webm: null } } : {}) };
     }
   }
   if (required && missing.length) throw new Error(`Missing style preview media (${missing.length}): ${missing.join(", ")}. Capture matched recordings and posters with scripts/record-demos.mjs --visual-style=${Object.keys(variants)[0]}.`);

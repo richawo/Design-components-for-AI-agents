@@ -1,5 +1,5 @@
 "use client";
-import {visualStyleQuery,type StyleTheme,type VisualStyle} from "./visual-styles";
+import {visualStyleQuery,type VisualStyle} from "./visual-styles";
 
 export type SourcePayload = {
   code: string;
@@ -29,19 +29,19 @@ export function onLicenceSeen(listener: () => void) {
  * no licence. The server checks the licence (/api/pro/source); this only makes
  * sure the page asks once, however many panels need it.
  */
-export function fetchProSource(slug: string, visualStyle: VisualStyle = "original",theme:StyleTheme="light"): Promise<SourcePayload | null> {
-  return fetchSource(slug, "pro", visualStyle,theme);
+export function fetchProSource(slug: string, visualStyle: VisualStyle = "original"): Promise<SourcePayload | null> {
+  return fetchSource(slug, "pro", visualStyle);
 }
 
 export function fetchFreeSource(slug: string): Promise<SourcePayload | null> {
   return fetchSource(slug, "free");
 }
 
-function fetchSource(slug: string, tier: "free" | "pro", visualStyle: VisualStyle = "original",theme:StyleTheme="light"): Promise<SourcePayload | null> {
-  const key = `${tier}:${slug}:${visualStyle}:${visualStyle==="crayon"?theme:""}`;
+function fetchSource(slug: string, tier: "free" | "pro", visualStyle: VisualStyle = "original"): Promise<SourcePayload | null> {
+  const key = `${tier}:${slug}:${visualStyle}`;
   let p = cache.get(key);
   if (!p) {
-    p = fetch(tier === "free" ? `/api/source/${slug}` : `/api/pro/source/${slug}${visualStyleQuery(visualStyle,theme)}`, { credentials: "same-origin", ...(tier === "pro" ? { cache: "no-store" as const } : {}) })
+    p = fetch(tier === "free" ? `/api/source/${slug}` : `/api/pro/source/${slug}${visualStyleQuery(visualStyle)}`, { credentials: "same-origin", ...(tier === "pro" ? { cache: "no-store" as const } : {}) })
       .then(async (r) => {
         if (r.status === 401 || r.status === 403) return null;
         if (!r.ok) throw new SourceLoadError();

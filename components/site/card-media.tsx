@@ -5,9 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { registerCard, videoAllowed } from "./card-playback";
 import { useComponentStyle } from "./component-style";
 import { focusedSizes, focusTransform, type CardFocus } from "@/lib/card-focus";
-import { cardStyleMedia, type CardStylePreviews, type CardStylePosters } from "@/lib/card-style-media";
+import { shownStyle } from "@/lib/visual-styles";
+import { cardStyleMedia, isRecorded, type CardStylePreviews, type CardStylePosters } from "@/lib/card-style-media";
 
 type CardMediaProps = {
+  tier: "free" | "pro";
   name: string;
   thumb: string | null;
   srcSet?: string;
@@ -18,15 +20,19 @@ type CardMediaProps = {
   compact?: boolean;
   playback?: boolean;
   focus?: CardFocus;
+  styleFocus?: CardFocus;
   stylePreviews?: CardStylePosters;
   styleMedia?: CardStylePreviews;
 };
 
 export function CardMedia(props: CardMediaProps) {
-  const { visualStyle,styleTheme } = useComponentStyle();
-  const selected = cardStyleMedia(props, props.styleMedia ?? props.stylePreviews, visualStyle,styleTheme);
+  const { choice } = useComponentStyle();
+  const styles = props.styleMedia ?? props.stylePreviews;
+  const visualStyle = shownStyle(choice, { tier: props.tier, recorded: isRecorded(styles) });
+  const selected = cardStyleMedia(props, styles, visualStyle);
   // Changing material retires the old decoder and its asynchronous events.
-  return <RecordedCardMedia key={visualStyle==="original"?visualStyle:`${visualStyle}:${styleTheme}`} {...props} {...selected} restyled={selected.thumb !== props.thumb} video={props.playback === false ? null : selected.video} />;
+  const restyled = selected.thumb !== props.thumb;
+  return <RecordedCardMedia key={visualStyle} {...props} {...selected} focus={restyled ? props.styleFocus : props.focus} restyled={restyled} video={props.playback === false ? null : selected.video} />;
 }
 
 function restoreOriginalPoster(image: HTMLImageElement) {
@@ -68,7 +74,7 @@ function RecordedCardMedia({
   const committed = useRef(false);
   const [showing, setShowing] = useState(false);
   const fit = platform === "mobile" && !focus ? "object-contain py-3" : "object-cover object-top";
-  const pictureSizes = sizes && focus && !restyled ? focusedSizes(sizes, focus.s) : sizes;
+  const pictureSizes = sizes && focus ? focusedSizes(sizes, focus.s) : sizes;
 
   useEffect(() => {
     // A missing server-rendered image can fail before hydration attaches onError.

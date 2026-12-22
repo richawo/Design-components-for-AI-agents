@@ -1,4 +1,4 @@
-import { VISUAL_STYLE_IDS, parseStyleTheme, parseVisualStyle, supportsVisualStyle, styleInstallText, withStyleTheme, visualStyleQuery } from "./visual-styles";
+import { VISUAL_STYLE_IDS, parseVisualStyle, supportsVisualStyle, styleInstallText, stylePageQuery } from "./visual-styles";
 import { readVisualSource } from "./visual-style-source";
 import "server-only";
 import { cataloguePath } from "./catalogue-path";
@@ -34,7 +34,7 @@ export const SERVER_INFO = {
 };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
-export const INSTRUCTIONS = `Design for AI is a library of premium, hand-built React + Tailwind v4 (and React Native) components, each with a design prompt and a JSON prompt. Use search_components to find candidates, get_component for code, props and the design brief, and get_principles before building UI from scratch. Free components work without signing in; Pro components need the user's Pro licence, through browser sign-in at /mcp/pro or a licence key as a Bearer token. Crayon is an optional Pro visual style, including on free components. Discover it with search_components visualStyle "crayon", then request get_component with the same visualStyle. Adapt colours and copy to the project, but keep the type scale, spacing, motion and states the brief specifies.`;
+export const INSTRUCTIONS = `Design for AI is a library of premium, hand-built React + Tailwind v4 (and React Native) components, each with a design prompt and a JSON prompt. Use search_components to find candidates, get_component for code, props and the design brief, and get_principles before building UI from scratch. Free components work without signing in; Pro components need the user's Pro licence, through browser sign-in at /mcp/pro or a licence key as a Bearer token. Glass is an optional Pro visual style, including on free components: the same component with its surfaces in translucent glass over a softly lit scene. Discover it with search_components visualStyle "glass", then request get_component with the same visualStyle. The website shows Pro components in Glass by default, while these tools return Original unless visualStyle is given: when someone describes a Pro component they saw there, ask for Glass. Adapt colours and copy to the project, but keep the type scale, spacing, motion and states the brief specifies.`;
 
 type JsonRpcId = string | number | null;
 type Req = {
@@ -57,7 +57,7 @@ const text = (t: string, isError = false): ToolResult => ({
 });
 
 const line = (c: ReturnType<typeof allComponents>[number]) =>
-  `- ${c.slug} · ${c.name} (${c.tier}${c.platform === "mobile" ? ", React Native" : ""}, ${c.category}): ${c.description}${c.visualStyles?.includes("crayon") ? " · Styles: Original, Crayon (Pro)" : ""}`;
+  `- ${c.slug} · ${c.name} (${c.tier}${c.platform === "mobile" ? ", React Native" : ""}, ${c.category}): ${c.description}${c.visualStyles?.includes("glass") ? " · Styles: Original, Glass (Pro)" : ""}`;
 
 const SIGN_IN = () => `To unlock Pro without handling a key, connect to ${absoluteUrl("/mcp/pro")} instead: the client opens a browser sign-in. Setup for each agent: ${absoluteUrl("/docs/agents")}.`;
 
@@ -115,7 +115,7 @@ export const TOOLS: Tool[] = [
         kind: { type: "string", enum: ["component", "block"] },
         tier: { type: "string", enum: ["free", "pro"] },
         platform: { type: "string", enum: ["web", "mobile"] },
-        visualStyle: { type: "string", enum: VISUAL_STYLE_IDS, description: "Optional visual style. Crayon requires Pro, including for free components." },
+        visualStyle: { type: "string", enum: VISUAL_STYLE_IDS, description: "Optional visual style. Glass requires Pro, including for free components." },
         limit: { type: "integer", minimum: 1, maximum: 50, default: 12 },
       },
       additionalProperties: false,
@@ -181,8 +181,7 @@ export const TOOLS: Tool[] = [
           type: "string",
           description: "Component slug from search_components",
         },
-        visualStyle: { type: "string", enum: VISUAL_STYLE_IDS, description: "Crayon source and prompts require a paid Pro licence even when the base is free." },
-        theme: { type: "string", enum: ["light", "dark"], description: "Crayon installation theme. Both themes are included in the source; defaults to light." },
+        visualStyle: { type: "string", enum: VISUAL_STYLE_IDS, description: "Glass source and prompts require a paid Pro licence even when the base is free." },
         include: {
           type: "array",
           items: {
@@ -205,11 +204,8 @@ export const TOOLS: Tool[] = [
           true,
         );
       const visualStyle = parseVisualStyle(a.visualStyle);
-      if (!visualStyle || !supportsVisualStyle(e, visualStyle)) return text(`That visual style is not available for "${slug}". Search with visualStyle "crayon" to find supported components.`, true);
-      if (visualStyle === "crayon" && !ctx.license.ok) return text(`Crayon is a Pro style, including on free components. ${connectionNotice(ctx) ?? SIGN_IN()} Plans: ${absoluteUrl("/pricing")}.`, true);
-      const theme = parseStyleTheme(a.theme);
-      if (!theme) return text("Choose a light or dark Crayon theme.", true);
-      const selectedMeta = visualStyle === "crayon" ? withStyleTheme(e,theme) : e;
+      if (!visualStyle || !supportsVisualStyle(e, visualStyle)) return text(`That visual style is not available for "${slug}". Search with visualStyle "glass" to find supported components.`, true);
+      if (visualStyle === "glass" && !ctx.license.ok) return text(`Glass is a Pro style, including on free components. ${connectionNotice(ctx) ?? SIGN_IN()} Plans: ${absoluteUrl("/pricing")}.`, true);
       const want = new Set(
         (a.include as string[] | undefined) ?? [
           "install",
@@ -226,42 +222,42 @@ export const TOOLS: Tool[] = [
         e.description,
         "",
         `Tier: ${e.tier} · Platform: ${e.platform} · Category: ${e.category} · File: ${fileNameFor(e)}${e.dependencies.length ? ` · Dependencies: ${e.dependencies.join(", ")}` : ""}`,
-        `Page: ${absoluteUrl(cataloguePath(e)+visualStyleQuery(visualStyle,theme))}`,
-        `Visual style: ${visualStyle}${visualStyle === "crayon" ? " · Style licence: Pro" : ""}`,
-        `Available styles: ${(e.visualStyles ?? ["original"]).join(", ")}${e.visualStyles?.includes("crayon") ? " (Crayon requires Pro)" : ""}`,
+        `Page: ${absoluteUrl(cataloguePath(e)+stylePageQuery(visualStyle,e.tier))}`,
+        `Visual style: ${visualStyle}${visualStyle === "glass" ? " · Style licence: Pro" : ""}`,
+        `Available styles: ${(e.visualStyles ?? ["original"]).join(", ")}${e.visualStyles?.includes("glass") ? " (Glass requires Pro)" : ""}`,
       ];
       if (want.has("install"))
         parts.push(
           "",
           "## Install",
           "```bash",
-          visualStyle === "crayon" ? styleInstallText(e,theme) : installText(e),
+          visualStyle === "glass" ? styleInstallText(e) : installText(e),
           "```",
           "",
           "## Usage",
           "```tsx",
-          selectedMeta.usage,
+          e.usage,
           "```",
         );
-      if (want.has("props") && selectedMeta.props.length)
+      if (want.has("props") && e.props.length)
         parts.push(
           "",
           "## Props",
-          ...selectedMeta.props.map(
+          ...e.props.map(
             (p) =>
               `- \`${p.name}\`: ${p.type}${p.default ? ` (default ${p.default})` : ""}. ${p.description}`,
           ),
         );
       // Controls are public metadata, so Pro components show them without a licence too.
-      if ((want.has("controls") || want.has("props")) && selectedMeta.controls?.length)
-        parts.push("", ...controlsSection(selectedMeta.controls));
+      if ((want.has("controls") || want.has("props")) && e.controls?.length)
+        parts.push("", ...controlsSection(e.controls));
       const needsSource =
         want.has("prompt") || want.has("json") || want.has("code");
       if (needsSource) {
         if (e.tier === "pro" && !ctx.license.ok) {
           parts.push("", proMessage(slug, ctx));
         } else {
-          const src = await readVisualSource(slug, visualStyle, theme);
+          const src = await readVisualSource(slug, visualStyle);
           if (!src)
             parts.push("", "Source isn't available in this deployment.");
           else {
@@ -339,7 +335,7 @@ export const TOOLS: Tool[] = [
       "The exact command that adds a component to the current project (shadcn CLI for web, curl for React Native).",
     inputSchema: {
       type: "object",
-      properties: { slug: { type: "string" }, visualStyle: { type: "string", enum: VISUAL_STYLE_IDS }, theme: { type: "string", enum: ["light", "dark"] } },
+      properties: { slug: { type: "string" }, visualStyle: { type: "string", enum: VISUAL_STYLE_IDS } },
       required: ["slug"],
       additionalProperties: false,
     },
@@ -349,9 +345,7 @@ export const TOOLS: Tool[] = [
       if (!e) return text(`No component "${String(a.slug)}".`, true);
       const style = parseVisualStyle(a.visualStyle);
       if (!style || !supportsVisualStyle(e,style)) return text("That visual style is not available for this component.",true);
-      const theme = parseStyleTheme(a.theme);
-      if (!theme) return text("Choose a light or dark Crayon theme.",true);
-      return text(style === "crayon" ? styleInstallText(e,theme) : installText(e));
+      return text(style === "glass" ? styleInstallText(e) : installText(e));
     },
   },
   {

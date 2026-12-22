@@ -44,8 +44,8 @@ export type ControlsPanelProps = {
  */
 export function ControlsPanel(p: ControlsPanelProps) {
   const { localize } = useSiteI18n();
-  const { visualStyle,styleTheme } = useComponentStyle();
-  const effectiveTier = visualStyle === "crayon" ? "pro" : p.tier;
+  const { visualStyle } = useComponentStyle();
+  const effectiveTier = visualStyle === "glass" ? "pro" : p.tier;
 
   const uid = useId();
   const container = useRef<HTMLElement>(null);
@@ -57,7 +57,7 @@ export function ControlsPanel(p: ControlsPanelProps) {
     observer.observe(node);return () => observer.disconnect();
   }, []);
   const [proPrompt, setProPrompt] = useState<string | null>(null);
-  const selection=`${visualStyle}:${visualStyle==="crayon"?styleTheme:""}`;
+  const selection = visualStyle;
   const [promptStyle,setPromptStyle] = useState(selection);
   const [promptError, setPromptError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -66,20 +66,19 @@ export function ControlsPanel(p: ControlsPanelProps) {
     let live = true;
     setPromptError(false);
     setProPrompt(null);
-    fetchProSource(p.slug, visualStyle,styleTheme).then((s) => {if(live){setProPrompt(s ? s.prompt : "locked");setPromptStyle(selection);}}).catch(() => { if (live) setPromptError(true); });
+    fetchProSource(p.slug, visualStyle).then((s) => {if(live){setProPrompt(s ? s.prompt : "locked");setPromptStyle(selection);}}).catch(() => { if (live) setPromptError(true); });
     return () => {
       live = false;
     };
-  }, [effectiveTier, visualStyle,styleTheme,selection, p.prompt, p.slug, attempt, near]);
+  }, [effectiveTier, visualStyle, selection, p.prompt, p.slug, attempt, near]);
 
   const prompt = (visualStyle === "original" ? p.prompt : null) ?? (promptStyle === selection && typeof proPrompt === "string" && proPrompt !== "locked" ? proPrompt : null);
   // Without the source, a copied snippet would import a file the visitor does not have.
   const locked = effectiveTier === "pro" && proPrompt === "locked";
   const tuned = Object.keys(diffValues(p.controls, p.values)).length;
-  const groups = groupControls(visualStyle === "crayon" ? p.controls.filter(c => c.prop !== "theme") : p.controls);
-  const themeValues = visualStyle === "crayon" && p.controls.some(c=>c.prop==="theme") ? {...p.values,theme:styleTheme} : p.values;
-  const snippet = configuredSnippet(p.usage, p.controls, themeValues, p.props);
-  const selectedSnippet = visualStyle === "crayon" ? styleInstallText({slug:p.slug,platform:p.platform},styleTheme).split("\n").map(line => "// " + line).join("\n") + "\n\n" + snippet : snippet;
+  const groups = groupControls(p.controls);
+  const snippet = configuredSnippet(p.usage, p.controls, p.values, p.props);
+  const selectedSnippet = visualStyle === "glass" ? styleInstallText({slug:p.slug}).split("\n").map(line => "// " + line).join("\n") + "\n\n" + snippet : snippet;
 
   return (
     localize(<section ref={container} aria-labelledby={`${uid}-h`} className="border-t border-white/[0.06] px-3 pb-4 pt-3.5 sm:px-4 sm:pb-5">
@@ -117,7 +116,7 @@ export function ControlsPanel(p: ControlsPanelProps) {
           </ControlActionSlot>}
           {!locked && (effectiveTier === "pro" || prompt) && <ControlActionSlot label="Copy configured prompt" shortLabel="Configured prompt">
           {prompt ? (
-            <CopyButton text={configuredPrompt(prompt, p.name, p.controls, themeValues)} label="Copy configured prompt" shortLabel="Copy prompt" />
+            <CopyButton text={configuredPrompt(prompt, p.name, p.controls, p.values)} label="Copy configured prompt" shortLabel="Copy prompt" />
           ) : promptError ? (
             <button type="button" className="site-btn site-btn-secondary min-h-11 px-3 text-xs" onClick={() => setAttempt((value) => value + 1)}>Retry prompt</button>
           ) : <span className="site-btn h-8 px-3.5 text-xs text-site-fg-3" role="status">Loading prompt…</span>}

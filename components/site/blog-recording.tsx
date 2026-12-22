@@ -2,24 +2,26 @@
 
 import { Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { cardStyleMedia, type CardMediaSource, type CardStylePreviews } from "@/lib/card-style-media";
+import { shownStyle } from "@/lib/visual-styles";
+import { cardStyleMedia, isRecorded, type CardMediaSource, type CardStylePreviews } from "@/lib/card-style-media";
 import { useComponentStyle } from "./component-style";
 import { useBlogExampleControls } from "./blog-example-controls";
 
 type Props = {
+  tier: "free" | "pro";
   media: CardMediaSource;
   styles?: CardStylePreviews;
   name: string;
   labels: { play: string; retry: string; error: string };
 };
 
-export function BlogRecording({ media, styles, name, labels }: Props) {
-  const { visualStyle, styleTheme } = useComponentStyle();
-  const selected = cardStyleMedia(media, styles, visualStyle, styleTheme);
+export function BlogRecording({ tier, media, styles, name, labels }: Props) {
+  const { choice } = useComponentStyle();
+  const selected = cardStyleMedia(media, styles, shownStyle(choice, { tier, recorded: isRecorded(styles) }));
   return <Recording key={selected.video?.mp4 ?? selected.thumb} media={selected} name={name} labels={labels} />;
 }
 
-function Recording({ media, name, labels }: Omit<Props, "styles">) {
+function Recording({ media, name, labels }: Omit<Props, "styles" | "tier">) {
   const ready = useBlogExampleControls();
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);

@@ -1,4 +1,7 @@
-// A styled gallery must play its actual demo, without mounting live components.
+// The gallery plays the recording of whichever style is shown, without mounting
+// live components: Glass on Pro cards and Original on free ones until someone
+// chooses, then the choice wherever a component has it.
+// Needs published Glass recordings.
 // TEST_BASE=<local Worker> TEST_STYLE_LICENSE=<existing fixture> node tests/browser/gallery-style-playback.mjs
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -7,12 +10,11 @@ import { launchChromium } from "../../scripts/lib/browser.mjs";
 const base = process.env.TEST_BASE || "http://127.0.0.1:4189";
 const license = process.env.TEST_STYLE_LICENSE;
 if (!license) throw new Error("Set TEST_STYLE_LICENSE to an existing Pro key scoped to TEST_BASE.");
-const out = process.env.TEST_OUT || "test-results/crayon-motion/gallery";
+const out = process.env.TEST_OUT || "test-results/glass-gallery";
 fs.mkdirSync(out, { recursive: true });
 const browser = await launchChromium({ args: [] });
-const previewVersion=JSON.parse(fs.readFileSync(new URL("../../registry/style-source.json",import.meta.url),"utf8")).previewVersion??2;
-const mediaPrefix=theme=>`/style-previews/crayon/${previewVersion>=3?`v${previewVersion}/${theme}/`:theme==="dark"?"dark/":""}`;
-const lightPrefix=mediaPrefix("light"),darkPrefix=mediaPrefix("dark");
+const { previewVersion = 1 } = JSON.parse(fs.readFileSync(new URL("../../registry/style-source.json", import.meta.url), "utf8"));
+const GLASS = `/style-previews/glass/v${previewVersion}/`, KEY = "dfa-component-style-v2";
 const report = {};
 async function context(options = {}, paid = true) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "no-preference", ...options });
@@ -21,23 +23,31 @@ async function context(options = {}, paid = true) {
 }
 async function choose(page, name) {
   await page.getByRole("button", { name: "Choose component style", exact: true }).click();
-  const menu=page.getByRole("region", { name: "Component styles", exact: true });
+  const menu = page.getByRole("region", { name: "Component styles", exact: true });
   await menu.getByRole("button", { name: new RegExp(`^${name}`) }).click();
-  // A cached entitlement closes immediately. A pending check leaves the menu
-  // open to explain the paid style, so dismiss it before interacting with cards.
-  if(await menu.isVisible())await page.getByRole("button",{name:"Choose component style",exact:true}).click();
+  // A pending or refused entitlement leaves the menu open to explain itself.
+  if (await menu.isVisible()) await page.getByRole("button", { name: "Choose component style", exact: true }).click();
 }
-async function chooseTheme(page,theme){
-  await page.getByRole("button",{name:"Choose component style",exact:true}).click();
-  await page.getByRole("region",{name:"Component styles",exact:true}).getByRole("button",{name:theme,exact:true}).click();
-  await page.getByRole("button",{name:"Choose component style",exact:true}).click();
-  await page.waitForFunction(prefix=>[...document.querySelectorAll(".component-card img")].every(img=>img.src.includes(prefix)),theme==="Dark"?darkPrefix:lightPrefix);
-}
-async function waitForStyle(page, styled) {
-  await page.waitForFunction(styled => {
-    const images = [...document.querySelectorAll(".component-card img")];
-    return images.length > 0 && images.every(img => img.src.includes("/style-previews/crayon/") === styled);
-  }, styled);
+const readCards = (page) => page.locator(".component-card").evaluateAll((cards, glass) => cards.map((card) => ({
+  href: card.getAttribute("href"),
+  pro: [...card.querySelectorAll("span")].some((node) => node.textContent === "Pro"),
+  glass: card.querySelector("img")?.getAttribute("src")?.startsWith(glass) ?? false,
+  responsive: Boolean(card.querySelector("img[srcset]")),
+  sources: [...card.querySelectorAll("video source")].map((source) => source.getAttribute("src")),
+})), GLASS);
+/** A card's poster and film always belong to the same style. */
+async function matched(page, expected) {
+  await page.waitForFunction(([glass, expected]) => {
+    const cards = [...document.querySelectorAll(".component-card")], worn = cards.filter((card) => card.querySelector("img")?.getAttribute("src")?.startsWith(glass));
+    return cards.length > 0 && (expected === "original" ? !worn.length : worn.length > 0);
+  }, [GLASS, expected]);
+  const cards = await readCards(page);
+  for (const card of cards) {
+    assert(card.sources.every((source) => source.startsWith(GLASS) === card.glass), `${card.href}: poster and film show different styles`);
+    if (card.glass) assert.equal(card.responsive, false, `${card.href}: an Original responsive poster survived`);
+  }
+  if (expected === "default") assert(cards.filter((card) => !card.pro).every((card) => !card.glass), "a free card opened in Glass before anyone chose it");
+  return cards;
 }
 async function movingCard(page, prefix) {
   const clip = page.locator(".component-card video").first();
@@ -75,144 +85,113 @@ async function movingCard(page, prefix) {
   return frames;
 }
 try {
+  // The server already knows the default, so nothing changes when scripts arrive.
+  const plain = await context({ javaScriptEnabled: false }, false), served = await plain.newPage();
+  await served.goto(`${base}/components`);
+  const first = (await readCards(served)).map(({ href, glass }) => ({ href, glass }));
+  await plain.close();
   const ctx = await context(), page = await ctx.newPage(), requests = [], errors = [];
-  page.on("request", req => requests.push({ url: req.url().replace(base, ""), type: req.resourceType() }));
-  page.on("pageerror", error => errors.push(error.message));
+  page.on("request", (request) => requests.push(request.url().replace(base, "")));
+  page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${base}/components`);
-  await choose(page, "Crayon");
-  await waitForStyle(page, true);
-  report.crayon = await movingCard(page, lightPrefix);
-  assert.equal(await page.locator(".component-card img[srcset]").count(), 0, "Original responsive posters survived the style switch");
-  assert.equal(await page.locator('.component-card source[src^="/previews/"]').count(), 0, "Original recording covered Crayon");
-  const active = await page.locator(".component-card video").evaluateAll(videos => videos.filter(v => !v.paused).length);
-  assert.ok(active > 0 && active <= 6, `unbounded decoder count: ${active}`);
-  assert.ok(!requests.some(req => /^\/preview\/|^\/api\/styles\//.test(req.url)), "gallery initialized a live component or fetched licensed source");
-  await page.screenshot({ path: `${out}/crayon-playing.png` });
-  await chooseTheme(page,"Dark");
-  report.darkCrayon=await movingCard(page,darkPrefix);
-  assert.equal(await page.locator(`.component-card source[src^="${lightPrefix}"]:not([src^="${darkPrefix}"])`).count(),0,"Light recordings survived the dark theme selection");
-  await page.screenshot({path:`${out}/crayon-dark-playing.png`});
+  const shown = await matched(page, "default");
+  for (const card of first) assert.equal(shown.find((other) => other.href === card.href)?.glass, card.glass, `${card.href} changed style after hydration`);
+  assert.equal(await page.evaluate((key) => localStorage.getItem(key), KEY), null, "the default was saved as a choice");
+  assert.equal(new URL(page.url()).searchParams.has("visualStyle"), false);
+  report.default = { cards: shown.length, glass: shown.filter((card) => card.glass).length };
 
-  const oldCard = await page.locator(".component-card video").first().elementHandle();
+  await choose(page, "Glass");
+  await matched(page, "glass");
+  report.glass = await movingCard(page, GLASS);
+  const active = await page.locator(".component-card video").evaluateAll((videos) => videos.filter((video) => !video.paused).length);
+  assert.ok(active > 0 && active <= 6, `unbounded decoder count: ${active}`);
+  assert.ok(!requests.some((url) => /^\/preview\/|^\/api\/styles\//.test(url)), "gallery initialized a live component or fetched licensed source");
+  await page.screenshot({ path: `${out}/glass-playing.png` });
+
+  const old = await page.locator(".component-card video").first().elementHandle();
   await page.mouse.move(8, 8);
   await page.evaluate(() => scrollBy(0, 1800));
   await page.waitForTimeout(2600);
-  assert.equal(await oldCard.evaluate(video => video.querySelectorAll("source").length), 0, "offscreen recording kept its source");
-  report.offscreenUnloaded = true;
+  assert.equal(await old.evaluate((video) => video.querySelectorAll("source").length), 0, "offscreen recording kept its source");
   await page.locator(".component-card").first().scrollIntoViewIfNeeded();
   await choose(page, "Original");
-  await waitForStyle(page, false);
+  await matched(page, "original");
   report.original = await movingCard(page, "/previews/");
-  assert.equal(await page.locator('.component-card source[src^="/style-previews/"]').count(), 0, "styled recording survived Original selection");
-  await choose(page, "Crayon"); await waitForStyle(page, true);
-  const first = page.locator(".component-card").first(), destination = await first.getAttribute("href");
-  await first.click();
-  await page.waitForURL(url => url.pathname === destination);
-  await page.frameLocator("#preview iframe").locator('[data-licensed-visual-style]').waitFor({ state: "attached", timeout: 30000 });
-  assert.equal(new URL(page.url()).searchParams.get("visualStyle"), "crayon");
-  assert.equal(new URL(page.url()).searchParams.get("theme"),"dark");
-  const preview=page.frameLocator("#preview iframe");
-  await preview.locator('[data-dfa-theme="dark"]').waitFor({state:"attached"});
-  await page.getByRole("group",{name:"Theme",exact:true}).getByRole("button",{name:"Light",exact:true}).click();
-  await preview.locator('[data-dfa-theme="light"]').waitFor({state:"attached"});
-  assert.equal(new URL(page.url()).searchParams.get("theme"),"light");
-  await page.getByRole("group",{name:"Theme",exact:true}).getByRole("button",{name:"Dark",exact:true}).click();
-  await preview.locator('[data-dfa-theme="dark"]').waitFor({state:"attached"});
-  report.navigationPreservedTheme=true;
-  await page.goBack(); await waitForStyle(page, true);
-  report.navigationPreservedStyle = true;
+  await page.reload();
+  await matched(page, "original");
+  assert.equal(await page.evaluate((key) => localStorage.getItem(key), KEY), "original", "an explicit Original was not remembered");
+
+  await choose(page, "Glass");
+  const worn = (await matched(page, "glass")).find((card) => card.glass);
+  await page.locator(`.component-card[href="${worn.href}"]`).first().click();
+  await page.waitForURL((url) => url.pathname === worn.href);
+  await page.frameLocator("#preview iframe").locator("[data-licensed-visual-style]").waitFor({ state: "attached", timeout: 30000 });
+  assert.equal(new URL(page.url()).searchParams.get("visualStyle"), "glass");
+  await page.goBack();
+  await matched(page, "glass");
 
   await page.goto(base);
   await page.mouse.move(8, 8);
   await page.locator('[data-conveyor-row="0"]').scrollIntoViewIfNeeded();
-  await page.waitForFunction(prefix => [...document.querySelectorAll("[data-conveyor-row] video")].some(video => !video.paused && video.readyState >= 2 && video.videoWidth === 960 && video.currentSrc.includes(prefix+"conveyor/")),darkPrefix);
-  report.conveyor = await page.locator("[data-conveyor-row] video").evaluateAll(videos => ({ active: videos.filter(v => !v.paused && v.readyState >= 2).length, decoderCost: videos.filter(v => !v.paused && v.readyState >= 2).reduce((sum, v) => sum + (v.currentSrc.includes("/conveyor/") ? .5 : 1), 0), loaded: videos.filter(v => v.currentSrc).map(v => ({ source: v.currentSrc, width: v.videoWidth })) }));
+  await page.waitForFunction((prefix) => [...document.querySelectorAll("[data-conveyor-row] video")].some((video) => !video.paused && video.readyState >= 2 && video.videoWidth === 960 && video.currentSrc.includes(prefix + "conveyor/")), GLASS);
+  report.conveyor = await page.locator("[data-conveyor-row] video").evaluateAll((videos) => { const live = videos.filter((video) => !video.paused && video.readyState >= 2); return { active: live.length, decoderCost: live.reduce((sum, video) => sum + (video.currentSrc.includes("/conveyor/") ? 0.5 : 1), 0) }; });
   assert.ok(report.conveyor.active > 0 && report.conveyor.active <= 12);
   assert.ok(report.conveyor.decoderCost <= 6);
-  assert.ok(report.conveyor.loaded.every(v => v.source.includes("/style-previews/crayon/")));
   await page.getByRole("button", { name: "Pause conveyor", exact: true }).click();
   await page.waitForFunction(() => document.querySelectorAll("[data-conveyor-row] video").length === 0);
   await page.getByRole("button", { name: "Resume conveyor", exact: true }).click();
-  await page.waitForFunction(() => [...document.querySelectorAll("[data-conveyor-row] video")].some(video => !video.paused && video.readyState >= 2));
-  report.conveyor.pauseResume = true;
-  await chooseTheme(page,"Light");
-  await page.waitForFunction(prefix=>[...document.querySelectorAll("[data-conveyor-row] video")].some(video=>!video.paused&&video.readyState>=2&&video.currentSrc.includes(prefix+"conveyor/")),lightPrefix);
-  report.conveyor.lightAndDark=true;
-  report.themeCoverage=[];
-  for(const route of ["/components?q=Settings","/blocks"]){
-    const start=requests.length;
-    await page.goto(base+route);await waitForStyle(page,true);
-    for(const theme of ["Dark","Light"]){
-      await chooseTheme(page,theme);
-      const prefix=theme==="Dark"?darkPrefix:lightPrefix;
-      await page.waitForFunction(prefix=>[...document.querySelectorAll(".component-card video")].some(video=>!video.paused&&video.readyState>=2&&video.currentSrc.includes(prefix)),prefix);
-      const media=await page.locator(".component-card").evaluateAll(cards=>cards.map(card=>({poster:card.querySelector("img")?.getAttribute("src"),sources:[...card.querySelectorAll("video source")].map(source=>source.getAttribute("src"))})));
-      assert(media.every(card=>card.poster?.includes(prefix)&&card.sources.every(source=>source?.includes(prefix))),route+": a movie or poster retained the previous theme");
-      report.themeCoverage.push({route,theme,media});
-    }
-    await page.reload();await waitForStyle(page,true);
-    assert.equal(await page.evaluate(()=>localStorage.getItem("dfa-component-style-v1")),"crayon");
-    assert.equal(await page.evaluate(()=>localStorage.getItem("dfa-component-theme-v1")),"light");
-    assert.equal(await page.locator(`.component-card img[src^="${darkPrefix}"]`).count(),0);
-    assert(!requests.slice(start).some(request=>/^\/preview\/|^\/api\/styles\//.test(request.url)),"gallery theme switching initialized a live component");
-  }
-  report.refreshRetainsStyleAndTheme=true;
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-conveyor-row] video")].some((video) => !video.paused && video.readyState >= 2));
   assert.deepEqual(errors, []);
   await ctx.close();
 
-  const shared=await context();
-  await shared.addInitScript(()=>{if(window===window.top&&!localStorage.getItem("dfa-component-style-v1")){localStorage.setItem("dfa-component-style-v1","crayon");localStorage.setItem("dfa-component-theme-v1","dark");}});
-  const sharedPage=await shared.newPage();
-  await sharedPage.goto(`${base}/components/agent-approval-gate?visualStyle=crayon&theme=light`);
-  await sharedPage.frameLocator("#preview iframe").locator('[data-dfa-theme="light"]').waitFor({state:"attached"});
-  assert.equal(await sharedPage.evaluate(()=>localStorage.getItem("dfa-component-theme-v1")),"light");
-  await sharedPage.goto(`${base}/components`);await waitForStyle(sharedPage,true);
-  assert.equal(await sharedPage.locator(`.component-card img[src^="${darkPrefix}"]`).count(),0,"Fresh navigation lost the shared link's light theme");
-  await shared.close();
-  report.sharedLinkTheme=true;
+  // Links and saved choices from Crayon open Glass.
+  const retired = await context();
+  await retired.addInitScript(() => { localStorage.setItem("dfa-component-style-v1", "crayon"); localStorage.setItem("dfa-component-theme-v1", "dark"); });
+  const retiredPage = await retired.newPage();
+  for (const query of ["", "?visualStyle=crayon&theme=dark"]) {
+    assert.equal((await retiredPage.goto(`${base}/components${query}`)).status(), 200);
+    await matched(retiredPage, "glass");
+    assert.equal(await retiredPage.evaluate((key) => localStorage.getItem(key), KEY), "glass");
+  }
+  await retired.close();
 
   for (const preference of ["reduced-motion", "save-data"]) {
     const ctx = await context(preference === "reduced-motion" ? { reducedMotion: "reduce" } : {});
-    if (preference === "save-data") await ctx.addInitScript(() => {
-      if (navigator.connection) Object.defineProperty(navigator.connection, "saveData", { configurable: true, get: () => true });
-    });
-    const page = await ctx.newPage(), mediaRequests = [];
-    page.on("request", req => { if (req.resourceType() === "media") mediaRequests.push(req.url()); });
-    await page.goto(`${base}/components`); await choose(page, "Crayon"); await waitForStyle(page, true); await chooseTheme(page,"Dark");
-    await page.locator(".component-card").first().scrollIntoViewIfNeeded(); await page.waitForTimeout(1200);
+    if (preference === "save-data") await ctx.addInitScript(() => { if (navigator.connection) Object.defineProperty(navigator.connection, "saveData", { configurable: true, get: () => true }); });
+    const page = await ctx.newPage(), media = [];
+    page.on("request", (request) => { if (request.resourceType() === "media") media.push(request.url()); });
+    await page.goto(`${base}/components`);
+    await choose(page, "Glass");
+    await matched(page, "glass");
+    await page.waitForTimeout(1200);
     assert.equal(await page.locator(".component-card source").count(), 0);
-    assert.deepEqual(mediaRequests, [], `${preference} still downloaded recordings`);
+    assert.deepEqual(media, [], `${preference} still downloaded recordings`);
     report[preference] = { posterOnly: true };
     await ctx.close();
   }
-  const guest = await context({}, false), guestPage = await guest.newPage(),guestRequests=[];
-  guestPage.on("request",request=>guestRequests.push(request.url().replace(base,"")));
-  await guestPage.goto(`${base}/components?q=Settings`);
-  await guestPage.getByRole("button",{name:"Choose component style",exact:true}).click();
-  await guestPage.getByRole("region",{name:"Component styles",exact:true}).getByRole("button",{name:"Dark",exact:true}).click();
-  await guestPage.getByText("Preview the look. Pro unlocks Crayon components, prompts and MCP access.", { exact: true }).waitFor();
-  await waitForStyle(guestPage,true);
-  await guestPage.getByRole("button",{name:"Choose component style",exact:true}).click();
-  report.guestDarkPreview=await movingCard(guestPage,darkPrefix);
-  await chooseTheme(guestPage,"Light");report.guestLightPreview=await movingCard(guestPage,lightPrefix);
-  assert.equal(new URL(guestPage.url()).searchParams.get("theme"),"light","gallery URL retained a stale theme that would override the saved preference");
-  assert.equal(new URL(guestPage.url()).searchParams.get("q"),"Settings","style selection discarded the search query");
-  await guestPage.reload();await waitForStyle(guestPage,true);
-  assert.equal(await guestPage.evaluate(()=>localStorage.getItem("dfa-component-style-v1")),"crayon");
-  assert.equal(await guestPage.evaluate(()=>localStorage.getItem("dfa-component-theme-v1")),"light");
-  assert.equal(await guestPage.locator(`.component-card img[src^="${darkPrefix}"]`).count(),0);
-  assert(!guestRequests.some(url=>/^\/preview\/|^\/api\/styles\//.test(url)),"public recorded previews loaded licensed live material");
-  for(const theme of ["light","dark"]){
-    const source=await guest.request.get(`${base}/api/registry/hero-swiss-grid?visualStyle=crayon&theme=${theme}`);
-    assert.equal(source.status(),401);assert(source.headers()["cache-control"].includes("no-store"));assert(!(await source.text()).includes("DFA_LICENSED_VISUAL_CSS"));
+
+  // Without a licence the films are public; the live material and source are not.
+  const guest = await context({}, false), guestPage = await guest.newPage(), asked = [];
+  guestPage.on("response", async (response) => { if (response.url().includes("/api/styles/")) asked.push(await response.text().catch(() => "")); });
+  await guestPage.goto(`${base}${worn.href}?visualStyle=glass`);
+  await guestPage.getByText("Recorded in Glass, which comes with Pro.", { exact: true }).waitFor();
+  assert.equal(await guestPage.frameLocator("#preview iframe").locator("[data-licensed-visual-style]").count(), 0);
+  assert(asked.length > 0 && asked.every((body) => !/--glass-|data:image/.test(body)), "licensed material reached a visitor without a licence");
+  await guestPage.getByRole("button", { name: "Try it live in Original", exact: true }).click();
+  await guestPage.locator("#preview video").waitFor({ state: "detached" });
+  const slug = worn.href.split("/").pop();
+  for (const path of [`/api/registry/${slug}?visualStyle=glass`, `/api/pro/source/${slug}?visualStyle=glass`, `/r/styles/glass/${slug}.json`]) {
+    const response = await guest.request.get(base + path);
+    const body = await response.text();
+    // The site's own source panel answers 200 with a locked flag.
+    assert([401, 403].includes(response.status()) || JSON.parse(body).locked === true, `${path} answered ${response.status()}`);
+    assert(response.headers()["cache-control"].includes("no-store"));
+    assert(!body.includes("DFA_GLASS_CSS"));
   }
-  await guestPage.goto(`${base}/components/hero-swiss-grid`);
-  await guestPage.frameLocator("#preview iframe").getByText("Crayon is a Pro style.",{exact:true}).waitFor();
-  assert.equal(await guestPage.frameLocator("#preview iframe").locator("[data-licensed-visual-style]").count(),0);
-  report.guestMoviesAndPersistence=true;report.guestLiveAndSourceStillLocked=true;
+  report.guestStillLocked = true;
   await guest.close();
   fs.writeFileSync(`${out}/report.json`, JSON.stringify(report, null, 2));
-  console.log("Styled and Original recordings animate; offscreen unloading, navigation, preferences and guest access passed.");
+  console.log("Defaults, choices, matched films and posters, unloading, reduced motion and guest access passed.");
 } catch (error) {
   fs.writeFileSync(`${out}/report.json`, JSON.stringify({ ...report, error: error.message }, null, 2));
   throw error;

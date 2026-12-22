@@ -104,7 +104,7 @@ Every browser event also carries: `path`, `$current_url`, `page_type`, `slug`,
 | `agent_connected` *(server)* | an MCP client initialized on `/mcp` or `/mcp/pro` | `path`, `label` (client name), `plan` |
 | `agent_tool_used` *(server)* | an MCP tool call | `target` (tool), `slug`, `label`, `plan` |
 | `agent_sign_in_required` *(server)* | an MCP client got 401 | `label`, `error` (`missing` / `rejected`) |
-| `registry_item_served` *(server)* | component source returned by `/api/registry`, `/r/pro` or `/r/styles/crayon` | `path`, `slug`, `label`, `plan` |
+| `registry_item_served` *(server)* | component source returned by `/api/registry`, `/r/pro` or `/r/styles/glass` | `path`, `slug`, `label`, `plan` |
 | `registry_item_refused` *(server)* | the same request without a valid licence | `path`, `slug`, `label`, `error` |
 
 Agent events carry the account id when the client signed in. They never carry

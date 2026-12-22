@@ -44,9 +44,9 @@ export function SourceTabs({
 }) {
   const { localize } = useSiteI18n();
 
-  const { visualStyle,styleTheme } = useComponentStyle();
-  const effectiveTier = visualStyle === "crayon" ? "pro" : tier;
-  const selectedInstall = visualStyle === "crayon" ? styleInstallText({slug,platform},styleTheme) : installText;
+  const { visualStyle } = useComponentStyle();
+  const effectiveTier = visualStyle === "glass" ? "pro" : tier;
+  const selectedInstall = visualStyle === "glass" ? styleInstallText({slug}) : installText;
   const reduce = useReducedMotion();
   const uid = useId();
   const container = useRef<HTMLDivElement>(null);
@@ -55,7 +55,7 @@ export function SourceTabs({
   const selectTab = (next: Tab) => { setTab(next); setVisited(current => current.has(next) ? current : new Set([...current, next])); };
   const [tab, setTab] = useState<Tab>("code");
   const [loadedSource, setSource] = useState<SourcePayload | null>(initial);
-  const selection=`${visualStyle}:${visualStyle==="crayon"?styleTheme:""}`;
+  const selection = visualStyle;
   const [sourceStyle,setSourceStyle] = useState(selection);
   const source = sourceStyle === selection ? loadedSource : null;
   const [status, setStatus] = useState<"ready" | "loading" | "locked" | "error">(initial ? "ready" : "loading");
@@ -75,7 +75,7 @@ export function SourceTabs({
     if (initial && visualStyle === "original" || !near) return;
     let live = true;
     setStatus("loading");
-    (effectiveTier === "free" ? fetchFreeSource(slug) : fetchProSource(slug, visualStyle,styleTheme)).then((data) => {
+    (effectiveTier === "free" ? fetchFreeSource(slug) : fetchProSource(slug, visualStyle)).then((data) => {
       if (!live) return;
       if (!data) return setStatus("locked");
       setSource(data);
@@ -85,7 +85,7 @@ export function SourceTabs({
     return () => {
       live = false;
     };
-  }, [initial, slug, effectiveTier, visualStyle,styleTheme,selection, near, attempt]);
+  }, [initial, slug, effectiveTier, visualStyle, selection, near, attempt]);
 
   const agentBrief = source
     ? `Add the "${name}" component from Design for AI to this project.\n\n## Install\n${selectedInstall}\n\n## Design brief\n${source.prompt.trim()}\n\n## Source (${fileName})\n\`\`\`tsx\n${source.code.trim()}\n\`\`\`\n`
@@ -148,7 +148,7 @@ export function SourceTabs({
       </div>
 
       <p className="px-4 pt-3 text-[13px] text-site-fg-3 sm:px-5">
-        {visualStyle === "crayon" ? "Crayon · Pro · " : ""}{tab === "code" ? fileName : TABS.find((t) => t.key === tab)!.hint}
+        {visualStyle === "glass" ? "Glass · Pro · " : ""}{tab === "code" ? fileName : TABS.find((t) => t.key === tab)!.hint}
       </p>
 
       {TABS.map((item) => <div key={item.key} role="tabpanel" id={`${uid}-panel-${item.key}`} aria-labelledby={`${uid}-tab-${item.key}`} hidden={tab !== item.key} tabIndex={tab === item.key ? 0 : -1} className="relative">

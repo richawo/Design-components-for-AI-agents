@@ -103,9 +103,11 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
       ? { label: BLOCK_LABELS[e.blockType] }
       : CATEGORIES[e.category];
   const thumb = thumbnailFor(slug);
+  const glass = toCard(e).styleMedia?.glass;
+  const film = glass && typeof glass !== "string" && glass.thumb && glass.video ? { poster: glass.thumb, video: glass.video.mp4 } : null;
 
   return (
-    localize(<SiteI18n locale={locale} inherit dictionary={{ ...await siteCopy(locale, "detail", [e.name, ...related.map(entry => entry.name), ...(e.components ?? []).flatMap(slug => { const entry = getComponent(slug); return entry ? [entry.name] : []; })]), ...Object.fromEntries((e.controls ?? []).flatMap((control) => [control.label, control.group, ...(control.options ?? []).map((option) => typeof option === "object" ? option.label : typeof option === "string" ? option : undefined)]).filter((key): key is string => !!key).map((key) => [key, selectedCopy[key] ?? key])) }}><ComponentStyleProvider slug={slug} styles={e.visualStyles}><div className="mx-auto max-w-[86rem] px-5 pb-28 sm:px-8">
+    localize(<SiteI18n locale={locale} inherit dictionary={{ ...await siteCopy(locale, "detail", [e.name, ...related.map(entry => entry.name), ...(e.components ?? []).flatMap(slug => { const entry = getComponent(slug); return entry ? [entry.name] : []; })]), ...Object.fromEntries((e.controls ?? []).flatMap((control) => [control.label, control.group, ...(control.options ?? []).map((option) => typeof option === "object" ? option.label : typeof option === "string" ? option : undefined)]).filter((key): key is string => !!key).map((key) => [key, selectedCopy[key] ?? key])) }}><ComponentStyleProvider slug={slug} styles={e.visualStyles} tier={e.tier} recorded={!!glass}><div className="mx-auto max-w-[86rem] px-5 pb-28 sm:px-8">
       <JsonLd
         data={[
           {
@@ -229,8 +231,10 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
             height={e.previewHeight}
             platform={e.platform}
             theme={e.theme}
+            glassTheme={e.glassTheme}
             tier={e.tier}
             hasDemo={!!e.demo}
+            film={film}
             controls={e.controls}
             usage={e.usage}
             props={e.props}

@@ -1,131 +1,129 @@
 import { describe, expect, it } from "vitest";
-import { parse } from "@babel/parser";
-import { makeStyledSource, materialCss, materialCanvasClasses, styleRoots } from "../scripts/lib/component-styles.mjs";
 import fs from "node:fs";
 import path from "node:path";
-const material={css:'/* private material fixture */',prompt:'Keep the keyboard interaction.',appearance:'light',font:{family:'Hand',url:'https://example.invalid/font.woff2',weight:'400 700'},palette:{page:'#fff8e7',ink:'#2d3027',onInk:'#fff8e7',surface:'#fff8e7'}};
-const meta={slug:'test',platform:'web',usage:'import { Widget } from "./test";\n<Widget />'};
-describe('licensed style compilation',()=>{
- it('changes private engine defaults with the theme while preserving explicit caller values',()=>{
-  const source={slug:'test',code:'"use client";const DEFAULTS={inkA:"#ededef",inkB:"#0b0b0c"} as const;export function Widget({inkA=DEFAULTS.inkA}){return <div style={{color:inkA}}>Hello</div>}',prompt:'base',promptJson:'{}'};
-  const value=makeStyledSource(meta,source,{...material,themes:{light:{ink:'#171719',page:'#fafafa'},dark:{ink:'#ededef',page:'#000000'}},defaults:{test:{inkA:{binding:'DEFAULTS',role:'ink'},inkB:{binding:'DEFAULTS',role:'page'}}}})!;
-  expect(value.code).toContain('inkA:(DFA_CRAYON_THEME === "dark" ? "#ededef" : "#171719")');
-  expect(value.code).toContain('inkA=DEFAULTS.inkA');expect(value.code).toContain('color:inkA');
- });
- it('styles named and demo exports while preserving component callbacks and imports',()=>{
-  const source={slug:'test',code:'"use client";\nexport function Widget({onClick}:{onClick:()=>void}) { const vars={"--w-bg":"#000","--w-ink":"#fff"}; return <button style={vars} onClick={onClick}>Run</button>; }\nexport default function Demo(){ return <div><Widget onClick={()=>{}} /></div>; }',prompt:'Base brief.',promptJson:'{}'};
-  const value=makeStyledSource(meta,source,material)!;
-  expect(value.code).toContain('onClick={onClick}');expect(value.code).toContain('data-dfa-style="crayon"');expect(value.code).toContain('--w-bg:#fff8e7!important');expect(value.code).toContain('--w-ink:#2d3027!important');expect(value.code).toContain('export function Widget');expect(value.code).toContain('export default function Demo');expect(value.prompt).toContain('Base brief.');expect(JSON.parse(value.promptJson).visualStyle.tier).toBe('pro');
-  expect(()=>parse(value.code,{sourceType:'module',plugins:['typescript','jsx']})).not.toThrow();expect(source.code).not.toContain('data-dfa-style');
- });
- it('leaves empty states, nested functions, source media and existing values intact',()=>{
-  const source={slug:'test',code:'export function Widget(){ if (!open) return null; const helper=()=> <span>Helper</span>; return <section><img src="/real-product.png" />{helper()}</section> }',prompt:'base',promptJson:'{}'};
-  const value=makeStyledSource(meta,source,material)!;expect(value.code.match(/data-dfa-style/g)).toHaveLength(1);expect(value.code).toContain('return null;');expect(value.code).toContain('src="/real-product.png"');expect(value.code).toContain('()=> <span>Helper</span>');
- });
- it('covers SVG, portals, aliased exports and custom component roots',()=>{
-  expect(styleRoots(meta,'export function Widget(){return <svg/>}')).toHaveLength(1);
-  expect(styleRoots(meta,'export function Widget(){return createPortal(<div/>, document.body)}')).toHaveLength(1);
-  expect(styleRoots(meta,'function Widget(){return <Provider><div/></Provider>} export {Widget};')).toHaveLength(1);
- });
- it('keeps React Native exports native while adapting surfaces and heading typography',()=>{
-  const source={slug:'test',code:'import {View,Text,StyleSheet} from "react-native"; export function Widget(){return <View style={s.card}><Text style={s.heading}>Hello</Text></View>} const s=StyleSheet.create({card:{backgroundColor:"#111111"},heading:{color:"#ffffff",fontSize:28}});',prompt:'base',promptJson:'{}'};
-  const value=makeStyledSource({...meta,platform:'mobile'},source,material)!;
-  expect(value.code).toContain('backgroundColor:"#fff8e7"');expect(value.code).toContain('fontFamily: DFAStylePlatform.select');
-  expect(value.code).not.toContain('<style>');expect(value.code).not.toContain('data-dfa-style');expect(value.code).toContain('<View style={s.card}>');
-  expect(()=>parse(value.code,{sourceType:'module',plugins:['typescript','jsx']})).not.toThrow();
- });
- it('keeps native avatar initials legible when their neutral gradient is adapted',()=>{
-  const source={slug:'test',code:'import {View,Text} from "react-native";const THEMES={light:{avatar:["#222222","#111111"],avatarInk:"#ffffff"}};export function Widget(){return <View><Text>IM</Text></View>}',prompt:'Base',promptJson:'{}'};
-  const result=makeStyledSource({...meta,platform:'mobile'},source,material)!;
-  expect(result.code).toContain('avatar:["#fff8e7","#fff8e7"]');expect(result.code).toContain('avatarInk:"#2d3027"');
- });
- it('adapts neutral native backdrop stops while retaining meaningful coloured stops',()=>{
-  const source={slug:'test',code:'import {View} from "react-native";import {LinearGradient} from "expo-linear-gradient";const C={bgTop:"#191919",bg:"#000000",block:["#191919","#090909"] as const};export function Widget(){return <View><LinearGradient colors={[C.bgTop,"#0b0b0b","#e78040",C.bg,"rgba(32,32,32,0.6)"]}/></View>}',prompt:'Base',promptJson:'{}'};
-  const result=makeStyledSource({...meta,platform:'mobile'},source,material)!;
-  expect(result.code).toContain('block:["#fff8e7","#fff8e7"]');expect(result.code).toContain('bgTop:"#fff8e7"');expect(result.code).toContain('colors={[C.bgTop,"#fff8e7","#e78040",C.bg,("#fff8e7" + "99")]}');
- });
- it('styles dynamically bound palette tokens without overriding an explicit accent',()=>{
-  const source={slug:'test',code:'export function Widget({accent="red"}){const palette={field:"#111",label:"#ddd"}; return <form style={Object.fromEntries(Object.entries(palette).map(([k,v])=>["--w-"+k,v]))}><label className="text-[var(--w-label)]">Email</label><input className="bg-[var(--w-field)]"/><button style={{"--w-accent":accent}} className="bg-[var(--w-accent)]">Continue</button></form>}',prompt:'base',promptJson:'{}'};
-  const value=makeStyledSource(meta,source,{...material,palette:{...material.palette,accent:'#b74e28'}})!;
-  expect(value.styleCss).toContain('--w-label:#2d3027!important');
-  expect(value.styleCss).toContain('--w-field:#fff8e7!important');
-  expect(value.styleCss).not.toContain('--w-accent:#b74e28!important');
-  expect(value.code).toContain('"--w-accent":accent');
- });
- it('preserves the foreground calculated for an unchanged accent fill',()=>{
-  const source={slug:'test',code:'export function Widget({accent="#1d4ed8"}){const vars={"--w-ink":"#111111","--w-accent":accent,"--w-accent-ink":"#ffffff","--w-accent-text":"#ffffff","--w-onAccent":"#ffffff","--on-brand":"#ffffff"};return <button style={vars} className="bg-[var(--w-accent)] text-[var(--w-accent-ink)]">Hold dates</button>}',prompt:'base',promptJson:'{}'};
-  const value=makeStyledSource(meta,source,material)!;
-  for(const token of ['--w-accent','--w-accent-ink','--w-accent-text','--w-onAccent','--on-brand'])expect(value.styleCss).not.toContain(token+':');
-  expect(value.styleCss).toContain('--w-ink:#2d3027!important');
-  expect(value.code).toContain('"--w-accent-ink":"#ffffff"');
- });
- it('still adapts inverse text when its neutral ink fill changes',()=>{
-  const source={slug:'test',code:'export function Widget(){const vars={"--w-ink":"#111111","--w-on-ink":"#ffffff"};return <button style={vars} className="bg-[var(--w-ink)] text-[var(--w-on-ink)]">Continue</button>}',prompt:'base',promptJson:'{}'};
-  const value=makeStyledSource(meta,source,material)!;
-  expect(value.styleCss).toContain('--w-ink:#2d3027!important');
-  expect(value.styleCss).toContain('--w-on-ink:#fff8e7!important');
- });
- it('keeps authored receipt paper and its contrasting ink together in both themes',()=>{
-  const source={slug:'test',code:'export function Widget(){const vars={"--print-paper":"#f3efe4","--print-receipt":"#f4f0e5","--print-ink":"#24221c","--print-cta-ink":"#111111","--ui-ink":"#111111"};return <section style={vars}><div className="bg-(--print-receipt) text-(--print-ink)">Printed receipt</div><button className="bg-(--print-paper) text-(--print-cta-ink)">Buy</button></section>}',prompt:'base',promptJson:'{}'};
-  const value=makeStyledSource(meta,source,{...material,themes:{light:material.palette,dark:{...material.palette,ink:'#ededef',surface:'#0a0a0b'}}})!;
-  for(const token of ['--print-paper','--print-receipt','--print-ink','--print-cta-ink'])expect(value.styleCss).not.toContain(token+':var(--dfa-crayon-');
-  expect(value.styleCss).toContain('--ui-ink:var(--dfa-crayon-ink)!important');
-  expect(value.styleCss).toContain('[class~="bg-(--print-receipt)"]');
-  expect(value.styleCss).toContain('--dfa-ink-pencil:var(--print-ink)');
-  expect(value.code).toContain('"--print-ink":"#24221c"');
- });
- it('retains a calculated foreground on an unchanged caller-selected accent',()=>{
-  const source={slug:'test',code:'export function Widget({accent="#000000"}){const fill=accent;const ink=inkOn(fill);const vars={"--button-accent":fill,"--button-ink":ink,"--ui-ink":"#111111"};return <button style={vars}>Start building</button>}',prompt:'base',promptJson:'{}'};
-  const value=makeStyledSource(meta,source,material)!;
-  expect(value.styleCss).not.toContain('--button-ink:');
-  expect(value.styleCss).toContain('--ui-ink:#2d3027!important');
-  expect(value.code).toContain('const ink=inkOn(fill)');
- });
- it('keeps white overlay ink on fixed dark shader artwork without changing the host palette',()=>{
-  const source={slug:'test',code:'const shader="vec3 ink = vec3(0.027, 0.027, 0.031);";export function Widget(){return <div className="bg-[#070708]"><h2 className="text-white">The light moves.</h2></div>}',prompt:'base',promptJson:'{}'};
-  const value=makeStyledSource(meta,source,{...material,themes:{light:material.palette,dark:{ink:'#ededef',page:'#000000',onInk:'#000000'}}})!;
-  expect(value.styleCss).toContain('[class~="bg-[#070708]"]{--dfa-crayon-scheme:dark;');
-  expect(value.styleCss).toContain('--dfa-crayon-ink:#ededef;');
-  expect(value.code).toContain('vec3 ink = vec3(0.027, 0.027, 0.031)');
- });
- it('matches overlays to authored black canvas stages and their dark glass labels',()=>{
-  const source='renderer.setClearColor(0x000000, 1); export function Scene(){return <div className="bg-black text-white"><h2>Survey sheet</h2></div>}';
-  const pack={...material,themes:{light:material.palette,dark:{ink:'#ededef',page:'#000000',onInk:'#000000'}}};
-  expect(materialCss(source,pack)).toContain('[class~="bg-black"]{--dfa-crayon-scheme:dark;');
-  expect(materialCanvasClasses(source,pack)).toEqual(['bg-black']);
-  expect(materialCanvasClasses(source.replace('0x000000, 1','0x000000, 0'),pack)).toEqual([]);
-  expect(materialCanvasClasses('new THREE.WebGLRenderer();'+source.replace('0x000000, 1','0x000000, 0'),pack)).toEqual(['bg-black']);
-  expect(materialCanvasClasses('new THREE.WebGLRenderer();renderer.setClearColor(palette.background,1);<div className="bg-(--stage) text-(--ink)"/>',pack)).toEqual([]);
-  expect(materialCanvasClasses('new THREE.WebGLRenderer(); <div className="bg-[#0e0e10]/90 bg-[#111]/[0.94] bg-[#111]/20"/>',pack)).toEqual(['bg-[#0e0e10]/90','bg-[#111]/[0.94]']);
-  expect(materialCanvasClasses('canvas.getContext("2d");ctx.fillText("Sample",0,0);<footer className="bg-black"><canvas/></footer>',pack)).toEqual(['bg-black']);
-  expect(materialCanvasClasses('canvas.getContext("2d");<article className="bg-black"/>',pack)).toEqual([]);
-  expect(materialCanvasClasses('const theme="light";canvas.getContext("2d");ctx.fillText("Sample",0,0);<article className="bg-black"><canvas/></article>',pack)).toEqual([]);
-  expect(materialCanvasClasses('const css=".ebt-edge{}";const style={offsetPath:"path(M0 0)"};<article className="bg-[#09090b] text-white"/>',pack)).toEqual(['bg-[#09090b]']);
-  expect(materialCanvasClasses('const style={offsetPath:"path(M0 0)"};<article className="bg-[#09090b] text-white"/>',pack)).toEqual([]);
-  expect(materialCanvasClasses('function Panel({theme="light"}){return <article className="bg-[#09090b]"/>}',pack)).toEqual([]);
-  expect(materialCanvasClasses('const id="fcs-demo-pill";function Footer({theme="system"}){return <footer className="bg-black"/>}',pack)).toEqual(['bg-black']);
-  expect(materialCss(source.replace('0x000000, 1','0x000000, 0'),pack)).not.toContain('[class~="bg-black"]{--dfa-crayon-scheme:dark;');
- });
- it('keeps a layered selected pill label contrasting with its unchanged bright paint',()=>{
-  const source='export function Widget({selected=true}){return <button role="radio" aria-checked={selected} className={selected?"relative text-black":"relative text-white"}>{selected&&<span className="absolute inset-0" style={{background:"#ededef"}}/>}<span className="relative">Front</span></button>}';
-  const pack={...material,themes:{light:material.palette,dark:{...material.palette,ink:'#ededef'}}};
-  const value=materialCss(source,pack);
-  expect(value).toContain('[role="radio"][class~="text-black"]:not([class*="bg-"])');
-  expect(value).toContain('color:#2d3027!important;--dfa-ink-pencil:#2d3027');
-  expect(materialCss(source.replace('relative text-black','relative bg-(--paint) text-black'),pack)).not.toContain('[role="radio"][class~="text-black"]');
- });
- it('keeps generated styled sources out of public registry files',()=>{
-  const files=fs.readdirSync(path.resolve('public/r')).filter(f=>f.endsWith('.json'));
+import { makeStyledSource, styleRoots } from "../scripts/lib/glass/compile.mjs";
+import { glassCss, parseGlassKey } from "../scripts/lib/glass/css.mjs";
+import { inksFor, readable } from "../scripts/lib/glass/ink.mjs";
+import { luminance } from "../scripts/lib/glass/tune.mjs";
+
+const lights = { dusk: { scene: "dark", tint: "27 30 66", image: "data:image/avif;base64,ZGFyaw==" }, pearl: { scene: "light", tint: "250 250 254", image: "data:image/avif;base64,cGFsZQ==" } } as const;
+const entry = { light: "dusk", pale: "pearl", tone: "dark" as const, themed: true, dark: { density: 0.7 }, lightTone: { density: 0.6 }, rules: { pane: [".bg-\\(--w-surface\\)"], stage: [".bg-black"], "dark/step:0.06": [".bg-\\(--w-raised\\)"], "light/step:-0.04": [".bg-\\(--w-raised\\)"], "step:0.08@(hover: hover)": [".hover\\:bg-\\(--w-raised\\):hover"] } };
+const pack = { css: "/* licensed fixture */", prompt: "Keep the keyboard interaction.", material: { blur: "28px" }, lights, map: { test: entry } };
+const meta = { slug: "test", platform: "web", usage: "<Widget />" };
+const source = (code: string) => ({ slug: "test", code, prompt: "Base brief.", promptJson: '{"purpose":"Test"}' });
+
+describe("Glass compilation", () => {
+  it("marks named and demo exports while preserving callbacks, imports and values", () => {
+    const value = makeStyledSource(meta, source('"use client";\nimport { useState } from "react";\nexport function Widget({ onClick, theme = "dark" }: { onClick: () => void; theme?: "light" | "dark" }) { return <button className="bg-(--w-surface)" onClick={onClick}>Run</button>; }\nexport default function Demo() { return <div className="bg-black"><Widget onClick={() => {}} /></div>; }'), pack)!;
+    expect(value.code.startsWith('"use client";\nimport { useState } from "react";')).toBe(true);
+    expect(value.code).toContain('onClick={onClick} data-dfa-style="glass" data-dfa-tone={theme}>Run');
+    expect(value.code).toContain('<div className="bg-black" data-dfa-style="glass">');
+    expect(value.code.match(/<style>\{DFA_GLASS_CSS\}<\/style>/g)).toHaveLength(2);
+    expect(value.prompt).toBe("Base brief.\n\n## Glass visual style (Pro)\n\nKeep the keyboard interaction.");
+    expect(JSON.parse(value.promptJson)).toMatchObject({ purpose: "Test", visualStyle: { id: "glass", tier: "pro" } });
+  });
+  it("adds no script, font, dependency or outside request", () => {
+    const base = source('export function Widget() { return <section>Hello</section>; }'), value = makeStyledSource(meta, base, pack)!;
+    const added = value.code.replace(base.code, "");
+    expect(added).not.toMatch(/\bimport\b|useEffect|@font-face|https?:|<script/);
+    for (const url of value.styleCss.match(/url\([^)]*\)/g) ?? []) expect(url).toMatch(/^url\("data:image\//);
+  });
+  it("leaves empty states, nested functions and source media intact", () => {
+    const value = makeStyledSource(meta, source('export function Widget(){ if (!open) return null; const helper=()=> <span>Helper</span>; return <section><img src="/real-product.png" />{helper()}</section> }'), pack)!;
+    expect(value.code.match(/data-dfa-style="glass"/g)!.length).toBe(1);
+    expect(value.code).toContain("return null;");
+    expect(value.code).toContain('src="/real-product.png"');
+    expect(value.code).toContain("()=> <span>Helper</span>");
+  });
+  it("covers SVG, portals, aliased exports and custom component roots", () => {
+    expect(styleRoots(meta, "export function Widget(){return <svg/>}")).toHaveLength(1);
+    expect(styleRoots(meta, "export function Widget(){return createPortal(<div/>, document.body)}")).toHaveLength(1);
+    expect(styleRoots(meta, "function Widget(){return <Provider><div/></Provider>} export {Widget};")).toHaveLength(1);
+    expect(makeStyledSource(meta, source("function Widget(){return <Provider><div/></Provider>} export {Widget};"), pack)!.code).toContain('<div data-dfa-style="glass" style={{display:"contents"}}><Provider>');
+  });
+  it("follows a theme held on a props object, and states a light component's tone", () => {
+    expect(makeStyledSource(meta, source("export function Widget(props:{theme?:string}){const dark=props.theme!=='light';return <div>{String(dark)}</div>}"), pack)!.code).toContain("data-dfa-tone={props.theme}");
+    expect(makeStyledSource(meta, source("export function Widget(){return <div/>}"), { ...pack, map: { test: { ...entry, tone: "light", themed: false } } })!.code).toContain('data-dfa-tone="light"');
+  });
+  it("opens a component light by changing its own default, and refuses when it cannot", () => {
+    const light = { ...pack, map: { test: { ...entry, prefer: "light" } } }, code = 'export function Widget({ theme = "dark" }: { theme?: "light" | "dark" }) { return <div>{theme}</div>; }\nexport default function Demo(props: { theme?: string }) { const theme = props.theme ?? "dark"; return <Widget theme={theme === "dark" ? "dark" : "light"} />; }';
+    const value = makeStyledSource(meta, source(code), light)!;
+    expect(value.code).toContain('Widget({ theme = "light" }'); expect(value.code).toContain('props.theme ?? "light"'); expect(value.code).toContain('theme === "dark" ? "dark"');
+    expect(JSON.parse(value.promptJson).visualStyle.opens).toBe("light");
+    expect(() => makeStyledSource(meta, source("export function Widget(){return <div/>}"), light)).toThrow("no theme default");
+  });
+  it("offers nothing for native components or any outside the reviewed map", () => {
+    expect(makeStyledSource({ ...meta, platform: "mobile" }, source("export function Widget(){return <View/>}"), pack)).toBeNull();
+    expect(makeStyledSource({ ...meta, slug: "unreviewed" }, source("export function Widget(){return <div/>}"), pack)).toBeNull();
+  });
+});
+
+describe("Glass stylesheet", () => {
+  const { css } = glassCss(entry, pack);
+  it("scopes every rule to a Glass root", () => {
+    for (const rule of css.replace(pack.css, "").replace(/url\("[^"]*"\)/g, "url()").matchAll(/(?:^|\}|\{)\s*([^{}@]+)\{/g)) expect(rule[1]).toContain('[data-dfa-style="glass"]');
+  });
+  it("orders resting paint before hover, so hover always wins", () => {
+    expect(css.indexOf(":hover")).toBeGreaterThan(css.lastIndexOf(".bg-\\(--w-raised\\))"));
+  });
+  it("gives each tone its own light and steps, and a single-theme component one light", () => {
+    expect(css).toContain(lights.dusk.image); expect(css).toContain(lights.pearl.image);
+    const one = glassCss({ ...entry, themed: false }, pack).css;
+    expect(one).toContain(lights.dusk.image); expect(one).not.toContain(lights.pearl.image);
+  });
+  it("keeps focus rings and lets people replace the backdrop", () => {
+    expect(css).toMatch(/box-shadow:var\(--tw-ring-shadow,/);
+    expect(css).toContain("var(--glass-stage,");
+  });
+  it("lifts only the colours that need it, and keeps a faded variable following its tile", () => {
+    const inks = { painted: ["--w-ink"], vars: { "--w-ink": { color: [244, 244, 242, 1], inline: true }, "--w-red": { color: [220, 60, 50, 1], inline: true } }, rules: [
+      { sel: ".text-ink", media: null, prop: "color", raw: "var(--w-ink)", firm: false, color: [244, 244, 242, 1], container: false },
+      { sel: ".text-ink-60", media: null, prop: "color", raw: "color-mix(in oklab, var(--w-ink) 40%, transparent)", firm: false, color: [244, 244, 242, 0.4], container: false },
+    ] };
+    const out = inksFor({ inks, code: 'text-ink text-ink-60 style={{ color: "var(--w-red)" }}', tone: "dark", ground: 0.05 });
+    // A white tile inside a dark card swaps --w-ink, so neither rule may freeze its colour.
+    expect(out.rules.find((r) => r[0] === ".text-ink")?.[1]).toBe("color:var(--w-ink)");
+    expect(out.rules.find((r) => r[0] === ".text-ink-60")?.[1]).toMatch(/^color:color-mix\(in oklab,var\(--w-ink\) [4-9]\d%,transparent\)$/);
+    // The accent keeps painting its dots: only text set in it changes.
+    expect(out.vars["--w-red"]).toBeUndefined(); expect(out.text["var(--w-red)"]).toBeDefined();
+    const chip = inksFor({ inks, code: 'text-ink style={{ color: "var(--w-red)" }}', tone: "dark", ground: 0.05, marks: [{ color: [220, 60, 50], ground: 0.12 }] });
+    const lift = (hex: string) => luminance([1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)));
+    expect(lift(chip.text["var(--w-red)"][1])).toBeGreaterThan(lift(out.text["var(--w-red)"][1]));
+  });
+  it("strengthens quiet text without touching the colours of white buttons, and keeps hover in charge", () => {
+    const muted = readable([139, 139, 147, 1], "dark", 0.05, [12, 12, 15])!;
+    expect((luminance(muted) + 0.05) / 0.1).toBeGreaterThanOrEqual(4.5);
+    expect(luminance(readable([92, 92, 100, 1], "dark", 0.05, [12, 12, 15])!)).toBeLessThanOrEqual(luminance(muted));
+    expect(readable([10, 10, 11, 1], "dark", 0.05, [12, 12, 15])).toBeNull();
+    const styled = glassCss({ ...entry, ink: { dark: { vars: { "--w-muted": { value: "#b4b4bb" } }, rules: [[".text-x", "color:#b4b4bb", null], [".hover\\:text-white:hover", "color:#ffffff", "(hover: hover)"]] } } }, pack).css;
+    expect(styled).toContain('--w-muted:#b4b4bb!important'); expect(styled.indexOf(".hover\\:text-white:hover")).toBeGreaterThan(styled.indexOf(".text-x"));
+  });
+  it("rejects unknown rules and lights", () => {
+    expect(() => parseGlassKey("sparkle")).toThrow("Unknown Glass rule");
+    expect(() => glassCss({ ...entry, light: "pearl" }, pack)).toThrow("unknown light");
+  });
+});
+
+const dir = path.resolve("registry/pro/_styles/glass");
+describe.skipIf(!fs.existsSync(path.join(dir, "map.json")))("reviewed Glass material", () => {
+  const read = (name: string) => fs.readFileSync(path.join(dir, name), "utf8");
+  it("keeps every light small and offers real variety", () => {
+    const all = Object.values(JSON.parse(read("lights.json"))) as { scene: string; image: string }[];
+    expect(all.filter((l) => l.scene === "dark").length).toBeGreaterThanOrEqual(6);
+    for (const light of all) expect(Buffer.from(light.image.split(",")[1], "base64").length).toBeLessThanOrEqual(4096);
+  });
+  it("compiles every entry, with fallbacks for reduced transparency and missing blur", () => {
+    const real = { css: read("style.css"), lights: JSON.parse(read("lights.json")) }, map = JSON.parse(read("map.json"));
+    expect(Object.keys(map).length).toBeGreaterThan(200);
+    for (const [slug, e] of Object.entries(map)) { const { css } = glassCss(e as never, real); expect(css.replace(/url\([^)]*\)/g, ""), slug).not.toMatch(/undefined|NaN|§/); }
+    expect(real.css).toContain("prefers-reduced-transparency:reduce");
+    expect(real.css).toContain("prefers-contrast:more");
+    expect(real.css).toContain("@supports not");
+  });
+});
+
+it("keeps styled source and material out of public files", () => {
+  const files = fs.readdirSync(path.resolve("public/r")).filter((f) => f.endsWith(".json"));
   expect(files.length).toBeGreaterThan(50);
-  for(const name of files)expect(fs.readFileSync(path.resolve('public/r',name),'utf8')).not.toContain('DFA_LICENSED_VISUAL_CSS');
- });
- it('includes drawing in standalone exports without replacing their event handlers or native primitives',()=>{
-  const pack={...material,webRuntime:'export function DFAMountCrayon(root:Element){return ()=>{}}',webModule:'export function DFAMountCrayon(root){return ()=>{}}',nativeRuntime:'function DFAInkSurface(props:unknown){return null} function DFAInkWriting(props:unknown){return null}'};
-  const base={slug:'test',prompt:'Base',promptJson:'{}'};
-  const web=makeStyledSource(meta,{...base,code:'export function Widget({onClick}){return <button onClick={onClick}>Run</button>}'},pack)!;
-  expect(web.code).toContain('<DFAInkMaterial/>');expect(web.code).toContain('DFAMountCrayon(root,');expect(web.code).toContain('onClick={onClick}');expect(web.styleRuntime).toBe(pack.webModule);
-  const native=makeStyledSource({...meta,platform:'mobile'},{...base,code:'import {View,Text,Pressable,StyleSheet} from "react-native";export function Widget({onPress}){return <View style={s.card}><Text style={s.heading}>Title</Text><Pressable style={s.button} onPress={onPress}><Text>Run</Text></Pressable></View>}const s=StyleSheet.create({card:{borderRadius:12},heading:{fontSize:28},button:{backgroundColor:"#ffffff"}});'},pack)!;
-  expect(native.code).toContain('<DFAInkSurface as={View}');expect(native.code).toContain('<DFAInkSurface as={Pressable}');expect(native.code).toContain('<DFAInkWriting as={Text}');expect(native.code).toContain('onPress={onPress}');expect(native.code).not.toContain('<div');
-  for(const code of [web.code,native.code])expect(()=>parse(code,{sourceType:'module',plugins:['typescript','jsx']})).not.toThrow();
- });
+  for (const name of files) expect(fs.readFileSync(path.resolve("public/r", name), "utf8"), name).not.toMatch(/DFA_GLASS_CSS|--glass-density|data-dfa-tone/);
 });

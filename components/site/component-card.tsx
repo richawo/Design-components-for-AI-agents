@@ -37,7 +37,7 @@ export function ComponentCard({ c, priority = false, imageSizes = "100vw" }: { c
       className="component-card group relative flex w-full flex-col rounded-[22px] transition-[scale] duration-200 ease-site focus-visible:outline-offset-4 active:scale-[0.985] motion-reduce:!scale-100 active:duration-75"
     >
       <div className="card-stage relative aspect-[16/10] overflow-hidden rounded-[22px]">
-        <CardMedia name={c.name} thumb={c.thumb} srcSet={c.thumbSrcSet} sizes={imageSizes} video={c.video} focus={c.focus} platform={c.platform} priority={priority} stylePreviews={c.stylePreviews} styleMedia={c.styleMedia} />
+        <CardMedia tier={c.tier} name={c.name} thumb={c.thumb} srcSet={c.thumbSrcSet} sizes={imageSizes} video={c.video} focus={c.focus} styleFocus={c.styleFocus} platform={c.platform} priority={priority} stylePreviews={c.stylePreviews} styleMedia={c.styleMedia} />
       </div>
       <div className="flex items-start justify-between gap-3 px-1.5 pb-1 pt-3.5">
         <div className="min-w-0">

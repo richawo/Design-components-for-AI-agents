@@ -7,6 +7,13 @@ export type CardFocus = {
   lift?: boolean;
 };
 
+/** Fits a known box (left, top, right, bottom in percent of the recording) into a card, never past the picture's edge. */
+export function frameFocus([left, top, right, bottom]: readonly number[]): CardFocus {
+  const s = Math.max(1, Math.min(1.8, 86 / Math.max(1, right - left), 86 / Math.max(1, bottom - top)));
+  const room = (s - 1) * 50, shift = (from: number, to: number) => Number(Math.max(-room, Math.min(room, (50 - (from + to) / 2) * s)).toFixed(1));
+  return { s: Number(s.toFixed(3)), x: shift(left, right), y: shift(top, bottom) };
+}
+
 /** Asks for a picture as large as the zoom will show it. */
 export function focusedSizes(sizes: string, zoom: number): string {
   if (zoom <= 1.05) return sizes;

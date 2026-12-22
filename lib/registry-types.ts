@@ -129,6 +129,8 @@ export interface ComponentMeta {
   dependencies: string[];
   /** Dominant surface of the default demo. */
   theme: "light" | "dark";
+  /** The surface it opens with in Glass, when that differs from `theme`. */
+  glassTheme?: "light";
   /** Height of the preview frame at desktop width, in px. */
   previewHeight: number;
   /** A short usage example. */
