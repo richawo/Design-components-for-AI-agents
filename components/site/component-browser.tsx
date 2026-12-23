@@ -258,7 +258,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
         <div ref={toolbarRef} className="site-in sticky top-16 z-20 flex flex-col gap-3 py-3 [--i:3] sm:flex-row">
           <div className="group/search relative flex-1">
             <label htmlFor="component-search" className="sr-only">Search components</label>
-            <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-site-fg-3 transition-colors group-focus-within/search:text-site-fg-2" fill="none" aria-hidden="true">
+            <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-4 top-1/2 z-10 size-4 -translate-y-1/2 text-site-fg-3 transition-colors group-focus-within/search:text-site-fg-2" fill="none" aria-hidden="true">
               <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.6" />
               <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
@@ -275,7 +275,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
                 }
               }}
               placeholder="Search charts, three.js, pricing, chat…"
-              className="h-[50px] w-full rounded-xl site-glass pl-11 pr-12 text-base sm:text-[14px] text-site-fg outline-none transition duration-200 placeholder:text-site-fg-3 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-[50px] w-full appearance-none rounded-xl site-glass pl-11 text-start pr-12 text-base sm:text-[14px] text-site-fg outline-none transition duration-200 placeholder:text-site-fg-3 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
             {q ? (
               <button

@@ -401,7 +401,7 @@ function FilterInput({
   return (
     localize(<label className="group/filter relative mb-3 block shrink-0">
       <span className="sr-only">Filter categories</span>
-      <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-site-fg-3 transition-colors group-focus-within/filter:text-site-fg-2" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-3 top-1/2 z-10 size-3.5 -translate-y-1/2 text-site-fg-3 transition-colors group-focus-within/filter:text-site-fg-2" fill="none" aria-hidden="true">
         <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.6" />
         <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       </svg>

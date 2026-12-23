@@ -242,6 +242,16 @@ html[data-theme="dark"] {
     radial-gradient(46vmax 36vmax at 88% 100%, var(--site-leak-a), transparent 72%),
     var(--color-site-bg);
 }
+/* Safari on iPhone shows the page behind its floating toolbar but cuts a fixed box
+   above it. Without light at the foot, the cut has no edge to show. */
+@media (hover: none) and (pointer: coarse) {
+  .site-day::before {
+    background:
+      radial-gradient(52vmax 40vmax at 4% 8%, var(--site-leak-a), transparent 72%),
+      radial-gradient(58vmax 46vmax at 100% 22%, var(--site-leak-b), transparent 72%),
+      var(--color-site-bg);
+  }
+}
 
 /* Film grain over everything. A fixed SVG turbulence tile, 3.5% opacity. */
 html[data-theme="dark"] .site-grain::after {

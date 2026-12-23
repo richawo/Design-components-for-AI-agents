@@ -60,11 +60,14 @@ try {
   await page.waitForURL("**/de/components?category=charts&tier=free#main");
   await page.locator('[data-gallery-ready="true"]').waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "de-DE");
-  for (const width of [1440, 1024, 390]) {
+  for (const width of [1440, 1024, 430, 402, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}/de`, { waitUntil: "domcontentloaded" });
     await settle(page);
     assert(await page.locator("header").first().evaluate((header) => header.scrollWidth <= header.clientWidth + 1), `Header overflows at ${width}px`);
+    // Overflow alone misses a button that has used up the header's own margin.
+    const margin = await page.locator(".site-header-content").evaluate((row) => row.getBoundingClientRect().right - Math.max(...[...row.querySelectorAll("a, button")].map((item) => item.getBoundingClientRect().right)));
+    assert(margin >= 16, `Header controls sit ${margin}px from the edge at ${width}px`);
     await page.screenshot({ path: `${output}/german-header-${width}.png` });
   }
   const header = page.locator("header").first();
