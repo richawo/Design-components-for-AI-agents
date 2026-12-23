@@ -23,7 +23,7 @@ export const HOME_FAQ: QA[] = [
   },
   {
     q: "Is it free?",
-    a: "The free components are MIT licensed, with code and prompts included. Pro unlocks the showpieces, their prompts and the private registry, yearly or once for life.",
+    a: "The free components are MIT licensed, with code and prompts included. Pro unlocks the showpieces, their prompts and the private registry with one payment. There is nothing to renew.",
   },
 ];
 

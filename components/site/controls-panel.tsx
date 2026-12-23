@@ -13,7 +13,7 @@ import { fetchProSource } from "@/lib/pro-source-client";
 import type { ComponentControl, ControlValue, PropDoc } from "@/lib/registry-types";
 import { CopyButton } from "./copy-button";
 import { ProLink } from "./pro-offer";
-import { planById } from "@/lib/pricing";
+import { ProPrice } from "./sale";
 
 const SURFACE = "rounded-[10px] bg-site-raised/60 ring-1 ring-inset ring-site-ink/[0.07] transition-[box-shadow,background-color] duration-150 ease-site";
 const ROW = `${SURFACE} flex min-h-10 items-center justify-between gap-3 px-3.5 [@media(hover:hover)]:hover:ring-site-ink/[0.12]`;
@@ -110,7 +110,7 @@ export function ControlsPanel(p: ControlsPanelProps) {
           {locked && (
             <ProLink slug={p.slug} surface="controls" className="site-btn site-btn-primary h-8 gap-1.5 px-4 text-xs font-semibold pointer-coarse:min-h-11">
               <span>Get the code</span>
-              <span className="opacity-55">{`$${planById("pro-lifetime")!.price} once`}</span>
+              <span className="opacity-60"><ProPrice /> <span>once</span></span>
             </ProLink>
           )}
           {(effectiveTier === "free" || prompt) && <ControlActionSlot label="Copy configured" shortLabel="Copy failed">

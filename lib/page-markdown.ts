@@ -4,7 +4,7 @@ import { BLOCK_LABELS } from "./block-types.mjs";
 import { allDocs, allPosts, getDoc } from "./content";
 import { HOME_FAQ, PRICING_FAQ, planFeatures, YEARLY_RELEASE_ACCESS_NOTE } from "./copy";
 import { installText } from "./install";
-import { PLANS } from "./pricing";
+import { LAUNCH_STEPS, planById } from "./pricing";
 import {
   allBlocks,
   categoriesWithCounts,
@@ -138,7 +138,7 @@ async function category(key: Category) {
 
 async function pricing() {
   const s = stats();
-  const price = (id: string) => PLANS.find((p) => p.id === id)!.price;
+  const price = (id: string) => planById(id)!.price;
   const once = planFeatures(s, "lifetime");
   return [
     front(
@@ -148,13 +148,16 @@ async function pricing() {
     ),
     "# Pricing",
     "",
-    `${s.free} components are free and always will be. Pro unlocks the other ${s.pro}, their prompts and the private registry, yearly or with one payment that covers every future release.`,
+    `${s.free} components are free and always will be. Pro unlocks the other ${s.pro}, their prompts and the private registry with one payment that covers every future release.`,
     "",
-    "| Plan | Pay once | Yearly | Seats |",
-    "| --- | --- | --- | --- |",
-    `| Free | $0 | $0 | 1 |`,
-    `| Pro | $${price("pro-lifetime")} | $${price("pro-yearly")} / year | 1 |`,
-    `| Team | $${price("team-lifetime")} | $${price("team-yearly")} / year | up to 10 |`,
+    "One payment, no subscription. The price starts low and steps up as copies sell:",
+    "",
+    "| Lifetime licences sold | Pro (1 person) | Team (up to 10) |",
+    "| --- | --- | --- |",
+    ...LAUNCH_STEPS.map((step, i) => `| ${i ? `${LAUNCH_STEPS[i - 1].until + 1} to ${step.until}` : `First ${step.until}`} | $${step["pro-lifetime"]} | $${step["team-lifetime"]} |`),
+    `| After that | $${price("pro-lifetime")} | $${price("team-lifetime")} |`,
+    "",
+    `Today's price, and how many are left at it: ${absoluteUrl("/api/sale")}`,
     "",
     "## Free",
     "",

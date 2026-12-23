@@ -21,6 +21,7 @@ export const CLIENT_EVENTS = [
   "copied",
   "preview_used",
   "pro_offer_clicked",
+  "sale_bar_clicked",
   "language_offer_accepted",
   // Pricing and checkout
   "plan_cadence_changed",

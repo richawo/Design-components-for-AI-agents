@@ -7,7 +7,8 @@ import { AccountSignIn } from "./account-sign-in";
 import { MeasuredHeight } from "./measured-height";
 import { CopyButton } from "./copy-button";
 import { AgentConnect } from "./agent-connect";
-import { planById } from "@/lib/pricing";
+import { planById, type Sale } from "@/lib/pricing";
+import { setSale, useSale } from "@/lib/use-sale";
 import { deviceHeaders, flush, identify, resetIdentity, track } from "@/lib/analytics/client";
 
 type Licence = { id: string; plan: string; seats: number; status: string; expiresAt: number | null; owner: boolean; active: boolean; token: string | null; members: { email: string; invitation_sent_at: number | null }[] };
@@ -20,6 +21,7 @@ const field = "w-full rounded-xl border border-site-ink/[0.12] bg-site-bg px-4 p
 async function post(path: string, body: unknown = {}, method = "POST") {
   const response = await fetch(path, { method, headers: { "Content-Type": "application/json", ...deviceHeaders() }, body: JSON.stringify(body) });
   const data = await response.json();
+  if (data.sale) setSale(data.sale as Sale);
   if (!response.ok) throw new Error(data.error || "Couldn't complete that request. Please try again.");
   return data;
 }
@@ -68,7 +70,9 @@ export function AccountPanel({ welcome, pending, plan }: { welcome: boolean; pen
     doc.addEventListener("pointerdown", release, true);
     return () => { doc.removeEventListener("focusin", release, true); doc.removeEventListener("pointerdown", release, true); };
   }, []);
-  const selected = plan ? planById(plan) : undefined;
+  const sale = useSale();
+  const chosen = plan ? planById(plan) : undefined;
+  const selected = chosen && { ...chosen, price: sale?.prices[chosen.id] ?? null };
   const [state, setState] = useState<State>({ status: "loading" });
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
@@ -124,7 +128,7 @@ export function AccountPanel({ welcome, pending, plan }: { welcome: boolean; pen
     if (!selected) return;
     track("checkout_clicked", { plan: selected.id, surface: "account", price: selected.price });
     let data;
-    try { data = await post("/api/checkout", { plan: selected.id }); }
+    try { data = await post("/api/checkout", { plan: selected.id, price: selected.price ?? undefined }); }
     catch (e) { track("checkout_error", { plan: selected.id, surface: "account", error: e instanceof Error ? e.message.slice(0, 120) : "unavailable" }); throw e; }
     if (data.url) { track("checkout_redirected", { plan: selected.id, destination: "stripe", surface: "account" }); flush(); window.location.assign(data.url); }
   }
@@ -175,16 +179,16 @@ export function AccountPanel({ welcome, pending, plan }: { welcome: boolean; pen
             }} onBusyChange={(pending) => { setBusy(pending ? "signin" : null); if (pending) setError(null); }} />
             <div className={`site-in min-w-0 px-1 py-3 lg:py-8 ${selected ? "max-lg:order-first" : ""}`}>
               <h2 className="text-2xl font-semibold tracking-[-0.035em]">{selected ? names[selected.id] : "Make something worth shipping."}</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-site-fg-2">{selected ? `$${selected.price} USD ${selected.cadence === "year" ? "per year, renewed annually" : "once, with lifetime access"}. ${selected.seats === 1 ? "One person" : "Up to 10 people"}. Sign in, then continue to secure checkout.` : "Your components, prompts and agent connections, together in one place. Sign in with your purchase email to pick up where you left off."}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-site-fg-2">{selected ? `${selected.price === null ? "" : `$${selected.price} USD `}${selected.cadence === "year" ? "per year, renewed annually" : "once, with lifetime access"}. ${selected.seats === 1 ? "One person" : "Up to 10 people"}. Sign in, then continue to secure checkout.` : "Your components, prompts and agent connections, together in one place. Sign in with your purchase email to pick up where you left off."}</p>
               <Link href="/pricing" className="site-btn site-btn-secondary mt-6 h-11 px-5 text-sm">{selected ? "Change plan" : "Explore Pro"}</Link>
-              <details className="mt-8 border-t border-site-ink/[0.08] pt-5"><summary className="min-h-11 cursor-pointer text-sm leading-[44px] text-site-fg-2">Or use an existing licence key</summary><form onSubmit={activate} className="mt-4"><label htmlFor="licence-key" className="mb-2 block text-sm text-site-fg-2">Licence key</label><textarea id="licence-key" rows={3} spellCheck={false} value={key} onChange={(e) => setKey(e.target.value)} placeholder="dfa_…" className={`${field} resize-none break-all font-mono text-base sm:text-[12px]`} /><AccountActionButton busy={busy} actionId="activate" type="submit" disabled={!key.trim()} className="site-btn site-btn-primary mt-3 h-11 px-5 text-sm"><AccountActionLabel idle="Activate key" pending="Checking…" busy={busy === "activate"} /></AccountActionButton></form>{feedback("activate")}</details>
+              <details className="mt-8 border-t border-site-ink/[0.08] pt-5"><summary className="site-summary min-h-11 cursor-pointer text-sm leading-[44px] text-site-fg-2">Or use an existing licence key</summary><form onSubmit={activate} className="mt-4"><label htmlFor="licence-key" className="mb-2 block text-sm text-site-fg-2">Licence key</label><textarea id="licence-key" rows={3} spellCheck={false} value={key} onChange={(e) => setKey(e.target.value)} placeholder="dfa_…" className={`${field} resize-none break-all font-mono text-base sm:text-[12px]`} /><AccountActionButton busy={busy} actionId="activate" type="submit" disabled={!key.trim()} className="site-btn site-btn-primary mt-3 h-11 px-5 text-sm"><AccountActionLabel idle="Activate key" pending="Checking…" busy={busy === "activate"} /></AccountActionButton></form>{feedback("activate")}</details>
             </div>
           </div>}
 
           {identified && <div><div className="flex flex-wrap items-center justify-between gap-4 border-b border-site-ink/[0.08] pb-5"><p className="break-all text-[15px] text-site-fg-2">{state.status === "signed-in" ? state.account.user.email : state.status === "key" ? state.email : ""}</p><div className="flex flex-wrap gap-3">{state.status === "signed-in" && state.account.hasBilling && <AccountActionButton busy={busy} actionId="portal" type="button" onClick={() => action("portal", async () => { const data = await post("/api/billing/portal"); track("billing_portal_opened"); flush(); window.location.assign(data.url); }, "identity")} className="site-btn site-btn-secondary h-11 px-4 text-sm"><AccountActionLabel idle="Manage billing" pending="Opening…" busy={busy === "portal"} /></AccountActionButton>}<AccountActionButton busy={busy} actionId="logout" type="button" onClick={logout} className="site-btn site-btn-secondary h-11 px-4 text-sm">Sign out</AccountActionButton></div></div>{feedback("identity")}</div>}
 
           {awaiting && <div className="site-surface rounded-[24px] p-7"><h2 className="text-xl font-semibold">Your payment is being confirmed.</h2><p className="mt-2 text-sm leading-relaxed text-site-fg-2">Your licence will appear here after payment clears. You can also return from the email we send when it is ready.</p><AccountActionButton busy={busy} actionId="refresh" type="button" onClick={() => action("refresh", load)} className="site-btn site-btn-secondary mt-4 h-11 px-4 text-sm">Refresh account</AccountActionButton>{feedback("refresh")}</div>}
-          {signedIn && !awaiting && !licences.some((l) => l.active) && <div className="site-surface rounded-[24px] p-7 sm:p-8"><h2 className="text-2xl font-semibold tracking-[-0.035em]">{selected ? `Continue with ${names[selected.id]}.` : "Your account is ready."}</h2><p className="mt-3 text-[15px] leading-relaxed text-site-fg-2">{selected ? `$${selected.price} USD ${selected.cadence === "year" ? "per year" : "once"}. Your licence will be linked to this email address.` : "Choose Pro to unlock the full library, prompts and private registry. Team invitations appear here when you sign in with the invited email."}</p>{selected ? <AccountActionButton busy={busy} actionId="checkout" onClick={() => action("checkout", checkout)} className="site-btn site-btn-accent mt-5 h-11 px-6 text-sm"><AccountActionLabel idle="Continue to checkout" pending="Opening checkout…" busy={busy === "checkout"} /></AccountActionButton> : <Link href="/pricing" className="site-btn site-btn-accent mt-5 h-11 px-6 text-sm">Choose a plan</Link>}{feedback("checkout")}</div>}
+          {signedIn && !awaiting && !licences.some((l) => l.active) && <div className="site-surface rounded-[24px] p-7 sm:p-8"><h2 className="text-2xl font-semibold tracking-[-0.035em]">{selected ? `Continue with ${names[selected.id]}.` : "Your account is ready."}</h2><p className="mt-3 text-[15px] leading-relaxed text-site-fg-2">{selected ? `${selected.price === null ? "" : `$${selected.price} USD `}${selected.cadence === "year" ? "per year" : "once"}. Your licence will be linked to this email address.` : "Choose Pro to unlock the full library, prompts and private registry. Team invitations appear here when you sign in with the invited email."}</p>{selected ? <AccountActionButton busy={busy} actionId="checkout" onClick={() => action("checkout", checkout)} className="site-btn site-btn-accent mt-5 h-11 px-6 text-sm"><AccountActionLabel idle="Continue to checkout" pending="Opening checkout…" busy={busy === "checkout"} /></AccountActionButton> : <Link href="/pricing" className="site-btn site-btn-accent mt-5 h-11 px-6 text-sm">Choose a plan</Link>}{feedback("checkout")}</div>}
           {welcome && licences.some((l) => l.active) && <p role="status" className="text-lg text-site-fg">Your library is ready. Connect your agents below.</p>}
           {licences.map((licence) => <div key={licence.id} className="site-surface site-in min-w-0 rounded-[24px] p-7 sm:p-8">
             <div className="flex flex-wrap justify-between gap-4"><div><p className="text-[13px] text-site-fg-3">{licence.owner ? "Your licence" : "Library access"}</p><h2 className="mt-2 text-3xl font-semibold tracking-[-0.04em]">{names[licence.plan] || licence.plan}</h2><p className="mt-2 text-[15px] text-site-fg-2">{licence.active ? licence.expiresAt ? `Access through ${new Date(licence.expiresAt * 1000).toLocaleDateString(locale === "en" ? "en-GB" : locale, { day: "numeric", month: "long", year: "numeric" })}` : "Lifetime access" : licence.status === "past_due" ? "Payment needs attention. Open billing to update your payment method." : licence.status === "refunded" ? "This payment was refunded." : licence.status === "disputed" ? "Access is suspended while the payment dispute is reviewed." : "This licence is no longer active."}</p></div></div>

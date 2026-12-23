@@ -11,7 +11,7 @@ import { CopyButton } from "@/components/site/copy-button";
 import { Faq, faqJsonLd } from "@/components/site/faq";
 import { HOME_FAQ } from "@/lib/copy";
 import { JsonLd } from "@/components/site/json-ld";
-import { PLANS } from "@/lib/pricing";
+import { LaunchNote, ProPrice } from "@/components/site/sale";
 import { getComponent, stats, toCard } from "@/lib/registry";
 import { absoluteUrl, site } from "@/lib/site";
 import totals from "@/registry/__generated__/totals.json";
@@ -37,7 +37,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
   const { locale = "en" } = await params;
   const { localize } = await serverI18n(locale);
   const s = stats();
-  const lifetime = PLANS.find((plan) => plan.id === "pro-lifetime")!;
   const collections = showcaseCollections.map((collection) => ({ ...collection, cards: cardsFor(collection.slugs) }));
   const featured = cardsFor(homeFeature);
   const blocks = cardsFor(["block-music-workspace", "block-team-workspace", "block-meetings-workspace"]);
@@ -103,9 +102,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
 
     <section aria-labelledby="pro-title" className="mx-auto max-w-[86rem] px-5 pb-24 sm:px-8 lg:pb-32">
       <div className="site-reveal site-light relative isolate overflow-hidden rounded-[32px] px-7 py-16 text-center sm:px-12 lg:py-28">
-        <h2 id="pro-title" className="mx-auto max-w-[16ch] text-[clamp(2.3rem,5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.052em] text-site-fg">A design team, for ${lifetime.price}.</h2>
-        <p className="mx-auto mt-6 max-w-[44ch] text-[17px] leading-[1.6] text-site-lit">Pay once for every Pro component, its prompts and everything we add next. Or start with {s.free} free ones.</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3"><Link href="/pricing" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]">Get Pro</Link><Link href="/components?tier=free" className="site-btn site-btn-secondary h-[52px] px-6 text-[16px]">Start free</Link></div>
+        <h2 id="pro-title" className="mx-auto max-w-[16ch] text-[clamp(2.3rem,5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.052em] text-site-fg">One payment. Every component. For good.</h2>
+        <p className="mx-auto mt-6 max-w-[44ch] text-[17px] leading-[1.6] text-site-lit">No subscription. Every Pro component, its prompts and everything we add next. Or start with {s.free} free ones.</p>
+        <LaunchNote className="mt-6 text-[15px] text-site-lit" />
+        <div className="mt-9 flex flex-wrap justify-center gap-3"><Link href="/pricing" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]"><span>Get Pro</span> <ProPrice was /></Link><Link href="/components?tier=free" className="site-btn site-btn-secondary h-[52px] px-6 text-[16px]">Start free</Link></div>
       </div>
     </section>
 

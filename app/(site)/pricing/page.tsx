@@ -7,14 +7,14 @@ import { Faq, faqJsonLd } from "@/components/site/faq";
 import { PRICING_FAQ } from "@/lib/copy";
 import { JsonLd } from "@/components/site/json-ld";
 import { PricingPlans } from "@/components/site/pricing-plans";
-import { PLANS } from "@/lib/pricing";
+import { LAUNCH_STEPS, planById, PLANS } from "@/lib/pricing";
 import { stats } from "@/lib/registry";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing: free and open source, or Pro once and for good",
   description:
-    "Design for AI is free and MIT licensed. Pro adds showpiece components, Pro prompts and the private registry: yearly or one payment for life, for one person or a team of 10.",
+    "Design for AI is free and MIT licensed. Pro adds showpiece components, Pro prompts and the private registry with one payment for life, for one person or a team of 10.",
   alternates: { canonical: "/pricing", languages: siteAlternates("/pricing") },
 };
 
@@ -37,14 +37,15 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
             description: site.description,
             brand: { "@type": "Brand", name: site.name },
             url: absoluteUrl("/pricing"),
-            offers: PLANS.map((p) => ({
-              "@type": "Offer",
-              name: p.name,
-              price: p.price,
+            // Today's price moves with sales, so a cached page states the range it moves in.
+            offers: {
+              "@type": "AggregateOffer",
+              lowPrice: LAUNCH_STEPS[0]["pro-lifetime"],
+              highPrice: planById("team-lifetime")!.price,
               priceCurrency: "USD",
               availability: "https://schema.org/InStock",
               url: absoluteUrl("/pricing"),
-            })),
+            },
           },
         ]}
       />
@@ -53,7 +54,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           Free to start. Pay once for the rest.
         </h1>
         <p className="site-in mx-auto mt-5 max-w-[54ch] text-balance text-[16px] sm:mt-6 leading-relaxed text-site-fg [--i:2]">
-          <CountUp value={s.free} delay={0.3} /> components are free and always will be. Pro unlocks the other <CountUp value={s.pro} delay={0.35} />, their prompts and the private registry, yearly or with one payment that covers every future release.
+          <CountUp value={s.free} delay={0.3} /> components are free and always will be. Pro unlocks the other <CountUp value={s.pro} delay={0.35} />, their prompts and the private registry with one payment that covers every future release.
         </p>
       </section>
 

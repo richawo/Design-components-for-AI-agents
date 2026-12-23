@@ -10,6 +10,9 @@ import { useSiteTheme } from "@/lib/site-theme";
 import { SegmentedControl } from "@/registry/free/segmented-control/segmented-control";
 import { CountUp } from "./count-up";
 import { planFeatures } from "@/lib/copy";
+import { setSale, useSale } from "@/lib/use-sale";
+import type { Sale } from "@/lib/pricing";
+import { LaunchNote } from "./sale";
 import { deviceHeaders, flush, track } from "@/lib/analytics/client";
 import { readWanted, type Wanted } from "@/lib/wanted-component";
 
@@ -22,9 +25,13 @@ const CARD_STEP = 4;
 const FEATURE_LAG = 3;
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
-export function PricingPlans({ counts, prices }: { counts: Counts; prices: Record<string, number> }) {
+export function PricingPlans({ counts, prices: list }: { counts: Counts; prices: Record<string, number> }) {
   const { localize, href, locale } = useSiteI18n();
   const theme = useSiteTheme();
+  const sale = useSale();
+  const prices: Record<string, number> = sale?.prices ?? list;
+  // A year that costs more than owning it outright isn't an offer, so it waits for the launch prices to pass it.
+  const yearly = Boolean(sale) && prices["pro-lifetime"] > prices["pro-yearly"];
 
   // Arriving from a Pro component, the plan names it. Other editions keep the translated line.
   const [wanted, setWanted] = useState<Wanted | null>(null);
@@ -38,8 +45,9 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
     setError(null);
     track("checkout_clicked", { plan, cadence, surface: "pricing", price: prices[plan] ?? null, component: readWanted()?.slug ?? null });
     try {
-      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json", ...deviceHeaders() }, body: JSON.stringify({ plan }) });
-      const json = (await res.json()) as { url?: string; signInUrl?: string; error?: string };
+      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json", ...deviceHeaders() }, body: JSON.stringify({ plan, price: sale?.prices[plan as keyof Sale["prices"]] }) });
+      const json = (await res.json()) as { url?: string; signInUrl?: string; error?: string; sale?: Sale };
+      if (json.sale) setSale(json.sale);
       if (res.status === 401 && json.signInUrl) {
         track("checkout_redirected", { plan, destination: "sign_in", surface: "pricing" }); flush();
         window.location.href = href(json.signInUrl);
@@ -65,7 +73,7 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
 
   return (
     localize(<div>
-      <div className="site-in flex justify-center" style={step(TOGGLE_STEP)}>
+      {yearly && <div className="site-in flex justify-center" style={step(TOGGLE_STEP)}>
         <SegmentedControl
           theme={theme}
           label="Billing"
@@ -76,13 +84,14 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
           width="content"
           className="!w-[300px] max-w-full [&>div]:mx-auto [&_button]:min-h-11"
         />
-      </div>
+      </div>}
 
       <div className="mt-6 grid gap-4 sm:mt-9 lg:grid-cols-3 lg:items-stretch">
         <Card
           order={0}
           name="Free"
           price={0}
+          note={sale?.launch && cadence === "lifetime" ? <p className="mt-3 text-[14px] font-medium text-site-fg">For everyone.</p> : null}
           suffix="forever"
           blurb="The open core. MIT licensed, no account, no email."
           features={features.free}
@@ -96,7 +105,9 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
           featured
           order={1}
           name="Pro"
-          price={prices[pro]}
+          price={sale ? prices[pro] : null}
+          was={list[pro]}
+          note={cadence === "lifetime" ? <LaunchNote className="mt-3 text-[14px] font-medium text-site-fg" /> : null}
           suffix={suffix}
           blurb={wanted ? `${wanted.name} and every other component, for one person.` : "Every component, including the showpieces. For one person."}
           features={features.pro}
@@ -116,7 +127,9 @@ export function PricingPlans({ counts, prices }: { counts: Counts; prices: Recor
         <Card
           order={2}
           name="Team"
-          price={prices[team]}
+          price={sale ? prices[team] : null}
+          was={list[team]}
+          note={cadence === "lifetime" ? <LaunchNote plan="team-lifetime" className="mt-3 text-[14px] font-medium text-site-fg" /> : null}
           suffix={suffix}
           blurb="Pro for up to 10 people, one invoice."
           features={features.team}
@@ -147,6 +160,8 @@ function Card({
   order,
   name,
   price,
+  was,
+  note,
   suffix,
   blurb,
   features,
@@ -155,7 +170,11 @@ function Card({
 }: {
   order: number;
   name: string;
-  price: number;
+  /** Null until the server has said what it costs today. */
+  price: number | null;
+  /** The full price, struck through while the launch price is lower. */
+  was?: number;
+  note?: React.ReactNode;
   suffix: string;
   blurb: string;
   features: string[];
@@ -172,15 +191,16 @@ function Card({
     >
       {featured && (
         <span className="absolute right-6 top-7 site-pro rounded-full px-3 py-1 text-[13px] font-medium sm:right-8 sm:top-8">
-          Most popular
+          Everything
         </span>
       )}
       <h3 className="text-[15px] font-medium text-site-fg">{name}</h3>
       <p className="mt-4 flex items-baseline gap-2">
         {/* Counts up on first view, then tweens whenever the billing toggle changes it. */}
         <span className="text-5xl font-semibold tracking-[-0.05em] text-site-fg">
-          $<CountUp value={price} delay={0.45 + order * 0.06} />
+          {price === null ? <span className="invisible">$00</span> : <>$<CountUp value={price} delay={0.45 + order * 0.06} /></>}
         </span>
+        {price !== null && was !== undefined && was > price && <s className="site-rise text-[20px] tracking-[-0.03em] text-site-fg-3">{`$${was}`}</s>}
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
             key={suffix}
@@ -194,6 +214,7 @@ function Card({
           </motion.span>
         </AnimatePresence>
       </p>
+      {note}
       <p className="mt-3 text-[14px] leading-relaxed text-site-fg-2 lg:min-h-[2lh]">{blurb}</p>
       <div className="mt-7">{cta}</div>
       <ul className="mt-7 flex-1 space-y-3 border-t border-site-ink/[0.07] pt-7">

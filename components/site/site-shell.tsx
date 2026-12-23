@@ -3,6 +3,8 @@ import { siteCopy } from "@/lib/i18n/server";
 import { SiteI18n } from "./site-i18n";
 import { SiteMotion } from "./site-motion";
 import { SiteFooter } from "@/components/site/site-footer";
+import { SaleBar } from "@/components/site/sale";
+import { stats } from "@/lib/registry";
 import { SiteHeader } from "@/components/site/site-header";
 import { MarkdownAlternate } from "@/components/site/markdown-link";
 import { RevealObserver } from "@/components/site/reveal-observer";
@@ -18,6 +20,7 @@ export async function SiteShell({ children, locale = "en" }: { children: React.R
         {t("Skip to content")}
       </a>
       <MarkdownAlternate />
+      <SaleBar total={stats().total} />
       <SiteHeader locale={locale} copy={copy} />
       <main id="main" className="flex-1">
         {children}
