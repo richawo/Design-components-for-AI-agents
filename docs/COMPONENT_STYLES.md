@@ -98,6 +98,16 @@ node scripts/build-glass-map.mjs <slug>          # writes the fitted entry
 node scripts/review-glass.mjs --contrast --sheet=20   # look at it, and measure it
 ```
 
+Glass finds surfaces by the class names in a component's source. Repaint a covered component and
+its glass can fall off with no error: a black stage, an opaque pane. `tests/glass-map.test.ts`
+names every component this has happened to; run the steps above on each, look at both tones, then
+commit the private map and `node scripts/pin-style.mjs`. Both tools open previews inside a dark
+page, because a preview takes the light of the page around it.
+
+Light or dark may be called `theme`, `tone` or `surface`. A component with its own theme switch puts
+`data-theme` on its root and its glass follows; if the switch has a System setting, say
+`"system": true` in `hand.json`.
+
 `review-glass` compares text with the pixels rendered behind it. Body text needs
 4.5:1 and large text 3:1. `--fit` strengthens quiet text first and makes panes denser only for
 what is left, so panes keep their light's colour. It also

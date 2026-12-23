@@ -58,7 +58,7 @@ for (const [slug, component] of [...library].sort((a, b) => a[0].localeCompare(b
     light, pale, tone: component.theme, themed: component.themed && !own.fixed, ...(own.fixed ? { fixed: true } : {}),
     dark: tuned.dark, lightTone: tuned.light,
     rules: Object.fromEntries(Object.entries(rules).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, [...v].sort()])),
-    ...(own.extra ? { extra: own.extra } : {}),
+    ...(own.extra ? { extra: own.extra } : {}), ...(own.system ? { system: true } : {}),
   };
   const fitted = applyFit(drafted, own.capsules === false ? Object.fromEntries(Object.entries(fit).map(([t, f]) => [t, { ...f, captions: undefined }])) : fit);
   const settled = { ...fitted, dark: { ...fitted.dark, ...own.dark }, lightTone: { ...fitted.lightTone, ...own.lightTone } };

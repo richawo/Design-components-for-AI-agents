@@ -100,5 +100,7 @@ export function glassCss(entry, pack) {
   }
   for (const tone of ["dark", "light"]) if (entry.ink?.[tone]) out.push(...inkCss(entry.ink[tone], within, toneTail[entry.themed ? tone : ""]));
   if (entry.extra) out.push(entry.extra);
+  // A theme switch with a System setting follows the visitor's machine.
+  if (entry.system) out.push(`@media (prefers-color-scheme:light){${out.filter((css) => css.includes(LIGHT)).join("\n").replaceAll(LIGHT, '[data-dfa-tone="system"]')}}`);
   return { css: out.join("\n"), isLight };
 }

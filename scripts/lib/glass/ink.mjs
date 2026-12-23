@@ -101,7 +101,9 @@ export function inksFor({ inks, code, tone, ground, islands = [], marks = [] }) 
     const c = pure && byVar.has(pure) ? null : moved(r.color, base && base[3] === 1 ? base : undefined), mixed = (n) => `color-mix(in oklab,var(${faded}) ${n}%,transparent)`;
     return { ...r, to: typeof c === "number" ? mixed(c) : c ? css(c) : null, ...(faded && { raw: r.raw.replace(/, /g, ",") }) };
   });
-  for (const prop of ["color", "fill"]) if (rows.some((r) => r.prop === prop && r.to)) for (const r of rows) if (r.prop === prop && (r.to || prop === "color")) out.rules.push([r.sel, prop + ":" + (r.to ?? (/var\(--(?!color-)/.test(r.raw) ? r.raw : r.color[3] < 1 ? `rgb(${r.color.slice(0, 3).join(" ")}/${r.color[3]})` : css(r.color))) + (r.firm ? "!important" : ""), r.media]);
+  // A part drawn in Tailwind's white can be turned to ink by a parent that swaps the token.
+  const follows = (raw) => [...raw.matchAll(/var\((--[\w-]+)/g)].some(([, name]) => !name.startsWith("--color-") || code.includes(`[${name}:`));
+  for (const prop of ["color", "fill"]) if (rows.some((r) => r.prop === prop && r.to)) for (const r of rows) if (r.prop === prop && (r.to || prop === "color")) out.rules.push([r.sel, prop + ":" + (r.to ?? (follows(r.raw) ? r.raw : r.color[3] < 1 ? `rgb(${r.color.slice(0, 3).join(" ")}/${r.color[3]})` : css(r.color))) + (r.firm ? "!important" : ""), r.media]);
   // Colours handed to style attributes and drawn labels.
   if (/\b(?:color|fill)\s*[:=]/.test(code)) for (const literal of new Set(code.replace(/\[[^\]\s]*\]/g, "").match(LITERAL) ?? [])) {
     const c = parseLiteral(literal); if (!c || chroma(c) > 40) continue;

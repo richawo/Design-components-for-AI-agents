@@ -101,7 +101,7 @@ const browser = await launchChromium(), shots = [], report = {}, order = [];
 async function review(context, slug) {
   const page = await context.newPage(), component = library.get(slug), log = [];
   try {
-    await page.route("**/__glass-reader", (r) => r.fulfill({ contentType: "text/html", body: "<!doctype html><style>*{margin:0}iframe{border:0;width:100vw;height:100vh;display:block}</style>" }));
+    await page.route("**/__glass-reader", (r) => r.fulfill({ contentType: "text/html", body: "<!doctype html><html data-theme=\"dark\"><style>*{margin:0}iframe{border:0;width:100vw;height:100vh;display:block}</style>" }));
     await page.goto(base + "/__glass-reader");
     await page.evaluate((src) => { const f = document.createElement("iframe"); f.src = src; document.body.append(f); window.tell = (m) => f.contentWindow.postMessage({ channel: "dfa-preview", ...m }, location.origin); }, `/preview/${slug}`);
     const frame = await (await page.waitForSelector("iframe")).contentFrame();
@@ -111,7 +111,7 @@ async function review(context, slug) {
     const reading = path.join(root, "test-results/glass/readings", slug + ".json"), known = fs.existsSync(reading) ? JSON.parse(fs.readFileSync(reading, "utf8")) : null;
     const tones = wantTone ? [wantTone] : component.themed ? [component.theme, other] : [component.theme], fit = {};
     for (const tone of tones) {
-      if (tone !== component.theme) { await frame.evaluate(dress, [null, tone]); await page.evaluate((theme) => window.tell({ type: "props", props: { theme }, remount: true }), tone); }
+      if (tone !== component.theme) { await frame.evaluate(dress, [null, tone]); await page.evaluate((props) => window.tell({ type: "props", props, remount: true }), { [component.themeProp]: tone }); }
       await frame.waitForTimeout(wait);
       const name = slug + (tone === shown ? "" : "." + tone);
       let entry = map[slug]; const wear = async () => { await frame.evaluate(dress, has("original") ? [null, tone] : [glassCss(entry, pack).css, tone]); await frame.waitForTimeout(260); };

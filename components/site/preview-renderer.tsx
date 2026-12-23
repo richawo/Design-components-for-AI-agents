@@ -76,6 +76,7 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, s
   const [Comp, setComp] = useState<AnyComponent | null>(null);
   const [overrides, setOverrides] = useState<Record<string, ControlValue>>({});
   const [mount, setMount] = useState(0);
+  const [worn, setWorn] = useState<"light" | "dark" | null>(null);
   const cursor = useRef<CursorHandle>(null);
   const run = useRef<AbortController | null>(null);
   const steps = useMemo(() => (demo ? parseSteps(demo.steps) : null), [demo]);
@@ -182,6 +183,22 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, s
 
   useEffect(() => () => run.current?.abort(), []);
 
+  // A component with its own theme switch keeps its theme on its root. The glass behind it follows.
+  useEffect(() => {
+    const host = styleMaterial && Comp ? document.querySelector("[data-preview-slug]") : null;
+    if (!host) return;
+    const machine = window.matchMedia("(prefers-color-scheme: light)");
+    const read = () => {
+      const own = host.querySelector(":scope > [data-theme]")?.getAttribute("data-theme");
+      setWorn(own === "system" ? (machine.matches ? "light" : "dark") : own === "light" || own === "dark" ? own : null);
+    };
+    read();
+    const watch = new MutationObserver(read);
+    watch.observe(host, { attributes: true, attributeFilter: ["data-theme"], subtree: true });
+    machine.addEventListener("change", read);
+    return () => { watch.disconnect(); machine.removeEventListener("change", read); };
+  }, [styleMaterial, Comp, mount]);
+
   const effectiveAccent = (accentConfig.prop && parseAccent(overrides[accentConfig.prop])) || accent;
   const accentProps = accent && accentConfig.prop ? { [accentConfig.prop]: accent } : {};
   const accentCss = effectiveAccent ? accentConfig.variables.map(token =>
@@ -191,7 +208,7 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, s
   // Glass follows the component's own light or dark surface, and opens some of them light.
   const theme = day ? "light" : styleMaterial ? glassTheme ?? ownTheme : ownTheme;
   const surfaceProps = day && surface ? { [surface]: "light" } : {};
-  const tone = overrides.theme === "light" || overrides.theme === "dark" ? overrides.theme : theme;
+  const asked = overrides[surface ?? "theme"], tone = worn ?? (asked === "light" || asked === "dark" ? asked : theme);
   const node = <>{styleMaterial && <style data-licensed-visual-style>{styleMaterial}</style>}{accentCss && <style data-preview-accent>{accentCss}</style>}{Comp ? <Comp key={mount} locale={initialLocale ?? formatLocale(locale === "en" ? "en-US" : locale)} {...accentProps} {...(theme !== ownTheme && !day ? { theme } : {})} {...surfaceProps} {...overrides} /> : null}</>;
 
   // Inside a component page a locked style leaves the component working in its own look; the page says so.

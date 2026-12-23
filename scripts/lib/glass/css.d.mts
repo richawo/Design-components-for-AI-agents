@@ -7,6 +7,8 @@ export type GlassEntry = {
   /** Glass opens this component on its light surface. */
   prefer?: string;
   fixed?: boolean;
+  /** The theme switch has a System setting. */
+  system?: boolean;
   dark: { density?: number; veil?: number; column?: number; milk?: number };
   lightTone: { density?: number; veil?: number; column?: number; smoke?: number };
   rules: Record<string, string[]>;

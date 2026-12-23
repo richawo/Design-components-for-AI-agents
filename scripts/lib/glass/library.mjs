@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { themeOf } from "./compile.mjs";
 import { inksFor } from "./ink.mjs";
 import { groundOf, luminance } from "./tune.mjs";
 
@@ -16,7 +17,7 @@ export function glassLibrary(root) {
       if (meta.category === "glass" || meta.originalOnly) continue;
       // A block's own components paint most of it.
       const parts = (meta.components ?? []).flatMap((part) => ["free", "pro"].map((t) => path.join(root, "registry", t, part, `${part}.tsx`)).filter((f) => fs.existsSync(f)));
-      out.set(slug, { slug, tier, meta, code: [code, ...parts].map((f) => fs.readFileSync(f, "utf8")).join("\n"), themed: (meta.controls ?? []).some((c) => c.prop === "theme") || (meta.props ?? []).some((p) => p.name === "theme" && /dark/.test(p.type) && /light/.test(p.type)), theme: meta.theme === "light" ? "light" : "dark" });
+      out.set(slug, { slug, tier, meta, code: [code, ...parts].map((f) => fs.readFileSync(f, "utf8")).join("\n"), ...themeOf(meta), theme: meta.theme === "light" ? "light" : "dark" });
     }
   }
   return out;

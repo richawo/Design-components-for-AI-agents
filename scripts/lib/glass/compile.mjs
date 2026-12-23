@@ -61,30 +61,40 @@ function exportedComponents(ast) {
   return functions;
 }
 /** The expression that holds a component's own `theme` prop, if it has one. */
-export function themeBinding(fn) {
+/** The prop that turns a component light or dark. Most call it `theme`; a scene may call it its `surface`. */
+export function themeOf(meta) {
+  const says = (options) => ["light", "dark"].every((tone) => (options ?? []).some((o) => (o?.value ?? o) === tone));
+  const named = (meta.controls ?? []).some((c) => c.prop === "theme") || (meta.props ?? []).some((p) => p.name === "theme" && /dark/.test(p.type) && /light/.test(p.type));
+  const themeProp = named ? "theme" : (meta.controls ?? []).find((c) => ["tone", "surface"].includes(c.prop) && says(c.options))?.prop;
+  return { themeProp, themed: Boolean(themeProp) };
+}
+
+export function themeBinding(fn, prop = "theme") {
   const param = fn.params[0]?.type === "AssignmentPattern" ? fn.params[0].left : fn.params[0];
   if (param?.type === "ObjectPattern") {
-    const property = param.properties.find((p) => p.type === "ObjectProperty" && (p.key.name ?? p.key.value) === "theme");
+    const property = param.properties.find((p) => p.type === "ObjectProperty" && (p.key.name ?? p.key.value) === prop);
     const value = property?.value.type === "AssignmentPattern" ? property.value.left : property?.value;
     return value?.type === "Identifier" ? value.name : null;
   }
   if (param?.type !== "Identifier") return null;
   let found = null;
   each(fn.body, (node) => {
-    if (node.type === "MemberExpression" && node.object?.name === param.name && node.property?.name === "theme") found ??= `${param.name}.theme`;
+    if (node.type === "MemberExpression" && node.object?.name === param.name && node.property?.name === prop) found ??= `${param.name}.${prop}`;
     if (node.type === "VariableDeclarator" && node.init?.name === param.name && node.id?.type === "ObjectPattern") {
-      const property = node.id.properties.find((p) => p.type === "ObjectProperty" && (p.key.name ?? p.key.value) === "theme");
+      const property = node.id.properties.find((p) => p.type === "ObjectProperty" && (p.key.name ?? p.key.value) === prop);
       const value = property?.value.type === "AssignmentPattern" ? property.value.left : property?.value;
       if (value?.type === "Identifier") found = value.name;
     }
   });
   return found;
 }
+/** A root that keeps its own theme, as one with a theme switch does, names it. */
+const ownTheme = (root) => { const value = root.openingElement?.attributes.find((a) => a.name?.name === "data-theme")?.value; return value?.type === "JSXExpressionContainer" && value.expression.type === "Identifier" ? value.expression.name : null; };
 export function styleRoots(meta, code) {
   if (meta.platform !== "web") return [];
   const ast = parse(code, { sourceType: "module", plugins: ["typescript", "jsx"] });
   const roots = new Map();
-  for (const fn of exportedComponents(ast)) { const theme = themeBinding(fn); for (const root of returnedRoots(fn)) if (!roots.has(root.start)) roots.set(root.start, { root, theme }); }
+  for (const fn of exportedComponents(ast)) { const theme = themeBinding(fn, themeOf(meta).themeProp); for (const root of returnedRoots(fn)) if (!roots.has(root.start)) roots.set(root.start, { root, theme: ownTheme(root) ?? theme }); }
   return [...roots.values()];
 }
 

@@ -35,8 +35,8 @@ async function read(component) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   try {
-    // The preview only plays its demo for a same-origin parent page.
-    await page.route("**/__glass-reader", (r) => r.fulfill({ contentType: "text/html", body: "<!doctype html><style>*{margin:0}iframe{border:0;width:100vw;height:100vh;display:block}</style>" }));
+    // The preview only plays its demo for a same-origin parent page, and opens light inside a light one.
+    await page.route("**/__glass-reader", (r) => r.fulfill({ contentType: "text/html", body: "<!doctype html><html data-theme=\"dark\"><style>*{margin:0}iframe{border:0;width:100vw;height:100vh;display:block}</style>" }));
     await page.goto(base + "/__glass-reader");
     await page.evaluate((src) => {
       window.said = [];
@@ -53,14 +53,15 @@ async function read(component) {
     const loose = {}, inks = {}; let twins = [];
     for (const theme of themes) {
       if (theme !== component.theme) {
-        await page.evaluate((theme) => window.tell({ type: "props", props: { theme }, remount: true }), theme);
+        await page.evaluate((props) => window.tell({ type: "props", props, remount: true }), { [component.themeProp]: theme });
         await frame.waitForTimeout(1300);
       }
       inks[theme] = await frame.evaluate(readInks, code);
       if (INKS) continue;
       const take = (force) => frame.evaluate(([t, tone, force]) => window.__glass.sample(t, tone, force), [theme, theme, force]);
       await take(true);
-      loose[theme] = await frame.evaluate((t) => window.__glass.tokens(t), tokens);
+      // The dev stylesheet carries every component's classes, so a rule must be this one's throughout.
+      loose[theme] = (await frame.evaluate((t) => window.__glass.tokens(t), tokens)).filter(({ key }) => [...key.matchAll(/\.((?:\\.|[\w-])+)/g)].every((m) => code.includes(m[1].replace(/\\(.)/g, "$1"))));
       if (theme !== component.theme) { twins = await frame.evaluate((t) => window.__glass.twins(t), component.theme); continue; }
       if (component.meta.demo) {
         await page.evaluate(() => { window.said.length = 0; window.tell({ type: "demo", action: "play" }); });
