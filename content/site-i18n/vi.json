@@ -26490,5 +26490,9 @@
   "⌥⌘M on a selection": "⌥⌘M trên vùng chọn",
   "日本語": "日本語",
   "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Giữ thẻ được xác định bằng id ở trạng thái mở để ứng dụng nhúng thành phần có thể điều khiển chồng thẻ. Mọi giá trị khác hoặc null sẽ đưa giao diện về chồng thẻ. Thay đổi thuộc tính sau khi thành phần được gắn vào giao diện sẽ đổi thẻ đang mở; nếu bỏ qua thuộc tính, khách truy cập mở thẻ bằng cách chạm.",
-  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Tiêu đề lớn. Tiêu đề dài vẫn nằm trên một dòng cạnh nút thêm: trước tiên cỡ chữ được thu nhỏ để vừa chỗ, sau đó văn bản mới bị cắt ngắn."
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Tiêu đề lớn. Tiêu đề dài vẫn nằm trên một dòng cạnh nút thêm: trước tiên cỡ chữ được thu nhỏ để vừa chỗ, sau đó văn bản mới bị cắt ngắn.",
+  "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "Được gọi khi chọn giao diện. Chân trang tự thay đổi bảng màu của mình; hãy áp dụng giao diện cho phần còn lại của trang tại đây.",
+  "Dark or light for the whole scene: window, desk and transport.": "Giao diện tối hoặc sáng cho toàn bộ khung cảnh: cửa sổ, bàn làm việc và các nút điều khiển phát.",
+  "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "Các mã định danh duy nhất và ổn định, nhãn, mô tả, ghi chú tùy chọn, biểu tượng tùy chọn và trạng thái vô hiệu hóa. Các khóa mã định danh ổn định giữ nguyên tiêu điểm của các lựa chọn khi ứng dụng chủ sắp xếp lại chúng.",
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Các ô màu trắng trên nền #070708 hoặc các ô màu mực trên giấy #f3f3f4."
 }

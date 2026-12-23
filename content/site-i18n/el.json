@@ -26477,5 +26477,9 @@
   "⌥⌘M on a selection": "⌥⌘M σε μια επιλογή",
   "日本語": "日本語",
   "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Κρατά ανοιχτή την κάρτα με το καθορισμένο id, ώστε η εφαρμογή που ενσωματώνει το στοιχείο διεπαφής να ελέγχει τη στοίβα καρτών. Κάθε άλλη τιμή ή null επαναφέρει την προβολή της στοίβας. Η αλλαγή αυτής της ιδιότητας μετά την προσάρτηση του στοιχείου αλλάζει την ανοιχτή κάρτα· αν παραλειφθεί, ο επισκέπτης ανοίγει τις κάρτες με ένα άγγιγμα.",
-  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Μεγάλος τίτλος. Ένας μακρύς τίτλος παραμένει σε μία γραμμή δίπλα στο κουμπί προσθήκης: πρώτα μειώνεται το μέγεθος των γραμμάτων για να χωρέσει και μόνο μετά περικόπτεται το κείμενο."
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Μεγάλος τίτλος. Ένας μακρύς τίτλος παραμένει σε μία γραμμή δίπλα στο κουμπί προσθήκης: πρώτα μειώνεται το μέγεθος των γραμμάτων για να χωρέσει και μόνο μετά περικόπτεται το κείμενο.",
+  "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "Καλείται όταν επιλέγεται ένα θέμα. Το υποσέλιδο αλλάζει τη δική του παλέτα· εδώ εφαρμόζετε το θέμα στην υπόλοιπη σελίδα.",
+  "Dark or light for the whole scene: window, desk and transport.": "Σκούρο ή ανοιχτό θέμα για ολόκληρη τη σκηνή: παράθυρο, γραφείο και στοιχεία ελέγχου αναπαραγωγής.",
+  "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "Μοναδικά σταθερά αναγνωριστικά, ετικέτες, περιγραφές, προαιρετικές σημειώσεις, προαιρετικό εικονίδιο και κατάσταση απενεργοποίησης. Τα σταθερά αναγνωριστικά ως κλειδιά διατηρούν την εστίαση στις επιλογές όταν η εφαρμογή που φιλοξενεί το στοιχείο αλλάζει τη σειρά τους.",
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Λευκά πλακίδια σε #070708 ή πλακίδια στο χρώμα του μελανιού σε χαρτί #f3f3f4."
 }

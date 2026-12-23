@@ -26490,5 +26490,9 @@
   "⌥⌘M on a selection": "⌥⌘M 选择一个",
   "日本語": "日本語",
   "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "按 id 保持某张卡片展开，让嵌入该组件的应用能够控制卡片堆叠。其他值或 null 会使界面返回卡片堆叠视图。组件挂载后更改此属性会切换展开的卡片；省略此属性时，访客通过轻点打开卡片。",
-  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "大标题。较长的标题仍在添加按钮旁保持单行显示，先缩小字号以适应空间，仍然放不下时才截断文字。"
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "大标题。较长的标题仍在添加按钮旁保持单行显示，先缩小字号以适应空间，仍然放不下时才截断文字。",
+  "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "选择主题时调用。页脚会更改自身的配色；请在此处将主题应用到页面的其余部分。",
+  "Dark or light for the whole scene: window, desk and transport.": "整个场景采用深色或浅色主题，包括窗口、桌面和播放控件。",
+  "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "唯一且稳定的标识符、标签、描述、可选备注、可选图标以及禁用状态。宿主应用重新排列选项时，稳定的标识符键可让选项保持焦点。",
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "#070708 背景上的白色方块，或 #f3f3f4 纸面上的墨色方块。"
 }

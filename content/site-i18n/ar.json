@@ -26491,5 +26491,10 @@
   "⌥⌘M on a selection": "⌥⌘M على الاختيار",
   "日本語": "日本語",
   "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "تُبقي بطاقة مفتوحة بحسب id كي يتمكن التطبيق الذي يضم المكوّن من التحكم في رزمة البطاقات. أي قيمة أخرى، أو null، تعيد العرض إلى الرزمة. يؤدي تغيير هذه الخاصية بعد تركيب المكوّن في الواجهة إلى تغيير البطاقة المفتوحة؛ وعند إغفالها، يفتح الزائر البطاقات بالنقر عليها.",
-  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "عنوان كبير. يبقى العنوان الطويل في سطر واحد بجوار زر الإضافة؛ يُصغَّر حجم الخط أولًا ليلائم المساحة، ثم يُقتطع النص إذا لزم الأمر."
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "عنوان كبير. يبقى العنوان الطويل في سطر واحد بجوار زر الإضافة؛ يُصغَّر حجم الخط أولًا ليلائم المساحة، ثم يُقتطع النص إذا لزم الأمر.",
+  "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "تُستدعى عند اختيار سمة. يغيّر تذييل الصفحة لوحة ألوانه الخاصة؛ طبّق السمة على بقية الصفحة هنا.",
+  "Dark or light for the whole scene: window, desk and transport.": "سمة داكنة أو فاتحة للمشهد بأكمله: النافذة والمكتب وعناصر التحكم في التشغيل.",
+  "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "معرّفات فريدة وثابتة وتسميات وأوصاف وملاحظات اختيارية وأيقونة اختيارية وحالة التعطيل. تحافظ مفاتيح المعرّفات الثابتة على تركيز الخيارات عندما يعيد التطبيق المضيف ترتيبها.",
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "بلاطات بيضاء على #070708، أو بلاطات بلون الحبر على ورق #f3f3f4.",
+  "{{0}}{{1}}. {{2}}. Sign in, then continue to secure checkout.": "{{0}}{{1}}. {{2}}. سجّل الدخول، ثم تابع إلى الدفع الآمن."
 }
