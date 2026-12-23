@@ -57,6 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
         <Link href="/components" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]">Explore the library</Link>
         <Link href="/docs/agents" className="site-btn site-btn-secondary h-[52px] px-6 text-[16px]">Set up your agent</Link>
       </div>
+      <p className="site-in mt-5 text-[14px] text-site-lit [--i:3]"><span>Start free. Pro is one payment:</span> <ProPrice was className="font-semibold text-site-fg" /></p>
     </HeroStage>
 
     {featured.length > 0 && <section aria-labelledby="new-title" className="mx-auto max-w-[86rem] px-5 pt-20 sm:px-8 lg:pt-28">

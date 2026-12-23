@@ -395,7 +395,7 @@ html[data-theme="dark"] .site-grain::after {
 /* below them. Its stage always fills the whole section.               */
 /* ------------------------------------------------------------------ */
 .site-hero {
-  --hero-copy: 27rem;
+  --hero-copy: 30rem;
   height: calc(var(--hero-copy) + 42rem);
 }
 .site-hero-light { background: var(--day); }
@@ -407,7 +407,7 @@ html[data-theme="dark"] .site-hero-light { background: var(--night); }
 }
 .site-hero-shade { background: linear-gradient(var(--site-hero-near), var(--site-hero-mid) 24rem, transparent 34rem); }
 @media (min-width: 40rem) {
-  .site-hero { --hero-copy: 29rem; }
+  .site-hero { --hero-copy: 31rem; }
 }
 @media (min-width: 64rem) {
   /* The offer bar above the header takes the first 2.75rem. */

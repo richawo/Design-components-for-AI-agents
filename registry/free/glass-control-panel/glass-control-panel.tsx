@@ -68,7 +68,7 @@ const DEFAULT_LAMPS: GlassLamp[] = [
   { id: "desk", label: "Desk", icon: <LampDesk /> },
   { id: "table", label: "Table", icon: <Lamp /> },
 ];
-const DEFAULT_ROOM: GlassRoom = { on: true, light: 48, warmth: 94, target: 20.5, lamps: ["ceiling", "floor", "table"] };
+const DEFAULT_ROOM: GlassRoom = { on: true, light: 42, warmth: 94, target: 20.5, lamps: ["ceiling", "floor", "table"] };
 
 /* @optics start */
 /* ------------------------------------------------------------------ */
@@ -771,8 +771,21 @@ const TEMPERATURES: GlassPalette[] = [
 ];
 
 function roomLight(room: GlassRoom, lamps: number): GlassPalette {
-  const share = room.on && lamps ? 0.3 + 0.7 * (room.lamps.length / lamps) : 0;
-  return lightAt(room.warmth, 0.07 + 0.93 * (room.light / 100) ** 0.55 * (room.lamps.length ? share : 0));
+  const share = room.on && lamps ? 0.15 + 0.85 * (room.lamps.length / lamps) : 0;
+  return lightAt(room.warmth, 0.07 + 0.93 * (room.light / 100) ** 0.8 * (room.lamps.length ? share : 0));
+}
+
+/** The room by day. The sky outside is grey until the lamps lift it, so every lamp and every point of brightness shows. */
+const OVERCAST: GlassPalette = { deep: [128, 133, 146], body: [164, 169, 180], light: [196, 200, 208], glint: [220, 223, 228] };
+
+function dayLight(room: GlassRoom, lamps: number): GlassPalette {
+  const lit = daylight(lightAt(room.warmth, 1));
+  const level = room.on && lamps ? (room.light / 100) ** 0.35 * (room.lamps.length / lamps) ** 0.6 : 0;
+  const shade = (key: keyof GlassPalette): Rgb => {
+    const [r, g, b] = OVERCAST[key].map((v, i) => Math.round(v + (lit[key][i] - v) * level));
+    return [r, g, b];
+  };
+  return { deep: shade("deep"), body: shade("body"), light: shade("light"), glint: shade("glint") };
 }
 
 function lightAt(warmth: number, level: number): GlassPalette {
@@ -934,6 +947,41 @@ function LensSwitch({ on, onToggle, label, look }: { on: boolean; onToggle: () =
   );
 }
 
+/** One step on a press. Held down, it repeats, and gathers pace the longer it is held. */
+function useHold(can: boolean, act: () => void) {
+  const [held, setHeld] = useState(false);
+  const latest = useRef({ can, act });
+  latest.current = { can, act };
+  const release = useRef(() => {});
+  useEffect(() => () => release.current(), []);
+  const press = (event: ReactPointerEvent) => {
+    if (event.button !== 0) return;
+    release.current();
+    let wait = 130, timer = 0;
+    const listeners = new AbortController();
+    const again = () => {
+      if (!latest.current.can) return release.current();
+      latest.current.act();
+      wait = Math.max(55, wait * 0.93);
+      timer = window.setTimeout(again, wait);
+    };
+    // Listens on the window, because the button is disabled at the end of the range and would never hear the release.
+    release.current = () => { window.clearTimeout(timer); listeners.abort(); setHeld(false); };
+    for (const type of ["pointerup", "pointercancel", "blur"]) window.addEventListener(type, () => release.current(), { signal: listeners.signal });
+    latest.current.act();
+    timer = window.setTimeout(() => { setHeld(true); again(); }, 380);
+  };
+  return {
+    held,
+    bind: {
+      onPointerDown: press,
+      onContextMenu: (event: { preventDefault(): void }) => event.preventDefault(),
+      // The pointer has already stepped; this is for keys and assistive technology.
+      onClick: (event: { detail: number }) => { if (event.detail === 0) act(); },
+    },
+  };
+}
+
 function Thermostat({ target, indoor, onChange, look }: { target: number; indoor: number; onChange: (target: number) => void; look: Look }) {
   const reduce = useReducedMotion();
   const ink = INK[look.tone];
@@ -941,7 +989,10 @@ function Thermostat({ target, indoor, onChange, look }: { target: number; indoor
   const last = useRef(target);
   const up = target >= last.current;
   useEffect(() => { last.current = target; }, [target]);
-  const step = (by: number) => onChange(Math.min(RANGE[1], Math.max(RANGE[0], target + by)));
+  const set = (next: number) => onChange(Math.min(RANGE[1], Math.max(RANGE[0], next)));
+  const cooler = useHold(target > RANGE[0], () => set(target - HALF_DEGREE));
+  const warmer = useHold(target < RANGE[1], () => set(target + HALF_DEGREE));
+  const running = cooler.held || warmer.held;
   const button = "grid size-14 cursor-pointer place-items-center rounded-full outline-none transition-[scale,background-color] duration-150 hover:bg-[var(--hover)] focus-visible:ring-2 focus-visible:ring-current active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:active:scale-100";
   return (
     <div ref={pane} role="group" aria-label="Heating" className="col-span-4 flex items-center justify-between px-6" style={{ height: look.unit, "--hover": ink.hover } as CSSProperties}>
@@ -950,13 +1001,13 @@ function Thermostat({ target, indoor, onChange, look }: { target: number; indoor
         <p className="mt-1 text-[14px]" style={{ color: ink.muted }}>{indoor.toFixed(1)}° indoors</p>
       </div>
       <div className="flex items-center gap-1">
-        <button type="button" aria-label="Cooler" disabled={target <= RANGE[0]} onClick={() => step(-HALF_DEGREE)} className={button}><Minus className="size-6" /></button>
+        <button type="button" aria-label="Cooler" disabled={target <= RANGE[0]} {...cooler.bind} className={button}><Minus className="size-6" /></button>
         <span className="relative grid w-[92px] place-items-center overflow-hidden text-[34px] font-semibold tabular-nums leading-[1.2] tracking-[-0.045em]" aria-live="polite">
           <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span key={target} initial={reduce ? { opacity: 0 } : { opacity: 0, y: up ? 22 : -22, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: up ? -22 : 22, filter: "blur(4px)" }} transition={{ duration: 0.24, ease: EASE }}>{target.toFixed(1)}°</motion.span>
+            <motion.span key={target} initial={reduce ? { opacity: 0 } : { opacity: 0, y: up ? 22 : -22, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: up ? -22 : 22, filter: "blur(4px)" }} transition={{ duration: running ? 0 : 0.24, ease: EASE }}>{target.toFixed(1)}°</motion.span>
           </AnimatePresence>
         </span>
-        <button type="button" aria-label="Warmer" data-demo="warmer" disabled={target >= RANGE[1]} onClick={() => step(HALF_DEGREE)} className={button}><Plus className="size-6" /></button>
+        <button type="button" aria-label="Warmer" data-demo="warmer" disabled={target >= RANGE[1]} {...warmer.bind} className={button}><Plus className="size-6" /></button>
       </div>
     </div>
   );
@@ -999,7 +1050,7 @@ export function GlassControlPanel({ name = "Front room", lamps = DEFAULT_LAMPS, 
   const [unit, setUnit] = useState(MAX_UNIT);
   const [inner, setInner] = useState(defaultValue);
   const room = value ?? inner;
-  const palette = useMemo(() => roomLight(room, lamps.length), [room, lamps.length]);
+  const palette = useMemo(() => (tone === "light" ? dayLight : roomLight)(room, lamps.length), [room, lamps.length, tone]);
 
   const bulb = useMemo(() => lightAt(room.warmth, 1), [room.warmth]);
 
@@ -1012,8 +1063,8 @@ export function GlassControlPanel({ name = "Front room", lamps = DEFAULT_LAMPS, 
   }, []);
 
   return (
-    <GlassStage day={tone === "light"} palette={palette} source={backdrop} fuse={FUSE} className={`font-sans antialiased ${className}`}>
-      <div ref={box} className="grid h-full w-full place-items-center py-8" style={{ minHeight: "inherit" }}>
+    <GlassStage palette={palette} source={backdrop} fuse={FUSE} className={`font-sans antialiased ${className}`}>
+      <div ref={box} className="relative grid h-full w-full select-none place-items-center py-8" style={{ minHeight: "inherit" }}>
         <Panel name={name} lamps={lamps} room={room} indoor={indoor} look={{ tone, frost, unit, lit: bulb.glint, glow: bulb.light }} set={(next) => { const room2 = { ...room, ...next }; setInner(room2); onChange?.(room2); }} />
       </div>
     </GlassStage>
