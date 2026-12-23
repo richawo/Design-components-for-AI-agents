@@ -31,7 +31,8 @@ type CardMediaProps = {
 export function CardMedia(props: CardMediaProps) {
   const { choice } = useComponentStyle();
   const styles = props.styleMedia ?? props.stylePreviews;
-  const visualStyle = shownStyle(choice, { tier: props.tier, recorded: isRecorded(styles) });
+  const recorded = isRecorded(styles);
+  const visualStyle = shownStyle(choice, { tier: props.tier, supported: recorded, recorded });
   const day = useSiteTheme() === "light" ? props.daylight?.[visualStyle] : undefined;
   const selected = cardStyleMedia(props, styles, visualStyle, day);
   const restyled = visualStyle !== "original";
