@@ -79,7 +79,15 @@
     "It's live. Slide along the song, then skip a track.": "C'est interactif. Faites glisser la lecture, puis changez de morceau.",
     "Get the code": "Obtenir le code",
     "Switch to dark": "Passer en mode sombre",
-    "Switch to light": "Passer en mode clair"
+    "Switch to light": "Passer en mode clair",
+    "All {{0}} components, one payment": "Les {{0}} composants, un seul paiement",
+    "One payment": "Un seul paiement",
+    "first {{0}} buyers": "{{0}} premiers acheteurs",
+    "last one at this price": "dernier à ce prix",
+    "{{0}} left at this price": "encore {{0}} à ce prix",
+    "One payment. Every component. For good.": "Un seul paiement. Tous les composants. Pour toujours.",
+    "Start free. Pro is one payment:": "Commencez gratuitement. Pro, c’est un seul paiement :",
+    "Last one at this price.": "Dernier à ce prix."
   },
   "it": {
     "A monochrome, dark-first React Native inbox: rows rise from blur, swipe actions fill at their thresholds, a full swipe archives with glass undo, and new mail lands.": "Una casella di posta React Native monocromatica, scura per impostazione predefinita: le righe emergono dalla sfocatura, le azioni di scorrimento si riempiono alle rispettive soglie, uno scorrimento completo archivia con un comando Annulla dall’effetto vetro e i nuovi messaggi arrivano.",
@@ -109,7 +117,15 @@
     "It's live. Slide along the song, then skip a track.": "Funziona davvero. Scorri lungo il brano, poi passa al successivo.",
     "Get the code": "Ottieni il codice",
     "Switch to dark": "Passa alla modalità scura",
-    "Switch to light": "Passa alla modalità chiara"
+    "Switch to light": "Passa alla modalità chiara",
+    "All {{0}} components, one payment": "Tutti i {{0}} componenti, un solo pagamento",
+    "One payment": "Un solo pagamento",
+    "first {{0}} buyers": "primi {{0}} acquirenti",
+    "last one at this price": "ultimo a questo prezzo",
+    "{{0}} left at this price": "ancora {{0}} a questo prezzo",
+    "One payment. Every component. For good.": "Un solo pagamento. Tutti i componenti. Per sempre.",
+    "Start free. Pro is one payment:": "Inizia gratis. Pro è un solo pagamento:",
+    "Last one at this price.": "Ultimo a questo prezzo."
   },
   "sv": {
     "Kestrel Bank partner portal": "Partnerportal för Kestrel Bank",
@@ -141,7 +157,15 @@
     "It's live. Slide along the song, then skip a track.": "Det fungerar på riktigt. Dra längs låten och hoppa sedan till nästa.",
     "Get the code": "Hämta koden",
     "Switch to dark": "Byt till mörkt läge",
-    "Switch to light": "Byt till ljust läge"
+    "Switch to light": "Byt till ljust läge",
+    "All {{0}} components, one payment": "Alla {{0}} komponenter, en betalning",
+    "One payment": "En betalning",
+    "first {{0}} buyers": "de första {{0}} köparna",
+    "last one at this price": "sista till det här priset",
+    "{{0}} left at this price": "{{0}} kvar till det här priset",
+    "One payment. Every component. For good.": "En betalning. Alla komponenter. För alltid.",
+    "Start free. Pro is one payment:": "Börja gratis. Pro är en enda betalning:",
+    "Last one at this price.": "Sista till det här priset."
   },
   "da": {
     "Kestrel Bank partner portal": "Partnerportal til Kestrel Bank",
@@ -173,7 +197,15 @@
     "It's live. Slide along the song, then skip a track.": "Det virker live. Træk hen over sangen, og spring så til næste nummer.",
     "Get the code": "Hent koden",
     "Switch to dark": "Skift til mørk tilstand",
-    "Switch to light": "Skift til lys tilstand"
+    "Switch to light": "Skift til lys tilstand",
+    "All {{0}} components, one payment": "Alle {{0}} komponenter, én betaling",
+    "One payment": "Én betaling",
+    "first {{0}} buyers": "de første {{0}} købere",
+    "last one at this price": "sidste til denne pris",
+    "{{0}} left at this price": "{{0}} tilbage til denne pris",
+    "One payment. Every component. For good.": "Én betaling. Alle komponenter. For altid.",
+    "Start free. Pro is one payment:": "Start gratis. Pro er én betaling:",
+    "Last one at this price.": "Sidste til denne pris."
   },
   "de": {
     "Underline Tabs": "Tabs mit Unterstreichung",
@@ -213,7 +245,15 @@
     "It's live. Slide along the song, then skip a track.": "Live zum Ausprobieren. Ziehen Sie durch den Song und springen Sie dann zum nächsten Titel.",
     "Get the code": "Code holen",
     "Switch to dark": "Zum dunklen Modus wechseln",
-    "Switch to light": "Zum hellen Modus wechseln"
+    "Switch to light": "Zum hellen Modus wechseln",
+    "All {{0}} components, one payment": "Alle {{0}} Komponenten, eine Zahlung",
+    "One payment": "Eine Zahlung",
+    "first {{0}} buyers": "für die ersten {{0}} Käufer",
+    "last one at this price": "letztes Exemplar zu diesem Preis",
+    "{{0}} left at this price": "noch {{0}} zu diesem Preis",
+    "One payment. Every component. For good.": "Eine Zahlung. Alle Komponenten. Für immer.",
+    "Start free. Pro is one payment:": "Kostenlos starten. Pro ist eine einmalige Zahlung:",
+    "Last one at this price.": "Letztes Exemplar zu diesem Preis."
   },
   "cs": {
     "Deep work: onboarding flow": "Soustředěná práce: průběh úvodního nastavení",
@@ -243,7 +283,15 @@
     "It's live. Slide along the song, then skip a track.": "Funguje to naživo. Posuňte se v písni a pak přeskočte na další.",
     "Get the code": "Získat kód",
     "Switch to dark": "Přepnout na tmavý režim",
-    "Switch to light": "Přepnout na světlý režim"
+    "Switch to light": "Přepnout na světlý režim",
+    "All {{0}} components, one payment": "Všechny komponenty ({{0}}), jedna platba",
+    "One payment": "Jedna platba",
+    "first {{0}} buyers": "pro prvních {{0}} kupujících",
+    "last one at this price": "poslední za tuto cenu",
+    "{{0}} left at this price": "za tuto cenu zbývá: {{0}}",
+    "One payment. Every component. For good.": "Jedna platba. Všechny komponenty. Navždy.",
+    "Start free. Pro is one payment:": "Začněte zdarma. Pro je jedna platba:",
+    "Last one at this price.": "Poslední za tuto cenu."
   },
   "sk": {
     "Deep work: onboarding flow": "Sústredená práca: priebeh úvodného nastavenia",
@@ -273,7 +321,15 @@
     "It's live. Slide along the song, then skip a track.": "Funguje to naživo. Posuňte sa v skladbe a potom preskočte na ďalšiu.",
     "Get the code": "Získať kód",
     "Switch to dark": "Prepnúť na tmavý režim",
-    "Switch to light": "Prepnúť na svetlý režim"
+    "Switch to light": "Prepnúť na svetlý režim",
+    "All {{0}} components, one payment": "Všetky komponenty ({{0}}), jedna platba",
+    "One payment": "Jedna platba",
+    "first {{0}} buyers": "pre prvých {{0}} kupujúcich",
+    "last one at this price": "posledný za túto cenu",
+    "{{0}} left at this price": "za túto cenu zostáva: {{0}}",
+    "One payment. Every component. For good.": "Jedna platba. Všetky komponenty. Navždy.",
+    "Start free. Pro is one payment:": "Začnite zadarmo. Pro je jedna platba:",
+    "Last one at this price.": "Posledný za túto cenu."
   },
   "hu": {
     "Dependency downgrade: @northwind/search 3.2 → 3.0": "Függőség visszaállítása korábbi verzióra: @northwind/search 3.2 → 3.0",
@@ -306,7 +362,15 @@
     "It's live. Slide along the song, then skip a track.": "Élőben működik. Húzza végig az ujját a dalon, majd ugorjon a következőre.",
     "Get the code": "A kód megszerzése",
     "Switch to dark": "Váltás sötét módra",
-    "Switch to light": "Váltás világos módra"
+    "Switch to light": "Váltás világos módra",
+    "All {{0}} components, one payment": "Mind a {{0}} komponens, egyetlen fizetéssel",
+    "One payment": "Egyetlen fizetés",
+    "first {{0}} buyers": "az első {{0}} vásárlónak",
+    "last one at this price": "az utolsó ezen az áron",
+    "{{0}} left at this price": "még {{0}} ezen az áron",
+    "One payment. Every component. For good.": "Egyetlen fizetés. Minden komponens. Örökre.",
+    "Start free. Pro is one payment:": "Kezdje ingyen. A Pro egyetlen fizetés:",
+    "Last one at this price.": "Az utolsó ezen az áron."
   },
   "es": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Estado controlado de la solicitud, con la misma estructura que useChat de AI SDK. Si no se define, simula pensar → transmitir → listo.",
@@ -346,7 +410,15 @@
     "It's live. Slide along the song, then skip a track.": "Funciona de verdad. Desliza por la canción y luego salta de pista.",
     "Get the code": "Obtener el código",
     "Switch to dark": "Cambiar a modo oscuro",
-    "Switch to light": "Cambiar a modo claro"
+    "Switch to light": "Cambiar a modo claro",
+    "All {{0}} components, one payment": "Los {{0}} componentes, un solo pago",
+    "One payment": "Un solo pago",
+    "first {{0}} buyers": "primeros {{0}} compradores",
+    "last one at this price": "último a este precio",
+    "{{0}} left at this price": "quedan {{0}} a este precio",
+    "One payment. Every component. For good.": "Un solo pago. Todos los componentes. Para siempre.",
+    "Start free. Pro is one payment:": "Empieza gratis. Pro es un solo pago:",
+    "Last one at this price.": "Último a este precio."
   },
   "ro": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Starea controlată a cererii, cu aceeași structură ca useChat din AI SDK. O valoare nedefinită simulează gândire → streaming → gata.",
@@ -376,7 +448,15 @@
     "It's live. Slide along the song, then skip a track.": "Funcționează pe bune. Glisați de-a lungul melodiei, apoi treceți la următoarea.",
     "Get the code": "Obțineți codul",
     "Switch to dark": "Comutați la modul întunecat",
-    "Switch to light": "Comutați la modul luminos"
+    "Switch to light": "Comutați la modul luminos",
+    "All {{0}} components, one payment": "Toate cele {{0}} componente, o singură plată",
+    "One payment": "O singură plată",
+    "first {{0}} buyers": "primii {{0}} cumpărători",
+    "last one at this price": "ultimul la acest preț",
+    "{{0}} left at this price": "rămase la acest preț: {{0}}",
+    "One payment. Every component. For good.": "O singură plată. Toate componentele. Pentru totdeauna.",
+    "Start free. Pro is one payment:": "Începe gratuit. Pro este o singură plată:",
+    "Last one at this price.": "Ultimul la acest preț."
   },
   "ja": {
     "Interactive example": "操作できる例",
@@ -415,7 +495,15 @@
     "It's live. Slide along the song, then skip a track.": "実際に操作できます。曲のバーをスライドしてから、次の曲へ進めてみてください。",
     "Get the code": "コードを入手",
     "Switch to dark": "ダークモードに切り替え",
-    "Switch to light": "ライトモードに切り替え"
+    "Switch to light": "ライトモードに切り替え",
+    "All {{0}} components, one payment": "全{{0}}コンポーネント、お支払いは一度だけ",
+    "One payment": "お支払いは一度だけ",
+    "first {{0}} buyers": "先着{{0}}名",
+    "last one at this price": "この価格はあと1点",
+    "{{0}} left at this price": "この価格は残り{{0}}点",
+    "One payment. Every component. For good.": "お支払いは一度だけ。すべてのコンポーネントを、ずっと。",
+    "Start free. Pro is one payment:": "まずは無料で。Proは買い切り：",
+    "Last one at this price.": "この価格はあと1点。"
   },
   "ar": {
     "Interactive example": "مثال تفاعلي",
@@ -454,7 +542,15 @@
     "It's live. Slide along the song, then skip a track.": "يعمل مباشرة. حرّك المؤشر على شريط الأغنية، ثم انتقل إلى المقطع التالي.",
     "Get the code": "احصل على الكود",
     "Switch to dark": "التبديل إلى الوضع الداكن",
-    "Switch to light": "التبديل إلى الوضع الفاتح"
+    "Switch to light": "التبديل إلى الوضع الفاتح",
+    "All {{0}} components, one payment": "جميع المكونات ({{0}})، دفعة واحدة",
+    "One payment": "دفعة واحدة",
+    "first {{0}} buyers": "لأول {{0}} مشترٍ",
+    "last one at this price": "آخر نسخة بهذا السعر",
+    "{{0}} left at this price": "المتبقي بهذا السعر: {{0}}",
+    "One payment. Every component. For good.": "دفعة واحدة. كل المكونات. إلى الأبد.",
+    "Start free. Pro is one payment:": "ابدأ مجانًا. Pro دفعة واحدة:",
+    "Last one at this price.": "آخر نسخة بهذا السعر."
   },
   "vi": {
     "Interactive example": "Ví dụ tương tác",
@@ -493,7 +589,15 @@
     "It's live. Slide along the song, then skip a track.": "Bạn có thể dùng thử ngay. Kéo dọc theo bài hát rồi chuyển sang bài khác.",
     "Get the code": "Lấy mã",
     "Switch to dark": "Chuyển sang chế độ tối",
-    "Switch to light": "Chuyển sang chế độ sáng"
+    "Switch to light": "Chuyển sang chế độ sáng",
+    "All {{0}} components, one payment": "Toàn bộ {{0}} thành phần, một lần thanh toán",
+    "One payment": "Thanh toán một lần",
+    "first {{0}} buyers": "{{0}} người mua đầu tiên",
+    "last one at this price": "suất cuối cùng ở mức giá này",
+    "{{0}} left at this price": "còn {{0}} suất ở mức giá này",
+    "One payment. Every component. For good.": "Thanh toán một lần. Mọi thành phần. Mãi mãi.",
+    "Start free. Pro is one payment:": "Bắt đầu miễn phí. Pro chỉ thanh toán một lần:",
+    "Last one at this price.": "Suất cuối cùng ở mức giá này."
   },
   "pt-br": {
     "Interactive example": "Exemplo interativo",
@@ -531,7 +635,15 @@
     "It's live. Slide along the song, then skip a track.": "Funciona de verdade. Deslize pela música e depois pule de faixa.",
     "Get the code": "Obter o código",
     "Switch to dark": "Mudar para o modo escuro",
-    "Switch to light": "Mudar para o modo claro"
+    "Switch to light": "Mudar para o modo claro",
+    "All {{0}} components, one payment": "Todos os {{0}} componentes, um único pagamento",
+    "One payment": "Um único pagamento",
+    "first {{0}} buyers": "primeiros {{0}} compradores",
+    "last one at this price": "último por este preço",
+    "{{0}} left at this price": "restam {{0}} por este preço",
+    "One payment. Every component. For good.": "Um único pagamento. Todos os componentes. Para sempre.",
+    "Start free. Pro is one payment:": "Comece grátis. O Pro é um único pagamento:",
+    "Last one at this price.": "Último por este preço."
   },
   "ru": {
     "Interactive example": "Интерактивный пример",
@@ -561,7 +673,15 @@
     "It's live. Slide along the song, then skip a track.": "Всё работает вживую. Проведите по полосе песни, затем переключите трек.",
     "Get the code": "Получить код",
     "Switch to dark": "Включить тёмную тему",
-    "Switch to light": "Включить светлую тему"
+    "Switch to light": "Включить светлую тему",
+    "All {{0}} components, one payment": "Все компоненты ({{0}}), один платёж",
+    "One payment": "Один платёж",
+    "first {{0}} buyers": "для первых {{0}} покупателей",
+    "last one at this price": "последний по этой цене",
+    "{{0}} left at this price": "осталось по этой цене: {{0}}",
+    "One payment. Every component. For good.": "Один платёж. Все компоненты. Навсегда.",
+    "Start free. Pro is one payment:": "Начните бесплатно. Pro — это один платёж:",
+    "Last one at this price.": "Последний по этой цене."
   },
   "nl": {
     "Interactive example": "Interactief voorbeeld",
@@ -590,7 +710,15 @@
     "It's live. Slide along the song, then skip a track.": "Het werkt echt. Schuif door het nummer en ga dan naar het volgende.",
     "Get the code": "Code ophalen",
     "Switch to dark": "Overschakelen naar donkere modus",
-    "Switch to light": "Overschakelen naar lichte modus"
+    "Switch to light": "Overschakelen naar lichte modus",
+    "All {{0}} components, one payment": "Alle {{0}} componenten, één betaling",
+    "One payment": "Eén betaling",
+    "first {{0}} buyers": "eerste {{0}} kopers",
+    "last one at this price": "laatste voor deze prijs",
+    "{{0}} left at this price": "nog {{0}} voor deze prijs",
+    "One payment. Every component. For good.": "Eén betaling. Alle componenten. Voor altijd.",
+    "Start free. Pro is one payment:": "Begin gratis. Pro is één betaling:",
+    "Last one at this price.": "Laatste voor deze prijs."
   },
   "pl": {
     "Interactive example": "Interaktywny przykład",
@@ -619,7 +747,15 @@
     "It's live. Slide along the song, then skip a track.": "To działa na żywo. Przesuń po utworze, a potem przejdź do następnego.",
     "Get the code": "Pobierz kod",
     "Switch to dark": "Przełącz na tryb ciemny",
-    "Switch to light": "Przełącz na tryb jasny"
+    "Switch to light": "Przełącz na tryb jasny",
+    "All {{0}} components, one payment": "Wszystkie komponenty ({{0}}), jedna płatność",
+    "One payment": "Jedna płatność",
+    "first {{0}} buyers": "dla pierwszych {{0}} kupujących",
+    "last one at this price": "ostatnia sztuka w tej cenie",
+    "{{0}} left at this price": "w tej cenie zostało: {{0}}",
+    "One payment. Every component. For good.": "Jedna płatność. Wszystkie komponenty. Na zawsze.",
+    "Start free. Pro is one payment:": "Zacznij za darmo. Pro to jedna płatność:",
+    "Last one at this price.": "Ostatnia sztuka w tej cenie."
   },
   "fi": {
     "Interactive example": "Interaktiivinen esimerkki",
@@ -648,7 +784,15 @@
     "It's live. Slide along the song, then skip a track.": "Tämä toimii oikeasti. Liu'uta kappaletta eteenpäin ja siirry sitten seuraavaan.",
     "Get the code": "Hae koodi",
     "Switch to dark": "Vaihda tummaan tilaan",
-    "Switch to light": "Vaihda vaaleaan tilaan"
+    "Switch to light": "Vaihda vaaleaan tilaan",
+    "All {{0}} components, one payment": "Kaikki {{0}} komponenttia, yksi maksu",
+    "One payment": "Yksi maksu",
+    "first {{0}} buyers": "ensimmäiset {{0}} ostajaa",
+    "last one at this price": "viimeinen tähän hintaan",
+    "{{0}} left at this price": "{{0}} jäljellä tähän hintaan",
+    "One payment. Every component. For good.": "Yksi maksu. Kaikki komponentit. Pysyvästi.",
+    "Start free. Pro is one payment:": "Aloita ilmaiseksi. Pro on yksi maksu:",
+    "Last one at this price.": "Viimeinen tähän hintaan."
   },
   "hr": {
     "Interactive example": "Interaktivni primjer",
@@ -677,7 +821,15 @@
     "It's live. Slide along the song, then skip a track.": "Radi uživo. Povucite duž pjesme, a zatim prijeđite na sljedeću.",
     "Get the code": "Preuzmite kôd",
     "Switch to dark": "Prebaci na tamni način",
-    "Switch to light": "Prebaci na svijetli način"
+    "Switch to light": "Prebaci na svijetli način",
+    "All {{0}} components, one payment": "Sve komponente ({{0}}), jedno plaćanje",
+    "One payment": "Jedno plaćanje",
+    "first {{0}} buyers": "za prvih {{0}} kupaca",
+    "last one at this price": "posljednji po ovoj cijeni",
+    "{{0}} left at this price": "po ovoj cijeni preostalo: {{0}}",
+    "One payment. Every component. For good.": "Jedno plaćanje. Sve komponente. Zauvijek.",
+    "Start free. Pro is one payment:": "Počnite besplatno. Pro je jedno plaćanje:",
+    "Last one at this price.": "Posljednji po ovoj cijeni."
   },
   "sl": {
     "Interactive example": "Interaktivni primer",
@@ -706,7 +858,15 @@
     "It's live. Slide along the song, then skip a track.": "Deluje v živo. Povlecite po skladbi, nato preskočite na naslednjo.",
     "Get the code": "Pridobite kodo",
     "Switch to dark": "Preklopi na temni način",
-    "Switch to light": "Preklopi na svetli način"
+    "Switch to light": "Preklopi na svetli način",
+    "All {{0}} components, one payment": "Vse komponente ({{0}}), eno plačilo",
+    "One payment": "Eno plačilo",
+    "first {{0}} buyers": "za prvih {{0}} kupcev",
+    "last one at this price": "zadnji po tej ceni",
+    "{{0}} left at this price": "po tej ceni na voljo še: {{0}}",
+    "One payment. Every component. For good.": "Eno plačilo. Vse komponente. Za vedno.",
+    "Start free. Pro is one payment:": "Začnite brezplačno. Pro je eno plačilo:",
+    "Last one at this price.": "Zadnji po tej ceni."
   },
   "uk": {
     "Interactive example": "Інтерактивний приклад",
@@ -735,7 +895,15 @@
     "It's live. Slide along the song, then skip a track.": "Усе працює наживо. Проведіть по смузі пісні, потім перемкніть трек.",
     "Get the code": "Отримати код",
     "Switch to dark": "Увімкнути темну тему",
-    "Switch to light": "Увімкнути світлу тему"
+    "Switch to light": "Увімкнути світлу тему",
+    "All {{0}} components, one payment": "Усі компоненти ({{0}}), один платіж",
+    "One payment": "Один платіж",
+    "first {{0}} buyers": "для перших {{0}} покупців",
+    "last one at this price": "останній за цією ціною",
+    "{{0}} left at this price": "залишилося за цією ціною: {{0}}",
+    "One payment. Every component. For good.": "Один платіж. Усі компоненти. Назавжди.",
+    "Start free. Pro is one payment:": "Почніть безкоштовно. Pro — це один платіж:",
+    "Last one at this price.": "Останній за цією ціною."
   },
   "bg": {
     "Interactive example": "Интерактивен пример",
@@ -764,7 +932,15 @@
     "It's live. Slide along the song, then skip a track.": "Работи на живо. Плъзнете по песента, после прескочете на следващата.",
     "Get the code": "Вземете кода",
     "Switch to dark": "Превключване към тъмен режим",
-    "Switch to light": "Превключване към светъл режим"
+    "Switch to light": "Превключване към светъл режим",
+    "All {{0}} components, one payment": "Всички {{0}} компонента, едно плащане",
+    "One payment": "Едно плащане",
+    "first {{0}} buyers": "за първите {{0}} купувачи",
+    "last one at this price": "последен на тази цена",
+    "{{0}} left at this price": "остават {{0}} на тази цена",
+    "One payment. Every component. For good.": "Едно плащане. Всички компоненти. Завинаги.",
+    "Start free. Pro is one payment:": "Започнете безплатно. Pro е едно плащане:",
+    "Last one at this price.": "Последен на тази цена."
   },
   "el": {
     "Interactive example": "Διαδραστικό παράδειγμα",
@@ -798,7 +974,15 @@
     "It's live. Slide along the song, then skip a track.": "Λειτουργεί ζωντανά. Σύρετε κατά μήκος του τραγουδιού και μετά περάστε στο επόμενο.",
     "Get the code": "Πάρτε τον κώδικα",
     "Switch to dark": "Εναλλαγή σε σκούρο θέμα",
-    "Switch to light": "Εναλλαγή σε φωτεινό θέμα"
+    "Switch to light": "Εναλλαγή σε φωτεινό θέμα",
+    "All {{0}} components, one payment": "Και τα {{0}} στοιχεία, μία πληρωμή",
+    "One payment": "Μία πληρωμή",
+    "first {{0}} buyers": "για τους πρώτους {{0}} αγοραστές",
+    "last one at this price": "το τελευταίο σε αυτή την τιμή",
+    "{{0}} left at this price": "απομένουν {{0}} σε αυτή την τιμή",
+    "One payment. Every component. For good.": "Μία πληρωμή. Όλα τα στοιχεία. Για πάντα.",
+    "Start free. Pro is one payment:": "Ξεκινήστε δωρεάν. Το Pro είναι μία πληρωμή:",
+    "Last one at this price.": "Το τελευταίο σε αυτή την τιμή."
   },
   "et": {
     "Interactive example": "Interaktiivne näide",
@@ -836,7 +1020,15 @@
     "It's live. Slide along the song, then skip a track.": "See töötab päriselt. Libista mööda laulu ja hüppa siis järgmisele loole.",
     "Get the code": "Hangi kood",
     "Switch to dark": "Lülitu tumedale režiimile",
-    "Switch to light": "Lülitu heledale režiimile"
+    "Switch to light": "Lülitu heledale režiimile",
+    "All {{0}} components, one payment": "Kõik {{0}} komponenti, üks makse",
+    "One payment": "Üks makse",
+    "first {{0}} buyers": "esimesele {{0}} ostjale",
+    "last one at this price": "viimane selle hinnaga",
+    "{{0}} left at this price": "selle hinnaga alles {{0}}",
+    "One payment. Every component. For good.": "Üks makse. Kõik komponendid. Igaveseks.",
+    "Start free. Pro is one payment:": "Alusta tasuta. Pro on üks makse:",
+    "Last one at this price.": "Viimane selle hinnaga."
   },
   "lv": {
     "Interactive example": "Interaktīvs piemērs",
@@ -874,7 +1066,15 @@
     "It's live. Slide along the song, then skip a track.": "Tas darbojas pa īstam. Velciet pa dziesmu, tad pārejiet uz nākamo.",
     "Get the code": "Iegūt kodu",
     "Switch to dark": "Pārslēgt uz tumšo režīmu",
-    "Switch to light": "Pārslēgt uz gaišo režīmu"
+    "Switch to light": "Pārslēgt uz gaišo režīmu",
+    "All {{0}} components, one payment": "Visi komponenti ({{0}}), viens maksājums",
+    "One payment": "Viens maksājums",
+    "first {{0}} buyers": "pirmajiem {{0}} pircējiem",
+    "last one at this price": "pēdējais par šo cenu",
+    "{{0}} left at this price": "par šo cenu atlicis: {{0}}",
+    "One payment. Every component. For good.": "Viens maksājums. Visi komponenti. Uz visiem laikiem.",
+    "Start free. Pro is one payment:": "Sāciet bez maksas. Pro ir viens maksājums:",
+    "Last one at this price.": "Pēdējais par šo cenu."
   },
   "lt": {
     "Interactive example": "Interaktyvus pavyzdys",
@@ -912,7 +1112,15 @@
     "It's live. Slide along the song, then skip a track.": "Tai veikia iš tikrųjų. Slinkite per dainą, tada pereikite prie kitos.",
     "Get the code": "Gauti kodą",
     "Switch to dark": "Perjungti į tamsų režimą",
-    "Switch to light": "Perjungti į šviesų režimą"
+    "Switch to light": "Perjungti į šviesų režimą",
+    "All {{0}} components, one payment": "Visi komponentai ({{0}}), vienas mokėjimas",
+    "One payment": "Vienas mokėjimas",
+    "first {{0}} buyers": "pirmiesiems {{0}} pirkėjų",
+    "last one at this price": "paskutinis už šią kainą",
+    "{{0}} left at this price": "už šią kainą liko: {{0}}",
+    "One payment. Every component. For good.": "Vienas mokėjimas. Visi komponentai. Visam laikui.",
+    "Start free. Pro is one payment:": "Pradėkite nemokamai. Pro – vienas mokėjimas:",
+    "Last one at this price.": "Paskutinis už šią kainą."
   },
   "mt": {
     "Interactive example": "Eżempju interattiv",
@@ -950,7 +1158,15 @@
     "It's live. Slide along the song, then skip a track.": "Jaħdem tassew. Mexxi tul il-kanzunetta, imbagħad aqbeż għal oħra.",
     "Get the code": "Ikseb il-kodiċi",
     "Switch to dark": "Aqleb għall-modalità skura",
-    "Switch to light": "Aqleb għall-modalità ċara"
+    "Switch to light": "Aqleb għall-modalità ċara",
+    "All {{0}} components, one payment": "Il-{{0}} komponent kollha, ħlas wieħed",
+    "One payment": "Ħlas wieħed",
+    "first {{0}} buyers": "l-ewwel {{0}} xerrej",
+    "last one at this price": "l-aħħar wieħed b’dan il-prezz",
+    "{{0}} left at this price": "baqa’ {{0}} b’dan il-prezz",
+    "One payment. Every component. For good.": "Ħlas wieħed. Il-komponenti kollha. Għal dejjem.",
+    "Start free. Pro is one payment:": "Ibda b’xejn. Pro huwa ħlas wieħed:",
+    "Last one at this price.": "L-aħħar wieħed b’dan il-prezz."
   },
   "ko": {
     "Interactive example": "인터랙티브 예제",
@@ -988,7 +1204,15 @@
     "It's live. Slide along the song, then skip a track.": "직접 조작해 보세요. 노래 재생 위치를 옮긴 다음 다음 곡으로 넘겨 보세요.",
     "Get the code": "코드 받기",
     "Switch to dark": "다크 모드로 전환",
-    "Switch to light": "라이트 모드로 전환"
+    "Switch to light": "라이트 모드로 전환",
+    "All {{0}} components, one payment": "컴포넌트 {{0}}개 전부, 한 번만 결제",
+    "One payment": "한 번만 결제",
+    "first {{0}} buyers": "선착순 {{0}}명",
+    "last one at this price": "이 가격 마지막 1개",
+    "{{0}} left at this price": "이 가격으로 {{0}}개 남음",
+    "One payment. Every component. For good.": "한 번만 결제하세요. 모든 컴포넌트를 평생.",
+    "Start free. Pro is one payment:": "무료로 시작하세요. Pro는 한 번만 결제:",
+    "Last one at this price.": "이 가격 마지막 1개."
   },
   "zh-hans": {
     "Interactive example": "交互示例",
@@ -1026,6 +1250,14 @@
     "It's live. Slide along the song, then skip a track.": "可以直接操作。拖动歌曲进度，然后切换到下一首。",
     "Get the code": "获取代码",
     "Switch to dark": "切换到深色模式",
-    "Switch to light": "切换到浅色模式"
+    "Switch to light": "切换到浅色模式",
+    "All {{0}} components, one payment": "全部 {{0}} 个组件，一次付费",
+    "One payment": "一次付费",
+    "first {{0}} buyers": "前 {{0}} 位买家",
+    "last one at this price": "此价格仅剩最后一份",
+    "{{0}} left at this price": "此价格还剩 {{0}} 份",
+    "One payment. Every component. For good.": "一次付费。全部组件。永久使用。",
+    "Start free. Pro is one payment:": "免费开始。Pro 只需付费一次：",
+    "Last one at this price.": "此价格仅剩最后一份。"
   }
 }
