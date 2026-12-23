@@ -26453,5 +26453,7 @@
   "⌥Space": "⌥Przestrzeń",
   "⌥⌘M on a selection": "⌥⌘M na zaznaczeniu",
   "◂ Original": "◂ Oryginał",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Utrzymuje otwartą kartę o wskazanym id, aby aplikacja osadzająca komponent mogła sterować stosem kart. Każda inna wartość lub null przywraca widok stosu. Zmiana tej właściwości po zamontowaniu komponentu zmienia otwartą kartę; jeśli właściwość pominięto, użytkownik otwiera karty dotknięciem.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Duży tytuł. Długi tytuł pozostaje w jednym wierszu obok przycisku dodawania: najpierw zmniejsza się rozmiar czcionki, aby tekst się zmieścił, a dopiero potem tekst jest ucinany."
 }

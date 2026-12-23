@@ -26441,5 +26441,7 @@
   "⌥Space": "⌥Priestor",
   "⌥⌘M on a selection": "⌥⌘M na výbere",
   "◂ Original": "◂ Originál",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Ponechá kartu so zadaným id otvorenú, aby aplikácia, ktorá komponent začleňuje, mohla ovládať balík kariet. Akákoľvek iná hodnota alebo null vráti zobrazenie balíka. Zmena tejto vlastnosti po pripojení komponentu zmení otvorenú kartu; ak vlastnosť vynecháte, návštevník otvára karty klepnutím.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Veľký nadpis. Dlhý nadpis zostáva v jednom riadku vedľa tlačidla na pridanie. Najprv sa zmenší písmo, aby sa text zmestil; až potom sa text skráti."
 }

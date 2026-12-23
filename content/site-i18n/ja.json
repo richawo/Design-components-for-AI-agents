@@ -26453,5 +26453,7 @@
   "⌥Space": "⌥スペース",
   "⌥⌘M on a selection": "選択範囲で ⌥⌘M",
   "◂ Original": "◂ オリジナル",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "組み込み元のアプリケーションがスタックを制御できるよう、id で指定したカードを開いたままにします。それ以外の値または null を指定すると、スタック表示に戻ります。コンポーネントのマウント後にこのプロパティを変更すると、開くカードが変わります。省略すると、利用者がタップしてカードを開きます。",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "大きなタイトル。長いタイトルも追加ボタンの横で1行に収まり、まず文字サイズを縮小して表示領域に合わせ、それでも収まらない場合に末尾を省略します。"
 }

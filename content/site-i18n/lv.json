@@ -26448,5 +26448,7 @@
   "⌥Space": "⌥ Kosmoss",
   "⌥⌘M on a selection": "⌥⌘M par atlasi",
   "◂ Original": "◂ Oriģināls",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Saglabā kartīti ar norādīto id atvērtu, lai lietotne, kurā komponents ir iekļauts, varētu vadīt kartīšu kaudzi. Jebkura cita vērtība vai null atjauno kaudzes skatu. Mainot šo īpašību pēc komponenta pievienošanas saskarnei, mainās atvērtā kartīte; ja īpašība nav norādīta, apmeklētājs atver kartītes ar pieskārienu.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Liels virsraksts. Garš virsraksts paliek vienā rindā blakus pievienošanas pogai: vispirms tiek samazināts fonta lielums, lai teksts ietilptu, un tikai pēc tam teksts tiek saīsināts."
 }

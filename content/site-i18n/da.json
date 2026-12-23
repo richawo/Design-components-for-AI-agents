@@ -26438,5 +26438,7 @@
   "⌥Space": "⌥Rum",
   "⌥⌘M on a selection": "⌥⌘M på et udvalg",
   "◂ Original": "◂ Original",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Holder et kort med det angivne id åbent, så programmet, der indlejrer komponenten, kan styre kortstakken. Enhver anden værdi eller null vender tilbage til stakvisningen. Hvis egenskaben ændres, efter at komponenten er monteret, skifter det åbne kort; uden egenskaben åbner den besøgende kort ved at trykke på dem.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Stor titel. En lang titel bliver på én linje ved siden af knappen til at tilføje. Først formindskes skriftstørrelsen, så titlen kan være der; først derefter afkortes teksten."
 }

@@ -26445,5 +26445,7 @@
   "⌥Space": "⌥Svemir",
   "⌥⌘M on a selection": "⌥⌘M na izbor",
   "◂ Original": "◂ Izvornik",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Drži otvorenom karticu sa zadanim id kako bi aplikacija koja ugrađuje komponentu mogla upravljati snopom kartica. Bilo koja druga vrijednost ili null vraća prikaz snopa. Promjena tog svojstva nakon montiranja komponente mijenja otvorenu karticu; ako se svojstvo izostavi, posjetitelj otvara kartice dodirom.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Veliki naslov. Dugi naslov ostaje u jednom retku uz gumb za dodavanje: prvo se smanjuje veličina slova kako bi stao, a tek se zatim tekst skraćuje."
 }

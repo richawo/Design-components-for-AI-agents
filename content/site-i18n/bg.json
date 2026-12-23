@@ -26443,5 +26443,7 @@
   "⌥Space": "⌥Космос",
   "⌥⌘M on a selection": "⌥⌘M върху селекция",
   "◂ Original": "◂ Оригинал",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Задържа отворена картата със зададен id, за да може приложението, което вгражда компонента, да управлява стека от карти. Всяка друга стойност или null връща изгледа на стека. Промяна на това свойство след монтирането на компонента сменя отворената карта; ако свойството е пропуснато, посетителят отваря картите с докосване.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Голямо заглавие. Дългото заглавие остава на един ред до бутона за добавяне: първо размерът на шрифта се намалява, за да се побере текстът, и едва след това текстът се съкращава."
 }

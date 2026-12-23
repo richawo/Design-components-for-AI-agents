@@ -26451,5 +26451,7 @@
   "⌥Space": "⌥Spațiu",
   "⌥⌘M on a selection": "⌥⌘M pe o selecție",
   "◂ Original": "◂ Original",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Menține deschis un card pe baza valorii id, astfel încât aplicația care încorporează componenta să poată controla stiva de carduri. Orice altă valoare sau null readuce afișarea stivei. Schimbarea acestei proprietăți după montarea componentei schimbă cardul deschis; dacă proprietatea este omisă, vizitatorul deschide cardurile prin atingere.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Titlu mare. Un titlu lung rămâne pe un singur rând lângă butonul de adăugare: mai întâi se micșorează pentru a încăpea și abia apoi este trunchiat."
 }

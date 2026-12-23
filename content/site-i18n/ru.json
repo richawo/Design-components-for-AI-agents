@@ -26452,5 +26452,7 @@
   "⌥Space": "⌥Космос",
   "⌥⌘M on a selection": "⌥⌘M на выделенном фрагменте",
   "◂ Original": "◂ Оригинал",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Оставляет карточку с указанным id открытой, чтобы приложение, в которое встроен компонент, могло управлять стопкой карточек. Любое другое значение или null возвращает интерфейс к виду стопки. Изменение этого свойства после монтирования компонента меняет открытую карточку; если свойство не задано, посетитель открывает карточки касанием.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Крупный заголовок. Длинный заголовок остаётся в одной строке рядом с кнопкой добавления: сначала размер шрифта уменьшается, чтобы текст поместился, и лишь затем текст обрезается."
 }

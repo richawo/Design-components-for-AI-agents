@@ -26437,5 +26437,7 @@
   "⌥Space": "⌥Простір",
   "⌥⌘M on a selection": "⌥⌘M на вибір",
   "◂ Original": "◂ Оригінал",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Залишає відкритою картку із заданим id, щоб застосунок, у який вбудовано компонент, міг керувати стосом карток. Будь-яке інше значення або null повертає інтерфейс до вигляду стосу. Зміна цієї властивості після монтування компонента змінює відкриту картку; якщо властивість не задано, відвідувач відкриває картки дотиком.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Великий заголовок. Довгий заголовок залишається в одному рядку поруч із кнопкою додавання: спочатку розмір шрифту зменшується, щоб текст умістився, і лише потім текст обрізається."
 }

@@ -26450,5 +26450,7 @@
   "⌥Space": "⌥Không gian",
   "⌥⌘M on a selection": "⌥⌘M trên vùng chọn",
   "◂ Original": "◂ Bản gốc",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Giữ thẻ được xác định bằng id ở trạng thái mở để ứng dụng nhúng thành phần có thể điều khiển chồng thẻ. Mọi giá trị khác hoặc null sẽ đưa giao diện về chồng thẻ. Thay đổi thuộc tính sau khi thành phần được gắn vào giao diện sẽ đổi thẻ đang mở; nếu bỏ qua thuộc tính, khách truy cập mở thẻ bằng cách chạm.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Tiêu đề lớn. Tiêu đề dài vẫn nằm trên một dòng cạnh nút thêm: trước tiên cỡ chữ được thu nhỏ để vừa chỗ, sau đó văn bản mới bị cắt ngắn."
 }

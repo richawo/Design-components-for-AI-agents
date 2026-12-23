@@ -26454,5 +26454,7 @@
   "⌥Space": "⌥Espacio",
   "⌥⌘M on a selection": "⌥⌘M en una selección",
   "◂ Original": "◂ originales",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Mantiene abierta una tarjeta por su id para que la aplicación que integra el componente controle la pila. Cualquier otro valor, o null, vuelve a la vista de la pila. Cambiar esta propiedad después de montar el componente cambia la tarjeta abierta; si se omite, el visitante abre las tarjetas con un toque.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Título grande. Si es largo, se mantiene en una sola línea junto al botón de añadir; primero reduce su tamaño para encajar y solo después se trunca."
 }

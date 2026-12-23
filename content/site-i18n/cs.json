@@ -26444,5 +26444,7 @@
   "⌥Space": "⌥Vesmír",
   "⌥⌘M on a selection": "⌥⌘M na výběru",
   "◂ Original": "◂ Originál",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Ponechá kartu se zadaným id otevřenou, aby aplikace, která komponentu začleňuje, mohla ovládat balíček karet. Jakákoli jiná hodnota nebo null vrátí zobrazení balíčku. Změna této vlastnosti po připojení komponenty změní otevřenou kartu; pokud vlastnost vynecháte, návštěvník otevírá karty klepnutím.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Velký nadpis. Dlouhý nadpis zůstane na jednom řádku vedle tlačítka pro přidání. Nejprve se zmenší písmo, aby se text vešel; teprve potom se text zkrátí."
 }

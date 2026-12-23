@@ -26448,5 +26448,7 @@
   "⌥Space": "⌥ Ruum",
   "⌥⌘M on a selection": "⌥⌘M valikul",
   "◂ Original": "◂ Originaal",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Hoiab määratud id-ga kaardi avatuna, et komponenti sisaldav rakendus saaks kaardipakki juhtida. Mis tahes muu väärtus või null viib tagasi kaardipaki vaatesse. Selle omaduse muutmine pärast komponendi lisamist kasutajaliidesesse muudab avatud kaarti; omaduse puudumisel avab külastaja kaarte puudutades.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Suur pealkiri. Pikk pealkiri jääb lisamisnupu kõrvale ühele reale: esmalt vähendatakse fondi suurust, et tekst mahuks, ja alles seejärel kärbitakse teksti."
 }

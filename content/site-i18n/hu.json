@@ -26445,5 +26445,7 @@
   "⌥Space": "⌥Tér",
   "⌥⌘M on a selection": "⌥⌘M egy kiválasztáson",
   "◂ Original": "◂ Eredeti",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Nyitva tartja a megadott id értékű kártyát, hogy a komponenst beágyazó alkalmazás vezérelhesse a kártyákból álló vermet. Bármely más érték vagy null visszatér a verem nézetéhez. A tulajdonság módosítása a komponens felcsatolása után megváltoztatja a nyitott kártyát; ha elmarad, a látogató koppintással nyitja meg a kártyákat.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Nagy cím. A hosszú cím egy sorban marad a hozzáadás gombja mellett: először a betűméret csökken, hogy a szöveg elférjen, és csak ezután történik a szöveg csonkolása."
 }

@@ -26453,5 +26453,7 @@
   "⌥Space": "⌥Ruimte",
   "⌥⌘M on a selection": "⌥⌘M op een selectie",
   "◂ Original": "◂ Origineel",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Houdt een kaart met een bepaald id open, zodat de toepassing waarin de component is opgenomen de stapel kan aansturen. Elke andere waarde, of null, brengt de stapelweergave terug. Als deze eigenschap na het mounten van de component verandert, verandert de geopende kaart; zonder deze eigenschap opent de bezoeker kaarten door erop te tikken.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Grote titel. Een lange titel blijft op één regel naast de toevoegknop staan. Eerst wordt het lettertype kleiner om de tekst te laten passen; pas daarna wordt de tekst afgekapt."
 }

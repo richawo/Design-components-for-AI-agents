@@ -26445,5 +26445,7 @@
   "⌥Space": "⌥Avaruutta",
   "⌥⌘M on a selection": "⌥⌘M valinnassa",
   "◂ Original": "◂ Alkuperäinen",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Pitää annetulla id-arvolla määritetyn kortin avoinna, jotta komponentin sisältävä sovellus voi ohjata korttipinoa. Mikä tahansa muu arvo tai null palauttaa pinonäkymän. Ominaisuuden muuttaminen sen jälkeen, kun komponentti on liitetty käyttöliittymään, vaihtaa avoinna olevan kortin. Jos ominaisuus jätetään pois, käyttäjä avaa kortteja napauttamalla.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Suuri otsikko. Pitkä otsikko pysyy yhdellä rivillä lisäyspainikkeen vieressä. Ensin tekstikokoa pienennetään, jotta otsikko mahtuisi; vasta sen jälkeen teksti katkaistaan."
 }

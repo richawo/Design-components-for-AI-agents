@@ -26437,5 +26437,7 @@
   "⌥Space": "⌥ Διάστημα",
   "⌥⌘M on a selection": "⌥⌘M σε μια επιλογή",
   "◂ Original": "◂ Πρωτότυπο",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Κρατά ανοιχτή την κάρτα με το καθορισμένο id, ώστε η εφαρμογή που ενσωματώνει το στοιχείο διεπαφής να ελέγχει τη στοίβα καρτών. Κάθε άλλη τιμή ή null επαναφέρει την προβολή της στοίβας. Η αλλαγή αυτής της ιδιότητας μετά την προσάρτηση του στοιχείου αλλάζει την ανοιχτή κάρτα· αν παραλειφθεί, ο επισκέπτης ανοίγει τις κάρτες με ένα άγγιγμα.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Μεγάλος τίτλος. Ένας μακρύς τίτλος παραμένει σε μία γραμμή δίπλα στο κουμπί προσθήκης: πρώτα μειώνεται το μέγεθος των γραμμάτων για να χωρέσει και μόνο μετά περικόπτεται το κείμενο."
 }

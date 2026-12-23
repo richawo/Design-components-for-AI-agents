@@ -26448,5 +26448,7 @@
   "⌥Space": "⌥Raum",
   "⌥⌘M on a selection": "⌥⌘M bei einer Auswahl",
   "◂ Original": "◂ Original",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Hält eine Karte anhand ihrer id offen, damit die einbindende Anwendung den Kartenstapel steuern kann. Jeder andere Wert oder null führt zur Stapelansicht zurück. Wird diese Eigenschaft nach dem Mounten der Komponente geändert, wechselt die geöffnete Karte. Ohne diese Eigenschaft öffnen Besucher die Karten durch Antippen.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Großer Titel. Ein langer Titel bleibt neben der Schaltfläche zum Hinzufügen in einer Zeile. Zuerst wird die Schrift verkleinert, damit er hineinpasst; erst danach wird der Text gekürzt."
 }

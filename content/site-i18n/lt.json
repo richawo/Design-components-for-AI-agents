@@ -26449,5 +26449,7 @@
   "⌥Space": "⌥ Erdvė",
   "⌥⌘M on a selection": "⌥⌘M apie pasirinkimą",
   "◂ Original": "◂ Originalas",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Išlaiko atvirą kortelę su nurodytu id, kad komponentą įterpianti programa galėtų valdyti kortelių krūvelę. Bet kuri kita reikšmė arba null grąžina krūvelės rodinį. Pakeitus šią savybę po komponento įtraukimo į sąsają, pasikeičia atverta kortelė; jei savybė nenurodyta, lankytojas atveria korteles jas paliesdamas.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Didelis pavadinimas. Ilgas pavadinimas lieka vienoje eilutėje šalia pridėjimo mygtuko: pirmiausia sumažinamas šriftas, kad tekstas tilptų, ir tik tada tekstas trumpinamas."
 }

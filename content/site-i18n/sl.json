@@ -26447,5 +26447,7 @@
   "⌥Space": "⌥Vesolje",
   "⌥⌘M on a selection": "⌥⌘M na izbor",
   "◂ Original": "◂ Izvirnik",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Ohranja odprto kartico z določenim id, tako da lahko aplikacija, ki vključuje komponento, upravlja sklad kartic. Katera koli druga vrednost ali null vrne prikaz sklada. Sprememba te lastnosti po dodajanju komponente v vmesnik spremeni odprto kartico; če lastnost izpustite, obiskovalec odpira kartice z dotikom.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Velik naslov. Dolg naslov ostane v eni vrstici ob gumbu za dodajanje: najprej se zmanjša velikost pisave, da se naslov prilega, šele nato se besedilo skrajša."
 }
