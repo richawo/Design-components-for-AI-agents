@@ -964,7 +964,7 @@ export function GlassNowPlaying({ tracks = DEFAULT_TRACKS, trackId, onTrackChang
   }, [tracks, index, onTrackChange]);
   if (!track) return null;
   return (
-    <GlassStage day={tone === "light"} palette={track.palette ?? "dawn"} source={backdrop} seed={7} fuse={0} className={`grid place-items-center py-8 font-sans antialiased ${className}`}>
+    <GlassStage day={tone === "light"} palette={track.palette ?? "dawn"} source={backdrop} seed={7} fuse={0} className={`grid select-none place-items-center py-8 font-sans antialiased ${className}`}>
       <Player
         {...{ tracks, track, go, startAt, onSeek, defaultLiked, onLike, frost, tone }}
         playing={playing ?? innerPlaying}

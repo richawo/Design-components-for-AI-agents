@@ -16,10 +16,23 @@ type Piece = { slug: string; name: string; hint: string; day: string; night: str
  * then (and without WebGL or script) a still of the same light holds its place.
  */
 const ENGLISH = {};
+
+/** A closed menu is one plain button, so it opens once it has arrived, unless the visitor got there first. */
+function opensItself(Menu: ComponentType<{ className?: string; tone?: "light" | "dark"; open?: boolean; onOpenChange?: (open: boolean) => void }>) {
+  return function OpeningMenu(props: { className?: string; tone?: "light" | "dark" }) {
+    const [open, setOpen] = useState(false);
+    const touched = useRef(false);
+    useEffect(() => {
+      const timer = setTimeout(() => { if (!touched.current) setOpen(true); }, 900);
+      return () => clearTimeout(timer);
+    }, []);
+    return <Menu {...props} open={open} onOpenChange={(next) => { touched.current = true; setOpen(next); }} />;
+  };
+}
 const PIECES: Piece[] = [
   { slug: "glass-control-panel", name: "Control panel", hint: "It's live. Pull the warmth down and watch the light turn cool.", day: "radial-gradient(70% 60% at 12% 60%, #ffc9a6, transparent 70%), radial-gradient(60% 60% at 88% 6%, #ffe3cf, transparent 70%), #fff1e8", night: "radial-gradient(70% 60% at 12% 60%, #a4501d, transparent 70%), radial-gradient(60% 60% at 88% 6%, #7a3410, transparent 70%), #140804", Live: lazy(() => import("@/registry/free/glass-control-panel/glass-control-panel").then((m) => ({ default: m.GlassControlPanel }))) },
   { slug: "glass-now-playing", name: "Now playing", hint: "It's live. Slide along the song, then skip a track.", day: "radial-gradient(70% 60% at 12% 60%, #f8b9b4, transparent 70%), radial-gradient(60% 60% at 88% 6%, #ffd9cf, transparent 70%), #fdf0ee", night: "radial-gradient(70% 60% at 12% 60%, #c25c54, transparent 70%), radial-gradient(60% 60% at 88% 6%, #9c4a4c, transparent 70%), #141629", Live: lazy(() => import("@/registry/free/glass-now-playing/glass-now-playing").then((m) => ({ default: m.GlassNowPlaying }))) },
-  { slug: "glass-action-menu", name: "Action menu", hint: "It's live. Press the plus and it pulls apart.", day: "radial-gradient(70% 60% at 12% 60%, #ffb39c, transparent 70%), radial-gradient(60% 60% at 88% 6%, #ffd8c9, transparent 70%), #fff0ea", night: "radial-gradient(70% 60% at 12% 60%, #b13a18, transparent 70%), radial-gradient(60% 60% at 88% 6%, #8a2c12, transparent 70%), #1a0706", Live: lazy(() => import("@/registry/free/glass-action-menu/glass-action-menu").then((m) => ({ default: m.GlassActionMenu }))) },
+  { slug: "glass-action-menu", name: "Action menu", hint: "It's live. Close the menu and it melts back together.", day: "radial-gradient(70% 60% at 12% 60%, #ffb39c, transparent 70%), radial-gradient(60% 60% at 88% 6%, #ffd8c9, transparent 70%), #fff0ea", night: "radial-gradient(70% 60% at 12% 60%, #b13a18, transparent 70%), radial-gradient(60% 60% at 88% 6%, #8a2c12, transparent 70%), #1a0706", Live: lazy(() => import("@/registry/free/glass-action-menu/glass-action-menu").then((m) => ({ default: opensItself(m.GlassActionMenu) }))) },
   { slug: "glass-tab-bar", name: "Tab bar", hint: "It's live. Drag the lens, or open search.", day: "radial-gradient(70% 60% at 12% 60%, #a9d4fb, transparent 70%), radial-gradient(60% 60% at 88% 6%, #d3ecff, transparent 70%), #eef7ff", night: "radial-gradient(70% 60% at 12% 60%, #1f6d98, transparent 70%), radial-gradient(60% 60% at 88% 6%, #174f73, transparent 70%), #04101c", Live: lazy(() => import("@/registry/free/glass-tab-bar/glass-tab-bar").then((m) => ({ default: m.GlassTabBar }))) },
 ];
 
