@@ -108,8 +108,8 @@ try {
   const old = await page.locator(".component-card video").first().elementHandle();
   await page.mouse.move(8, 8);
   await page.evaluate(() => scrollBy(0, 1800));
-  await page.waitForTimeout(2600);
-  assert.equal(await old.evaluate((video) => video.querySelectorAll("source").length), 0, "offscreen recording kept its source");
+  // The scheduler lets go about two seconds after a card leaves; a busy machine takes longer.
+  await page.waitForFunction((video) => !video.querySelectorAll("source").length, old, { timeout: 10000 }).catch(() => assert.fail("offscreen recording kept its source"));
   await page.locator(".component-card").first().scrollIntoViewIfNeeded();
   await choose(page, "Original");
   await matched(page, "original");

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { SiteLink as Link } from "./site-link";
 import { useSiteI18n } from "./site-i18n";
 import { planById } from "@/lib/pricing";
+import type { ReactNode } from "react";
 import { useSale } from "@/lib/use-sale";
 import { track } from "@/lib/analytics/client";
 
@@ -19,6 +20,12 @@ export function ProPrice({ was = false, className = "" }: { /** Show the full pr
       {`$${price ?? 49}`}
     </span>
   );
+}
+
+/** A sentence that ends in the price, so it waits for one. */
+export function PriceLine({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const known = useSale() !== null;
+  return <p className={className}><span className={`transition-opacity duration-300 ${known ? "" : "opacity-0"}`} aria-hidden={known ? undefined : true}>{children} <ProPrice was className="font-semibold text-site-fg" /></span></p>;
 }
 
 /** One line on what happens to the price next. Says nothing once the launch is over. */

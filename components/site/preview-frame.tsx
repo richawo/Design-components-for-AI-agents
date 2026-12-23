@@ -449,7 +449,7 @@ export function PreviewFrame({
           aria-hidden={!loaded}
           tabIndex={loaded ? 0 : -1}
           style={{ width, height: frameHeight, maxWidth: "100%" }}
-          className={`${filmed ? "absolute top-0" : ""} block transition-[width,opacity] duration-500 ease-site motion-reduce:transition-none ${theme === "dark" ? "bg-black" : "bg-white"} ${loaded ? "opacity-100" : "pointer-events-none opacity-0"} ${vp !== "desktop" && platform === "web" ? "border-x border-white/10" : ""}`}
+          className={`${filmed ? "absolute top-0" : ""} block transition-[width,opacity] duration-500 ease-site motion-reduce:transition-none ${theme === "dark" ? "bg-black" : "bg-white"} ${loaded ? "opacity-100" : "pointer-events-none opacity-0"} ${vp !== "desktop" && platform === "web" ? "border-x border-site-ink/10" : ""}`}
         />
       </div>
       {glass && styleLocked && (
@@ -486,7 +486,7 @@ function GlassFilm({ film, name, playing, onTry }: { film: { poster: string; vid
   const { localize } = useSiteI18n();
   const [allowed, setAllowed] = useState(false);
   useEffect(() => { setAllowed(videoAllowed()); }, []);
-  return localize(<div className="absolute inset-0 z-[5] bg-black">
+  return localize(<div className="absolute inset-0 z-[5] bg-site-raised">
     {playing && allowed
       ? <video src={film.video} poster={film.poster} autoPlay muted loop playsInline disablePictureInPicture aria-label={`${name} recorded in Glass`} className="size-full object-cover" />
       // eslint-disable-next-line @next/next/no-img-element

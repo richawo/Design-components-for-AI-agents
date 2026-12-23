@@ -44,7 +44,7 @@ export function AccentPicker({ defaultColor = DEFAULT_ACCENT }: { defaultColor?:
         <input type="color" aria-label="Custom accent colour" value={accent ?? defaultColor} onChange={e => setAccent(e.target.value)} className="size-10 shrink-0 cursor-pointer rounded-lg border border-site-ink/15 bg-transparent p-1" />
         <div className="min-w-0 flex-1">
           <label htmlFor={`${id}-hex`} className="text-xs text-site-fg-2">Hex colour</label>
-          <input id={`${id}-hex`} value={draft} spellCheck={false} maxLength={7} aria-invalid={invalid} onChange={e => { setDraft(e.target.value); if (/^#[\da-f]{6}$/i.test(e.target.value)) setAccent(e.target.value); }} onBlur={() => { const hex = parseAccent(draft); if (hex) setAccent(hex); else setDraft(accent ?? defaultColor); }} onKeyDown={e => { if (e.key === "Enter") { const hex = parseAccent(draft); if (hex) setAccent(hex); } }} className="mt-1 h-9 w-full rounded-lg border border-site-ink/15 bg-black px-3 font-mono text-sm uppercase" />
+          <input id={`${id}-hex`} value={draft} spellCheck={false} maxLength={7} aria-invalid={invalid} onChange={e => { setDraft(e.target.value); if (/^#[\da-f]{6}$/i.test(e.target.value)) setAccent(e.target.value); }} onBlur={() => { const hex = parseAccent(draft); if (hex) setAccent(hex); else setDraft(accent ?? defaultColor); }} onKeyDown={e => { if (e.key === "Enter") { const hex = parseAccent(draft); if (hex) setAccent(hex); } }} className="mt-1 h-9 w-full rounded-lg border border-site-ink/15 bg-site-bg px-3 font-mono text-sm uppercase" />
         </div>
       </div>
       <button type="button" onClick={() => setAccent(null)} disabled={accent === null} className="site-btn site-btn-secondary mt-4 h-10 w-full text-xs">Use template defaults</button>

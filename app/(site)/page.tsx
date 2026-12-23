@@ -11,7 +11,7 @@ import { CopyButton } from "@/components/site/copy-button";
 import { Faq, faqJsonLd } from "@/components/site/faq";
 import { HOME_FAQ } from "@/lib/copy";
 import { JsonLd } from "@/components/site/json-ld";
-import { LaunchNote, ProPrice } from "@/components/site/sale";
+import { LaunchNote, PriceLine, ProPrice } from "@/components/site/sale";
 import { getComponent, stats, toCard } from "@/lib/registry";
 import { absoluteUrl, site } from "@/lib/site";
 import totals from "@/registry/__generated__/totals.json";
@@ -57,7 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
         <Link href="/components" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]">Explore the library</Link>
         <Link href="/docs/agents" className="site-btn site-btn-secondary h-[52px] px-6 text-[16px]">Set up your agent</Link>
       </div>
-      <p className="site-in mt-5 text-[14px] text-site-lit [--i:3]"><span>Start free. Pro is one payment:</span> <ProPrice was className="font-semibold text-site-fg" /></p>
+      <PriceLine className="site-in mt-5 text-[14px] text-site-lit [--i:3]"><span>Start free. Pro is one payment:</span></PriceLine>
     </HeroStage>
 
     {featured.length > 0 && <section aria-labelledby="new-title" className="mx-auto max-w-[86rem] px-5 pt-20 sm:px-8 lg:pt-28">

@@ -177,10 +177,13 @@ function init() {
   });
 }
 
-/** Hand a card to the scheduler. Returns the cleanup and an engage(on) for hover and focus. */
-export function registerCard(card: Element, client: PlaybackClient, compact = false): { engage(on: boolean): void; release(): void } {
+/**
+ * Hand a card to the scheduler. Returns the cleanup and an engage(on) for hover and focus.
+ * A card that comes back still holding its source says so, or nothing would ever drop it.
+ */
+export function registerCard(card: Element, client: PlaybackClient, compact = false, loaded = false): { engage(on: boolean): void; release(): void } {
   init();
-  const entry: Entry = { client, ratio: 0, near: false, loaded: false, playing: false, engaged: false, cost: compact ? .5 : 1 };
+  const entry: Entry = { client, ratio: 0, near: loaded, loaded, playing: false, engaged: false, cost: compact ? .5 : 1 };
   entries.set(card, entry);
   nearIO!.observe(card);
   viewIO!.observe(card);

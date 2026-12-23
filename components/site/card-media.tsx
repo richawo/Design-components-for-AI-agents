@@ -78,6 +78,8 @@ function RecordedCardMedia({
   const want = useRef(false);
   const committed = useRef(false);
   const [showing, setShowing] = useState(false);
+  // The gallery hands every card a new object each time it draws; only a new recording starts over.
+  const film = video?.mp4 ?? video?.webm ?? null;
   const fit = platform === "mobile" && !focus ? "object-contain py-3" : "object-cover object-top";
   const pictureSizes = sizes && focus ? focusedSizes(sizes, focus.s) : sizes;
 
@@ -103,7 +105,7 @@ function RecordedCardMedia({
   useEffect(() => {
     const v = ref.current;
     const card = v?.closest("a");
-    if (!v || !card || !video || !allowed || !videoAllowed()) return;
+    if (!v || !card || !film || !allowed || !videoAllowed()) return;
 
     const restart = () => {
       setShowing(false);
@@ -122,7 +124,7 @@ function RecordedCardMedia({
         else if (committed.current) restart();
         // Otherwise the source is still committing; the effect below starts it.
       },
-    }, compact);
+    }, compact, committed.current);
     // A hover-only recording may mount after pointer/focus entry already fired.
     if (card.matches(":hover, :focus-visible")) handle.engage(true);
     const engage = () => {
@@ -156,7 +158,7 @@ function RecordedCardMedia({
       card.removeEventListener("focusin", focusIn);
       card.removeEventListener("focusout", leave);
     };
-  }, [video, compact, allowed]);
+  }, [film, compact, allowed]);
 
   // <source> changes need an explicit load(); dropping them also releases the decoder.
   useEffect(() => {

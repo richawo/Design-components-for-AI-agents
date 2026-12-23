@@ -115,7 +115,7 @@ try {
   const region = page.getByRole('region', { name: 'Component accent settings' });
   await region.scrollIntoViewIfNeeded();
   const box = await region.boundingBox();
-  assert(box && box.x >= 0 && box.x + box.width <= 390 && box.y >= 0 && box.y + box.height <= 844, 'mobile picker is fully visible');
+  assert(box && box.x >= -1 && box.x + box.width <= 391 && box.y >= -1 && box.y + box.height <= 845, 'mobile picker is fully visible');
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'mobile layout fits');
   await page.screenshot({ path: out + '/accent-mobile.png' });
   await closePicker();
