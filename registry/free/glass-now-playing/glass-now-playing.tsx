@@ -129,7 +129,7 @@ type GlassOptions = {
    */
   ink?: { rgb: Rgb; alpha?: number };
   /** 0–1. The slab gathers from its centre; animate it to materialise. */
-  presence?: number | { get(): number };
+  presence?: number | { get(): number; on?(event: "change", heard: () => void): () => void };
 };
 
 type Panel = { el: HTMLElement; options: GlassOptions };
@@ -733,8 +733,11 @@ function useGlass<T extends HTMLElement = HTMLDivElement>(options: GlassOptions 
     el.style.borderRadius = `${radius}px`;
     el.style.setProperty("--glass-frost", String(frost)); // for anything drawn on the pane that should follow it
     if (ink) {
-      el.style.backgroundColor = ready ? "" : ink;
-      return;
+      // A mark that is off, or on its way, has to look it here too.
+      const shown = latest.current.presence, { rgb, alpha = 1 } = latest.current.ink!;
+      const paint = () => { el.style.backgroundColor = ready ? "" : css(rgb, alpha * Math.max(0, Math.min(1, typeof shown === "object" ? shown.get() : shown ?? 1))); };
+      paint();
+      return ready || typeof shown !== "object" ? undefined : shown.on?.("change", paint);
     }
     // Until the first WebGL frame, and without WebGL at all, the browser's own blur stands in.
     // The CSS light is already smooth, so blurring it would cost frames and change nothing.
