@@ -162,7 +162,7 @@
     "steps": [
       "wait:300",
       "click:@archive",
-      "wait:2500",
+      "wait:1300",
       "hover:@toast",
       "wait:900",
       "click:@undo",

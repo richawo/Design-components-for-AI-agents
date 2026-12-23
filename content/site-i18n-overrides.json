@@ -87,7 +87,8 @@
     "{{0}} left at this price": "encore {{0}} à ce prix",
     "One payment. Every component. For good.": "Un seul paiement. Tous les composants. Pour toujours.",
     "Start free. Pro is one payment:": "Commencez gratuitement. Pro, c’est un seul paiement :",
-    "Last one at this price.": "Dernier à ce prix."
+    "Last one at this price.": "Dernier à ce prix.",
+    "It's live. Close the menu and it melts back together.": "C’est interactif. Fermez le menu et tout se refond."
   },
   "it": {
     "A monochrome, dark-first React Native inbox: rows rise from blur, swipe actions fill at their thresholds, a full swipe archives with glass undo, and new mail lands.": "Una casella di posta React Native monocromatica, scura per impostazione predefinita: le righe emergono dalla sfocatura, le azioni di scorrimento si riempiono alle rispettive soglie, uno scorrimento completo archivia con un comando Annulla dall’effetto vetro e i nuovi messaggi arrivano.",
@@ -125,7 +126,8 @@
     "{{0}} left at this price": "ancora {{0}} a questo prezzo",
     "One payment. Every component. For good.": "Un solo pagamento. Tutti i componenti. Per sempre.",
     "Start free. Pro is one payment:": "Inizia gratis. Pro è un solo pagamento:",
-    "Last one at this price.": "Ultimo a questo prezzo."
+    "Last one at this price.": "Ultimo a questo prezzo.",
+    "It's live. Close the menu and it melts back together.": "È interattivo. Chiudi il menu e si fonde di nuovo."
   },
   "sv": {
     "Kestrel Bank partner portal": "Partnerportal för Kestrel Bank",
@@ -165,7 +167,8 @@
     "{{0}} left at this price": "{{0}} kvar till det här priset",
     "One payment. Every component. For good.": "En betalning. Alla komponenter. För alltid.",
     "Start free. Pro is one payment:": "Börja gratis. Pro är en enda betalning:",
-    "Last one at this price.": "Sista till det här priset."
+    "Last one at this price.": "Sista till det här priset.",
+    "It's live. Close the menu and it melts back together.": "Den är interaktiv. Stäng menyn så smälter den ihop igen."
   },
   "da": {
     "Kestrel Bank partner portal": "Partnerportal til Kestrel Bank",
@@ -205,7 +208,8 @@
     "{{0}} left at this price": "{{0}} tilbage til denne pris",
     "One payment. Every component. For good.": "Én betaling. Alle komponenter. For altid.",
     "Start free. Pro is one payment:": "Start gratis. Pro er én betaling:",
-    "Last one at this price.": "Sidste til denne pris."
+    "Last one at this price.": "Sidste til denne pris.",
+    "It's live. Close the menu and it melts back together.": "Den er interaktiv. Luk menuen, så smelter den sammen igen."
   },
   "de": {
     "Underline Tabs": "Tabs mit Unterstreichung",
@@ -253,7 +257,8 @@
     "{{0}} left at this price": "noch {{0}} zu diesem Preis",
     "One payment. Every component. For good.": "Eine Zahlung. Alle Komponenten. Für immer.",
     "Start free. Pro is one payment:": "Kostenlos starten. Pro ist eine einmalige Zahlung:",
-    "Last one at this price.": "Letztes Exemplar zu diesem Preis."
+    "Last one at this price.": "Letztes Exemplar zu diesem Preis.",
+    "It's live. Close the menu and it melts back together.": "Es ist interaktiv. Schließen Sie das Menü, und es verschmilzt wieder."
   },
   "cs": {
     "Deep work: onboarding flow": "Soustředěná práce: průběh úvodního nastavení",
@@ -291,7 +296,8 @@
     "{{0}} left at this price": "za tuto cenu zbývá: {{0}}",
     "One payment. Every component. For good.": "Jedna platba. Všechny komponenty. Navždy.",
     "Start free. Pro is one payment:": "Začněte zdarma. Pro je jedna platba:",
-    "Last one at this price.": "Poslední za tuto cenu."
+    "Last one at this price.": "Poslední za tuto cenu.",
+    "It's live. Close the menu and it melts back together.": "Je to interaktivní. Zavřete nabídku a znovu splyne."
   },
   "sk": {
     "Deep work: onboarding flow": "Sústredená práca: priebeh úvodného nastavenia",
@@ -329,7 +335,8 @@
     "{{0}} left at this price": "za túto cenu zostáva: {{0}}",
     "One payment. Every component. For good.": "Jedna platba. Všetky komponenty. Navždy.",
     "Start free. Pro is one payment:": "Začnite zadarmo. Pro je jedna platba:",
-    "Last one at this price.": "Posledný za túto cenu."
+    "Last one at this price.": "Posledný za túto cenu.",
+    "It's live. Close the menu and it melts back together.": "Je to interaktívne. Zatvorte ponuku a znova splynie."
   },
   "hu": {
     "Dependency downgrade: @northwind/search 3.2 → 3.0": "Függőség visszaállítása korábbi verzióra: @northwind/search 3.2 → 3.0",
@@ -370,7 +377,8 @@
     "{{0}} left at this price": "még {{0}} ezen az áron",
     "One payment. Every component. For good.": "Egyetlen fizetés. Minden komponens. Örökre.",
     "Start free. Pro is one payment:": "Kezdje ingyen. A Pro egyetlen fizetés:",
-    "Last one at this price.": "Az utolsó ezen az áron."
+    "Last one at this price.": "Az utolsó ezen az áron.",
+    "It's live. Close the menu and it melts back together.": "Kipróbálható. Zárja be a menüt, és újra összeolvad."
   },
   "es": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Estado controlado de la solicitud, con la misma estructura que useChat de AI SDK. Si no se define, simula pensar → transmitir → listo.",
@@ -418,7 +426,8 @@
     "{{0}} left at this price": "quedan {{0}} a este precio",
     "One payment. Every component. For good.": "Un solo pago. Todos los componentes. Para siempre.",
     "Start free. Pro is one payment:": "Empieza gratis. Pro es un solo pago:",
-    "Last one at this price.": "Último a este precio."
+    "Last one at this price.": "Último a este precio.",
+    "It's live. Close the menu and it melts back together.": "Es interactivo. Cierra el menú y vuelve a fundirse."
   },
   "ro": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Starea controlată a cererii, cu aceeași structură ca useChat din AI SDK. O valoare nedefinită simulează gândire → streaming → gata.",
@@ -456,7 +465,8 @@
     "{{0}} left at this price": "rămase la acest preț: {{0}}",
     "One payment. Every component. For good.": "O singură plată. Toate componentele. Pentru totdeauna.",
     "Start free. Pro is one payment:": "Începe gratuit. Pro este o singură plată:",
-    "Last one at this price.": "Ultimul la acest preț."
+    "Last one at this price.": "Ultimul la acest preț.",
+    "It's live. Close the menu and it melts back together.": "Este interactiv. Închide meniul și se contopește la loc."
   },
   "ja": {
     "Interactive example": "操作できる例",
@@ -503,7 +513,8 @@
     "{{0}} left at this price": "この価格は残り{{0}}点",
     "One payment. Every component. For good.": "お支払いは一度だけ。すべてのコンポーネントを、ずっと。",
     "Start free. Pro is one payment:": "まずは無料で。Proは買い切り：",
-    "Last one at this price.": "この価格はあと1点。"
+    "Last one at this price.": "この価格はあと1点。",
+    "It's live. Close the menu and it melts back together.": "実際に動きます。メニューを閉じると、また溶け合います。"
   },
   "ar": {
     "Interactive example": "مثال تفاعلي",
@@ -550,7 +561,8 @@
     "{{0}} left at this price": "المتبقي بهذا السعر: {{0}}",
     "One payment. Every component. For good.": "دفعة واحدة. كل المكونات. إلى الأبد.",
     "Start free. Pro is one payment:": "ابدأ مجانًا. Pro دفعة واحدة:",
-    "Last one at this price.": "آخر نسخة بهذا السعر."
+    "Last one at this price.": "آخر نسخة بهذا السعر.",
+    "It's live. Close the menu and it melts back together.": "إنه تفاعلي. أغلق القائمة فتندمج من جديد."
   },
   "vi": {
     "Interactive example": "Ví dụ tương tác",
@@ -597,7 +609,8 @@
     "{{0}} left at this price": "còn {{0}} suất ở mức giá này",
     "One payment. Every component. For good.": "Thanh toán một lần. Mọi thành phần. Mãi mãi.",
     "Start free. Pro is one payment:": "Bắt đầu miễn phí. Pro chỉ thanh toán một lần:",
-    "Last one at this price.": "Suất cuối cùng ở mức giá này."
+    "Last one at this price.": "Suất cuối cùng ở mức giá này.",
+    "It's live. Close the menu and it melts back together.": "Bạn có thể thao tác trực tiếp. Đóng menu và nó hòa lại làm một."
   },
   "pt-br": {
     "Interactive example": "Exemplo interativo",
@@ -643,7 +656,8 @@
     "{{0}} left at this price": "restam {{0}} por este preço",
     "One payment. Every component. For good.": "Um único pagamento. Todos os componentes. Para sempre.",
     "Start free. Pro is one payment:": "Comece grátis. O Pro é um único pagamento:",
-    "Last one at this price.": "Último por este preço."
+    "Last one at this price.": "Último por este preço.",
+    "It's live. Close the menu and it melts back together.": "É interativo. Feche o menu e ele se funde de novo."
   },
   "ru": {
     "Interactive example": "Интерактивный пример",
@@ -681,7 +695,8 @@
     "{{0}} left at this price": "осталось по этой цене: {{0}}",
     "One payment. Every component. For good.": "Один платёж. Все компоненты. Навсегда.",
     "Start free. Pro is one payment:": "Начните бесплатно. Pro — это один платёж:",
-    "Last one at this price.": "Последний по этой цене."
+    "Last one at this price.": "Последний по этой цене.",
+    "It's live. Close the menu and it melts back together.": "Это живой пример. Закройте меню, и оно снова сольётся."
   },
   "nl": {
     "Interactive example": "Interactief voorbeeld",
@@ -718,7 +733,8 @@
     "{{0}} left at this price": "nog {{0}} voor deze prijs",
     "One payment. Every component. For good.": "Eén betaling. Alle componenten. Voor altijd.",
     "Start free. Pro is one payment:": "Begin gratis. Pro is één betaling:",
-    "Last one at this price.": "Laatste voor deze prijs."
+    "Last one at this price.": "Laatste voor deze prijs.",
+    "It's live. Close the menu and it melts back together.": "Het is interactief. Sluit het menu en het smelt weer samen."
   },
   "pl": {
     "Interactive example": "Interaktywny przykład",
@@ -755,7 +771,8 @@
     "{{0}} left at this price": "w tej cenie zostało: {{0}}",
     "One payment. Every component. For good.": "Jedna płatność. Wszystkie komponenty. Na zawsze.",
     "Start free. Pro is one payment:": "Zacznij za darmo. Pro to jedna płatność:",
-    "Last one at this price.": "Ostatnia sztuka w tej cenie."
+    "Last one at this price.": "Ostatnia sztuka w tej cenie.",
+    "It's live. Close the menu and it melts back together.": "To działa na żywo. Zamknij menu, a znów stopi się w całość."
   },
   "fi": {
     "Interactive example": "Interaktiivinen esimerkki",
@@ -792,7 +809,8 @@
     "{{0}} left at this price": "{{0}} jäljellä tähän hintaan",
     "One payment. Every component. For good.": "Yksi maksu. Kaikki komponentit. Pysyvästi.",
     "Start free. Pro is one payment:": "Aloita ilmaiseksi. Pro on yksi maksu:",
-    "Last one at this price.": "Viimeinen tähän hintaan."
+    "Last one at this price.": "Viimeinen tähän hintaan.",
+    "It's live. Close the menu and it melts back together.": "Se on interaktiivinen. Sulje valikko, niin se sulautuu taas yhteen."
   },
   "hr": {
     "Interactive example": "Interaktivni primjer",
@@ -829,7 +847,8 @@
     "{{0}} left at this price": "po ovoj cijeni preostalo: {{0}}",
     "One payment. Every component. For good.": "Jedno plaćanje. Sve komponente. Zauvijek.",
     "Start free. Pro is one payment:": "Počnite besplatno. Pro je jedno plaćanje:",
-    "Last one at this price.": "Posljednji po ovoj cijeni."
+    "Last one at this price.": "Posljednji po ovoj cijeni.",
+    "It's live. Close the menu and it melts back together.": "Interaktivno je. Zatvorite izbornik i ponovno će se stopiti."
   },
   "sl": {
     "Interactive example": "Interaktivni primer",
@@ -866,7 +885,8 @@
     "{{0}} left at this price": "po tej ceni na voljo še: {{0}}",
     "One payment. Every component. For good.": "Eno plačilo. Vse komponente. Za vedno.",
     "Start free. Pro is one payment:": "Začnite brezplačno. Pro je eno plačilo:",
-    "Last one at this price.": "Zadnji po tej ceni."
+    "Last one at this price.": "Zadnji po tej ceni.",
+    "It's live. Close the menu and it melts back together.": "Je interaktivno. Zaprite meni in spet se zlije."
   },
   "uk": {
     "Interactive example": "Інтерактивний приклад",
@@ -903,7 +923,8 @@
     "{{0}} left at this price": "залишилося за цією ціною: {{0}}",
     "One payment. Every component. For good.": "Один платіж. Усі компоненти. Назавжди.",
     "Start free. Pro is one payment:": "Почніть безкоштовно. Pro — це один платіж:",
-    "Last one at this price.": "Останній за цією ціною."
+    "Last one at this price.": "Останній за цією ціною.",
+    "It's live. Close the menu and it melts back together.": "Це живий приклад. Закрийте меню, і воно знову зіллється."
   },
   "bg": {
     "Interactive example": "Интерактивен пример",
@@ -940,7 +961,8 @@
     "{{0}} left at this price": "остават {{0}} на тази цена",
     "One payment. Every component. For good.": "Едно плащане. Всички компоненти. Завинаги.",
     "Start free. Pro is one payment:": "Започнете безплатно. Pro е едно плащане:",
-    "Last one at this price.": "Последен на тази цена."
+    "Last one at this price.": "Последен на тази цена.",
+    "It's live. Close the menu and it melts back together.": "Интерактивно е. Затворете менюто и то отново се слива."
   },
   "el": {
     "Interactive example": "Διαδραστικό παράδειγμα",
@@ -982,7 +1004,8 @@
     "{{0}} left at this price": "απομένουν {{0}} σε αυτή την τιμή",
     "One payment. Every component. For good.": "Μία πληρωμή. Όλα τα στοιχεία. Για πάντα.",
     "Start free. Pro is one payment:": "Ξεκινήστε δωρεάν. Το Pro είναι μία πληρωμή:",
-    "Last one at this price.": "Το τελευταίο σε αυτή την τιμή."
+    "Last one at this price.": "Το τελευταίο σε αυτή την τιμή.",
+    "It's live. Close the menu and it melts back together.": "Είναι διαδραστικό. Κλείστε το μενού και ενώνεται ξανά."
   },
   "et": {
     "Interactive example": "Interaktiivne näide",
@@ -1028,7 +1051,8 @@
     "{{0}} left at this price": "selle hinnaga alles {{0}}",
     "One payment. Every component. For good.": "Üks makse. Kõik komponendid. Igaveseks.",
     "Start free. Pro is one payment:": "Alusta tasuta. Pro on üks makse:",
-    "Last one at this price.": "Viimane selle hinnaga."
+    "Last one at this price.": "Viimane selle hinnaga.",
+    "It's live. Close the menu and it melts back together.": "See on interaktiivne. Sulge menüü ja see sulab taas kokku."
   },
   "lv": {
     "Interactive example": "Interaktīvs piemērs",
@@ -1074,7 +1098,8 @@
     "{{0}} left at this price": "par šo cenu atlicis: {{0}}",
     "One payment. Every component. For good.": "Viens maksājums. Visi komponenti. Uz visiem laikiem.",
     "Start free. Pro is one payment:": "Sāciet bez maksas. Pro ir viens maksājums:",
-    "Last one at this price.": "Pēdējais par šo cenu."
+    "Last one at this price.": "Pēdējais par šo cenu.",
+    "It's live. Close the menu and it melts back together.": "Tas ir interaktīvs. Aizveriet izvēlni, un tā atkal saplūst."
   },
   "lt": {
     "Interactive example": "Interaktyvus pavyzdys",
@@ -1120,7 +1145,8 @@
     "{{0}} left at this price": "už šią kainą liko: {{0}}",
     "One payment. Every component. For good.": "Vienas mokėjimas. Visi komponentai. Visam laikui.",
     "Start free. Pro is one payment:": "Pradėkite nemokamai. Pro – vienas mokėjimas:",
-    "Last one at this price.": "Paskutinis už šią kainą."
+    "Last one at this price.": "Paskutinis už šią kainą.",
+    "It's live. Close the menu and it melts back together.": "Tai interaktyvu. Uždarykite meniu ir jis vėl susilies."
   },
   "mt": {
     "Interactive example": "Eżempju interattiv",
@@ -1166,7 +1192,8 @@
     "{{0}} left at this price": "baqa’ {{0}} b’dan il-prezz",
     "One payment. Every component. For good.": "Ħlas wieħed. Il-komponenti kollha. Għal dejjem.",
     "Start free. Pro is one payment:": "Ibda b’xejn. Pro huwa ħlas wieħed:",
-    "Last one at this price.": "L-aħħar wieħed b’dan il-prezz."
+    "Last one at this price.": "L-aħħar wieħed b’dan il-prezz.",
+    "It's live. Close the menu and it melts back together.": "Huwa interattiv. Agħlaq il-menu u jerġa’ jingħaqad."
   },
   "ko": {
     "Interactive example": "인터랙티브 예제",
@@ -1212,7 +1239,8 @@
     "{{0}} left at this price": "이 가격으로 {{0}}개 남음",
     "One payment. Every component. For good.": "한 번만 결제하세요. 모든 컴포넌트를 평생.",
     "Start free. Pro is one payment:": "무료로 시작하세요. Pro는 한 번만 결제:",
-    "Last one at this price.": "이 가격 마지막 1개."
+    "Last one at this price.": "이 가격 마지막 1개.",
+    "It's live. Close the menu and it melts back together.": "직접 움직여 보세요. 메뉴를 닫으면 다시 하나로 합쳐집니다."
   },
   "zh-hans": {
     "Interactive example": "交互示例",
@@ -1258,6 +1286,7 @@
     "{{0}} left at this price": "此价格还剩 {{0}} 份",
     "One payment. Every component. For good.": "一次付费。全部组件。永久使用。",
     "Start free. Pro is one payment:": "免费开始。Pro 只需付费一次：",
-    "Last one at this price.": "此价格仅剩最后一份。"
+    "Last one at this price.": "此价格仅剩最后一份。",
+    "It's live. Close the menu and it melts back together.": "可以直接操作。关闭菜单，它会重新融合在一起。"
   }
 }

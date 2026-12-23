@@ -1,6 +1,6 @@
 {
   "repository": "richawo/Design-for-AI",
-  "commit": "b1f2cbc7b7841e47b116b761260694af2b078f6a",
+  "commit": "758fbe190a7fc803412c95bae39416a11a946474",
   "files": [
     {
       "path": "_styles/glass/manifest.json",
@@ -20,7 +20,7 @@
     },
     {
       "path": "_styles/glass/map.json",
-      "sha256": "cef35398593ee69ec6a1405a3d340e78b399d2aae89e0c5e43eb0449d526cc56"
+      "sha256": "42c525b6ab93e91ba50d768aa2ea73361323941fe3aa23e974a44554f4f110a0"
     }
   ],
   "previewVersion": 1

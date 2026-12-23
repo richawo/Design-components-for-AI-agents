@@ -716,7 +716,8 @@ export default function PromiseToastDemo(overrides: PromiseToastDemoProps = {}) 
   // Which job's threads are out of the inbox. Derived from the toast's own status (onStatusChange), which only
   // ever reports the current run, so a superseded job can never fade the rows under an error.
   const [moved, setMoved] = useState<Trigger | null>(null);
-  const touched = Object.keys(overrides).length > 0;
+  // Light or dark is how the page is dressed, not a setting to demonstrate.
+  const touched = Object.keys(overrides).some((key) => key !== "theme");
 
   // The action control drives trigger, so its value is synced into the demo's own state.
   useEffect(() => {
