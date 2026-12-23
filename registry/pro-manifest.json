@@ -24220,7 +24220,7 @@
         "name": "theme",
         "type": "\"dark\" | \"light\"",
         "default": "\"dark\"",
-        "description": "White tiles on #070708, or ink tiles on #f3f2ee paper."
+        "description": "White tiles on #070708, or ink tiles on #f3f3f4 paper."
       },
       {
         "name": "children",
@@ -30861,7 +30861,7 @@
         "name": "surface",
         "type": "\"dark\" | \"light\"",
         "default": "\"dark\"",
-        "description": "The notes window's appearance. The desk around it stays dark."
+        "description": "Dark or light for the whole scene: window, desk and transport."
       },
       {
         "name": "label",
@@ -30944,7 +30944,7 @@
       },
       {
         "prop": "surface",
-        "label": "Window",
+        "label": "Theme",
         "kind": "segmented",
         "options": [
           {
@@ -31706,12 +31706,12 @@
     ],
     "theme": "dark",
     "previewHeight": 900,
-    "usage": "import { HeroPrism } from \"@/components/design-for-ai/hero-prism\";\n\n<HeroPrism\n  eyebrow=\"Halide 3 — Event analytics\"\n  headline=\"One stream in. Every answer out.\"\n  muted=\"Every answer out.\"\n  primary={{ label: \"Start free\", href: \"/signup\" }}\n/>",
+    "usage": "import { HeroPrism } from \"@/components/design-for-ai/hero-prism\";\n\n<HeroPrism\n  eyebrow=\"Halide 3 · Event analytics\"\n  headline=\"One stream in. Every answer out.\"\n  muted=\"Every answer out.\"\n  primary={{ label: \"Start free\", href: \"/signup\" }}\n/>",
     "props": [
       {
         "name": "eyebrow",
         "type": "string",
-        "default": "\"Halide 3 — Event analytics\"",
+        "default": "\"Halide 3 · Event analytics\"",
         "description": "Mono line above the headline."
       },
       {
