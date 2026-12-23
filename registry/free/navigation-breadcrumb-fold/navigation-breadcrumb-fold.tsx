@@ -109,6 +109,11 @@ export function BreadcrumbFold({
             if (folded && i > 0 && i < items.length - 2) {
               return i === 1 ? (
                 <li key="fold" className="flex items-center">
+                  <ChevronRight
+                    size={14}
+                    className={`shrink-0 ${muted}`}
+                    aria-hidden="true"
+                  />
                   <button
                     type="button"
                     data-demo="expand-path"
@@ -123,11 +128,6 @@ export function BreadcrumbFold({
                   >
                     <MoreHorizontal size={18} aria-hidden="true" />
                   </button>
-                  <ChevronRight
-                    size={14}
-                    className={muted}
-                    aria-hidden="true"
-                  />
                 </li>
               ) : null;
             }
@@ -136,10 +136,18 @@ export function BreadcrumbFold({
                 key={item.key}
                 className="flex min-w-0 max-w-full items-center"
               >
+                {/* The separator belongs to what follows it, so a wrapped line never ends on one. */}
+                {i > 0 && (
+                  <ChevronRight
+                    size={14}
+                    className={`shrink-0 ${muted}`}
+                    aria-hidden="true"
+                  />
+                )}
                 {i === items.length - 1 ? (
                   <span
                     aria-current="page"
-                    className="px-3 py-3 text-sm font-medium break-words"
+                    className="px-1.5 py-3 text-sm font-medium break-words @md:px-3"
                   >
                     {item.label}
                   </span>
@@ -147,7 +155,7 @@ export function BreadcrumbFold({
                   <>
                     <a
                       href={item.href}
-                      className={`${control} min-w-0 py-2 text-[var(--muted)]`}
+                      className={`${control} min-w-0 !px-1.5 py-2 text-[var(--muted)] @md:!px-3`}
                     >
                       <span className="min-w-0 break-words">
                         {i === 0 && (
@@ -160,11 +168,6 @@ export function BreadcrumbFold({
                         {item.label}
                       </span>
                     </a>
-                    <ChevronRight
-                      size={14}
-                      className={`shrink-0 ${muted}`}
-                      aria-hidden="true"
-                    />
                   </>
                 )}
               </li>

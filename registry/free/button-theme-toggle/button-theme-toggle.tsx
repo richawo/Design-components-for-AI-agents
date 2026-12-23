@@ -324,7 +324,7 @@ export function ThemeToggle({
       role="radiogroup"
       aria-label="Theme"
       onKeyDown={onKeyDown}
-      className={`relative inline-flex rounded-[11px] p-[3px] ${className}`}
+      className={`select-none relative inline-flex rounded-[11px] p-[3px] ${className}`}
       style={{ ...vars, background: ink.well, boxShadow: `inset 0 0 0 1px ${ink.hair}` }}
     >
       <style>{CSS}</style>

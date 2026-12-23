@@ -349,11 +349,11 @@ function ChannelRow({
     >
       <motion.div {...enter(play, landAt, reduce)}>
         <div className="flex items-baseline gap-3 text-[14px]">
-          <span className="relative h-4 w-5 shrink-0 overflow-hidden font-mono text-[11px] text-[var(--cb-faint)]" aria-hidden="true">
+          <span className="relative h-4 w-5 shrink-0 self-center overflow-hidden font-mono text-[11px] text-[var(--cb-faint)]" aria-hidden="true">
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span
                 key={channel.rank}
-                className="absolute inset-0"
+                className="absolute inset-0 leading-4"
                 initial={reduce ? { opacity: 0 } : { y: 10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={reduce ? { opacity: 0 } : { y: -10, opacity: 0 }}

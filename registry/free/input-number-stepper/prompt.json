@@ -8,7 +8,7 @@
     "motion": "motion/react"
   },
   "layout": {
-    "direction": "A 448px maximum-width quantity panel with a compact heading, 60px precise value, 44px canonical step buttons and a 33-tick ruler. Values longer than five characters occupy a complete line above the controls; fit their font between 16px and 60px using the container width and character count.",
+    "direction": "A 448px maximum-width quantity panel with a compact heading, 60px precise value, 44px canonical step buttons and a ruler with one tall tick per value (33 even ticks when the range has more than 32 steps). Values longer than five characters occupy a complete line above the controls; fit their font between 16px and 60px using the container width and character count.",
     "container": "Size to the parent with @container. Keep the root width at 100%, capped to the focused component, with 24px desktop and 16px narrow padding.",
     "rhythm": "4/8px spacing; 1px edges; 44px minimum interactive targets."
   },

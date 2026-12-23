@@ -550,22 +550,22 @@ function BuoyReadout({ accent, amplitude, speed, interactive }: Required<Omit<Th
   return (
     <div ref={ref} className="pointer-events-none flex flex-col gap-4 @2xl:flex-row @2xl:items-end @2xl:justify-between">
       <div>
-        <motion.p custom={0} variants={variants} initial="hidden" animate={state} className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">
+        <motion.p custom={0} variants={variants} initial="hidden" animate={state} className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
           <span className="whitespace-nowrap">Tidewater buoy 41 ·</span> <span className="whitespace-nowrap">Rockall Trough</span>
         </motion.p>
         <dl className="mt-3 flex gap-7 @md:gap-10">
           {readings.map((r, i) => (
             <motion.div key={r.label} custom={i + 1} variants={variants} initial="hidden" animate={state}>
-              <dt className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/40">{r.label}</dt>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/65">{r.label}</dt>
               <dd className="mt-1.5 font-display text-[clamp(1.5rem,1.2rem+1.4cqi,2.25rem)] font-medium leading-none tracking-[-0.04em] text-white tabular-nums">
                 <CountUp value={r.value} decimals={r.decimals} delay={CAPTION.start + (i + 1) * CAPTION.step + 0.1} run={inView} />
-                <span className={r.tight ? "text-white/45" : "ml-1 text-[0.55em] tracking-[-0.01em] text-white/45"}>{r.unit}</span>
+                <span className={r.tight ? "text-white/60" : "ml-1 text-[0.55em] tracking-[-0.01em] text-white/60"}>{r.unit}</span>
               </dd>
             </motion.div>
           ))}
         </dl>
       </div>
-      <motion.p custom={readings.length + 1} variants={variants} initial="hidden" animate={state} className="text-balance font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/35">
+      <motion.p custom={readings.length + 1} variants={variants} initial="hidden" animate={state} className="text-balance font-mono text-[11px] uppercase tracking-[0.18em] text-white/65">
         {interactive ? (
           <>
             {/* The dot is the legend key for the touch colour, so a tuned accent shows up here too.
@@ -598,7 +598,7 @@ export default function ThreeWaveFieldDemo(overrides: Partial<ThreeWaveFieldProp
         <ThreeWaveField {...overrides} />
       </div>
       {/* Keeps the readout legible over the moving field. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black via-black/70 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-[linear-gradient(to_top,#000_0%,rgba(0,0,0,0.92)_45%,rgba(0,0,0,0.55)_72%,transparent)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-7 @md:px-10 @md:pb-9">
         <BuoyReadout accent={accent} amplitude={amplitude} speed={speed} interactive={interactive} />
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 
 /* ------------------------------------------------------------------ */
@@ -221,6 +221,29 @@ export function CodeBlock(props: CodeBlockProps) {
   return <CodeBlockWithFiles {...props} />;
 }
 
+/** Fades the right edge while a sideways scroller has more to reach. The line numbers stay put on the left. */
+function useEdgeFade(ref: RefObject<HTMLElement | null>, size = 32) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const paint = () => {
+      const more = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      const mask = more ? `linear-gradient(to right, #000 calc(100% - ${size}px), transparent)` : "none";
+      el.style.setProperty("mask-image", mask);
+      el.style.setProperty("-webkit-mask-image", mask);
+    };
+    paint();
+    const watch = new ResizeObserver(paint);
+    watch.observe(el);
+    if (el.firstElementChild) watch.observe(el.firstElementChild);
+    el.addEventListener("scroll", paint, { passive: true });
+    return () => {
+      watch.disconnect();
+      el.removeEventListener("scroll", paint);
+    };
+  }, [ref, size]);
+}
+
 function CodeBlockWithFiles({ files = DEMO_FILES, file: fileProp = "verify", onFileChange, copyErrorMessage = "Couldn't copy. Select the code and copy it manually.", diff: diffProp = false, theme = "dark", accent = DEFAULT_ACCENT, className = "" }: CodeBlockProps) {
   const reduce = !!useReducedMotion();
   const uid = useId();
@@ -231,6 +254,8 @@ function CodeBlockWithFiles({ files = DEMO_FILES, file: fileProp = "verify", onF
   const [copying, setCopying] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const copyRun = useRef(0);
+  const code = useRef<HTMLDivElement>(null);
+  useEdgeFade(code);
 
   useEffect(() => setFile(fileProp), [fileProp]);
   useEffect(() => setDiff(diffProp), [diffProp]);
@@ -364,7 +389,8 @@ function CodeBlockWithFiles({ files = DEMO_FILES, file: fileProp = "verify", onF
       <motion.div variants={reveal} custom={2} className="px-5 pt-3 pb-5 @xl:px-6 @xl:pb-6">
         {copyError && <p role="alert" className="mb-3 text-[13px] text-(--cb-err)">{copyErrorMessage}</p>}
         <span role="status" className="sr-only">{copied ? "Code copied to clipboard." : ""}</span>
-        <div id={`${uid}-code`} role="tabpanel" aria-labelledby={`${uid}-file-${activeIndex}`} tabIndex={0} className="overflow-x-auto rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--cb-ink)" style={{ background: "var(--cb-well)", boxShadow: "inset 0 0 0 1px var(--cb-line)" }}>
+        <div className="rounded-[14px]" style={{ background: "var(--cb-well)", boxShadow: "inset 0 0 0 1px var(--cb-line)" }}>
+        <div ref={code} id={`${uid}-code`} role="tabpanel" aria-labelledby={`${uid}-file-${activeIndex}`} tabIndex={0} className="overflow-x-auto rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--cb-ink)">
           <div className="w-max min-w-full py-2">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={`${file}-${diff ? "diff" : "src"}`} initial={reduce ? { opacity: 0 } : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0 }} transition={{ duration: reduce ? 0.12 : 0.22, ease: EASE }}>
@@ -398,6 +424,7 @@ function CodeBlockWithFiles({ files = DEMO_FILES, file: fileProp = "verify", onF
               </motion.div>
             </AnimatePresence>
           </div>
+        </div>
         </div>
       </motion.div>
     </motion.section>

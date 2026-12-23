@@ -177,7 +177,8 @@ export function BulletTargets({
         {period?.metrics.map((metric, i) => {
           const actual = safe(metric.actual),
             target = safe(metric.target),
-            max = Math.max(1, safe(metric.ceiling), actual, target);
+            max = Math.max(1, safe(metric.ceiling), actual, target),
+            targetLabel = `Target ${number(target)}`;
           return (
             <div key={`${metric.id}-${i}`}>
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -213,11 +214,19 @@ export function BulletTargets({
                 />
               </div>
               <div
-                className={`mt-2 flex justify-between gap-3 font-mono text-xs ${muted}`}
+                className={`relative mt-2 h-4 font-mono text-xs leading-4 ${muted}`}
               >
-                <span>0</span>
-                <span>Target {number(target)}</span>
-                <span>{number(max)}</span>
+                <span className="absolute left-0">0</span>
+                {/* The label stands under its marker, held clear of both ends of the scale. */}
+                <span
+                  className="absolute -translate-x-1/2 whitespace-nowrap"
+                  style={{
+                    left: `clamp(${2 + targetLabel.length / 2}ch, ${(target / max) * 100}%, calc(100% - ${1 + number(max).length + targetLabel.length / 2}ch))`,
+                  }}
+                >
+                  {targetLabel}
+                </span>
+                <span className="absolute right-0">{number(max)}</span>
               </div>
             </div>
           );

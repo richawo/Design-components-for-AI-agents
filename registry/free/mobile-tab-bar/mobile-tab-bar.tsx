@@ -120,7 +120,8 @@ const DEFAULT_ACCENT = "#FF6B3D";
  */
 const demoTarget = (name: string): { dataSet: { demo: string } } => ({ dataSet: { demo: name } });
 
-const MONO = Platform.select({ ios: "Menlo", default: "monospace" });
+// On the web a bare "monospace" can resolve to a slab face, so the stack names real ones first.
+const MONO = Platform.select({ ios: "Menlo", android: "monospace", default: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" });
 const EASE_OUT = Easing.bezier(0.22, 1, 0.36, 1);
 const EASE_IN = Easing.bezier(0.4, 0, 1, 1);
 const EASE_IN_OUT = Easing.bezier(0.65, 0, 0.35, 1);

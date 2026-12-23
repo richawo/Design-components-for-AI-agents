@@ -5,7 +5,7 @@ Build a mention field in React + Tailwind CSS v4 with `motion/react`. Dark and m
 - Header: `font-display` 18px semibold “Friday note” (tracking −0.03em) and a mono 11px uppercase workspace (“LEDGERLINE · WEBSITE”).
 - Writing well, inset by 20px (24px from `@md`): sunken, 12px radius, 1px line. The field is a contenteditable textbox, min-height 9.5rem, 16px horizontal padding, 15px sans (17px serif) with leading 1.65 (1.55 in serif). Body text is muted; tokens are ink.
 - At rest the note already contains two tokens: `@Mara` (accent wash, 5px radius, 1px accent inset) and `#legal` (raised, mono, 1px line). Unknown `@` and `#` stay plain text.
-- The list is absolutely positioned at the caret: 8px below the caret rect, or above it when the list would leave the viewport or a clipping workspace pane. Left is clamped inside the well. Width is min(272px, well − 16px). A mono 10px label reads “PEOPLE” or “CHANNELS”. Each row is 44px: a 28px initials avatar (or “#”), the name at 13px medium, and a mono 11px meta line (`@handle`, or “Channel”).
+- The list is absolutely positioned at the caret: 8px below the caret rect, or above it when the list would leave the viewport or a clipping workspace pane. Left is clamped inside the well. Width is min(272px, well − 16px). A mono 11px label reads “PEOPLE” or “CHANNELS”. Each row is 44px: a 28px initials avatar (or “#”), the name at 13px medium, and a mono 11px meta line (`@handle`, or “Channel”).
 - Footer, under a hairline, only when `showHint`: mono 11px. Idle: “Type @ for a person, # for a channel. Backspace removes the whole token.” Open: “↑↓ to choose · Enter to insert · Esc to dismiss.” No match: “No one matches …” / “No channel matches …”.
 
 **Typography**

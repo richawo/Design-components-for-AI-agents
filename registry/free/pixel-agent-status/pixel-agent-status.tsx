@@ -444,7 +444,7 @@ export function PixelAgentStatus({ state: heldState, size = 96, color, grid = tr
           aria-live="polite"
         >
           <PixelStatus state={current.state} size={18} grid={false} active={pillLive} />
-          <span className="shrink-0 text-[13px]" style={{ color: PALETTE.faint }}>
+          <span className="-mr-2 shrink-0 text-[13px]" style={{ color: PALETTE.faint }}>
             Atlas ·
           </span>
           <span className="relative block min-w-0 flex-1">

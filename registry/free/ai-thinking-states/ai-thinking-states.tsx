@@ -287,6 +287,8 @@ const STAGE = {
     ink: "#f4f4f5",
     chip: "#1b1b1e",
     chipOn: "#2a2a30",
+    track: "#0e0e10",
+    thumb: "none",
     shadow: "inset 0 1px 0 rgba(255,255,255,0.05), 0 32px 80px -32px rgba(0,0,0,0.9)",
   },
   light: {
@@ -299,6 +301,8 @@ const STAGE = {
     ink: "#18181b",
     chip: "#f0f0f2",
     chipOn: "#ffffff",
+    track: "#ebebed",
+    thumb: "0 0 0 0.5px rgba(24,24,27,0.08), 0 1px 3px rgba(24,24,27,0.14)",
     shadow: "0 1px 2px rgba(24,24,27,0.04), 0 32px 64px -40px rgba(24,24,27,0.25)",
   },
 } as const;
@@ -399,7 +403,7 @@ export default function AiThinkingStatesDemo({ variant: forcedVariant, label: fo
         </div>
       </motion.article>
 
-      <div role="group" aria-label="Indicator variant" className="relative inline-flex rounded-[11px] p-1" style={{ background: s.surface, boxShadow: `inset 0 0 0 1px ${s.line}` }}>
+      <div role="group" aria-label="Indicator variant" className="relative inline-flex rounded-[11px] p-1 select-none" style={{ background: s.track, boxShadow: `inset 0 0 0 1px ${s.line}` }}>
         {VARIANTS.map((v) => {
           const on = v.value === variant;
           return (
@@ -412,7 +416,7 @@ export default function AiThinkingStatesDemo({ variant: forcedVariant, label: fo
               className="relative min-h-11 rounded-[8px] px-3.5 text-[13px] font-medium transition-colors duration-150 ease-out sm:min-h-0 sm:py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               style={{ color: on ? s.ink : s.meta }}
             >
-              {on && <motion.span layoutId="ats-variant" className="absolute inset-0 rounded-[8px]" style={{ background: s.chipOn }} transition={SPRING_UI} />}
+              {on && <motion.span layoutId="ats-variant" className="absolute inset-0 rounded-[8px]" style={{ background: s.chipOn, boxShadow: s.thumb }} transition={SPRING_UI} />}
               <span className="relative">{v.label}</span>
             </button>
           );

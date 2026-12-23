@@ -111,7 +111,7 @@ export function AccordionIndex({
       animate={entrance}
       style={colors(theme)}
       aria-labelledby={id}
-      className="@container w-full max-w-2xl bg-[var(--panel)] p-6 text-[var(--ink)] @md:p-10"
+      className="@container w-full max-w-2xl rounded-xl border border-[var(--line)] bg-[var(--panel)] p-6 text-[var(--ink)] @md:p-10"
     >
       <p
         className={`mb-4 font-mono text-xs uppercase tracking-[.12em] ${muted}`}
@@ -145,10 +145,10 @@ export function AccordionIndex({
                     setOpen(next);
                     onOpenChange?.(next);
                   }}
-                  className={`${control} w-full justify-start gap-4 rounded-none px-0 py-5 text-left`}
+                  className={`${control} -mx-3 w-[calc(100%+1.5rem)] justify-start! gap-4! select-none py-5 text-left`}
                 >
                   <span
-                    className={`self-start pt-0.5 font-mono text-xs ${muted}`}
+                    className={`w-4 shrink-0 self-start pt-[5px] font-mono text-xs leading-4 ${muted}`}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>

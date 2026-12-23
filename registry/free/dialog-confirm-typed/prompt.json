@@ -17,7 +17,7 @@
     "shortScreens": "at 640px tall or less the panel padding drops to 20px and the ledger, field and footer spacing tightens by 4px steps so the whole dialog fits a 560px-tall viewport; if it still overflows it scrolls inside itself and the focused field is scrolled into view"
   },
   "typography": {
-    "kicker": "mono 10.5px uppercase, letter-spacing 0.14em, muted",
+    "kicker": "mono 11px uppercase, letter-spacing 0.14em, muted",
     "title": "display face 24px, line-height 1.1, letter-spacing -0.03em",
     "body": "14px, line-height 1.55",
     "ledger": "label 13.5px body colour; figure mono 13.5px tabular numerals; a suffix such as h ago is body sans in the muted colour, joined to the figure by a thin space",

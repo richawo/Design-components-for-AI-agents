@@ -600,7 +600,7 @@ export function AiComposerMinimal({
                 boxShadow: "var(--cc-panel-shadow)",
               }}
             >
-              <div className="px-2 pt-1 pb-1.5 font-mono text-[10.5px] tracking-[0.14em] uppercase" style={{ color: "var(--cc-faint)" }}>
+              <div className="px-2 pt-1 pb-1.5 font-mono text-[11px] tracking-[0.14em] uppercase" style={{ color: "var(--cc-faint)" }}>
                 {trigger.kind === "mention" ? "Files" : "Commands"}
               </div>
               {options.length === 0 && (

@@ -22,7 +22,7 @@
     "count": "Geist 400, 12.5px, tabular figures, Intl.NumberFormat en-US, plain text",
     "panelLead": "15px, leading 1.55, max 56ch, muted",
     "figures": "Geist display 600, clamp(1.375rem, 4.2cqi, 1.75rem), tracking -0.03em, tabular",
-    "metadata": "mono 10.5px uppercase, tracking 0.12em"
+    "metadata": "mono 11px uppercase, tracking 0.12em"
   },
   "color": {
     "dark": "ink #f4f4f5, muted #8a8a93, faint #8a8a93, rail 8% white, lines 6% white, surface #18181b, pill #26262b with 8% white hairline and soft black drops, arrow chip #1f1f23 (hover #28282d), focus ink at 75%, ok #3dd68c, busy and warn #f5b946",

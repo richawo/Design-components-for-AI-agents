@@ -28,9 +28,9 @@ Build a container-responsive application frame: a navigation rail with a travell
   - **ink:** #f4f4f5
   - **muted:** #a1a1aa
 - **light:**
-  - **bg:** #f7f7f6
+  - **bg:** #f7f7f8
   - **surface:** #ffffff
-  - **raised:** #fbfbfa
+  - **raised:** #fbfbfc
   - **wash:** #efeff0
   - **line:** #e1e1e4
   - **ink:** #171719

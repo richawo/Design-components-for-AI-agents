@@ -175,7 +175,7 @@ const PALETTE = {
     accent: "#8fb0ff",
   },
   light: {
-    stage: "#f3f3f0",
+    stage: "#f3f3f4",
     trigger: "#ffffff",
     triggerHover: "#fafafa",
     surface: "#ffffff",
@@ -660,7 +660,7 @@ function MenuRow({ row, index, rowId, level, active, highlightId, expanded, subm
             {row.shortcut}
           </kbd>
         ) : row.hint ? (
-          <span className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.1em] text-(--dm-muted)">{row.hint}</span>
+          <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-(--dm-muted)">{row.hint}</span>
         ) : null}
       </span>
     </motion.div>
@@ -992,7 +992,7 @@ function MenuPanel({ entries, level, menuId, labelledBy, surface, focus, focusNo
         const headingId = `${uid}-heading-${block.id}`;
         return (
           <div key={block.id} role="group" aria-labelledby={headingId}>
-            <div id={headingId} className="px-2 pb-1 pt-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-(--dm-muted)">
+            <div id={headingId} className="px-2 pb-1 pt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-(--dm-muted)">
               {block.heading}
             </div>
             {rendered}

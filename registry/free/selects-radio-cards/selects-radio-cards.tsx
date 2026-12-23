@@ -1,6 +1,6 @@
 "use client";
-import { type CSSProperties, useId, useLayoutEffect, useState, useSyncExternalStore } from "react";
-import { Check, ArrowUpRight } from "lucide-react";
+import { type CSSProperties, type ReactNode, useId, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { Check, Compass, Crosshair, ListTree } from "lucide-react";
 import { motion, useAnimationControls } from "motion/react";
 
 const muted = "text-[var(--muted)]";
@@ -21,6 +21,8 @@ export type RadioCardOption = {
   label: string;
   description: string;
   meta?: string;
+  /** A small glyph at the card's top left. */
+  icon?: ReactNode;
   disabled?: boolean;
 };
 export type RadioCardsProps = {
@@ -37,18 +39,21 @@ const defaults: RadioCardOption[] = [
     label: "Focused",
     description: "One precise answer. Keep the working notes out of the way.",
     meta: "For quick decisions",
+    icon: <Crosshair />,
   },
   {
     id: "explained",
     label: "Explained",
     description: "Show the reasoning, sources and useful alternatives.",
     meta: "For deeper questions",
+    icon: <ListTree />,
   },
   {
     id: "exploratory",
     label: "Exploratory",
     description: "Investigate the edges and bring back a few directions.",
     meta: "For early ideas",
+    icon: <Compass />,
   },
 ];
 const motionQuery = "(prefers-reduced-motion: reduce)";
@@ -108,7 +113,7 @@ export function RadioCards({
       initial={{ opacity: 0, y: reduced ? 0 : 8 }}
       animate={entrance}
       style={colors(theme)}
-      className="@container w-full max-w-3xl border-0 bg-[var(--panel)] p-6 text-[var(--ink)]"
+      className="@container w-full max-w-3xl rounded-2xl bg-[var(--panel)] p-6 shadow-[inset_0_0_0_1px_var(--line)] text-[var(--ink)]"
     >
       <legend className="sr-only">{label}</legend>
       <p className="mb-6 text-xl font-medium tracking-tight">{label}</p>
@@ -116,7 +121,7 @@ export function RadioCards({
         {options.map((option, i) => (
           <label
             key={option.id}
-            className={`relative block rounded-xl border p-5 transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none ${option.disabled ? "cursor-not-allowed opacity-40" : readOnly ? "cursor-default" : "cursor-pointer hover:bg-[var(--wash)] active:scale-[.98]"} ${selected === option.id ? "border-[var(--ink)]" : "border-[var(--line)]"}`}
+            className={`relative block select-none rounded-xl border p-5 transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none ${option.disabled ? "cursor-not-allowed opacity-40" : readOnly ? "cursor-default" : "cursor-pointer hover:bg-[var(--wash)] active:scale-[.98]"} ${selected === option.id ? "border-[var(--ink)]" : "border-[var(--line)]"}`}
           >
             <input
               type="radio"
@@ -132,9 +137,11 @@ export function RadioCards({
               }}
               className="peer sr-only"
             />
-            <span className="pointer-events-none absolute inset-[-4px] rounded-xl peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--ink)]" />
+            <span className="pointer-events-none absolute inset-[-1px] rounded-xl peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--ink)]" />
             <div className="mb-8 flex items-center justify-between">
-              <ArrowUpRight size={22} aria-hidden="true" />
+              <span aria-hidden="true" className="[&>svg]:size-[22px] [&>svg]:stroke-[1.6]">
+                {option.icon}
+              </span>
               <span className="grid h-6 w-6 place-items-center rounded-full border border-[var(--control-line)]">
                 {selected === option.id && (
                   <SelectionMark reduced={reduced} />

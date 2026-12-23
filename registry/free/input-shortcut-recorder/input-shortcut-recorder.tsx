@@ -172,7 +172,7 @@ export function ShortcutRecorder({
           <span className={muted}>Click to record</span>
         )}
       </button>
-      <div className="mt-4 flex items-start justify-between gap-3">
+      <div className="mt-3 flex items-center justify-between gap-3">
         <p
           id={`${id}-hint`}
           role="status"
@@ -196,7 +196,7 @@ export function ShortcutRecorder({
             setNotice("Shortcut reset.", next);
             trigger.current?.focus();
           }}
-          className={`${control} -mt-2 shrink-0 p-0`}
+          className={`${control} -mr-3 shrink-0 p-0`}
         >
           <RotateCcw size={16} aria-hidden="true" />
         </button>

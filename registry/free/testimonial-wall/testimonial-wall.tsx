@@ -615,7 +615,7 @@ function Avatar({ name }: { name: string }) {
   return (
     <span aria-hidden="true" className="relative grid size-9 shrink-0 place-items-center">
       <span
-        className="grid size-8 place-items-center rounded-full font-mono text-[10.5px] font-medium tracking-[0.02em] text-[var(--wall-avatarInk)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+        className="grid size-8 place-items-center rounded-full font-mono text-[11px] font-medium tracking-[0.02em] text-[var(--wall-avatarInk)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
         style={{ background: "radial-gradient(120% 120% at 30% 20%, var(--wall-avatarFrom), var(--wall-avatarTo))" }}
       >
         {initials(name)}

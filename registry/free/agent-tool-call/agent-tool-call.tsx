@@ -687,26 +687,29 @@ export function AgentToolCall({
                   aria-busy={retrying}
                   className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 relative inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] border border-(--ac-ink)/15 bg-(--ac-ink)/[0.04] px-2.5 font-mono text-[12px] text-(--ac-ink) transition-[background-color,transform,opacity] duration-150 ease-out before:absolute before:-inset-2 before:content-[''] enabled:hover:bg-(--ac-ink)/[0.09] enabled:active:scale-[0.97] disabled:cursor-progress disabled:opacity-60 ${FOCUS}`}
                 >
-                  <motion.svg
-                    viewBox="0 0 16 16"
-                    aria-hidden="true"
-                    className="size-3.5"
-                    fill="none"
-                    animate={{ rotate: retrying && !reduce ? 360 : 0 }}
-                    transition={retrying && !reduce ? { duration: 0.9, ease: "linear", repeat: Infinity } : { duration: 0 }}
-                  >
-                    <path
-                      d="M13.25 8a5.25 5.25 0 1 1-1.54-3.71M13.25 2.75v2.9h-2.9"
-                      stroke="currentColor"
-                      strokeWidth={1.5}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </motion.svg>
-                  {/* Both labels share one grid cell, so the button keeps its width while the retry runs. */}
+                  {/* Both states share one grid cell, so the button keeps its width while the retry runs, and each icon stays beside its own label. */}
                   <span className="grid">
-                    <span className={`col-start-1 row-start-1 text-center ${retrying ? "invisible" : ""}`}>{retryLabel}</span>
-                    <span className={`col-start-1 row-start-1 text-center ${retrying ? "" : "invisible"}`}>{retryingLabel}</span>
+                    {[false, true].map((spinning) => (
+                      <span key={String(spinning)} className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 ${spinning === retrying ? "" : "invisible"}`}>
+                        <motion.svg
+                          viewBox="0 0 16 16"
+                          aria-hidden="true"
+                          className="size-3.5 shrink-0"
+                          fill="none"
+                          animate={{ rotate: spinning && retrying && !reduce ? 360 : 0 }}
+                          transition={spinning && retrying && !reduce ? { duration: 0.9, ease: "linear", repeat: Infinity } : { duration: 0 }}
+                        >
+                          <path
+                            d="M13.25 8a5.25 5.25 0 1 1-1.54-3.71M13.25 2.75v2.9h-2.9"
+                            stroke="currentColor"
+                            strokeWidth={1.5}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </motion.svg>
+                        {spinning ? retryingLabel : retryLabel}
+                      </span>
+                    ))}
                   </span>
                 </button>
                 )}

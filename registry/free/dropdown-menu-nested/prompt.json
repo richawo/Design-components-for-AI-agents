@@ -12,7 +12,7 @@
     "menu": "8px below the trigger, anchored to its start or end edge, width prop (default 256, capped at 100vw - 32px), radius 12px, 6px padding, inset hairline, layered shadow",
     "submenu": "224px, 4px beside the menu, first row aligned with its trigger row, slides up when it would overflow the viewport bottom",
     "rows": "32px (44px coarse), radius 7px, 16px leading slot for icon, tick or dot, 13.5px label truncating, trailing mono shortcut, status or chevron plus ticked count",
-    "headings": "mono 10.5px uppercase, tracking 0.14em, muted; full-bleed hairline separators with 6px space",
+    "headings": "mono 11px uppercase, tracking 0.14em, muted; full-bleed hairline separators with 6px space",
     "destructive": "last, after a separator: red label, icon and tinted shortcut, a muted 11.5px second line naming the consequence, 44px tall",
     "direction": "submenus cascade away from the aligned edge and flip when out of room; with no room either side they drill in place with a Back row and an animated surface height",
     "container": "@container on each menu surface; shortcuts hide below 208px (@max-[13rem])"
@@ -21,14 +21,14 @@
     "trigger": "14px, weight 500, ink",
     "row": "13.5px, leading 20px, body colour, ink when highlighted",
     "shortcut": "mono 11px, tracking 0.06em, muted",
-    "status": "mono 10.5px uppercase, tracking 0.1em",
-    "heading": "mono 10.5px uppercase, tracking 0.14em",
+    "status": "mono 11px uppercase, tracking 0.1em",
+    "heading": "mono 11px uppercase, tracking 0.14em",
     "description": "11.5px, leading 16px, muted"
   },
   "color": {
     "tokens": "PALETTE dark and light written to --dm-* variables; accent prop overrides the per-theme default",
     "dark": "stage #09090b, trigger #141416 (hover #1a1a1d), surface #121214, submenu #151518, ink #f4f4f5, body #d0d0d6, muted #8b8b94, hairline 8% white, highlight 7.5% white, danger #ff7a70 (highlight 13%), accent #8fb0ff",
-    "light": "stage #f3f3f0, surfaces #ffffff, ink #18181b, body #3a3a41, muted #6b6b74, hairline 9% ink, highlight 5.5% ink, danger #c8321f (highlight 8%), accent #2f5bd3",
+    "light": "stage #f3f3f4, surfaces #ffffff, ink #18181b, body #3a3a41, muted #6b6b74, hairline 9% ink, highlight 5.5% ink, danger #c8321f (highlight 8%), accent #2f5bd3",
     "rules": "accent only on ticks and the radio dot; red only on the destructive row; everything else grey"
   },
   "motion": {

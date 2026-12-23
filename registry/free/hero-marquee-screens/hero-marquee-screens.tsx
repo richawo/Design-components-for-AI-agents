@@ -249,7 +249,7 @@ export function HeroMarqueeScreens({
             <motion.p
               variants={v(reveal)}
               custom={T.body}
-              className={`mt-6 max-w-[50ch] text-[15px] leading-[1.6] text-pretty text-(--hms-ink)/65 @3xl:text-[17px] ${centred ? "@3xl:mt-7" : "@5xl:mt-0"}`}
+              className={`mt-6 max-w-[50ch] text-[15px] leading-[1.6] text-balance text-(--hms-ink)/65 @3xl:text-[17px] ${centred ? "@3xl:mt-7" : "@5xl:mt-0"}`}
             >
               {body}
             </motion.p>

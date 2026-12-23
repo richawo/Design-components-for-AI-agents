@@ -55,7 +55,7 @@ Build a segmented control in React 19 + Tailwind CSS v4 + `motion/react` that fe
 - A stage that follows the theme: `#09090b` (dark) or `#f4f4f5` (light), filling the preview frame with `min-h-dvh`, so the card sits centred vertically. A centred 440px card with an 18px radius, a 1px inset ring at 8% white (dark) or 8% ink (light), and a deep soft shadow.
 - Card header, mono 11px uppercase, tracking 0.12em, muted: "Dictation volume" on the left and "Month · 64" on the right at the start, with the period word cross-fading and the count tweening to the selected period.
 - Main control: Week, Month and Year with icons and counts, equal width, the default selection Month. One control only: there is no second instance. Customize can lock Month to show the disabled state.
-- A hairline, then a mono text button, "Narrow column", aligned left. Pressing it narrows the control's column to 216px. The three periods overflow behind the edge fades and the track scrolls. Pressing it again is not needed for the demo.
+- A hairline, then a full-width mono toggle, "Narrow column", with a 30×18px switch at its right end. Pressing it narrows the control's column to 216px. The three periods overflow behind the edge fades and the track scrolls. Pressing it again is not needed for the demo.
 - The cursor clicks Week (the pill travels left from Month), clicks Year (the pill travels right over Month), clicks Week again (the pill travels back left over Month), presses "Narrow column", clicks Week in the narrow track to focus it, then presses Arrow Right twice: Month, then Year. The track scrolls to bring Year into view, clear of the end fade.
 
 **Don't**

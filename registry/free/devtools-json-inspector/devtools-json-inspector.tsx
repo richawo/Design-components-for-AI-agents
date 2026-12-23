@@ -3,6 +3,35 @@ import { type CSSProperties, useLayoutEffect, useSyncExternalStore, useId, useSt
 import { ChevronRight, Braces } from "lucide-react";
 import { motion, useAnimationControls } from "motion/react";
 
+/** Fades whichever edge of a scroller still has something past it. `pinned` spares the edge a sticky column sits on. */
+function fadeEdges(axis: "x" | "y", { pinned = false, size = 32 } = {}) {
+  return (el: HTMLElement | null) => {
+    if (!el) return;
+    const across = axis === "x";
+    const update = () => {
+      const at = Math.abs(across ? el.scrollLeft : el.scrollTop);
+      const left = (across ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight) - at;
+      const before = pinned ? 0 : Math.min(size, at);
+      const after = Math.min(size, Math.max(0, left));
+      const toward = across ? (getComputedStyle(el).direction === "rtl" ? "left" : "right") : "bottom";
+      el.style.maskImage =
+        before + after < 2
+          ? ""
+          : `linear-gradient(to ${toward}, transparent, #000 ${before}px, #000 calc(100% - ${after}px), transparent)`;
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const sizes = new ResizeObserver(update);
+    sizes.observe(el);
+    for (const child of el.children) sizes.observe(child);
+    return () => {
+      el.removeEventListener("scroll", update);
+      sizes.disconnect();
+    };
+  };
+}
+const fadeY = fadeEdges("y");
+
 const control = [
   "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 text-sm",
   "font-medium transition-[background,transform] duration-150 hover:bg-[var(--wash)]",
@@ -166,6 +195,7 @@ export function JsonInspector({
         </h2>
       </div>
       <div
+        ref={fadeY}
         role="region"
         aria-label="JSON contents"
         tabIndex={0}

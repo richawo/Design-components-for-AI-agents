@@ -82,7 +82,7 @@
     {
       "name": "onThemeChange",
       "type": "(theme) => void",
-      "description": "The switch only reports; apply the theme yourself."
+      "description": "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here."
     },
     {
       "name": "locales",
@@ -222,7 +222,7 @@
           "label": "Dark"
         }
       ],
-      "default": "system",
+      "default": "dark",
       "group": "Bottom bar"
     }
   ]

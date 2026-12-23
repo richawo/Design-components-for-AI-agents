@@ -588,7 +588,7 @@ export function TabsUnderlineGlide({
             aria-label={label}
             aria-orientation="horizontal"
             data-activation={activation}
-            className="relative flex w-max min-w-full items-stretch gap-0.5 @md:gap-1"
+            className="select-none relative flex w-max min-w-full items-stretch gap-0.5 @md:gap-1"
           >
             {span.visible ? (
               indicator === "pill" ? (
@@ -840,7 +840,7 @@ function StatsBody({ data, rise, run, reduce }: LiveBodyProps<"stats">) {
       <motion.dl variants={rise} className="grid grid-cols-2 gap-x-4 gap-y-5 @[420px]:grid-cols-3 @md:gap-6">
         {data.stats.map((stat, i) => (
           <div key={stat.label} className={`flex min-w-0 flex-col gap-2 ${i === 0 ? "col-span-2 @[420px]:col-span-1" : ""}`}>
-            <dt className="font-mono text-[10.5px] tracking-[0.12em] text-(--tu-faint) uppercase">{stat.label}</dt>
+            <dt className="font-mono text-[11px] tracking-[0.12em] text-(--tu-faint) uppercase">{stat.label}</dt>
             <dd>
               <Figure value={stat.value} decimals={stat.decimals} unit={stat.unit} run={run} reduce={reduce} delay={0.12 + i * STAGGER} />
             </dd>
@@ -917,7 +917,7 @@ function BarsBody({ data, rise, run, reduce }: LiveBodyProps<"bars">) {
   return (
     <motion.figure variants={rise} className="flex flex-col gap-3">
       <figcaption className="flex items-baseline justify-between gap-4">
-        <span className="font-mono text-[10.5px] tracking-[0.12em] text-(--tu-faint) uppercase">{data.caption}</span>
+        <span className="font-mono text-[11px] tracking-[0.12em] text-(--tu-faint) uppercase">{data.caption}</span>
         <span className="font-display text-[20px] font-semibold tracking-[-0.03em] text-(--tu-ink) tabular-nums">{NUMBER.format(Math.round(total))}</span>
       </figcaption>
       <div className="grid h-[92px] grid-cols-7 items-end gap-2 @md:gap-3">
@@ -931,7 +931,7 @@ function BarsBody({ data, rise, run, reduce }: LiveBodyProps<"bars">) {
               animate={{ scaleY: run || reduce ? 1 : 0 }}
               transition={{ duration: 0.55, delay: 0.28 + i * 0.045, ease: EASE_OUT }}
             />
-            <span className="text-center font-mono text-[10.5px] text-(--tu-faint)">
+            <span className="text-center font-mono text-[11px] text-(--tu-faint)">
               <span className="sr-only">{`${NUMBER.format(day.value)} visitors on `}</span>
               {day.label}
             </span>

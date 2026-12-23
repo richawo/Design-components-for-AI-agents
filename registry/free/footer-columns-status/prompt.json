@@ -51,6 +51,7 @@
   },
   "color": {
     "surface": "#050505",
+    "light": "surface #f7f7f8, ink #101012 at the same strengths, white popover and thumb; system follows prefers-color-scheme; every tint comes from one ink variable",
     "hairline": "white/9%",
     "text": "white at 100/75/60/55/40%",
     "status": {

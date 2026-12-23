@@ -82,7 +82,9 @@ export function BeforeAfter({
   const [local, setLocal] = useState(defaultValue);
   const readOnly = value !== undefined && !onChange;
   const raw = value ?? local;
-  const split = Number.isFinite(raw) ? Math.round(Math.min(100, Math.max(0, raw))) : 50;
+  const clamped = Number.isFinite(raw) ? Math.min(100, Math.max(0, raw)) : 50;
+  // A drag follows the pointer between whole percentages; a controlled value stays whole.
+  const split = value === undefined ? clamped : Math.round(clamped);
   return (
     <motion.figure
       initial={{ opacity: 0, y: reduced ? 0 : 8 }}
@@ -110,11 +112,12 @@ export function BeforeAfter({
           disabled={readOnly}
           min={0}
           max={100}
+          step="any"
           value={split}
           onChange={(e) => {
             const next = Number(e.target.value);
             if (value === undefined) setLocal(next);
-            onChange?.(next);
+            onChange?.(Math.round(next));
           }}
           className={`peer absolute inset-0 z-20 m-0 h-full w-full touch-pan-y opacity-0 forced-colors:opacity-100 ${readOnly ? "cursor-default" : "cursor-ew-resize"}`}
         />

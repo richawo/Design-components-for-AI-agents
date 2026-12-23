@@ -231,7 +231,7 @@ export function PreferenceCenter({
         {options.map((option, i) => (
           <label dir="auto"
             key={option.id}
-            className={`flex min-h-20 items-center gap-5 py-5 ${pending || option.required || readOnly ? "cursor-default" : "cursor-pointer"}`}
+            className={`flex min-h-20 select-none items-center gap-5 py-5 ${pending || option.required || readOnly ? "cursor-default" : "cursor-pointer"}`}
           >
             <span className="min-w-0 flex-1">
               <span dir="auto" className="block text-sm font-medium">{option.label}</span>

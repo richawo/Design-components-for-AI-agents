@@ -89,7 +89,7 @@
     "heading": "Check your inbox",
     "destination": "ines.moreau@halyard.app",
     "hint": "Paste the whole code into any box.",
-    "footnote": "Codes last 10 minutes. Not there? Check spam — it’s shy.",
+    "footnote": "Codes last 10 minutes. Not there? Check your spam folder.",
     "errors": [
       "That code didn’t match. 2 tries left.",
       "That code has expired. Send yourself a fresh one.",

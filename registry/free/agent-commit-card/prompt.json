@@ -24,7 +24,7 @@
     "checks": "14px names, mono 11px state words",
     "hash": "mono 12px, tabular, muted",
     "button": "14px medium, tracking -0.01em",
-    "micro": "mono 10.5px, uppercase, tracking 0.16em, faint"
+    "micro": "mono 11px, uppercase, tracking 0.16em, faint"
   },
   "color": {
     "dark": {

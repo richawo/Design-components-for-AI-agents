@@ -406,11 +406,20 @@ function LinkColumn({ column, delay, reduce }: { column: Column; delay: number; 
                 {l.label}
               </span>
               {l.external ? (
-                <span aria-hidden="true" className="text-[13px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                  ↗
-                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.4}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="size-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                >
+                  <path d="M3 9l6-6M4.5 3H9v4.5" />
+                </svg>
               ) : null}
-              {l.note ? <span className="rounded-full bg-white/[0.08] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-white/80">{l.note}</span> : null}
+              {l.note ? <span className="rounded-full bg-white/[0.08] px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white/80">{l.note}</span> : null}
               {l.external ? <span className="sr-only">(opens in a new tab)</span> : null}
             </a>
           </motion.li>
@@ -452,7 +461,7 @@ function Visit({ address, city, timeZone, start, reduce }: { address: string[]; 
       <motion.h3 variants={v} custom={at(0)} className={MONO_LABEL}>
         Visit
       </motion.h3>
-      <motion.address variants={v} custom={at(0.05)} className="mt-4 text-[17px] not-italic leading-[1.45] tracking-[-0.015em]">
+      <motion.address variants={v} custom={at(0.05)} className="mt-4 text-balance text-[17px] not-italic leading-[1.45] tracking-[-0.015em]">
         {address.map((line) => (
           <span key={line} className="block">
             {line}

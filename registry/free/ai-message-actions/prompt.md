@@ -1,7 +1,7 @@
 Build the action row that sits under an AI reply in React 19 + Tailwind CSS v4 + `motion/react` (+ `lucide-react` for chevrons and thumbs). It owns the reply's versions, so Copy, Regenerate, a rating and branch navigation all act on the version you are looking at. Quiet at rest, precise in motion: state stays on screen, actions appear when you reach for them.
 
 **Anatomy**
-- An `article` (`@container`) with a 20px author mark (a `#f4f4f5` rounded square, 6px radius, the initial in mono 10.5px semibold) and the name (13px 500, tracking −0.01em), then the reply body: 15.5px, leading 1.65, `#c9c9cf`, paragraphs 12px apart, `text-wrap: pretty`.
+- An `article` (`@container`) with a 20px author mark (a `#f4f4f5` rounded square, 6px radius, the initial in mono 11px semibold) and the name (13px 500, tracking −0.01em), then the reply body: 15.5px, leading 1.65, `#c9c9cf`, paragraphs 12px apart, `text-wrap: pretty`.
 - 12px below, a `role="toolbar"` row pulled 6px left so the first glyph lines up optically with the text:
   1. **Branches** (only when there are 2+ versions): chevron left, a mono tabular counter `2 / 3` (12.5px, `#a1a1aa`, slash `#8a8a93`, each number in a fixed `ch`-width box), chevron right, then a 1px × 16px hairline divider (`rgba(255,255,255,0.08)`).
   2. **Actions:** Copy, Regenerate, thumbs up, thumbs down.

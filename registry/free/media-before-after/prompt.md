@@ -10,7 +10,7 @@ Align two original typographic covers in an explicitly full-width 4:3 image stag
 
 Keep BeforeAfterProps. before and after are decorative ReactNode layers. Hide them from the accessibility tree and make their descendants inert so host controls cannot enter keyboard navigation.
 
-Use a real native range across the image for pointer dragging, keyboard arrows, Home and End. Keep the divider and clip exactly aligned with the displayed split. Normalize non-finite percentages to 50. Clamp finite values to 0-100 and round them to whole percentages so the native range, divider, clip and announced value agree.
+Use a real native range across the image for pointer dragging, keyboard arrows, Home and End. Keep the divider and clip exactly aligned with the displayed split. Normalize non-finite percentages to 50. Clamp finite values to 0-100. While dragging, let the divider and clip follow the pointer exactly; round the announced, reported and controlled values to whole percentages.
 
 Uncontrolled instances own local state. Controlled instances display the host value and call onChange synchronously; a controlled value without a writer is read-only and offers no drag affordance. The host owns asynchronous work.
 

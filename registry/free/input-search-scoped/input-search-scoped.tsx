@@ -1376,8 +1376,8 @@ function RowMeta({ option, tone }: { option: Option; tone: Tone }) {
 
 /** Most recent first, without repeats, at most this many. */
 const MAX_RECENTS = 5;
-/** Room the stage leaves under the field for the suggestions, so they never cover the legend. */
-const PANEL_ROOM = 312;
+/** The legend sits close under the field; open suggestions lie over it and carry their own hints. */
+const LEGEND_GAP = 24;
 
 /** A quiet legend under the panel's room: the grammar in four keys. It follows the controls. */
 function StageLegend({ tone, shortcutHint, scopes }: { tone: Tone; shortcutHint: boolean; scopes: boolean }) {
@@ -1421,7 +1421,7 @@ export default function ScopedSearchDemo(overrides: Partial<ScopedSearchProps> =
   };
 
   return (
-    <div className="flex min-h-dvh w-full justify-center px-4 pb-16 pt-[clamp(56px,14vh,120px)] sm:px-8" style={{ background: tone.stage }}>
+    <div className="flex min-h-dvh w-full justify-center px-4 pb-16 pt-[clamp(56px,24vh,220px)] sm:px-8" style={{ background: tone.stage }}>
       <motion.div
         className="flex w-full max-w-[600px] flex-col"
         initial={reduce ? false : { opacity: 0, y: 10 }}
@@ -1429,7 +1429,7 @@ export default function ScopedSearchDemo(overrides: Partial<ScopedSearchProps> =
         transition={{ duration: 0.6, ease: EASE }}
       >
         <ScopedSearch recentSearches={recentSearches} onSubmit={remember} {...overrides} />
-        <div style={{ marginTop: PANEL_ROOM }}>
+        <div style={{ marginTop: LEGEND_GAP }}>
           <StageLegend tone={tone} shortcutHint={overrides.shortcutHint ?? true} scopes={overrides.scopes ?? true} />
         </div>
       </motion.div>

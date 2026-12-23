@@ -660,7 +660,7 @@ function TipContent({ label, keys }: { label: string; keys?: string[] }) {
           {keys.map((k, i) => (
             <kbd
               key={`${k}-${i}`}
-              className="grid h-[18px] min-w-[18px] place-items-center rounded-[5px] bg-white/[0.07] px-1 font-mono text-[10.5px] font-medium leading-none text-[#a1a1aa] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.09),inset_0_-1px_0_rgba(0,0,0,0.45)]"
+              className="grid h-[18px] min-w-[18px] place-items-center rounded-[5px] bg-white/[0.07] px-1 font-mono text-[11px] font-medium leading-none text-[#a1a1aa] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.09),inset_0_-1px_0_rgba(0,0,0,0.45)]"
             >
               {k}
             </kbd>
@@ -707,7 +707,7 @@ const FLAT_TOOLS = TOOLS.flat();
 /** The demo's stage and card; not part of the component. */
 const STAGE = {
   dark: { backdrop: "#050505", card: "#0c0c0e", ring: "rgba(255,255,255,0.08)", rule: "rgba(255,255,255,0.07)", ink: "#f4f4f5", body: "#a1a1aa", muted: "#8a8a93", hover: "rgba(255,255,255,0.06)", pressed: "rgba(255,255,255,0.1)", select: "rgba(255,255,255,0.11)", track: "rgba(255,255,255,0.1)", shadow: "0 40px 80px -40px rgba(0,0,0,0.9)" },
-  light: { backdrop: "#efeeea", card: "#ffffff", ring: "rgba(0,0,0,0.08)", rule: "rgba(0,0,0,0.07)", ink: "#18181b", body: "#52525b", muted: "#62626b", hover: "rgba(0,0,0,0.05)", pressed: "rgba(0,0,0,0.08)", select: "rgba(24,24,27,0.09)", track: "rgba(0,0,0,0.1)", shadow: "0 30px 60px -36px rgba(24,24,27,0.35)" },
+  light: { backdrop: "#efeff0", card: "#ffffff", ring: "rgba(0,0,0,0.08)", rule: "rgba(0,0,0,0.07)", ink: "#18181b", body: "#52525b", muted: "#62626b", hover: "rgba(0,0,0,0.05)", pressed: "rgba(0,0,0,0.08)", select: "rgba(24,24,27,0.09)", track: "rgba(0,0,0,0.1)", shadow: "0 30px 60px -36px rgba(24,24,27,0.35)" },
 } as const;
 
 const DEMO_MOTION = { rise: 12, blur: 8, block: 0.5, step: 0.06, idleAfterMs: 1100 } as const;
@@ -826,7 +826,7 @@ function FormattingToolbar({ marks, onToggle, palette: t }: { marks: Set<Mark>; 
 
   let index = -1;
   return (
-    <div role="toolbar" aria-label="Formatting" onKeyDown={onKeyDown} className="flex min-w-0 flex-wrap items-center">
+    <div role="toolbar" aria-label="Formatting" onKeyDown={onKeyDown} className="select-none flex min-w-0 flex-wrap items-center">
       {TOOLS.map((cluster, c) => (
         <div key={c} className="flex items-center">
           {c > 0 && <span aria-hidden="true" className="mx-1.5 h-5 w-px" style={{ background: t.rule }} />}

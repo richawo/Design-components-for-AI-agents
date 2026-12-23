@@ -154,8 +154,23 @@ export function SlopeComparison({
                 strokeDasharray={active?.id === s.id ? undefined : "4 5"}
                 vectorEffect="non-scaling-stroke"
               />
-              <circle cx="10" cy={y(s.before)} r="4" fill="var(--ink)" />
-              <circle cx="590" cy={y(s.after)} r="4" fill="var(--ink)" />
+              {/* Round caps, not circles: the plot stretches to its box and a circle would turn oval. */}
+              <path
+                d={`M 10 ${y(s.before)} h 0.01`}
+                fill="none"
+                stroke="var(--ink)"
+                strokeWidth={active?.id === s.id ? 9 : 7}
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+              <path
+                d={`M 590 ${y(s.after)} h 0.01`}
+                fill="none"
+                stroke="var(--ink)"
+                strokeWidth={active?.id === s.id ? 9 : 7}
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
             </g>
           ))}
         </svg>

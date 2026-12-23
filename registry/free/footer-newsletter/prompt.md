@@ -12,7 +12,7 @@ Title: Instrument Serif, `clamp(2.5rem, 1.7rem + 3.2cqi, 3.9rem)`, leading 0.98,
 
 **Colour (one palette object, exposed as CSS variables)**
 - Dark (default): background `#0a0a0a`, ink `#f4f4f2`, field `#141414`, solid hover `#dcdcd8`, error `#f97066`.
-- Light: paper `#f4f2ed`, ink `#141413`, field `#ffffff`, solid hover `#2b2b29`, error `#b42318`.
+- Light: paper `#f7f7f8`, ink `#141413`, field `#ffffff`, solid hover `#2b2b29`, error `#b42318`.
 - Monochrome otherwise: loading and success simply invert the shell to the ink colour. Error is the only hue (ring at 60%, 4px halo at 12%, dot and message text).
 
 **Entrance (once, when a quarter of each block is visible)**

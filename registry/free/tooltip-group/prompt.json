@@ -17,7 +17,7 @@
   },
   "typography": {
     "tooltipLabel": "Geist (font-sans) 500, 12.5px, tracking -0.005em, #f4f4f5",
-    "keycap": "mono 10.5px 500, #a1a1aa, 18px tall, min 18px wide, 5px radius",
+    "keycap": "mono 11px 500, #a1a1aa, 18px tall, min 18px wide, 5px radius",
     "demoHeadline": "font-display 600, clamp(1.5rem, 5cqi, 2rem), tracking -0.035em, leading 1.05",
     "demoBody": "15px, leading 1.65, max 60ch",
     "demoMeta": "mono 11px muted, tabular numbers in the readout"

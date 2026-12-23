@@ -155,10 +155,11 @@ export function CtaHorizon({
               </motion.div>
             </div>
 
-            <ul ref={notesRef} className="mt-auto grid w-full max-w-4xl gap-2 pt-36 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60 @xl:grid-cols-3 @xl:gap-6 @xl:pt-24">
+            <ul ref={notesRef} className="mt-auto grid w-full max-w-4xl gap-2 pt-36 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80 @xl:grid-cols-3 @xl:gap-6 @xl:pt-24">
               {notes.map((n, k) => (
-                <motion.li key={n} variants={v(reveal)} custom={T.notes + k * T.noteStep} className="flex items-center justify-center [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">
-                  {n}
+                <motion.li key={n} variants={v(reveal)} custom={T.notes + k * T.noteStep} className="flex items-center justify-center">
+                  {/* A soft pool of the panel quiets the dither behind each note, so dots never land inside a letter. */}
+                  <span className="-mx-7 px-7 py-2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--ch-panel)_90%,transparent)_62%,transparent)]">{n}</span>
                 </motion.li>
               ))}
             </ul>

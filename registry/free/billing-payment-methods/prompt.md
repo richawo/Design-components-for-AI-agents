@@ -20,7 +20,7 @@ The add form is a fictional masked-record sketch. Set autocomplete off on every 
 
 ## Typography
 
-Eyebrow mono 11px, uppercase, tracking 0.08em. Heading font-display 22px, weight 600, tracking −0.025em. Card number mono 13px (14px from the two-column width), tracking 0.14em. Holder and expiry mono 10.5px. Actions 13px. The form fields are 14px in an 44px control.
+Eyebrow mono 11px, uppercase, tracking 0.08em. Heading font-display 22px, weight 600, tracking −0.025em. Card number mono 13px (14px from the two-column width), tracking 0.14em. Holder and expiry mono 11px. Actions 13px. The form fields are 14px in an 44px control.
 
 ## Colour
 

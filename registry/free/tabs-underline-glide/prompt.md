@@ -14,7 +14,7 @@ Build underline tabs in React 19 + Tailwind CSS v4 + `motion/react` (icons from 
 **Typography**
 - Tab labels: Geist 500, 14px, tracking -0.01em.
 - Counts: Geist 400, 12.5px, tabular figures, formatted with `Intl.NumberFormat("en-US")`. Quiet text, never a chip.
-- Demo panel lead: 15px, leading 1.55, max 56ch, muted, `text-wrap: pretty` so no single word is left on the last line. Figures: Geist display 600, `clamp(1.375rem, 4.2cqi, 1.75rem)`, tracking -0.03em, tabular. Metadata: mono 10.5px uppercase, tracking 0.12em.
+- Demo panel lead: 15px, leading 1.55, max 56ch, muted, `text-wrap: pretty` so no single word is left on the last line. Figures: Geist display 600, `clamp(1.375rem, 4.2cqi, 1.75rem)`, tracking -0.03em, tabular. Metadata: mono 11px uppercase, tracking 0.12em.
 
 **Colour (CSS variables on the root from `theme`)**
 - Dark: ink `#f4f4f5`, muted `#8a8a93`, faint `#8a8a93`, rail 8% white, row lines 6% white, log surface `#18181b`, pill `#26262b` with a 1px inset hairline at 8% white, a 1px top highlight, a 1px 2px drop at 50% black and a 6px 14px drop at 70% black. Arrow chip `#1f1f23` (hover `#28282d`) with a 1px inset ring at 9% white and a soft drop. Focus ring ink at 75%. Status: ok `#3dd68c`, busy and warn `#f5b946`.

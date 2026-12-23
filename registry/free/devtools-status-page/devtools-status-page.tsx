@@ -352,7 +352,7 @@ export function StatusPage({
         <p className="shrink-0 font-mono text-[11px] text-(--sp-faint) tabular-nums">Updated {model.updated}</p>
       </motion.header>
 
-      <motion.div variants={reveal} custom={2} className="px-5 pt-1 @lg:pt-4 @xl:px-6">
+      <motion.div variants={reveal} custom={2} className="px-5 pt-4 @xl:px-6">
         <div className="flex items-start justify-between gap-4">
           <h3 className="min-w-0 text-[22px] leading-[1.15] tracking-[-0.03em] @lg:text-[26px]">{model.headline}</h3>
           <span className="shrink-0 pt-1.5 font-mono text-[12px]" style={{ color: statusColor }}>
@@ -362,7 +362,7 @@ export function StatusPage({
         <p className="mt-1.5 max-w-[62ch] text-[14px] leading-[1.5] text-(--sp-muted)">{model.summary}</p>
       </motion.div>
 
-      <motion.div variants={reveal} custom={3} className="px-5 pt-1 @lg:pt-4 @xl:px-6">
+      <motion.div variants={reveal} custom={3} className="px-5 pt-5 @lg:pt-4 @xl:px-6">
         <div className="overflow-hidden rounded-[14px]" style={{ background: "var(--sp-well)", boxShadow: "inset 0 0 0 1px var(--sp-line)" }}>
           <ul aria-label="Components">
             {model.parts.map((part, index) => {
@@ -388,7 +388,7 @@ export function StatusPage({
             })}
           </ul>
           {showBars && (
-            <div className="flex items-center justify-between border-t border-(--sp-line) px-3.5 py-1 font-mono text-[11px] text-(--sp-faint) tabular-nums @lg:px-4 @lg:py-2">
+            <div className="flex items-center justify-between border-t border-(--sp-line) px-3.5 py-2 font-mono text-[11px] text-(--sp-faint) tabular-nums @lg:px-4 @lg:py-2">
               <span>{dayLabel(0)}</span>
               <span>Today</span>
             </div>
@@ -396,7 +396,7 @@ export function StatusPage({
         </div>
       </motion.div>
 
-      <motion.div variants={reveal} custom={4} className="px-5 pt-3 @lg:pt-5 @xl:px-6">
+      <motion.div variants={reveal} custom={4} className="px-5 pt-6 @lg:pt-5 @xl:px-6">
         <p className="font-mono text-[11px] tracking-[0.14em] text-(--sp-faint) uppercase">Incident</p>
         <AnimatePresence mode="wait" initial={false}>
           {model.incident ? (
@@ -409,20 +409,20 @@ export function StatusPage({
               className="mt-2"
             >
               <h4 className="text-[15px] tracking-[-0.02em]">{model.incident.title}</h4>
-              <ol className="mt-2 @lg:mt-4" aria-label="Incident updates">
+              <ol className="mt-4" aria-label="Incident updates">
                 {model.incident.updates.map((update, index) => {
                   const last = index === model.incident!.updates.length - 1;
                   return (
-                    <li key={update.at} className="relative grid grid-cols-[14px_1fr] gap-3 pb-2 last:pb-0 @lg:pb-4">
+                    <li key={update.at} className="relative grid grid-cols-[14px_1fr] gap-3 pb-4 last:pb-0">
                       <span className="relative flex justify-center" aria-hidden="true">
-                        {!last && <span className="absolute top-2.5 bottom-[-8px] w-px @lg:bottom-[-16px]" style={{ background: "var(--sp-line)" }} />}
+                        {!last && <span className="absolute top-2.5 bottom-[-16px] w-px" style={{ background: "var(--sp-line)" }} />}
                         <span className={`relative mt-1.5 rounded-full ${last ? "size-2" : "size-1.5"}`} style={{ background: last ? statusColor : "var(--sp-line-strong)" }} />
                       </span>
                       <div className="min-w-0">
                         <p className="font-mono text-[11px] text-(--sp-faint) tabular-nums">
                           {update.at} <span className="text-(--sp-ink)">{update.title}</span>
                         </p>
-                        <p className="mt-0.5 max-w-[62ch] text-[13.5px] leading-snug text-(--sp-muted) @lg:mt-1 @lg:leading-[1.55]">{update.body}</p>
+                        <p className="mt-1 max-w-[62ch] text-[13.5px] leading-[1.55] text-(--sp-muted)">{update.body}</p>
                       </div>
                     </li>
                   );
@@ -438,8 +438,8 @@ export function StatusPage({
         </AnimatePresence>
       </motion.div>
 
-      <motion.form variants={reveal} custom={5} noValidate onSubmit={submit} className="px-5 pt-2 pb-2 @lg:pt-5 @lg:pb-5 @xl:px-6">
-        <div className="border-t border-(--sp-line) pt-2 @lg:pt-4">
+      <motion.form variants={reveal} custom={5} noValidate onSubmit={submit} className="px-5 pt-5 pb-5 @xl:px-6">
+        <div className="border-t border-(--sp-line) pt-4">
           <label htmlFor={emailId} className="text-[13px] text-(--sp-muted)">
             Email me when the status changes
           </label>
@@ -617,7 +617,7 @@ function Track({
             onPick(DAYS - 1);
           }
         }}
-        className="w-full cursor-pointer touch-pan-y px-3.5 py-0.5 text-left outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--sp-ink) @lg:px-4 @lg:py-2.5"
+        className="w-full cursor-pointer touch-pan-y px-3.5 py-3 text-left outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--sp-ink) @lg:px-4 @lg:py-2.5"
       >
         <span className="flex items-center justify-between gap-3">
           <span className="flex min-w-0 items-center gap-2">
@@ -627,7 +627,7 @@ function Track({
           <Percent value={uptime(part.days)} tone={tone} reduce={reduce} />
         </span>
         {showBars && (
-          <span ref={ref} className={layout.rows > 1 ? "relative mt-0.5 block" : "relative mt-2 block h-5 @lg:h-4"} style={layout.rows > 1 ? { height: layout.trackH } : undefined}>
+          <span ref={ref} className={layout.rows > 1 ? "relative mt-2 block" : "relative mt-2 block h-5 @lg:h-4"} style={layout.rows > 1 ? { height: layout.trackH } : undefined}>
             {layout.xs.map((x, index) => {
               const item = part.days[index];
               const active = shown === index;

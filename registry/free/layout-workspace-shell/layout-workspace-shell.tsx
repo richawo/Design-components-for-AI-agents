@@ -14,6 +14,36 @@ import {
 } from "react";
 import { animate, motion, useAnimationControls, useMotionTemplate, useMotionValue, useTransform, type Variants } from "motion/react";
 
+/** Fades whichever edge of a scroller still has something past it. `pinned` spares the edge a sticky column sits on. */
+function fadeEdges(axis: "x" | "y", { pinned = false, size = 32 } = {}) {
+  return (el: HTMLElement | null) => {
+    if (!el) return;
+    const across = axis === "x";
+    const update = () => {
+      const at = Math.abs(across ? el.scrollLeft : el.scrollTop);
+      const left = (across ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight) - at;
+      const before = pinned ? 0 : Math.min(size, at);
+      const after = Math.min(size, Math.max(0, left));
+      const toward = across ? (getComputedStyle(el).direction === "rtl" ? "left" : "right") : "bottom";
+      el.style.maskImage =
+        before + after < 2
+          ? ""
+          : `linear-gradient(to ${toward}, transparent, #000 ${before}px, #000 calc(100% - ${after}px), transparent)`;
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const sizes = new ResizeObserver(update);
+    sizes.observe(el);
+    for (const child of el.children) sizes.observe(child);
+    return () => {
+      el.removeEventListener("scroll", update);
+      sizes.disconnect();
+    };
+  };
+}
+const fadeX = fadeEdges("x");
+const fadeY = fadeEdges("y");
+
 /* ------------------------------------------------------------------ */
 /* Types                                                                */
 /* ------------------------------------------------------------------ */
@@ -83,9 +113,9 @@ const PALETTE = {
     shadow: "0 1px 0 rgba(255,255,255,0.04) inset, 0 48px 120px -48px rgba(0,0,0,0.95)",
   },
   light: {
-    bg: "#f7f7f6",
+    bg: "#f7f7f8",
     surface: "#ffffff",
-    raised: "#fbfbfa",
+    raised: "#fbfbfc",
     wash: "#efeff0",
     line: "#e1e1e4",
     ink: "#171719",
@@ -239,6 +269,7 @@ function WorkspaceNav({ links, current, compact, indicatorId, reduce, tabs, onSe
 
   return (
     <nav
+      ref={compact ? fadeX : undefined}
       role={tabs ? "tablist" : undefined}
       aria-orientation={tabs ? (compact ? "horizontal" : "vertical") : undefined}
       aria-label={compact ? "Workspace sections, compact" : "Workspace sections"}
@@ -632,13 +663,18 @@ type RetainedPanelProps = {
 /** Inert and hidden from assistive technology the moment it retires; hidden visually once its fade ends. */
 function RetainedPanel({ panel, active, reduce, fill, bind }: RetainedPanelProps) {
   const [exiting, setExiting] = useState(active);
+  const box = useRef<HTMLDivElement | null>(null);
+  useEffect(() => (fill ? fadeY(box.current) : undefined), [fill]);
   useLayoutEffect(() => {
     if (active) setExiting(true);
   }, [active]);
 
   return (
     <motion.div
-      ref={bind}
+      ref={(node) => {
+        box.current = node;
+        bind(node);
+      }}
       data-workspace-panel={panel.id}
       tabIndex={fill ? (active ? 0 : -1) : undefined}
       inert={!active}
@@ -1088,9 +1124,9 @@ function DemoAccount() {
 function DemoAction() {
   return (
     <button type="button" className={DEMO_STYLE.primary}>
-      <span aria-hidden="true" className="text-base leading-none">
-        +
-      </span>
+      <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" className="size-3.5">
+        <path d="M7 2.5v9M2.5 7h9" />
+      </svg>
       New project
     </button>
   );

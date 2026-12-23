@@ -112,7 +112,7 @@ export function ColorSwatches({
           ))}
         </div>
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--line)] pt-4">
-          <label htmlFor={`${id}-custom`} className={`text-sm ${muted}`}>
+          <label htmlFor={`${id}-custom`} className={`select-none text-sm ${muted}`}>
             Custom colour
           </label>
           <input

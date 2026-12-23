@@ -20,7 +20,7 @@
   "typography": {
     "label": "mono 11px, weight 500, uppercase, tracking 0.08em, muted",
     "heading": "font-display 22px, weight 600, tracking -0.025em, leading 1.1",
-    "card": "number mono 13px, 14px in the two-column layout, tracking 0.14em; holder and expiry mono 10.5px",
+    "card": "number mono 13px, 14px in the two-column layout, tracking 0.14em; holder and expiry mono 11px",
     "actions": "13px; form fields 14px in a 44px control"
   },
   "color": {

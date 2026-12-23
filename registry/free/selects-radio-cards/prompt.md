@@ -4,7 +4,7 @@ Build a self-contained React 19, Tailwind v4 and motion/react component with the
 
 ## Layout and type
 
-A native radio group presented as three response-style cards, with a 20px group heading, 18px option labels, 14px descriptions and 12px monospaced notes. Each card pairs a quiet direction icon with a clear circular selection mark. Keep neutral graphite surfaces, 20px card padding and generous spacing; form-control boundaries meet 3:1 contrast. Use three columns only when the component container is wide enough, otherwise stack cards.
+A native radio group presented as three response-style cards, with a 20px group heading, 18px option labels, 14px descriptions and 12px monospaced notes. Each card pairs a quiet icon of its own (crosshair, list tree, compass) with a clear circular selection mark. The panel has a 16px radius and a hairline edge. Keep neutral graphite surfaces, 20px card padding and generous spacing; form-control boundaries meet 3:1 contrast. Use three columns only when the component container is wide enough, otherwise stack cards.
 
 ## Interaction
 

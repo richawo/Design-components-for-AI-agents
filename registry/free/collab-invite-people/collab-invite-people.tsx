@@ -659,11 +659,11 @@ export function CollabInvitePeople({
 
             {showTeam && team.length > 0 && (
               <motion.div {...enter(play, MOTION.step * 3, reduce)} className="mt-4 flex items-center gap-3">
-                <div className="flex shrink-0 -space-x-1.5" aria-hidden="true">
+                <div className="flex shrink-0 gap-0.5" aria-hidden="true">
                   {team.slice(0, 5).map((p) => (
                     <span
                       key={p.email}
-                      className="flex size-6 items-center justify-center rounded-full bg-[var(--ip-avatar)] text-[9px] font-semibold tracking-[0.02em] text-[var(--ip-muted)] shadow-[0_0_0_2px_var(--ip-surface)]"
+                      className="flex size-6 items-center justify-center rounded-full bg-[var(--ip-avatar)] text-[10px] font-semibold tracking-[0.02em] text-[var(--ip-muted)] shadow-[0_0_0_2px_var(--ip-surface)]"
                     >
                       {initials(p.name)}
                     </span>

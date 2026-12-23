@@ -292,7 +292,7 @@ export function SetupChecklist({
             <p
               id={`${id}-${i}`}
               hidden={open !== task.id}
-              className={`px-6 pb-5 pl-[76px] text-sm leading-relaxed ${muted}`}
+              className={`px-6 pb-5 pl-20 text-sm leading-relaxed ${muted}`}
             >
               {task.description}
             </p>

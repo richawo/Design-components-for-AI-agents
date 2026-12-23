@@ -492,9 +492,9 @@ export function AuthPasskey({
                 className={`${linkCls} ${retry ? "text-[var(--pk-ink)]" : ""}`}
               >
                 {fallbackLabel}
-                <span aria-hidden="true" className="ml-1.5 inline-block transition-transform duration-150 group-hover:translate-x-0.5">
-                  →
-                </span>
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true" className="ml-1.5 inline-block align-[-0.1em] transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100">
+                  <path d="M2 6h8M6.75 2.75 10 6 6.75 9.25" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </motion.button>
             ) : null}
           </AnimatePresence>

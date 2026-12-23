@@ -138,6 +138,7 @@ function paletteVars(theme: ThemeName, accent: string): CSSProperties {
     "--cmt-line": p.line,
     "--cmt-hover": p.hover,
     "--cmt-ok": p.ok,
+    "--cmt-on-ok": theme === "dark" ? "#06210f" : "#ffffff",
     "--cmt-shadow": p.shadow,
     "--cmt-accent": accentValue,
     "--cmt-on-accent": onAccent,
@@ -156,13 +157,13 @@ function stateAt(index: number, step: number): CheckState {
 /* ------------------------------------------------------------------ */
 
 function Micro({ children }: { children: string }) {
-  return <p className="font-mono text-[10.5px] font-normal uppercase tracking-[0.16em] text-(--cmt-faint)">{children}</p>;
+  return <p className="font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-(--cmt-faint)">{children}</p>;
 }
 
 function Mark({ state, reduce }: { state: CheckState; reduce: boolean }) {
   if (state === "passed") {
     return (
-      <span aria-hidden="true" className="grid size-3.5 place-items-center rounded-full bg-(--cmt-ok) text-[#06210f]">
+      <span aria-hidden="true" className="grid size-3.5 place-items-center rounded-full bg-(--cmt-ok) text-(--cmt-on-ok)">
         <svg viewBox="0 0 16 16" className="size-2.5" fill="none">
           <path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

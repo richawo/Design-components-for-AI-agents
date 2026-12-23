@@ -759,14 +759,14 @@ const noop = () => {};
 /* ------------------------------------------------------------------ */
 
 /** One drawing of every tab. The bar shows it twice: at rest, and under the lens. */
-function Faces({ tabs, width, active }: { tabs: GlassTab[]; width: number; active?: boolean }) {
+function Faces({ tabs, width, tone, active }: { tabs: GlassTab[]; width: number; tone: "dark" | "light"; active?: boolean }) {
   return (
     <div className="flex h-full" aria-hidden="true">
       {tabs.map((tab) => (
         <div key={tab.id} style={{ width }} className="relative flex shrink-0 flex-col items-center justify-center gap-1.5">
           <span className={`relative [&_svg]:size-7 ${active ? "[&_svg]:stroke-[2.3]" : "[&_svg]:stroke-[1.9]"}`}>
             {tab.icon}
-            {tab.badge ? <span className="absolute -right-2.5 -top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-white px-1 text-[11px] font-semibold leading-none tabular-nums text-black">{tab.badge}</span> : null}
+            {tab.badge ? <span className={`absolute -right-2.5 -top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-full px-1 text-[11px] font-semibold leading-none tabular-nums ${tone === "dark" ? "bg-white text-black" : "bg-black text-white"}`}>{tab.badge}</span> : null}
           </span>
           <span className={`text-[13px] leading-none tracking-[-0.01em] ${active ? "font-semibold" : "font-medium"}`}>{tab.label}</span>
         </div>
@@ -781,6 +781,8 @@ function Tabs({ tabs, active, onChange, tab, label, tone }: { tabs: GlassTab[]; 
   const wake = useGlassWake();
   const nav = useRef<HTMLElement>(null);
   const held = useRef(false);
+  /** Where the finger is, which is ahead of the lens while it catches up. */
+  const aim = useRef(0);
   const x = useMotionValue(active * tab);
   const hold = useSpring(1, HOLD);
   // The lens stretches along its travel and thins to match, like a drop being pulled.
@@ -810,13 +812,16 @@ function Tabs({ tabs, active, onChange, tab, label, tone }: { tabs: GlassTab[]; 
 
   const under = (event: ReactPointerEvent) => {
     const r = nav.current!.getBoundingClientRect();
-    return Math.min((tabs.length - 1) * tab, Math.max(0, event.clientX - r.left - tab / 2));
+    // The bar may be shown inside a scaled preview: measure in its own pixels.
+    const zoom = r.width / nav.current!.offsetWidth || 1;
+    return (aim.current = Math.min((tabs.length - 1) * tab, Math.max(0, (event.clientX - r.left) / zoom - tab / 2)));
   };
   const release = () => {
     if (!held.current) return;
     held.current = false;
     hold.set(1);
-    const nearest = Math.round(x.get() / tab);
+    // A quick press ends before the lens has set off, so go by the finger.
+    const nearest = Math.round(aim.current / tab);
     if (nearest === active) animate(x, active * tab, reduce ? { duration: 0 } : FOLLOW);
     else onChange(tabs[nearest].id);
   };
@@ -838,9 +843,9 @@ function Tabs({ tabs, active, onChange, tab, label, tone }: { tabs: GlassTab[]; 
       onPointerUp={release}
       onPointerCancel={release}
     >
-      <motion.div className="absolute inset-0" style={{ color: INK[tone].muted, maskImage: mask, WebkitMaskImage: mask }}><Faces tabs={tabs} width={tab} /></motion.div>
+      <motion.div className="absolute inset-0" style={{ color: INK[tone].muted, maskImage: mask, WebkitMaskImage: mask }}><Faces tabs={tabs} width={tab} tone={tone} /></motion.div>
       <motion.div ref={lens} data-demo="lens" className="absolute inset-y-0 left-0 overflow-hidden rounded-full" style={{ x, scaleX, scaleY, width: tab }}>
-        <motion.div className="h-full" style={{ x: counter }}><Faces tabs={tabs} width={tab} active /></motion.div>
+        <motion.div className="h-full" style={{ x: counter }}><Faces tabs={tabs} width={tab} tone={tone} active /></motion.div>
       </motion.div>
       <div className="absolute inset-0 flex">
         {tabs.map((item, index) => (
@@ -952,7 +957,8 @@ export function GlassTabBar({ tabs = DEFAULT_TABS, value, defaultValue, onChange
   if (!tabs.length) return null;
   return (
     <GlassStage day={tone === "light"} palette={palette} source={backdrop} seed={3} fuse={FUSE} className={`font-sans antialiased ${className}`}>
-      <div ref={root} className="absolute inset-0 grid place-items-center">
+      {/* Sized by the stage's own padding, so a page can keep the bar clear of its other content. */}
+      <div ref={root} className="grid h-full w-full select-none place-items-center" style={{ minHeight: "inherit" }}>
         <Bar {...{ tabs, active, search, onSearch, label, tone, frost, width }} onChange={(id) => { setInner(id); if (id !== tabs[active].id) onChange?.(id); }} />
       </div>
     </GlassStage>

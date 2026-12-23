@@ -82,7 +82,7 @@ type Phase = "idle" | "invalid" | "loading" | "success" | "already" | "error";
  */
 const PALETTE = {
   dark: { bg: "#0a0a0a", ink: "#f4f4f2", field: "#141414", inkRgb: "244 244 242", solidHover: "#dcdcd8", rose: "#f97066", shadow: "0 0 0 / 0.5" },
-  light: { bg: "#f4f2ed", ink: "#141413", field: "#ffffff", inkRgb: "20 20 19", solidHover: "#2b2b29", rose: "#b42318", shadow: "20 20 19 / 0.12" },
+  light: { bg: "#f7f7f8", ink: "#141413", field: "#ffffff", inkRgb: "20 20 19", solidHover: "#2b2b29", rose: "#b42318", shadow: "20 20 19 / 0.12" },
 } as const;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -739,9 +739,9 @@ function BottomRow({
               {s.label}
               {s.external ? (
                 <>
-                  <span aria-hidden="true" className="text-[10px] opacity-55">
-                    ↗
-                  </span>
+                  <svg viewBox="0 0 10 10" width="9" height="9" fill="none" aria-hidden="true" className="shrink-0 opacity-55">
+                    <path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                   <span className="sr-only">(opens in a new tab)</span>
                 </>
               ) : null}
@@ -869,7 +869,7 @@ function RssIcon() {
 /* ------------------------------------------------------------------ */
 
 const DEMO_LATENCY_MS = 1200;
-const STAGE = { dark: "#000000", light: "#ebe8e1" } as const;
+const STAGE = { dark: "#000000", light: "#ececee" } as const;
 
 /**
  * Demo: a pretend backend (ada@… is already subscribed, anything with "fail"
@@ -896,7 +896,7 @@ export default function FooterNewsletterDemo({ theme: forced, ...overrides }: Pa
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4 }}
-        className="flex flex-col items-center gap-4 px-5 pb-12 pt-8 text-center font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em]"
+        className="flex flex-col items-center gap-4 px-5 pb-12 pt-8 text-center text-[12.5px] leading-relaxed"
       >
         <div role="radiogroup" aria-label="Theme" className="flex rounded-full p-0.5" style={{ boxShadow: `inset 0 0 0 1px rgb(${PALETTE[theme].inkRgb} / 0.14)` }}>
           {(["dark", "light"] as const).map((t) => (
@@ -906,7 +906,7 @@ export default function FooterNewsletterDemo({ theme: forced, ...overrides }: Pa
               role="radio"
               aria-checked={theme === t}
               onClick={() => setTheme(t)}
-              className="relative h-8 rounded-full px-3.5 uppercase tracking-[0.14em] transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px"
+              className="relative h-8 rounded-full px-3.5 capitalize transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px"
               style={{ opacity: theme === t ? 0.9 : 0.7, outlineColor: ink }}
             >
               {theme === t ? (

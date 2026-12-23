@@ -299,7 +299,7 @@ export function PricingPlanToggle({
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0, transition: { duration: 0.12 } }}
                       transition={{ duration: 0.2 }}
-                      className="col-start-1 row-start-1"
+                      className="col-start-1 row-start-1 text-right"
                     >
                       {billing === "annual" ? "/ year" : "/ month"}
                     </motion.span>
@@ -636,6 +636,47 @@ function TweenNumber({
   );
 }
 
+/** Press once to step, hold to keep stepping. Works with a pointer, a scripted click and the keyboard. */
+function useHoldRepeat(action: () => void, every = 80) {
+  const latest = useRef(action);
+  const repeated = useRef(false);
+  const release = useRef<() => void>(() => {});
+  useEffect(() => {
+    latest.current = action;
+  });
+  useEffect(() => () => release.current(), []);
+  return {
+    onPointerDown: (event: { button: number }) => {
+      release.current();
+      repeated.current = false;
+      if (event.button !== 0) return;
+      let repeat = 0;
+      const wait = window.setTimeout(() => {
+        repeat = window.setInterval(() => {
+          repeated.current = true;
+          latest.current();
+        }, every);
+      }, 380);
+      const stop = () => {
+        window.clearTimeout(wait);
+        window.clearInterval(repeat);
+        for (const type of ["pointerup", "pointercancel", "blur"]) window.removeEventListener(type, stop);
+      };
+      for (const type of ["pointerup", "pointercancel", "blur"]) window.addEventListener(type, stop);
+      release.current = stop;
+    },
+    onPointerLeave: () => release.current(),
+    onClick: (event: { detail: number }) => {
+      // The click that ends a hold has already been counted.
+      if (repeated.current && event.detail !== 0) {
+        repeated.current = false;
+        return;
+      }
+      latest.current();
+    },
+  };
+}
+
 function Stepper({
   value,
   min,
@@ -656,10 +697,12 @@ function Stepper({
   useEffect(() => {
     last.current = value;
   }, [value]);
-  const btn = `relative grid size-8 place-items-center rounded-[9px] text-(--pp-ink)/70 transition-[background-color,color,scale,opacity] duration-150 hover:bg-(--pp-ink)/[0.07] hover:text-(--pp-ink) active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-(--pp-ink)/70 before:absolute before:-inset-1.5 before:content-[''] ${FOCUS}`;
+  const fewer = useHoldRepeat(() => onChange(Math.max(min, value - 1)));
+  const more = useHoldRepeat(() => onChange(Math.min(max, value + 1)));
+  const btn = `relative grid size-8 touch-manipulation select-none place-items-center rounded-[9px] text-(--pp-ink)/70 transition-[background-color,color,scale,opacity] duration-150 hover:bg-(--pp-ink)/[0.07] hover:text-(--pp-ink) active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-(--pp-ink)/70 before:absolute before:-inset-1.5 before:content-[''] ${FOCUS}`;
   return (
     <div role="group" aria-labelledby={labelledBy} className="flex items-center gap-1">
-      <button type="button" aria-label="Remove a seat" data-demo="seat-remove" disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))} className={btn}>
+      <button type="button" aria-label="Remove a seat" data-demo="seat-remove" disabled={value <= min} {...fewer} className={btn}>
         <svg viewBox="0 0 16 16" className="size-3.5" fill="none" aria-hidden="true">
           <path d="M3.5 8h9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
@@ -684,7 +727,7 @@ function Stepper({
           </motion.span>
         </AnimatePresence>
       </span>
-      <button type="button" aria-label="Add a seat" data-demo="seat-add" disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))} className={btn}>
+      <button type="button" aria-label="Add a seat" data-demo="seat-add" disabled={value >= max} {...more} className={btn}>
         <svg viewBox="0 0 16 16" className="size-3.5" fill="none" aria-hidden="true">
           <path d="M3.5 8h9M8 3.5v9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>

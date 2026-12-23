@@ -302,8 +302,8 @@ function InvoiceTable({ rows, f, saved, onSave, reduce }: { rows: InvoiceRow[]; 
           <th scope="col" className="pb-2 font-medium">Invoice</th>
           <th scope="col" className="pb-2 font-medium">Issued</th>
           <th scope="col" className="pb-2 font-medium">Status</th>
-          <th scope="col" className="pb-2 text-right font-medium">Amount</th>
-          <th scope="col" className="pb-2">
+          <th scope="col" className="pb-2 pr-3 text-right font-medium">Amount</th>
+          <th scope="col" className="w-11 pb-2">
             <span className="sr-only">Download</span>
           </th>
         </tr>
@@ -319,7 +319,7 @@ function InvoiceTable({ rows, f, saved, onSave, reduce }: { rows: InvoiceRow[]; 
               <Status status={inv.status} />
             </td>
             <td className="py-3 pr-3 text-right text-[14px] font-medium tabular-nums">{f.money(inv.amount)}</td>
-            <td className="py-1.5 text-right">
+            <td className="w-11 py-1.5">
               <DownloadButton invoice={inv} saved={!!saved[inv.id]} onSave={() => onSave(inv)} reduce={reduce} />
             </td>
           </tr>

@@ -491,7 +491,7 @@ export function AuthOtp({
   title,
   description = "Enter the 6-digit code we just sent to",
   resendAfter = 30,
-  footnote = "Codes last 10 minutes. Not there? Check spam — it’s shy.",
+  footnote = "Codes last 10 minutes. Not there? Check your spam folder.",
   onVerify,
   onResend,
   onChangeDestination,

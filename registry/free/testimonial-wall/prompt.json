@@ -20,7 +20,7 @@
     "quote": "15px, leading 1.6, tracking -0.005em, body grey, text-wrap pretty; **phrase** in ink",
     "name": "14px, weight 500, tracking -0.01em, ink",
     "role": "13px, meta grey, 'Role, Company', truncated",
-    "initials": "mono 10.5px, weight 500"
+    "initials": "mono 11px, weight 500"
   },
   "color": {
     "approach": "monochrome first; tokens in one PALETTE object exposed as --wall-* CSS variables; theme prop dark (default) | light",

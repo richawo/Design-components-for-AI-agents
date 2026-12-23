@@ -8,7 +8,7 @@
     "motion": "motion/react"
   },
   "layout": {
-    "direction": "A native radio group presented as three response-style cards, with a 20px group heading, 18px option labels, 14px descriptions and 12px monospaced notes. Each card pairs a quiet direction icon with a clear circular selection mark. Keep neutral graphite surfaces, 20px card padding and generous spacing; form-control boundaries meet 3:1 contrast. Use three columns only when the component container is wide enough, otherwise stack cards.",
+    "direction": "A native radio group presented as three response-style cards, with a 20px group heading, 18px option labels, 14px descriptions and 12px monospaced notes. Each card pairs a quiet icon of its own (crosshair, list tree, compass) with a clear circular selection mark. The panel has a 16px radius and a hairline edge. Keep neutral graphite surfaces, 20px card padding and generous spacing; form-control boundaries meet 3:1 contrast. Use three columns only when the component container is wide enough, otherwise stack cards.",
     "container": "Fill the parent up to 768px with 24px padding; card columns respond to the fieldset container.",
     "rhythm": "4/8px spacing; 1px edges; 44px minimum interactive targets.",
     "demo": "A quiet stage with min-height max(560px,100dvh); the published920px preview retains all three stacked choices at320px and390px.",
@@ -68,7 +68,7 @@
         "name": "options",
         "type": "RadioCardOption[]",
         "default": "three response styles",
-        "description": "Unique stable IDs, labels, descriptions, optional notes and disabled state. Stable ID keys retain focused options through host reordering."
+        "description": "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering."
       },
       {
         "name": "value",

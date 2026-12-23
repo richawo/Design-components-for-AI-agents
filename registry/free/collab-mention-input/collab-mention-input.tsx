@@ -511,7 +511,7 @@ export function CollabMentionInput({
       className={`@container w-full font-sans text-[var(--mi-ink)] antialiased ${className}`}
     >
       <motion.div {...enter(play, 0, reduce)} className="rounded-[14px] border border-[var(--mi-line)] bg-[var(--mi-surface)] shadow-[var(--mi-shadow)]">
-        <motion.header {...enter(play, MOTION.step, reduce)} className="px-5 pb-1 pt-5 @md:px-6">
+        <motion.header {...enter(play, MOTION.step, reduce)} className="px-5 pb-3.5 pt-5 @md:px-6">
           <h2 dir="auto" id={`${uid}-title`} className="truncate font-display text-[18px] font-semibold tracking-[-0.03em]">
             {title}
           </h2>
@@ -569,7 +569,7 @@ export function CollabMentionInput({
                 style={{ top: query.top, left: query.left, width: query.width }}
                 className="absolute z-30 rounded-xl border border-[var(--mi-line)] bg-[var(--mi-raised)] p-1 shadow-[var(--mi-pop)]"
               >
-                <p className="px-2.5 pb-1 pt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--mi-faint)]">
+                <p className="px-2.5 pb-1 pt-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--mi-faint)]">
                   {query.kind === "person" ? "People" : "Channels"}
                 </p>
                 <ul id={`${uid}-list`} role="listbox" aria-label={query.kind === "person" ? "People" : "Channels"}>
@@ -599,7 +599,7 @@ export function CollabMentionInput({
                             )}
                             <span
                               aria-hidden="true"
-                              className={`relative flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--mi-avatar)] text-[10px] font-semibold tracking-[0.02em] text-[var(--mi-muted)] ${
+                              className={`relative flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--mi-avatar)] text-[11px] font-semibold tracking-[0.02em] text-[var(--mi-muted)] ${
                                 on && hit.kind === "person" ? "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--mi-accent)_55%,transparent)]" : ""
                               }`}
                             >

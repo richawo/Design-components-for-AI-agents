@@ -200,7 +200,7 @@ const DEFAULT_EVENTS: CalendarEvent[] = [
   { day: 2, start: 13.5, hours: 2.5, title: "Ship v2.3", tone: "muted" },
   { day: 3, start: 9.5, hours: 0.5, title: "Standup", tone: "muted" },
   { day: 3, start: 10, hours: 1, title: "Roadmap review", tone: "muted" },
-  { day: 3, start: 11.5, hours: 3.5, title: "No-meeting block", tone: "hatch" },
+  { day: 3, start: 11, hours: 4, title: "No-meeting block", tone: "hatch" },
   { day: 3, start: 12, hours: 1.5, title: "Checkout copy rewrite", tone: "accent" },
   { day: 4, start: 9.5, hours: 0.5, title: "Standup", tone: "muted" },
   { day: 4, start: 11, hours: 1, title: "Demo day", tone: "solid" },

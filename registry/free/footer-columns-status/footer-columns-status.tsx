@@ -42,7 +42,7 @@ export type FooterColumnsStatusProps = {
   /** Controlled theme. Omit to let the switch keep its own state. */
   theme?: FooterTheme;
   defaultTheme?: FooterTheme;
-  /** The switch only reports; apply the theme yourself. */
+  /** The footer takes the chosen palette itself; apply the theme to the rest of the page here. */
   onThemeChange?: (theme: FooterTheme) => void;
   locales?: FooterLocale[];
   /** Controlled locale code. */
@@ -58,11 +58,23 @@ export type FooterColumnsStatusProps = {
 /* ------------------------------------------------------------------ */
 
 const COLORS = {
-  bg: "#050505",
-  popover: "#0d0d0e",
+  bg: "var(--fcs-bg)",
+  popover: "var(--fcs-popover)",
   /** Status is the only colour in the footer, and it means something. */
-  status: { ok: "#34d399", degraded: "#fbbf24", outage: "#f87171" } satisfies Record<FooterStatus, string>,
+  status: { ok: "var(--fcs-ok)", degraded: "var(--fcs-degraded)", outage: "var(--fcs-outage)" } satisfies Record<FooterStatus, string>,
 } as const;
+
+/**
+ * Two palettes on one set of variables. Every tint in the footer is the ink at
+ * some strength, so light is the same drawing with the ink turned over. "system"
+ * follows the device.
+ */
+const DAY = "--fcs-ink:#101012;--fcs-bg:#f7f7f8;--fcs-popover:#fff;--fcs-mark:#101012;--fcs-thumb:#fff;--fcs-cast:rgba(16,16,18,.16);--fcs-ok:#0f9d6b;--fcs-degraded:#c27803;--fcs-outage:#dc4040;color-scheme:light";
+const PALETTE = `
+.fcs-palette{--fcs-ink:#fff;--fcs-bg:#050505;--fcs-popover:#0d0d0e;--fcs-mark:#f4f4f5;--fcs-thumb:rgba(255,255,255,.1);--fcs-cast:rgba(0,0,0,.75);--fcs-ok:#34d399;--fcs-degraded:#fbbf24;--fcs-outage:#f87171;color-scheme:dark}
+.fcs-palette[data-theme="light"]{${DAY}}
+@media (prefers-color-scheme:light){.fcs-palette[data-theme="system"]{${DAY}}}
+`;
 
 /** Breathing period per status: calm when fine, quicker when it matters. */
 const STATUS_PERIOD: Record<FooterStatus, string> = { ok: "3.2s", degraded: "2.2s", outage: "1.4s" };
@@ -122,10 +134,10 @@ const fade: Variants = {
   show: { opacity: 1, transition: { duration: 0.15 } },
 };
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
-const HAIRLINE = "pointer-events-none absolute bg-white/[0.09]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--fcs-ink)/70";
+const HAIRLINE = "pointer-events-none absolute bg-(--fcs-ink)/[0.09]";
 const PILL =
-  "shadow-[inset_0_0_0_1px_rgba(255,255,255,0.09)] transition-[background-color,color,box-shadow,scale] duration-150 hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] active:scale-[0.98]";
+  "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fcs-ink)_9%,transparent)] transition-[background-color,color,box-shadow,scale] duration-150 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fcs-ink)_14%,transparent)] active:scale-[0.98]";
 
 const DEFAULT_COLUMNS: FooterColumn[] = [
   {
@@ -408,15 +420,15 @@ export function FooterColumnsStatus({
   const cellDelay = (i: number) => at(gridAt, T.cell + i * T.cellStep);
 
   const cellLight: CSSProperties = {
-    background: "radial-gradient(400px circle at var(--fcs-x) var(--fcs-y), rgba(255,255,255,0.1), rgba(255,255,255,0.045) 32%, rgba(255,255,255,0.012) 58%, transparent 75%)",
+    background: "radial-gradient(400px circle at var(--fcs-x) var(--fcs-y), color-mix(in srgb,var(--fcs-ink) 10%,transparent), color-mix(in srgb,var(--fcs-ink) 4.5%,transparent) 32%, color-mix(in srgb,var(--fcs-ink) 1.2%,transparent) 58%, transparent 75%)",
     opacity: "var(--fcs-a)",
   };
   const vLineLight: CSSProperties = {
-    background: "radial-gradient(150px circle at var(--fcs-x) var(--fcs-y), rgba(255,255,255,0.5), transparent 75%)",
+    background: "radial-gradient(150px circle at var(--fcs-x) var(--fcs-y), color-mix(in srgb,var(--fcs-ink) 50%,transparent), transparent 75%)",
     opacity: "var(--fcs-l)",
   };
   const gridLineLight: CSSProperties = {
-    background: "radial-gradient(220px circle at var(--fcs-gx) 0px, rgba(255,255,255,0.5), transparent 75%)",
+    background: "radial-gradient(220px circle at var(--fcs-gx) 0px, color-mix(in srgb,var(--fcs-ink) 50%,transparent), transparent 75%)",
     opacity: "var(--fcs-l)",
   };
   const cellVars = { "--fcs-x": "-999px", "--fcs-y": "-999px", "--fcs-a": "0" } as CSSProperties;
@@ -425,8 +437,8 @@ export function FooterColumnsStatus({
   };
 
   return (
-    <footer ref={rootRef} style={{ background: COLORS.bg }} className={`@container relative text-white ${className}`}>
-      <style>{`@keyframes fcs-breathe{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(2.6);opacity:0}}`}</style>
+    <footer ref={rootRef} data-theme={currentTheme} style={{ background: COLORS.bg }} className={`fcs-palette @container relative text-(--fcs-ink) ${className}`}>
+      <style>{PALETTE + `@keyframes fcs-breathe{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(2.6);opacity:0}}`}</style>
       <div className="mx-auto w-full max-w-[1280px] px-5 @2xl:px-8 @6xl:px-10">
         <motion.div
           ref={gridRef}
@@ -436,11 +448,11 @@ export function FooterColumnsStatus({
           style={{ "--fcs-gx": "-999px", "--fcs-l": "0" } as CSSProperties}
         >
           {/* Frame. Top and bottom rules run edge to edge of the footer; the sides appear once there's a grid. */}
-          <motion.span aria-hidden="true" variants={drawH} custom={at(gridAt, T.frame)} className="pointer-events-none absolute left-1/2 top-0 h-px w-[100cqw] -translate-x-1/2 bg-white/[0.08]" />
+          <motion.span aria-hidden="true" variants={drawH} custom={at(gridAt, T.frame)} className="pointer-events-none absolute left-1/2 top-0 h-px w-[100cqw] -translate-x-1/2 bg-(--fcs-ink)/[0.08]" />
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-px h-px">
             <span className="absolute inset-0" style={gridLineLight} />
           </span>
-          <motion.span aria-hidden="true" variants={drawH} custom={at(gridAt, T.frame)} className="pointer-events-none absolute bottom-0 left-1/2 h-px w-[100cqw] -translate-x-1/2 bg-white/[0.08]" />
+          <motion.span aria-hidden="true" variants={drawH} custom={at(gridAt, T.frame)} className="pointer-events-none absolute bottom-0 left-1/2 h-px w-[100cqw] -translate-x-1/2 bg-(--fcs-ink)/[0.08]" />
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px">
             <span className="absolute inset-0" style={gridLineLight} />
           </span>
@@ -451,7 +463,7 @@ export function FooterColumnsStatus({
           <div ref={cellRef(0)} data-demo="cell-brand" className="relative px-0 pb-8 pt-9 @2xl:col-span-4 @2xl:px-8 @2xl:pb-9 @6xl:col-span-1 @6xl:pb-12 @6xl:pt-10" style={cellVars}>
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 hidden @2xl:block" style={cellLight} />
             <motion.span aria-hidden="true" variants={drawH} custom={at(gridAt, T.divider)} className={`${HAIRLINE} inset-x-0 bottom-0 hidden h-px origin-left @2xl:block @6xl:hidden`}>
-              <span className="absolute inset-0" style={{ ...vLineLight, background: "radial-gradient(180px circle at var(--fcs-x) 100%, rgba(255,255,255,0.55), transparent 75%)" }} />
+              <span className="absolute inset-0" style={{ ...vLineLight, background: "radial-gradient(180px circle at var(--fcs-x) 100%, color-mix(in srgb,var(--fcs-ink) 55%,transparent), transparent 75%)" }} />
             </motion.span>
             <BrandBlock brand={brand} description={description} release={release} delay={cellDelay(0)} reduce={reduce} />
           </div>
@@ -493,7 +505,7 @@ export function FooterColumnsStatus({
             <motion.div variants={v} custom={at(barAt, 0)}>
               <StatusPill status={status} label={statusLabels[status]} href={statusHref} uptime={uptime} start={barAt} reduce={reduce} />
             </motion.div>
-            <motion.p variants={v} custom={at(barAt, T.barStep)} className="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-white/65 @2xl:block">
+            <motion.p variants={v} custom={at(barAt, T.barStep)} className="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-(--fcs-ink)/65 @2xl:block">
               {copyright}
             </motion.p>
           </div>
@@ -505,7 +517,7 @@ export function FooterColumnsStatus({
               <ThemeSwitch value={currentTheme} onChange={pickTheme} compact={compact} />
             </motion.div>
           </div>
-          <motion.p variants={v} custom={at(barAt, T.barStep * 4)} className="pt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/65 @2xl:hidden">
+          <motion.p variants={v} custom={at(barAt, T.barStep * 4)} className="pt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-(--fcs-ink)/65 @2xl:hidden">
             {copyright}
           </motion.p>
         </motion.div>
@@ -537,7 +549,7 @@ function BrandBlock({
             {brand.name}
           </motion.span>
         </a>
-        <motion.p variants={v} custom={delay + T.item * 2} className="mt-4 max-w-[30ch] text-pretty text-[15px] leading-[1.6] text-white/65">
+        <motion.p variants={v} custom={delay + T.item * 2} className="mt-4 max-w-[30ch] text-pretty text-[15px] leading-[1.6] text-(--fcs-ink)/65">
           {description}
         </motion.p>
       </div>
@@ -546,11 +558,11 @@ function BrandBlock({
           href={release.href}
           variants={v}
           custom={delay + T.item * 3}
-          className={`group mt-6 inline-flex h-8 max-w-full items-center gap-2.5 self-start rounded-full bg-white/[0.03] pl-1 pr-3 text-[13px] text-white/70 hover:bg-white/[0.06] hover:text-white ${PILL} ${FOCUS} @2xl:mt-1 @6xl:mt-auto`}
+          className={`group mt-6 inline-flex h-8 max-w-full items-center gap-2.5 self-start rounded-full bg-(--fcs-ink)/[0.03] pl-1 pr-3 text-[13px] text-(--fcs-ink)/70 hover:bg-(--fcs-ink)/[0.06] hover:text-(--fcs-ink) ${PILL} ${FOCUS} @2xl:mt-1 @6xl:mt-auto`}
         >
-          <span className="rounded-full bg-white/[0.08] px-2 py-0.5 font-mono text-[10.5px] tracking-[0.02em] text-white/85 tabular-nums">{release.version}</span>
+          <span className="rounded-full bg-(--fcs-ink)/[0.08] px-2 py-0.5 font-mono text-[11px] tracking-[0.02em] text-(--fcs-ink)/85 tabular-nums">{release.version}</span>
           <span className="truncate">{release.label}</span>
-          <Arrow className="size-3 shrink-0 text-white/65 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-white/80" />
+          <Arrow className="size-3 shrink-0 text-(--fcs-ink)/65 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-(--fcs-ink)/80" />
         </motion.a>
       ) : null}
     </div>
@@ -594,7 +606,7 @@ function LinkColumn({
             aria-expanded={open}
             aria-controls={listId}
             onClick={onToggle}
-            className="group flex h-14 w-full items-center justify-between text-left font-mono text-[12px] uppercase tracking-[0.14em] text-white/70 transition-[color,scale] duration-100 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white/70 active:scale-[0.99]"
+            className="group flex h-14 w-full items-center justify-between text-left font-mono text-[12px] uppercase tracking-[0.14em] text-(--fcs-ink)/70 transition-[color,scale] duration-100 hover:text-(--fcs-ink) focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--fcs-ink)/70 active:scale-[0.99]"
           >
             {column.title}
             <span aria-hidden="true" className="relative flex size-5 items-center justify-center">
@@ -609,7 +621,7 @@ function LinkColumn({
           </button>
         </motion.h3>
       ) : (
-        <motion.h3 id={headId} variants={v} custom={delay} className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/65">
+        <motion.h3 id={headId} variants={v} custom={delay} className="font-mono text-[11px] uppercase tracking-[0.14em] text-(--fcs-ink)/65">
           {column.title}
         </motion.h3>
       )}
@@ -628,18 +640,18 @@ function LinkColumn({
                 href={l.href}
                 target={l.external ? "_blank" : undefined}
                 rel={l.external ? "noreferrer" : undefined}
-                className={`inline-flex max-w-full items-center gap-2 rounded-[5px] text-[14.5px] tracking-[-0.005em] text-white/60 transition-[color] duration-150 group-has-[a:hover]/list:text-white/65 group-has-[a:focus-visible]/list:text-white/65 hover:text-white! focus-visible:text-white! active:translate-y-px ${FOCUS} ${
+                className={`inline-flex max-w-full items-center gap-2 rounded-[5px] text-[14.5px] tracking-[-0.005em] text-(--fcs-ink)/60 transition-[color] duration-150 group-has-[a:hover]/list:text-(--fcs-ink)/65 group-has-[a:focus-visible]/list:text-(--fcs-ink)/65 hover:text-(--fcs-ink)! focus-visible:text-(--fcs-ink)! active:translate-y-px ${FOCUS} ${
                   compact ? "min-h-11" : "min-h-8"
                 }`}
               >
                 <span className="truncate">{l.label}</span>
                 {l.external ? (
-                  <span aria-hidden="true" className="-ml-0.5 text-[11px] opacity-60">
-                    ↗
-                  </span>
+                  <svg viewBox="0 0 16 16" fill="none" className="-ml-0.5 size-3 shrink-0 opacity-60" aria-hidden="true">
+                    <path d="M5 11l6-6M6 5h5v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 ) : null}
                 {l.badge ? (
-                  <span className="shrink-0 rounded-full bg-white/[0.05] px-1.5 py-px font-mono text-[10px] uppercase tracking-[0.06em] text-white/70 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+                  <span className="shrink-0 rounded-full bg-(--fcs-ink)/[0.05] px-1.5 py-px font-mono text-[11px] uppercase tracking-[0.06em] text-(--fcs-ink)/70 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fcs-ink)_8%,transparent)]">
                     {l.badge}
                   </span>
                 ) : null}
@@ -708,7 +720,7 @@ function StatusPill({
       ref={ref}
       href={href}
       data-demo="status-pill"
-      className={`group inline-flex h-9 items-center gap-2.5 self-start rounded-full bg-white/[0.025] pl-3 pr-3.5 text-[13px] text-white/75 hover:bg-white/[0.055] hover:text-white ${PILL} ${FOCUS} @2xl:h-8`}
+      className={`group inline-flex h-9 items-center gap-2.5 self-start rounded-full bg-(--fcs-ink)/[0.025] pl-3 pr-3.5 text-[13px] text-(--fcs-ink)/75 hover:bg-(--fcs-ink)/[0.055] hover:text-(--fcs-ink) ${PILL} ${FOCUS} @2xl:h-8`}
     >
       <motion.span aria-hidden="true" variants={reduce ? fade : pop} custom={(start ?? 0) + T.dot} className="relative flex size-2 items-center justify-center">
         {!reduce ? (
@@ -728,7 +740,7 @@ function StatusPill({
         <motion.span
           className="relative size-2 rounded-full"
           initial={false}
-          animate={{ backgroundColor: color, boxShadow: `0 0 10px 0 ${color}66` }}
+          style={{ backgroundColor: color, boxShadow: `0 0 10px 0 color-mix(in srgb, ${color} 40%, transparent)`, transition: "background-color 400ms, box-shadow 400ms" }}
           transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
         />
       </motion.span>
@@ -747,15 +759,15 @@ function StatusPill({
         </AnimatePresence>
       </span>
       {uptime !== null ? (
-        <span className="flex items-center gap-2.5 font-mono text-[11px] text-white/65">
-          <span aria-hidden="true" className="h-3 w-px bg-white/[0.12]" />
+        <span className="flex items-center gap-2.5 font-mono text-[11px] text-(--fcs-ink)/65">
+          <span aria-hidden="true" className="h-3 w-px bg-(--fcs-ink)/[0.12]" />
           <motion.span className="inline-block tabular-nums" style={{ filter }} aria-hidden="true">
             {figure}
           </motion.span>
           <span className="sr-only">{`${uptime.toFixed(2)}% uptime over 90 days`}</span>
         </span>
       ) : null}
-      <Arrow className="-ml-0.5 size-3 text-white/65 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-white/70" />
+      <Arrow className="-ml-0.5 size-3 text-(--fcs-ink)/65 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-(--fcs-ink)/70" />
     </a>
   );
 }
@@ -810,7 +822,7 @@ function ThemeSwitch({ value, onChange, compact }: { value: FooterTheme; onChang
     refs.current[n]?.focus();
   };
   return (
-    <div role="radiogroup" aria-label="Theme" className="flex items-center rounded-full bg-white/[0.025] p-[3px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.09)]">
+    <div role="radiogroup" aria-label="Theme" className="flex items-center rounded-full bg-(--fcs-ink)/[0.025] p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fcs-ink)_9%,transparent)]">
       {THEMES.map((t, i) => {
         const on = value === t.value;
         return (
@@ -828,15 +840,15 @@ function ThemeSwitch({ value, onChange, compact }: { value: FooterTheme; onChang
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(t.value)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`relative flex items-center justify-center rounded-full transition-[color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white/70 active:scale-[0.94] ${
+            className={`relative flex items-center justify-center rounded-full transition-[color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--fcs-ink)/70 active:scale-[0.94] ${
               compact ? "size-11" : "size-[30px]"
-            } ${on ? "text-white" : "text-white/65 hover:text-white/85"}`}
+            } ${on ? "text-(--fcs-ink)" : "text-(--fcs-ink)/65 hover:text-(--fcs-ink)/85"}`}
           >
             {on ? (
               <motion.span
                 layoutId={`${id}-thumb`}
                 transition={SPRING_UI}
-                className="absolute inset-0 rounded-full bg-white/[0.1] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12),inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.6)]"
+                className="absolute inset-0 rounded-full bg-(--fcs-thumb) shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fcs-ink)_12%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--fcs-ink)_10%,transparent),0_1px_2px_var(--fcs-cast)]"
               />
             ) : null}
             <span className="relative">{t.icon}</span>
@@ -878,11 +890,11 @@ function LocaleSelect({
         aria-label={`Language: ${current.label}`}
         onClick={lb.toggle}
         onKeyDown={lb.onTriggerKey}
-        className={`group inline-flex items-center gap-2 rounded-full pl-3 pr-2.5 text-[13px] text-white/70 hover:bg-white/[0.05] hover:text-white ${PILL} ${FOCUS} ${
-          lb.open ? "bg-white/[0.06] text-white" : "bg-white/[0.025]"
+        className={`group inline-flex items-center gap-2 rounded-full pl-3 pr-2.5 text-[13px] text-(--fcs-ink)/70 hover:bg-(--fcs-ink)/[0.05] hover:text-(--fcs-ink) ${PILL} ${FOCUS} ${
+          lb.open ? "bg-(--fcs-ink)/[0.06] text-(--fcs-ink)" : "bg-(--fcs-ink)/[0.025]"
         } ${compact ? "h-[50px]" : "h-9"}`}
       >
-        <svg viewBox="0 0 16 16" fill="none" className="size-[15px] text-white/65" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" className="size-[15px] text-(--fcs-ink)/65" aria-hidden="true">
           <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.2" />
           <path d="M2 8h12M8 2c1.7 1.7 2.5 3.7 2.5 6S9.7 12.3 8 14M8 2C6.3 3.7 5.5 5.7 5.5 8s.8 4.3 2.5 6" stroke="currentColor" strokeWidth="1.2" />
         </svg>
@@ -890,7 +902,7 @@ function LocaleSelect({
         <motion.svg
           viewBox="0 0 16 16"
           fill="none"
-          className="size-3 text-white/65"
+          className="size-3 text-(--fcs-ink)/65"
           aria-hidden="true"
           initial={false}
           animate={{ rotate: lb.open ? 180 : 0 }}
@@ -915,7 +927,7 @@ function LocaleSelect({
             exit={reduce ? { opacity: 0, transition: { duration: 0.1 } } : { opacity: 0, y: 4, scale: 0.98, transition: { duration: 0.14, ease: EASE_IN } }}
             transition={{ duration: 0.22, ease: EASE }}
             style={{ background: COLORS.popover }}
-            className="absolute bottom-[calc(100%+8px)] left-0 z-20 w-60 origin-bottom-left rounded-[14px] p-1.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.09),inset_0_1px_0_rgba(255,255,255,0.05),0_24px_60px_-12px_rgba(0,0,0,0.9)] outline-none @2xl:left-auto @2xl:right-0 @2xl:origin-bottom-right"
+            className="absolute bottom-[calc(100%+8px)] left-0 z-20 w-60 origin-bottom-left rounded-[14px] p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fcs-ink)_9%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--fcs-ink)_5%,transparent),0_24px_60px_-12px_var(--fcs-cast)] outline-none @2xl:left-auto @2xl:right-0 @2xl:origin-bottom-right"
           >
             {locales.map((l, i) => (
               <LocaleOption
@@ -967,14 +979,14 @@ function LocaleOption({
       aria-selected={selected}
       onPointerMove={onHover}
       onClick={onPick}
-      className={`relative flex cursor-pointer items-center gap-3 rounded-[9px] px-2.5 text-[13.5px] ${compact ? "h-11" : "h-9"} ${selected ? "text-white" : "text-white/65"}`}
+      className={`relative flex cursor-pointer items-center gap-3 rounded-[9px] px-2.5 text-[13.5px] ${compact ? "h-11" : "h-9"} ${selected ? "text-(--fcs-ink)" : "text-(--fcs-ink)/65"}`}
     >
-      {active ? <motion.span layoutId={highlightId} transition={reduce ? { duration: 0 } : SPRING_UI} className="absolute inset-0 rounded-[9px] bg-white/[0.07]" /> : null}
+      {active ? <motion.span layoutId={highlightId} transition={reduce ? { duration: 0 } : SPRING_UI} className="absolute inset-0 rounded-[9px] bg-(--fcs-ink)/[0.07]" /> : null}
       <span className="relative flex-1 truncate">{locale.label}</span>
-      <span className="relative font-mono text-[10.5px] tracking-[0.04em] text-white/65">{locale.code}</span>
+      <span className="relative font-mono text-[11px] tracking-[0.04em] text-(--fcs-ink)/65">{locale.code}</span>
       <span className="relative flex w-3.5 justify-center" aria-hidden="true">
         {selected ? (
-          <svg viewBox="0 0 16 16" fill="none" className="size-3.5 text-white">
+          <svg viewBox="0 0 16 16" fill="none" className="size-3.5 text-(--fcs-ink)">
             <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         ) : null}
@@ -999,7 +1011,7 @@ function Arrow({ className = "" }: { className?: string }) {
 function HalyardMark() {
   return (
     <svg viewBox="0 0 24 24" fill="none" className="size-6" aria-hidden="true">
-      <rect width="24" height="24" rx="7" fill="#f4f4f5" />
+      <rect width="24" height="24" rx="7" fill="var(--fcs-mark)" />
       <path d="M8 5.5v13" stroke={COLORS.bg} strokeWidth="1.8" strokeLinecap="round" />
       <path d="M8.9 5.6 17.2 9 8.9 12.4Z" fill={COLORS.bg} />
     </svg>
@@ -1019,7 +1031,7 @@ export type FooterColumnsStatusDemoProps = Partial<FooterColumnsStatusProps>;
  */
 export default function FooterColumnsStatusDemo({ status: forcedStatus, theme: forcedTheme, locale: forcedLocale, ...overrides }: FooterColumnsStatusDemoProps = {}) {
   const [status, setStatus] = useState<FooterStatus>(forcedStatus ?? "ok");
-  const [theme, setTheme] = useState<FooterTheme>(forcedTheme ?? "system");
+  const [theme, setTheme] = useState<FooterTheme>(forcedTheme ?? "dark");
   const [locale, setLocale] = useState<string>(forcedLocale ?? "en-GB");
   useEffect(() => {
     if (forcedStatus) setStatus(forcedStatus);
@@ -1031,11 +1043,11 @@ export default function FooterColumnsStatusDemo({ status: forcedStatus, theme: f
     if (forcedLocale) setLocale(forcedLocale);
   }, [forcedLocale]);
   return (
-    <div className="flex min-h-dvh flex-col justify-between bg-black">
+    <div data-theme={theme} className="fcs-palette flex min-h-dvh flex-col justify-between bg-[color-mix(in_srgb,var(--fcs-bg)_70%,var(--fcs-popover))]">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="flex justify-center px-5 pb-10 pt-8">
-        <div className="flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/65">
+        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-(--fcs-ink)/65">
           <span>Preview status</span>
-          <div className="flex rounded-full p-0.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+          <div className="flex rounded-full p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fcs-ink)_8%,transparent)]">
             {(["ok", "degraded", "outage"] as const).map((s) => (
               <button
                 key={s}
@@ -1043,11 +1055,11 @@ export default function FooterColumnsStatusDemo({ status: forcedStatus, theme: f
                 data-demo={`status-${s}`}
                 aria-pressed={status === s}
                 onClick={() => setStatus(s)}
-                className={`relative h-8 rounded-full px-3 uppercase tracking-[0.14em] transition-[color] duration-150 focus-visible:outline-2 focus-visible:outline-white/60 active:translate-y-px ${
-                  status === s ? "text-white/85" : "hover:text-white/70"
+                className={`relative h-8 rounded-full px-3 uppercase tracking-[0.14em] transition-[color] duration-150 focus-visible:outline-2 focus-visible:outline-(--fcs-ink)/60 active:translate-y-px ${
+                  status === s ? "text-(--fcs-ink)/85" : "hover:text-(--fcs-ink)/70"
                 }`}
               >
-                {status === s ? <motion.span layoutId="fcs-demo-pill" transition={SPRING_UI} className="absolute inset-0 rounded-full bg-white/[0.07]" /> : null}
+                {status === s ? <motion.span layoutId="fcs-demo-pill" transition={SPRING_UI} className="absolute inset-0 rounded-full bg-(--fcs-ink)/[0.07]" /> : null}
                 <span className="relative">{s}</span>
               </button>
             ))}

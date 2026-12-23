@@ -9,7 +9,7 @@ Build a testimonial wall in React + Tailwind CSS v4 + `motion/react`: endless ve
 **Cards**
 - `figure`, focusable, radius 16px, padding 20px (24px from `@3xl`), an inset 1px hairline and a top highlight.
 - Quote 15px, leading 1.6, tracking −0.005em, body grey, `text-wrap: pretty`, real curly quotes. One phrase marked `**…**` renders in the ink colour, so each card has a hook you can scan.
-- Caption: a 32px grey initials disc (mono 10.5px, radial gradient) inside a 36px hairline ring; name 14px/500 in ink with a 13px eight-lobed verified seal in the accent; "Role, Company" 13px meta grey, truncated.
+- Caption: a 32px grey initials disc (mono 11px, radial gradient) inside a 36px hairline ring; name 14px/500 in ink with a 13px eight-lobed verified seal in the accent; "Role, Company" 13px meta grey, truncated.
 - Hover (one step): lift 3px, a deep soft shadow, and a pointer spotlight: a 320px radial wash on the surface plus a 180px radial arc on the 1px border (mask-composite exclude). Position comes from CSS variables written on pointermove, so moving never re-renders. 200ms ease-out.
 
 **Colour (monochrome first; tokens in one PALETTE object as `--wall-*` CSS variables)**

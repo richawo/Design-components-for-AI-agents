@@ -175,7 +175,7 @@ export function BookingSlots({
           {day?.slots.map((slot, i) => (
             <label
               key={slot.id}
-              className={`relative flex min-h-12 items-center justify-center rounded-lg border px-3 py-2 font-mono text-sm transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${slot.available === false ? "cursor-not-allowed opacity-40" : readOnly ? "cursor-default" : "cursor-pointer hover:bg-[var(--wash)] active:scale-[.98] motion-reduce:transform-none"} ${selected?.dayId === day.id && selectedSlot?.id === slot.id ? "border-[var(--ink)]" : "border-[var(--line)]"}`}
+              className={`relative flex min-h-12 select-none items-center justify-center rounded-lg border px-3 py-2 font-mono text-sm transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${slot.available === false ? "cursor-not-allowed opacity-40" : readOnly ? "cursor-default" : "cursor-pointer hover:bg-[var(--wash)] active:scale-[.98] motion-reduce:transform-none"} ${selected?.dayId === day.id && selectedSlot?.id === slot.id ? "border-[var(--ink)]" : "border-[var(--line)]"}`}
             >
               <input
                 type="radio"

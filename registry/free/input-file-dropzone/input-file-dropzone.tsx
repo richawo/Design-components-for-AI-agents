@@ -245,7 +245,7 @@ export function FileDropzone({
           }}
         />
         <p className={`mt-3 break-words font-mono text-xs ${muted}`}>
-          {accept || "All file types"} · up to{" "}
+          {accept?.split(",").map((type) => type.trim()).filter(Boolean).join(", ") || "All file types"} · up to{" "}
           {formatBytes(sizeCap)} each
         </p>
       </div>

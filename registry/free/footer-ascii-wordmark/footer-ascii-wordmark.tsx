@@ -204,9 +204,7 @@ export function FooterAsciiWordmark({
                     {l.label}
                     {l.external ? (
                       <>
-                        <span aria-hidden="true" className="text-[11px] opacity-60">
-                          ↗
-                        </span>
+                        <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" className="size-3 shrink-0 opacity-60"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         <span className="sr-only">(opens in a new tab)</span>
                       </>
                     ) : null}

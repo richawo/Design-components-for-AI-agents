@@ -467,7 +467,8 @@ function MobileSheet({
             {socials.map((s) => (
               <li key={s.label}>
                 <a href={s.href} data-nf-focus className="inline-flex min-h-11 items-center outline-none transition-colors duration-150 hover:text-white focus-visible:text-white">
-                  {s.label} <span aria-hidden="true" className="ml-1">↗</span>
+                  {s.label}
+                  <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" className="ml-1 size-3 shrink-0 opacity-70"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </a>
               </li>
             ))}

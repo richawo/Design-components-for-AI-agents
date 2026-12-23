@@ -430,6 +430,8 @@ const STAGE_DARK = {
   "--stage-line": "rgb(255 255 255 / 0.07)",
   "--stage-muted": "#a1a1aa",
   "--stage-ink": "#f4f4f5",
+  "--stage-switch": "#33333a",
+  "--stage-knob": "#d4d4d8",
   "--stage-shadow": "0 24px 60px -28px rgb(0 0 0 / 0.7)",
 } as CSSProperties;
 
@@ -440,6 +442,8 @@ const STAGE_LIGHT = {
   "--stage-line": "rgb(24 24 27 / 0.08)",
   "--stage-muted": "#71717a",
   "--stage-ink": "#18181b",
+  "--stage-switch": "#d9d9de",
+  "--stage-knob": "#ffffff",
   "--stage-shadow": "0 24px 60px -28px rgb(24 24 27 / 0.25)",
 } as CSSProperties;
 
@@ -574,9 +578,15 @@ export default function SegmentedControlDemo({
             data-demo="narrow"
             aria-pressed={narrow}
             onClick={() => setNarrow((on) => !on)}
-            className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 -ml-2 rounded-md px-2 py-1 font-mono text-[11px] tracking-[0.12em] text-(--stage-muted) uppercase transition-[color,transform] duration-150 ease-out hover:text-(--stage-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--stage-ink) active:scale-[0.97] aria-pressed:text-(--stage-ink)"
+            className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 group -mx-2 flex flex-1 items-center justify-between gap-4 rounded-md px-2 py-1 font-mono text-[11px] tracking-[0.12em] text-(--stage-muted) uppercase transition-[color] duration-150 ease-out select-none hover:text-(--stage-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--stage-ink) aria-pressed:text-(--stage-ink)"
           >
             Narrow column
+            <span
+              aria-hidden="true"
+              className="relative h-[18px] w-[30px] shrink-0 rounded-full bg-(--stage-switch) transition-colors duration-200 ease-out group-aria-pressed:bg-(--stage-ink)"
+            >
+              <span className="absolute top-[2px] left-[2px] size-[14px] rounded-full bg-(--stage-knob) shadow-[0_1px_2px_rgb(0_0_0/0.3)] transition-[translate,background-color,width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-active:w-[17px] group-aria-pressed:translate-x-3 group-aria-pressed:bg-(--stage-card) group-aria-pressed:group-active:translate-x-[9px] motion-reduce:transition-none" />
+            </span>
           </button>
         </motion.div>
       </motion.div>

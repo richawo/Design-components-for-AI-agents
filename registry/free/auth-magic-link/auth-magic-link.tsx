@@ -1206,7 +1206,7 @@ export default function AuthMagicLinkDemo({ expired: forcedExpired, ...overrides
               aria-checked={mode === m.id}
               data-demo={`mode-${m.id}`}
               onClick={() => setMode(m.id)}
-              className={`relative h-9 rounded-full px-4 font-mono text-[11px] uppercase tracking-[0.12em] transition-[color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] ${tone.focus} ${
+              className={`relative h-9 rounded-full px-4 text-[12.5px] font-medium transition-[color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] ${tone.focus} ${
                 mode === m.id ? tone.on : tone.off
               }`}
             >
@@ -1215,8 +1215,8 @@ export default function AuthMagicLinkDemo({ expired: forcedExpired, ...overrides
             </button>
           ))}
         </div>
-        <p className={`max-w-[340px] text-center font-mono text-[11px] uppercase leading-[1.6] tracking-[0.12em] ${tone.note}`}>
-          Try gmail.com, outlook.com or proton.me · <span className="normal-case tracking-[0.04em]">@example.com</span> fails
+        <p className={`max-w-[340px] text-balance text-center text-[12.5px] leading-[1.6] ${tone.note}`}>
+          Try gmail.com, outlook.com or proton.me · <span>@example.com</span> fails
         </p>
       </motion.div>
     </div>

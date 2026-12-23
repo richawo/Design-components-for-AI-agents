@@ -18,7 +18,7 @@
     "demo": "black stage, 640px panel (#0b0b0c, 20px radius, hairline ring), right-aligned user bubble with 'You · 09:41', then the component"
   },
   "typography": {
-    "author": "13px 500, tracking -0.01em; mark initial mono 10.5px semibold",
+    "author": "13px 500, tracking -0.01em; mark initial mono 11px semibold",
     "body": "15.5px, line-height 1.65, text-wrap pretty",
     "counter": "mono tabular 12.5px (md) / 11.5px (sm), each number in a fixed ch-width box",
     "meta": "mono tabular 12.5px, faint",

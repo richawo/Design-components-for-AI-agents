@@ -336,12 +336,16 @@ function IndexRow({ item, n, delay, reduce }: { item: SwissIndexItem; n: number;
         <span className="col-span-3 col-start-2 mt-1 text-[15px] text-(--sg-ink)/75 @3xl:col-span-3 @3xl:col-start-auto @3xl:mt-0">{item.speaker}</span>
         <span className="col-span-3 col-start-2 font-mono text-[11px] uppercase tracking-[0.08em] text-(--sg-ink)/60 @3xl:col-span-3 @3xl:col-start-auto @3xl:flex @3xl:items-baseline @3xl:justify-between">
           {item.when}
-          <span
+          <svg
             aria-hidden="true"
-            className="hidden -translate-x-1.5 text-[15px] text-(--sg-accent) opacity-0 transition-[opacity,transform] duration-200 group-data-[hot=true]:translate-x-0 group-data-[hot=true]:opacity-100 @3xl:inline"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.8}
+            className="hidden size-4 -translate-x-1.5 self-center text-(--sg-accent) opacity-0 transition-[opacity,transform] duration-200 group-data-[hot=true]:translate-x-0 group-data-[hot=true]:opacity-100 @3xl:block"
           >
-            →
-          </span>
+            <path d="M2 8h11.5M9 3.5 13.5 8 9 12.5" />
+          </svg>
         </span>
       </motion.a>
       <Rule variants={reduce ? fade : drawX} delay={delay + 0.04} className="bottom-0 bg-(--sg-ink)/25" />

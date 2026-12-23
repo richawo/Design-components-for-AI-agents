@@ -22,7 +22,7 @@ Build a tooltip group for toolbars in React + Tailwind CSS v4 + `motion/react` (
 
 **Anatomy**
 - Box: 28px tall, 8px radius, `#1c1c1f` (dark) with `inset 0 0 0 1px rgba(255,255,255,.1)`, `inset 0 1px 0 rgba(255,255,255,.06)`, `0 12px 32px -12px rgba(0,0,0,.95)`, `0 3px 8px -3px rgba(0,0,0,.7)`. Light theme keeps a dark `#18181b` box with a softer warm shadow. Label 12.5px Geist 500, `#f4f4f5`, 10px left padding.
-- Keycaps: `<kbd>` 18px tall, min 18px wide, 5px radius, mono 10.5px `#a1a1aa`, `rgba(255,255,255,.07)` fill, 1px inset hairline and a 1px darker bottom inset for depth; 3px apart, 8px after the label, 5px from the box's right edge (equal to the vertical inset).
+- Keycaps: `<kbd>` 18px tall, min 18px wide, 5px radius, mono 11px `#a1a1aa`, `rgba(255,255,255,.07)` fill, 1px inset hairline and a 1px darker bottom inset for depth; 3px apart, 8px after the label, 5px from the box's right edge (equal to the vertical inset).
 - Arrow: a 14×6 triangle with a rounded tip, filled with the box colour and stroked with the hairline on its two slanted edges only, overlapping the box by 1px so the box's own hairline disappears under it. Drawn once pointing down and rotated 0/180/−90/90° for top/bottom/left/right.
 
 **Motion**

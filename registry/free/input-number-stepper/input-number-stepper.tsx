@@ -84,6 +84,7 @@ export function NumberStepper({
       ? (current - lower) / span
       : (current / 2 - lower / 2) / (upper / 2 - lower / 2)
     : 0;
+  const ruler = rulerScale(span / increment);
   const base = draft !== null && draft.trim() && Number.isFinite(Number(draft))
     ? clamp(Number(draft))
     : current;
@@ -185,11 +186,11 @@ export function NumberStepper({
         aria-hidden="true"
         className="relative flex h-7 items-end justify-between gap-1 overflow-hidden"
       >
-        {Array.from({ length: 33 }, (_, i) => (
+        {Array.from({ length: ruler.ticks }, (_, i) => (
           <span
             key={i}
             className="w-px shrink-0 bg-[var(--line)]"
-            style={{ height: i % 4 === 0 ? 20 : 10 }}
+            style={{ height: i % ruler.major === 0 ? 20 : 10 }}
           />
         ))}
         <motion.span
@@ -203,6 +204,14 @@ export function NumberStepper({
       </div>
     </motion.section>
   );
+}
+
+// A short range gives every step its own tall tick, so the marker always rests on a line. Longer or
+// uneven ranges keep the even 33-tick scale.
+function rulerScale(steps: number) {
+  if (!Number.isInteger(steps) || steps < 1 || steps > 32) return { ticks: 33, major: 4 };
+  const minor = Math.max(1, Math.floor(32 / steps));
+  return { ticks: steps * minor + 1, major: minor };
 }
 
 function decimalPlaces(value: number) {

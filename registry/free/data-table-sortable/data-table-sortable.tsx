@@ -290,6 +290,33 @@ function splitAmount(fmt: Intl.NumberFormat, n: number): [string, string] {
   ];
 }
 
+/** Fades a scroller out under any edge that still hides content, and clears as that edge is reached. */
+function edgeFade(node: HTMLElement | null) {
+  if (!node) return;
+  const read = () => {
+    const right = Math.min(28, node.scrollWidth - node.clientWidth - Math.abs(node.scrollLeft));
+    const below = Math.min(28, node.scrollHeight - node.clientHeight - node.scrollTop);
+    const layers = [
+      right > 1 && `linear-gradient(to right, #000 calc(100% - ${right}px), transparent)`,
+      below > 1 && `linear-gradient(to bottom, #000 calc(100% - ${below}px), transparent)`,
+    ].filter(Boolean);
+    node.style.maskImage = layers.join(", ");
+    node.style.maskComposite = "intersect";
+  };
+  read();
+  node.addEventListener("scroll", read, { passive: true });
+  const size = new ResizeObserver(read);
+  size.observe(node);
+  if (node.firstElementChild) size.observe(node.firstElementChild);
+  const content = new MutationObserver(read);
+  content.observe(node, { childList: true, subtree: true });
+  return () => {
+    node.removeEventListener("scroll", read);
+    size.disconnect();
+    content.disconnect();
+  };
+}
+
 function inkOn(hex: string) {
   const v = hex.replace("#", "");
   const full = v.length === 3 ? [...v].map((c) => c + c).join("") : v.slice(0, 6);
@@ -760,6 +787,10 @@ function SortableTableWithColumns({
 
   const rootRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const holdScroller = useCallback((node: HTMLDivElement | null) => {
+    scrollerRef.current = node;
+    return edgeFade(node);
+  }, []);
   const gridRef = useRef<HTMLDivElement>(null);
   const guideLabelRef = useRef<HTMLSpanElement>(null);
   const revealed = useInView(rootRef, { once: true, amount: 0.2 });
@@ -1272,6 +1303,7 @@ function SortableTableWithColumns({
 
       {/* Narrow containers lose the column header, so sorting moves here. */}
       <motion.div
+        ref={edgeFade}
         variants={reduce ? fade : rise}
         custom={T.thead}
         className={`hidden items-center gap-1 overflow-x-auto border-b px-3 py-2 [scrollbar-width:none] @max-[520px]:flex ${HAIRLINE}`}
@@ -1300,7 +1332,7 @@ function SortableTableWithColumns({
 
       {/* Table */}
       <div
-        ref={scrollerRef}
+        ref={holdScroller}
         onScroll={(e) => {
           const s = e.currentTarget.scrollTop > 0;
           if (s !== scrolled) setScrolled(s);

@@ -327,7 +327,7 @@ function BillingToggle({ billing, onChange, uid, reduce }: { billing: Billing; o
         role="radiogroup"
         aria-label="Billing period"
         onKeyDown={onKeyDown}
-        className="relative inline-grid grid-cols-2 rounded-full bg-(--pt-ink)/[0.04] p-1 ring-1 ring-(--pt-ring)"
+        className="select-none relative inline-grid grid-cols-2 rounded-full bg-(--pt-ink)/[0.04] p-1 ring-1 ring-(--pt-ring)"
       >
         {BILLING_OPTIONS.map((o) => {
           const on = billing === o.value;
@@ -444,7 +444,7 @@ function PlanCard({
           <div className="flex items-center justify-between gap-4">
             <h3 className="text-[18px] font-medium tracking-[-0.02em]">{plan.name}</h3>
             {lifted ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-(--pt-ink)/[0.06] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] ring-1 ring-inset ring-(--pt-ring)">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-(--pt-ink)/[0.06] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] ring-1 ring-inset ring-(--pt-ring)">
                 <span className="size-1.5 rounded-full bg-(--pt-accent)" aria-hidden="true" />
                 {featuredLabel}
               </span>
@@ -629,7 +629,7 @@ function NoteMarker({ note, uid, hot, onNote }: { note: number; uid: string; hot
         onPointerLeave={() => onNote(null)}
         onFocus={() => onNote(note)}
         onBlur={() => onNote(null)}
-        className={`rounded-[3px] px-0.5 font-mono text-[10px] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-(--pt-ink) ${
+        className={`rounded-[3px] px-0.5 font-mono text-[11px] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-(--pt-ink) ${
           hot ? "bg-(--pt-ink)/10 text-(--pt-ink)" : "text-(--pt-ink)/65 hover:text-(--pt-ink)/70"
         }`}
       >

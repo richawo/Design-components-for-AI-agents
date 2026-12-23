@@ -10,7 +10,7 @@ Build a big studio footer in React + Tailwind CSS (v4, container queries) with `
 **Typography**
 - Closing line: display 700, `clamp(2.4rem, 1.3rem + 4.4cqi, 5.5rem)`, leading 0.95, tracking −0.05em.
 - Email: display 600, `clamp(1.25rem, 0.9rem + 1.6cqi, 2.25rem)`, tracking −0.035em, with a 2px underline drawn as a background that retracts to the right on hover.
-- Column titles: mono 11px uppercase, tracking 0.16em, white/45. Links: 17px medium, tracking −0.015em, at least 36px tall, with a 1.5px underline that grows from the left on hover. External links get ↗, which nudges up and right on hover.
+- Column titles: mono 11px uppercase, tracking 0.16em, white/45. Links: 17px medium, tracking −0.015em, at least 36px tall, with a 1.5px underline that grows from the left on hover. External links get a small drawn north-east arrow, which nudges up and right on hover.
 - Newsletter title in semibold sans at 26px, tracking −0.035em ("Low Tide"), body 15px at white/60, max 40ch.
 - Clock: a mono label ("Local time · BST") with a pinging white dot (the one ambient signal, running only while on screen), then "London 19:27" in display 22px semibold with tabular figures. The city label is a prop; when it's omitted, derive it from the time zone ("America/New_York" reads "New York") so a custom zone never sits next to the wrong city. It updates on each minute boundary, not every second.
 - Wordmark: display (Geist) semibold, tracking −0.065em, lowercase, filled with a vertical metallic gradient (white 90% → zinc-400 50% → zinc-700 5%) so it fades into the black. The gradient id comes from `useId()`.

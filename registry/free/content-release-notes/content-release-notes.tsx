@@ -110,7 +110,7 @@ export function ReleaseNotes({
       style={colors(theme)}
       aria-labelledby={id}
       data-release-notes-reader=""
-      className="@container w-full max-w-3xl bg-[var(--panel)] p-6 text-[var(--ink)] @lg:p-8"
+      className="@container w-full max-w-3xl rounded-xl border border-[var(--line)] bg-[var(--panel)] p-6 text-[var(--ink)] @lg:p-8"
     >
       <style>{`
         [data-release-notes-reader] ::selection {
@@ -162,13 +162,14 @@ export function ReleaseNotes({
         </p>
       )}
       {matching.length > count && (
+        <div className="mt-7 border-t border-[var(--line)] pt-3">
         <button
           type="button"
           data-demo="older-releases"
           aria-expanded={expanded}
           aria-controls={`${id}-list`}
           onClick={() => setExpanded(current => !current)}
-          className={`${control} mt-7 w-full justify-between! border-t border-[var(--line)] px-0 pt-4`}
+          className={`${control} -mx-3 w-[calc(100%+1.5rem)] justify-between!`}
         >
           {expanded
             ? "Show fewer releases"
@@ -179,6 +180,7 @@ export function ReleaseNotes({
             className={expanded ? "rotate-180" : ""}
           />
         </button>
+        </div>
       )}
     </motion.section>
   );

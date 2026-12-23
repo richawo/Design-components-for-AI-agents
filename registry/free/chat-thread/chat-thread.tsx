@@ -765,9 +765,9 @@ function SendButton({ streaming, canSend, onStop, reduce }: { streaming: boolean
             whileTap={reduce || !canSend ? undefined : { scale: 0.92 }}
             className={`flex size-11 items-center justify-center rounded-full bg-[var(--ct-accent)] text-[var(--ct-on-accent)] transition-[background-color,color,filter] duration-150 hover:brightness-110 disabled:cursor-not-allowed disabled:bg-[var(--ct-hover)] disabled:text-[var(--ct-faint)] disabled:hover:brightness-100 @xl:size-9 ${focusRing}`}
           >
-            {/* The arrow lifts when there’s something to send. */}
+            {/* The arrow grows to full size when there’s something to send. */}
             <ArrowUp
-              className={`size-[18px] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${canSend ? "translate-y-0" : "translate-y-[2px]"}`}
+              className={`size-[18px] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${canSend ? "scale-100" : "scale-90"}`}
               strokeWidth={2.2}
               aria-hidden="true"
             />

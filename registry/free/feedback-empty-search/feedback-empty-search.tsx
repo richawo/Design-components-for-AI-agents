@@ -77,7 +77,7 @@ export function EmptySearch({
       animate={entrance}
       aria-labelledby={id}
       style={colors(theme)}
-      className="@container w-full max-w-xl bg-[var(--panel)] p-6 text-[var(--ink)] @md:p-10"
+      className="@container w-full max-w-xl rounded-xl border border-[var(--line)] bg-[var(--panel)] p-6 text-[var(--ink)] @md:p-10"
     >
       <div aria-hidden="true" className="relative mb-8 h-28 w-40">
         <div className="absolute left-1 top-2 h-24 w-32 -rotate-6 rounded-lg border border-[var(--line)] bg-[var(--wash)]" />
@@ -101,17 +101,18 @@ export function EmptySearch({
       </p>
       <div className="mt-6 divide-y divide-[var(--line)] border-y border-[var(--line)]">
         {rows.map((s, i) => (
+          <div key={s.key}>
           <button
             type="button"
             data-demo={`suggestion-${i}`}
-            key={s.key}
             disabled={!onSearch}
             onClick={() => onSearch?.(s.query)}
-            className={`${control} w-full justify-between! rounded-none px-0 py-2 text-left`}
+            className={`${control} -mx-3 w-[calc(100%+1.5rem)] justify-between! py-2 text-left`}
           >
             <span>{s.label}</span>
             <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
           </button>
+          </div>
         ))}
       </div>
       <button
@@ -119,7 +120,7 @@ export function EmptySearch({
         data-demo="clear-search"
         disabled={!onClear}
         onClick={onClear}
-        className={`${control} mt-4 px-0 text-[var(--muted)]`}
+        className={`${control} -ml-3 mt-4 text-[var(--muted)]`}
       >
         <X size={14} aria-hidden="true" />
         Clear search

@@ -388,7 +388,7 @@ function TypeFilter({
       role="tablist"
       aria-label="Filter by type"
       onKeyDown={onKey}
-      className="flex flex-wrap gap-1 py-0.5"
+      className="flex flex-wrap gap-0.5 py-0.5 @md:gap-1"
     >
       {FILTERS.map((f, i) => {
         const on = f === value;
@@ -404,7 +404,7 @@ function TypeFilter({
             tabIndex={on ? 0 : -1}
             data-demo={`type-${f}`}
             onClick={() => onChange(f)}
-            className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 relative flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium transition-[color,transform] duration-150 active:scale-[0.97] ${FOCUS_RING} ${
+            className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 relative flex h-8 shrink-0 select-none items-center gap-1 rounded-lg px-1.5 text-[13px] @md:gap-1.5 @md:px-2.5 font-medium transition-[color,transform] duration-150 active:scale-[0.97] ${FOCUS_RING} ${
               on ? "text-[var(--af-ink)]" : "text-[var(--af-faint)] hover:text-[var(--af-ink)]"
             }`}
           >

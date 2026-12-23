@@ -551,7 +551,7 @@ export function DialogConfirmTyped({
         className="relative w-full max-w-[560px] rounded-[16px] bg-[var(--dcf-card)] p-5 shadow-[inset_0_0_0_1px_var(--dcf-tone-line),inset_0_1px_0_rgba(255,255,255,0.04),0_30px_60px_-40px_rgba(0,0,0,0.6)] @md:flex @md:items-center @md:justify-between @md:gap-8 @md:p-6"
       >
         <div className="min-w-0">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--dcf-muted)]">{cardKicker}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--dcf-muted)]">{cardKicker}</p>
           <CardHeading id={`${uid}-card`} className="mt-2 font-display text-[20px] leading-[1.15] tracking-[-0.02em] text-[var(--dcf-ink)]">
             {cardTitle}
           </CardHeading>
@@ -597,7 +597,7 @@ export function DialogConfirmTyped({
         className="fixed left-1/2 top-1/2 z-[61] max-h-[calc(100dvh-2rem)] w-[min(460px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain @container rounded-[18px] bg-[var(--dcf-panel)] p-6 text-[var(--dcf-ink)] shadow-[inset_0_0_0_1px_var(--dcf-line),inset_0_1px_0_rgba(255,255,255,0.05),0_40px_90px_-30px_rgba(0,0,0,0.85)] transition-[box-shadow] duration-300 ease-out data-[grown=false]:bg-transparent data-[grown=false]:shadow-[inset_0_0_0_1px_transparent,inset_0_1px_0_transparent,0_40px_90px_-30px_transparent] data-[grown=false]:transition-none outline-none [scrollbar-width:thin] [@media(min-width:480px)_and_(min-height:641px)]:p-7 [@media(max-height:640px)]:p-5"
       >
         {/* The kicker doubles as the error line, so a failed delete is explained without moving anything. */}
-        <p data-rise className="grid font-mono text-[10.5px] uppercase tracking-[0.14em]">
+        <p data-rise className="grid font-mono text-[11px] uppercase tracking-[0.14em]">
           {/* Both lines sit invisibly in the cell, so an error that wraps in a narrow panel still moves nothing. */}
           {[kicker, words.failed].map((line, i) => (
             <span key={i} aria-hidden="true" className="invisible col-start-1 row-start-1">
@@ -626,7 +626,7 @@ export function DialogConfirmTyped({
 
         {ledger.length ? (
           <>
-            <p data-rise className="mt-6 font-mono text-[10.5px] uppercase [@media(max-height:640px)]:mt-4 tracking-[0.14em] text-[var(--dcf-muted)]">
+            <p data-rise className="mt-6 font-mono text-[11px] uppercase [@media(max-height:640px)]:mt-4 tracking-[0.14em] text-[var(--dcf-muted)]">
               {ledgerLabel}
             </p>
             <dl data-rise className="mt-2 border-y border-[var(--dcf-rule)]">
@@ -910,7 +910,7 @@ export default function DialogConfirmTypedDemo({ open: forcedOpen, status: force
     <div className="flex min-h-dvh w-full items-center justify-center px-2 py-8 font-sans antialiased" style={{ background: STAGE[theme] }}>
       <div className={`flex min-h-[560px] w-full max-w-[640px] flex-col overflow-hidden rounded-[22px] ${pane.frame}`}>
         <div className="mx-auto w-full max-w-[560px] px-4 pt-8 sm:px-0 sm:pt-10">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em]" style={{ color: pane.muted }}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: pane.muted }}>
             Projects / {name}
           </p>
           <h1 className="mt-2 font-display text-[22px] leading-[1.15] tracking-[-0.02em]" style={{ color: pane.ink }}>

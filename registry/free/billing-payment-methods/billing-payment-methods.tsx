@@ -298,7 +298,7 @@ function CardItem({
             type="button"
             data-demo={`set-default-${card.last4}`}
             onClick={onDefault}
-            className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 h-9 rounded-full px-1 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--pay-ink)"
+            className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 -ml-2 h-9 rounded-full px-2 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--pay-ink)"
           >
             Set default
           </button>
@@ -307,7 +307,7 @@ function CardItem({
           type="button"
           data-demo={`remove-${card.last4}`}
           onClick={onRemove}
-          className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 h-9 rounded-full px-2 text-[13px] text-(--pay-muted) hover:text-(--pay-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--pay-ink)"
+          className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 -mr-2 h-9 rounded-full px-2 text-[13px] text-(--pay-muted) hover:text-(--pay-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--pay-ink)"
         >
           Remove
         </button>
@@ -318,16 +318,16 @@ function CardItem({
 
 function CardFace({ workspace, last4, expiry, holder }: { workspace: string; last4: string; expiry: string; holder: string }) {
   return (
-    <div className="relative aspect-[1.7/1] overflow-hidden rounded-[14px] bg-[linear-gradient(155deg,#2c2c34_0%,#16161b_62%,#121216_100%)] p-3.5 text-[#f4f4f5] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16),inset_0_1px_0_rgba(255,255,255,0.22)] @md:p-4">
+    <div className="relative flex aspect-[1.7/1] flex-col overflow-hidden rounded-[14px] bg-[linear-gradient(155deg,#2c2c34_0%,#16161b_62%,#121216_100%)] p-3.5 text-[#f4f4f5] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16),inset_0_1px_0_rgba(255,255,255,0.22)] @md:p-4">
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.14),transparent_42%)]" />
       <div className="relative flex items-start justify-between gap-3">
-        <span className="font-mono text-[10.5px] tracking-[0.14em] text-white/70 uppercase">{workspace}</span>
+        <span className="font-mono text-[11px] tracking-[0.14em] text-white/70 uppercase">{workspace}</span>
         <Chip />
       </div>
-      <p className="relative mt-4 font-mono text-[13px] tracking-[0.14em] tabular-nums @md:mt-5 @md:text-[14px]">•••• {last4}</p>
-      <div className="relative mt-3 flex items-end justify-between gap-2 @md:mt-4">
-        <span className="min-w-0 truncate font-mono text-[10.5px] tracking-[0.12em] uppercase">{holder}</span>
-        <span className="shrink-0 font-mono text-[10.5px] tabular-nums">{expiry}</span>
+      <p className="relative mt-auto font-mono text-[14px] tracking-[0.14em] tabular-nums">•••• {last4}</p>
+      <div className="relative mt-2.5 flex items-end justify-between gap-2 @md:mt-3">
+        <span className="min-w-0 truncate font-mono text-[11px] tracking-[0.12em] uppercase">{holder}</span>
+        <span className="shrink-0 font-mono text-[11px] tabular-nums">{expiry}</span>
       </div>
     </div>
   );

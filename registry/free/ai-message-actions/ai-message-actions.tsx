@@ -732,7 +732,7 @@ export function AiMessageActions({
         transition={{ duration: reduce ? 0.15 : 0.5, ease: EASE_OUT }}
         className="mb-2.5 flex items-center gap-2"
       >
-        <span aria-hidden="true" className="grid size-5 place-items-center rounded-[6px] bg-[var(--ma-ink)] font-mono text-[10.5px] font-semibold text-[var(--ma-pop)]">
+        <span aria-hidden="true" className="grid size-5 place-items-center rounded-[6px] bg-[var(--ma-ink)] font-mono text-[11px] font-semibold text-[var(--ma-pop)]">
           {author.slice(0, 1)}
         </span>
         <span className="text-[13px] font-medium tracking-[-0.01em] text-[var(--ma-ink)]">{author}</span>
