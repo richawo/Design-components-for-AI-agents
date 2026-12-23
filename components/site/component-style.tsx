@@ -1,14 +1,15 @@
 "use client";
 import {createContext,useCallback,useContext,useEffect,useRef,useState,type ReactNode} from "react";
 import {usePathname} from "next/navigation";
+import {X} from "lucide-react";
 import {SiteLink as Link} from "./site-link";
 import {useSiteI18n} from "./site-i18n";
 import {fetchProAccess} from "@/lib/pro-access-client";
 import {VISUAL_STYLES,parseStyleChoice,shownStyle,type VisualStyle} from "@/lib/visual-styles";
 
 type Access="checking"|"active"|"locked"|"error";
-type StyleContext={/** What the reader picked, or null until they do. */choice:VisualStyle|null;/** The style of the component in scope. */visualStyle:VisualStyle;supported:boolean;access:Access;busy:boolean;upsell:boolean;choose:(style:VisualStyle)=>void;checkAccess:()=>void};
-const Context=createContext<StyleContext>({choice:null,visualStyle:"original",supported:true,access:"checking",busy:false,upsell:false,choose:()=>{},checkAccess:()=>{}});
+type StyleContext={/** What the reader picked, or null until they do. */choice:VisualStyle|null;/** The style of the component in scope. */visualStyle:VisualStyle;supported:boolean;access:Access;busy:boolean;upsell:boolean;choose:(style:VisualStyle)=>void;/** Back to each component in its own style. */reset:()=>void;checkAccess:()=>void};
+const Context=createContext<StyleContext>({choice:null,visualStyle:"original",supported:true,access:"checking",busy:false,upsell:false,choose:()=>{},reset:()=>{},checkAccess:()=>{}});
 export const useComponentStyle=()=>useContext(Context);
 const PREFERENCE="dfa-component-style-v2";
 /** v1 was written without being asked, so only a paid style in it was ever a choice. */
@@ -35,6 +36,7 @@ export function SiteStyleProvider({children}:{children:ReactNode}){
   catch{if(request===sequence.current){setAccess("error");setUpsell(true);}}
   finally{if(request===sequence.current)setBusy(false);}
  },[]);
+ const reset=useCallback(()=>{sequence.current++;setChoice(null);setBusy(false);setUpsell(false);writeUrl(null);try{localStorage.removeItem(PREFERENCE);localStorage.removeItem(EARLIER);}catch{/* Nothing was kept. */}},[]);
  const checkAccess=useCallback(async()=>{const request=sequence.current;setAccess("checking");try{const paid=await fetchProAccess();if(request===sequence.current)setAccess(paid?"active":"locked");}catch{if(request===sequence.current)setAccess("error");}},[]);
  useEffect(()=>{
   let saved:VisualStyle|null=null;try{saved=savedChoice();}catch{}
@@ -44,7 +46,7 @@ export function SiteStyleProvider({children}:{children:ReactNode}){
   return()=>{sequence.current++;};
  },[choose]);
  useEffect(()=>{writeUrl(choice);},[pathname,choice]);
- return <Context.Provider value={{choice,visualStyle:choice??"original",supported:true,access,busy,upsell,choose,checkAccess}}>{children}</Context.Provider>;
+ return <Context.Provider value={{choice,visualStyle:choice??"original",supported:true,access,busy,upsell,choose,reset,checkAccess}}>{children}</Context.Provider>;
 }
 /** Settles the style for one component: the reader's choice where it is supported, otherwise the default for its tier. */
 export function ComponentStyleProvider({styles,tier,recorded,children}:{slug:string;styles?:VisualStyle[];tier:"free"|"pro";/** Glass recordings are published for this component. */recorded?:boolean;children:ReactNode}){
@@ -58,18 +60,11 @@ export function ComponentStyleProvider({styles,tier,recorded,children}:{slug:str
 
 function Lock(){return <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V4a3 3 0 0 1 6 0v3"/></svg>;}
 function ProMessage(){const{localize}=useSiteI18n();const{access}=useComponentStyle();return localize(<div role="status" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-site-fg-2"><p>{access==="error"?"We couldn't check your Pro access. Please try again.":"Preview the look. Pro unlocks Glass components, prompts and MCP access."}</p><Link href="/pricing" className="underline underline-offset-4 hover:text-site-fg">Get Pro access</Link><Link href="/account" className="underline underline-offset-4 hover:text-site-fg">Sign in</Link></div>);}
-/** A drawing of the idea. The licensed material itself never reaches public pages. */
-function GlassSample(){const{localize}=useSiteI18n();return localize(<div role="img" aria-label="Glass style sample: a clear panel over soft light" className="relative my-3 h-[168px] overflow-hidden rounded-xl bg-[#eef1fb]">
- <span className="absolute -left-10 -top-16 size-52 rounded-full bg-[#ffb08c] opacity-80 blur-3xl"/><span className="absolute -right-8 -top-6 size-44 rounded-full bg-[#a9b4ff] opacity-80 blur-3xl"/><span className="absolute -bottom-24 left-1/3 size-52 rounded-full bg-[#9be4ee] opacity-80 blur-3xl"/>
- <div className="absolute inset-x-8 top-7 rounded-2xl bg-white/45 p-4 shadow-[inset_0_1px_0_#fff,inset_0_0_0_1px_rgba(255,255,255,.7),0_24px_48px_-20px_rgba(30,30,80,.35)] backdrop-blur-xl"><div className="flex items-center gap-3"><span className="size-8 rounded-full bg-neutral-900/85"/><span className="grid flex-1 gap-1.5"><span className="h-2 w-2/3 rounded-full bg-neutral-900/70"/><span className="h-1.5 w-2/5 rounded-full bg-neutral-900/30"/></span></div><div className="mt-4 flex gap-2"><span className="h-8 flex-1 rounded-lg bg-white/60"/><span className="h-8 w-20 rounded-lg bg-neutral-900"/></div></div>
-</div>);}
-export function SiteStyleSelector(){
- const{localize}=useSiteI18n();const{choice,access,busy,upsell,choose,checkAccess}=useComponentStyle();const[open,setOpen]=useState(false);const scope=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null);
- useEffect(()=>{if(open)checkAccess();},[open,checkAccess]);
- useEffect(()=>{if(!open)return;const dismiss=(e:PointerEvent)=>{if(!scope.current?.contains(e.target as Node))setOpen(false);};const key=(e:KeyboardEvent)=>{if(e.key==="Escape"){e.stopPropagation();setOpen(false);trigger.current?.focus();}};document.addEventListener("pointerdown",dismiss);document.addEventListener("keydown",key);return()=>{document.removeEventListener("pointerdown",dismiss);document.removeEventListener("keydown",key);};},[open]);
- return localize(<div ref={scope} className="relative" data-style-selector><button ref={trigger} type="button" aria-expanded={open} aria-controls="site-style-menu" aria-label="Choose component style" onClick={()=>setOpen(v=>!v)} className="flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-[13px] text-site-lit hover:bg-site-ink/[0.06] hover:text-site-fg"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="m3 14 11-11 3 3L6 17H3v-3ZM11.5 5.5l3 3"/></svg>{choice?<span className="hidden sm:inline" translate="no">{VISUAL_STYLES.find(s=>s.id===choice)?.name}</span>:<span className="hidden sm:inline">Style</span>}<span aria-hidden="true">⌄</span></button>
- {open&&<div id="site-style-menu" role="region" aria-label="Component styles" className="fixed inset-x-4 top-16 z-[70] mt-2 max-h-[calc(100dvh-88px)] w-auto overflow-y-auto sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:w-[350px] sm:max-w-[calc(100vw-32px)] rounded-2xl site-sheet p-4 text-site-fg"><p className="mb-3 text-sm font-medium">Component style</p><div role="group" aria-label="Site component style" className="grid grid-cols-2 gap-2">{VISUAL_STYLES.map(style=><button key={style.id} type="button" aria-pressed={style.id===choice} aria-busy={busy&&style.tier==="pro"} onClick={()=>{choose(style.id);if(style.id==="original"||access==="active")setOpen(false);trigger.current?.focus();}} className={`flex min-h-11 items-center justify-between gap-2 rounded-lg border px-3 text-sm ${style.id===choice?"border-site-ink/50 bg-site-ink/10":"border-site-ink/10 hover:bg-site-ink/5"}`}><span translate="no">{style.name}</span>{style.tier==="pro"&&<span className="flex items-center gap-1.5 text-[10px] uppercase text-site-fg-3">Pro{access!=="active"&&<Lock/>}</span>}</button>)}</div><GlassSample/>{!choice&&<p className="mb-3 text-xs leading-relaxed text-site-fg-3">Pro components open in Glass and free ones in Original until you pick a style.</p>}{access==="active"&&<p className="mb-3 text-xs leading-relaxed text-site-fg-3">Gallery cards and live previews follow your selection.</p>}{access==="checking"?<p role="status" className="text-xs text-site-fg-3">Checking Pro access</p>:access!=="active"||upsell?<ProMessage/>:<p role="status" className="text-xs text-site-fg-2">Your Pro access unlocks both styles across the library.</p>}{busy&&<p role="status" className="mt-3 text-xs text-site-fg-3">Checking Pro access</p>}</div>}
- </div>);
+/** In the gallery, a choice made on a component page is worn by every card. Say so, and offer the way back. */
+export function StyleChoiceNote(){
+ const{localize}=useSiteI18n();const{choice,reset}=useComponentStyle();
+ if(!choice)return null;
+ return localize(<button type="button" data-style-choice onClick={reset} aria-label={choice==="glass"?"Showing Glass. Show every component in its own style":"Showing Original. Show every component in its own style"} className="site-glass inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-[14px] text-site-fg-2 transition-colors hover:text-site-fg sm:h-[50px]"><span>{choice==="glass"?"Showing Glass":"Showing Original"}</span><X className="size-3.5" strokeWidth={1.75} aria-hidden="true"/></button>);
 }
 export function ComponentStyleSelector(){
  const{localize}=useSiteI18n();const{visualStyle,supported,access,busy,upsell,choose}=useComponentStyle();

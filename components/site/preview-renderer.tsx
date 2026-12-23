@@ -218,7 +218,7 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, s
   }
 
   return (
-    localize(<div data-preview-slug={slug} data-preview-ready={!!Comp} {...(styleMaterial ? { "data-dfa-style": "glass", "data-dfa-stage": "", "data-dfa-tone": tone } : {})} className={theme === "dark" ? "min-h-dvh bg-black" : "min-h-dvh bg-white"}>
+    localize(<div data-preview-slug={slug} data-preview-ready={!!Comp} {...(styleMaterial ? { "data-dfa-style": "glass", "data-dfa-stage": "", "data-dfa-tone": tone } : {})} className={`min-h-dvh [&>:not([data-demo-cursor])]:min-h-dvh ${theme === "dark" ? "bg-black" : "bg-white"}`}>
       {node}
       {steps && <DemoCursor ref={cursor} />}
     </div>)

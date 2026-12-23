@@ -24,6 +24,7 @@ import { absoluteUrl, site } from "@/lib/site";
 import { siteCopy, siteDictionary } from "@/lib/i18n/server";
 import { entryCopy } from "@/lib/i18n/server";
 import { treeLocalizer } from "@/lib/i18n/tree";
+import { ArrowRight } from "lucide-react";
 import { SiteI18n } from "./site-i18n";
 import { ProOffer } from "./pro-offer";
 
@@ -276,12 +277,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
                     >
                       <span className="flex items-center justify-between gap-3 text-sm font-medium">
                         {child!.name}
-                        <span
-                          aria-hidden="true"
-                          className="transition-transform group-hover:translate-x-0.5"
-                        >
-                          ↗
-                        </span>
+                        <ArrowRight className="size-4 shrink-0 text-site-fg-3 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 motion-reduce:!translate-none" strokeWidth={1.75} aria-hidden="true" />
                       </span>
                       <span className="mt-2 block text-xs leading-relaxed text-site-fg-2">
                         {child!.description}
@@ -447,13 +443,13 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
                 href={`${cataloguePath(e)}.md`}
                 className="rounded-sm text-sm text-site-fg-2 underline decoration-site-line-2 underline-offset-4 transition-colors hover:text-site-fg"
               >
-                Read Markdown ↗
+                Read Markdown
               </Link>
               <Link
                 href="/docs/agents"
                 className="rounded-sm text-sm text-site-fg-2 underline decoration-site-line-2 underline-offset-4 transition-colors hover:text-site-fg"
               >
-                Connect your agent ↗
+                Connect your agent
               </Link>
             </div>
           </section>
@@ -471,7 +467,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
                   }
                   className="rounded-sm text-sm text-site-fg-2 transition-colors hover:text-site-fg"
                 >
-                  Browse {cat.label.toLowerCase()} ↗
+                  Browse {cat.label.toLowerCase()} <ArrowRight className="inline size-3.5 align-[-0.15em] rtl:-scale-x-100" strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </div>
               <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">

@@ -68,7 +68,7 @@ export default async function BlocksPage({ params }: { params: Promise<{ locale?
             href="/pricing"
             className="site-btn site-btn-accent min-h-11 px-5"
           >
-            Get Pro access ↗
+            Get Pro access
           </Link>
           <Link
             href="/components"

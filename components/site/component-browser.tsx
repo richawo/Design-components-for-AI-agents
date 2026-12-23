@@ -23,6 +23,7 @@ import { SegmentedControl } from "@/registry/free/segmented-control/segmented-co
 import { CategorySidebar } from "./category-sidebar";
 import { cardEntrance, ComponentCard, FIRST_VIEW_CARDS } from "./component-card";
 import { ComponentShelf } from "./component-shelf";
+import { StyleChoiceNote } from "./component-style";
 import { CountUp } from "./count-up";
 import type { CardData } from "@/lib/registry";
 import { catalogueOrderHref, newestFirst, readCatalogueOrder, type CatalogueOrder } from "@/lib/catalogue-order";
@@ -57,6 +58,14 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
   const pending = useRef(cat);
   const input = useRef<HTMLInputElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => {
+    if (!pinRef.current || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => setPinned(!entry.isIntersecting && entry.boundingClientRect.top < 100), { rootMargin: "-66px 0px 0px" });
+    observer.observe(pinRef.current);
+    return () => observer.disconnect();
+  }, []);
   const resultsRef = useRef<HTMLParagraphElement>(null);
   const catalogueRef = useRef<HTMLElement>(null);
   const catalogueHeading = useRef<HTMLHeadingElement>(null);
@@ -255,7 +264,9 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
       <div className="lg:col-start-2">{introduction}</div>
       <CategorySidebar categories={categories} total={cards.length} active={cat} onSelect={setCat} />
       <div className="min-w-0 lg:col-start-2">
-        <div ref={toolbarRef} className="site-in sticky top-16 z-20 flex flex-col gap-3 py-3 [--i:3] sm:flex-row">
+        <div ref={pinRef} aria-hidden="true" className="h-px" />
+        <div ref={toolbarRef} className="site-in sticky top-16 z-20 -mt-px flex flex-col gap-3 py-3 [--i:3] sm:flex-row">
+          <div aria-hidden="true" data-on={pinned || undefined} className="site-veil absolute -inset-x-5 -bottom-7 -top-5 -z-10 sm:-inset-x-8 lg:-left-4 lg:[--veil-side:1rem]" />
           <div className="group/search relative flex-1">
             <label htmlFor="component-search" className="sr-only">Search components</label>
             <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-4 top-1/2 z-10 size-4 -translate-y-1/2 text-site-fg-3 transition-colors group-focus-within/search:text-site-fg-2" fill="none" aria-hidden="true">
@@ -275,7 +286,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
                 }
               }}
               placeholder="Search charts, three.js, pricing, chat…"
-              className="h-[50px] w-full appearance-none rounded-xl site-glass pl-11 text-start pr-12 text-base sm:text-[14px] text-site-fg outline-none transition duration-200 placeholder:text-site-fg-3 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-[50px] w-full appearance-none rounded-xl site-glass pl-11 text-start pr-12 text-base sm:text-[14px] text-site-fg text-ellipsis outline-none transition duration-200 placeholder:text-site-fg-3 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
             {q ? (
               <button
@@ -306,6 +317,7 @@ export function ComponentBrowser({ cards, categories, introduction }: { cards: C
             icons={false}
             className="sm:!w-[200px] sm:shrink-0 [&_button]:min-h-11"
           />
+          <StyleChoiceNote />
         </div>
         {showDiscovery && (
           <div className="mt-6 space-y-7 sm:mt-7 sm:space-y-8">

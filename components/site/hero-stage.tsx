@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useSiteTheme } from "@/lib/site-theme";
+import { useScrollEdges } from "@/lib/use-scroll-edges";
 import { SiteLink as Link } from "./site-link";
 import { SiteI18n, useSiteI18n } from "./site-i18n";
 
@@ -29,6 +30,8 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
   const piece = PIECES[index];
+  const choices = useRef<HTMLDivElement>(null);
+  useScrollEdges(choices);
 
   // The words come first: start the light once the browser has a spare moment.
   useEffect(() => {
@@ -59,14 +62,14 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
             <span>{piece.hint}</span>{" "}
             <Link href={`/components/${piece.slug}`} className="whitespace-nowrap font-medium text-site-fg underline decoration-site-ink/35 underline-offset-4 transition-colors hover:decoration-site-ink">Get the code</Link>
           </p>
-          <div role="group" aria-label="Choose a live component" className="site-glass pointer-events-auto flex max-w-full gap-0.5 overflow-x-auto rounded-full p-1 [scrollbar-width:none] lg:order-2">
+          <div className="site-glass pointer-events-auto max-w-full rounded-full p-1 lg:order-2"><div ref={choices} role="group" aria-label="Choose a live component" className="site-edges flex gap-0.5 overflow-x-auto rounded-full [scrollbar-width:none]">
             {PIECES.map((item, i) => (
-              <button key={item.slug} type="button" aria-pressed={i === index} onClick={() => setIndex(i)} className={`relative isolate h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200 ${i === index ? "text-site-on-accent" : "text-site-lit hover:text-site-fg"}`}>
+              <button key={item.slug} type="button" aria-pressed={i === index} onClick={(event) => { setIndex(i); event.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "instant" : "smooth" }); }} className={`relative isolate h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200 ${i === index ? "text-site-on-accent" : "text-site-lit hover:text-site-fg"}`}>
                 {i === index && <motion.span layoutId={reduce ? undefined : "hero-piece"} className="absolute inset-0 -z-10 rounded-full bg-site-accent" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
                 {item.name}
               </button>
             ))}
-          </div>
+          </div></div>
         </div>
       </div>
     </section>,

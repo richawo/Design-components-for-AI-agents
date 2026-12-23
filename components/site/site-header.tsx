@@ -8,7 +8,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./logo";
 import { site } from "@/lib/site";
-import { SiteStyleSelector } from "./component-style";
 import { LanguageSwitcher } from "./language-switcher";
 import { ThemeSwitch } from "./theme-switch";
 import { unlocalizePath, localizePath } from "@/lib/i18n/routing";
@@ -54,7 +53,7 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
     menu.current?.querySelector<HTMLAnchorElement>("a[href]")?.focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        if (scope.current?.querySelector('[data-language-switcher] button[aria-expanded="true"], [data-style-selector] button[aria-expanded="true"]')) return;
+        if (scope.current?.querySelector('[data-language-switcher] button[aria-expanded="true"]')) return;
         event.preventDefault();
         event.stopPropagation();
         setOpen(false);
@@ -90,8 +89,9 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
   return (
     <div ref={scope} className="sticky top-0 z-50" role={open ? "dialog" : undefined} aria-modal={open ? true : undefined} aria-label={open ? t("Main navigation") : undefined}>
       <header
-        className={`relative z-50 border-b transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-site-ink/[0.06] bg-(--site-header) backdrop-blur-xl backdrop-saturate-[1.8]" : "border-transparent bg-transparent"}`}
+        className={`relative z-50 transition-[background-color] duration-300 ${open ? "bg-site-bg" : ""}`}
       >
+        <div aria-hidden="true" data-on={(scrolled && !open) || undefined} className="site-veil absolute inset-x-0 top-0 -z-10 h-24" />
         {/* Finite limits let the header interpolate between the reading width and the catalogue width. */}
         <div className={`site-header-content mx-auto flex h-16 w-full items-center justify-between gap-3 px-5 transition-[max-width] duration-500 ease-site motion-reduce:transition-none sm:px-8 ${unlocalizePath(pathname) === "/components" ? "max-w-full" : "max-w-[86rem]"}`}>
           <div className="flex items-center gap-10">
@@ -109,6 +109,7 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
                     onBlur={() => setHovered(null)}
                     className={`relative isolate rounded-full px-3 py-1.5 text-[14px] 2xl:px-3.5 transition-[color,scale] duration-200 active:scale-[0.96] motion-reduce:!scale-100 ${active ? "text-site-fg" : "text-site-lit hover:text-site-fg"}`}
                   >
+                    {active && <motion.span layoutId={reduce ? undefined : "site-nav-active"} aria-hidden="true" className="absolute inset-0 -z-10 rounded-full bg-site-ink/[0.06]" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
                     <AnimatePresence>
                       {hovered === item.href && (
                         <motion.span
@@ -122,21 +123,12 @@ export function SiteHeader({ locale = "en", copy = {} }: { locale?: string; copy
                       )}
                     </AnimatePresence>
                     {item.label}
-                    {active && (
-                      <motion.span
-                        layoutId={reduce ? undefined : "site-nav-active"}
-                        aria-hidden="true"
-                        className="absolute inset-x-3 -bottom-[15px] 2xl:inset-x-3.5 h-px bg-site-accent"
-                        transition={{ type: "spring", stiffness: 500, damping: 40 }}
-                      />
-                    )}
                   </Link>
                 );
               })}
             </nav>
           </div>
           <div className="ml-auto flex items-center gap-2">
-          <SiteStyleSelector />
           <LanguageSwitcher />
           <ThemeSwitch />
           <div className="hidden items-center gap-2 xl:flex">

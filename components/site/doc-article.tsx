@@ -2,6 +2,7 @@ import { serverI18n } from "@/lib/i18n/server";
 import { SiteLink as Link } from "@/components/site/site-link";
 import { ProseContent } from "./prose-content";
 import { Toc } from "./toc";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { DocMeta, Heading } from "@/lib/content";
 
 function PageLink({ href, title, direction }: { href: string; title: string; direction: "prev" | "next" }) {
@@ -12,9 +13,9 @@ function PageLink({ href, title, direction }: { href: string; title: string; dir
       className={`site-surface group block rounded-[18px] p-5 transition-[border-color,background-color,scale] duration-150 ease-site hover:border-site-ink/[0.16] hover:bg-site-ink/[0.03] active:scale-[0.98] motion-reduce:!scale-100 active:duration-75 ${next ? "text-right" : ""}`}
     >
       <span className="inline-flex items-center gap-1.5 text-[13px] text-site-fg-3">
-        {!next && <span className="transition-transform duration-150 ease-site group-hover:-translate-x-0.5 motion-reduce:!translate-none">←</span>}
+        {!next && <ArrowLeft className="size-3.5 transition-transform duration-150 ease-site group-hover:-translate-x-0.5 rtl:-scale-x-100 motion-reduce:!translate-none" strokeWidth={1.75} aria-hidden="true" />}
         {next ? "Next" : "Previous"}
-        {next && <span className="transition-transform duration-150 ease-site group-hover:translate-x-0.5 motion-reduce:!translate-none">→</span>}
+        {next && <ArrowRight className="size-3.5 transition-transform duration-150 ease-site group-hover:translate-x-0.5 rtl:-scale-x-100 motion-reduce:!translate-none" strokeWidth={1.75} aria-hidden="true" />}
       </span>
       <span className="mt-1.5 block text-xl font-semibold tracking-[-0.03em] text-site-fg">{title}</span>
     </Link>
@@ -33,7 +34,7 @@ export async function DocArticle({ locale = "en", meta, html, headings, prev, ne
           <span className="site-silver-text">{meta.title}</span>
         </h1>
         <p className="site-in mt-4 max-w-[60ch] text-lg leading-relaxed text-site-fg-2 [--i:3]">{meta.description}</p>
-        {headings.length > 1 && <details className="site-disclosure mt-6 rounded-xl border border-site-ink/10 xl:hidden"><summary className="min-h-11 cursor-pointer px-4 py-3 text-sm text-site-fg-2">On this page</summary><ul className="border-t border-site-ink/10 p-2">{headings.map((heading) => <li key={heading.id}><a className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm text-site-fg-2 hover:bg-site-ink/5 hover:text-site-fg ${heading.level === 3 ? "pl-6" : ""}`} href={`#${heading.id}`}>{heading.text}</a></li>)}</ul></details>}
+        {headings.length > 1 && <details className="site-disclosure mt-6 rounded-xl border border-site-ink/10 xl:hidden"><summary className="site-summary min-h-11 cursor-pointer px-4 py-3 text-sm text-site-fg-2">On this page</summary><ul className="border-t border-site-ink/10 p-2">{headings.map((heading) => <li key={heading.id}><a className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm text-site-fg-2 hover:bg-site-ink/5 hover:text-site-fg ${heading.level === 3 ? "pl-6" : ""}`} href={`#${heading.id}`}>{heading.text}</a></li>)}</ul></details>}
         {lead && <div className="site-in mt-10 [--i:4]">{lead}</div>}
         <ProseContent html={html} className="site-in mt-10 [--i:4]" />
         <nav className="site-reveal mt-16 grid gap-4 border-t border-site-ink/[0.08] pt-8 sm:grid-cols-2" aria-label="Pagination">

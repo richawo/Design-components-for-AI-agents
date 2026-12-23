@@ -22,11 +22,9 @@ async function context(options = {}, paid = true) {
   return ctx;
 }
 async function choose(page, name) {
-  await page.getByRole("button", { name: "Choose component style", exact: true }).click();
-  const menu = page.getByRole("region", { name: "Component styles", exact: true });
-  await menu.getByRole("button", { name: new RegExp(`^${name}`) }).click();
-  // A pending or refused entitlement leaves the menu open to explain itself.
-  if (await menu.isVisible()) await page.getByRole("button", { name: "Choose component style", exact: true }).click();
+  // The choice is made on a component page and kept; the gallery wears it from the next visit.
+  await page.evaluate(([key, style]) => localStorage.setItem(key, style), [KEY, name.toLowerCase()]);
+  await page.reload();
 }
 const readCards = (page) => page.locator(".component-card").evaluateAll((cards, glass) => cards.map((card) => ({
   href: card.getAttribute("href"),
@@ -126,7 +124,16 @@ try {
   await page.waitForURL((url) => url.pathname === worn.href);
   await page.frameLocator("#preview iframe").locator("[data-licensed-visual-style]").waitFor({ state: "attached", timeout: 30000 });
   assert.equal(new URL(page.url()).searchParams.get("visualStyle"), "glass");
+  // Made by hand on the component page, worn by the gallery, and undone there in one press.
+  await page.getByRole("group", { name: "Component style" }).getByRole("button", { name: /^Original/ }).click();
+  await page.waitForFunction((key) => localStorage.getItem(key) === "original", KEY);
   await page.goBack();
+  await matched(page, "original");
+  await page.locator("[data-style-choice]").click();
+  await matched(page, "default");
+  assert.equal(await page.evaluate((key) => localStorage.getItem(key), KEY), null, "letting go of a choice kept it");
+  assert.equal(await page.locator("[data-style-choice]").count(), 0);
+  await choose(page, "Glass");
   await matched(page, "glass");
 
   await page.goto(base);

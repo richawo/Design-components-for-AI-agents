@@ -3,7 +3,7 @@ import { useSiteI18n } from "@/components/site/site-i18n";
 
 import { SiteLink as Link } from "@/components/site/site-link";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { CardMedia } from "./card-media";
 import { videoAllowed } from "./card-playback";
 import { TierBadge } from "./component-card";
@@ -36,7 +36,7 @@ export function HomeCatalogue({ groups }: { groups: { id: string; label: string;
       {(!stationary || canPlay) && <button type="button" onClick={() => setPaused((current) => !current)} className="inline-flex min-h-11 items-center gap-2 rounded-md text-[13px] text-site-fg-2 hover:text-site-fg">{paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}{stationary ? (paused ? "Play previews" : "Pause previews") : (paused ? "Resume conveyor" : "Pause conveyor")}</button>}
     </div>
     <div className="space-y-4 sm:space-y-5">{groups.slice(0, 2).map((group, index) => <ConveyorRow key={group.id} cards={group.cards} label={group.label} index={index} paused={paused || !canPlay} stationary={stationary} />)}</div>
-    <div className="mx-auto mt-5 flex max-w-[86rem] flex-wrap justify-between gap-3 px-5 sm:px-8"><Link href="/components" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-site-fg-2 hover:text-site-fg">Explore all components <span aria-hidden="true">↗</span></Link><Link href="/categories/mobile" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-site-fg-3 hover:text-site-fg">React Native collection <span aria-hidden="true">→</span></Link></div>
+    <div className="mx-auto mt-5 flex max-w-[86rem] flex-wrap justify-between gap-3 px-5 sm:px-8"><Link href="/components" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-site-fg-2 hover:text-site-fg">Explore all components <ArrowRight className="size-3.5 rtl:-scale-x-100" strokeWidth={1.75} aria-hidden="true" /></Link><Link href="/categories/mobile" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-site-fg-3 hover:text-site-fg">React Native collection <ArrowRight className="size-3.5 rtl:-scale-x-100" strokeWidth={1.75} aria-hidden="true" /></Link></div>
   </div>);
 }
 

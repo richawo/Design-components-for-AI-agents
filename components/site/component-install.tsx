@@ -97,7 +97,7 @@ export function ComponentInstall({
                       href="/pricing"
                       className="site-btn site-btn-accent min-h-11 px-5"
                     >
-                      Get Pro access <span aria-hidden="true">↗</span>
+                      Get Pro access
                     </Link>
                     <Link
                       href="/account"

@@ -1,8 +1,9 @@
 "use client";
 import { useSiteI18n } from "@/components/site/site-i18n";
 
-import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { useScrollEdges } from "@/lib/use-scroll-edges";
 import { site } from "@/lib/site";
 import { CopyButton } from "./copy-button";
 
@@ -80,6 +81,8 @@ function clients(url: string): Client[] {
 export function AgentConnect({ licenceKey }: { licenceKey?: string | null }) {
   const { localize } = useSiteI18n();
   const id = useId();
+  const tabs = useRef<HTMLDivElement>(null);
+  useScrollEdges(tabs);
   const list = clients(MCP_URL);
   const [active, setActive] = useState(list[0].id);
   const index = list.findIndex((client) => client.id === active);
@@ -101,7 +104,7 @@ export function AgentConnect({ licenceKey }: { licenceKey?: string | null }) {
         <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-site-fg-2">Sign in once in the browser. No key to copy, and you can disconnect from your account at any time.</p>
       </div>
     </div>
-    <div role="tablist" aria-label="Agent" onKeyDown={onKey} className="-mx-1 mt-5 flex gap-1 overflow-x-auto px-1 pb-1">
+    <div ref={tabs} role="tablist" aria-label="Agent" onKeyDown={onKey} className="site-edges -mx-1 mt-5 flex gap-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
       {list.map((client) => <button key={client.id} id={`${id}-${client.id}-tab`} type="button" role="tab" aria-selected={client.id === active} aria-controls={`${id}-panel`} tabIndex={client.id === active ? 0 : -1} onClick={() => setActive(client.id)}
         className={`min-h-10 shrink-0 rounded-full border px-3.5 text-[13px] transition-colors ${client.id === active ? "border-site-ink/25 bg-site-ink/[0.09] text-site-fg" : "border-transparent text-site-fg-2 hover:bg-site-ink/[0.04] hover:text-site-fg"}`}>{client.label}</button>)}
     </div>
@@ -121,7 +124,7 @@ function KeyRoutes({ licenceKey }: { licenceKey: string }) {
     { title: "shadcn registry", shown: `npx shadcn@latest add @design-for-ai-pro/<slug>`, copy: `npx shadcn@latest add @design-for-ai-pro/<slug>`, note: "Add the Pro registry to components.json first. The installation guide has the full example." },
   ];
   return localize(<details className="site-disclosure mt-5 border-t border-site-ink/[0.08] pt-4">
-    <summary className="min-h-11 cursor-pointer text-sm leading-[44px] text-site-fg-2">Use your licence key instead</summary>
+    <summary className="site-summary min-h-11 cursor-pointer text-sm leading-[44px] text-site-fg-2">Use your licence key instead</summary>
     <div className="mt-3 grid gap-4">
       {routes.map((route) => <div key={route.title} className="min-w-0">
         <h3 className="text-[13px] text-site-fg-3">{route.title}</h3>

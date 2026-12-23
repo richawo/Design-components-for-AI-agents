@@ -36,7 +36,7 @@ export const DemoCursor = forwardRef<CursorHandle>(function DemoCursor(_props, r
   return (
     <>
       <style>{CURSOR_CSS}</style>
-      <div ref={el} className="dfa-cursor" aria-hidden="true" data-on="0" dangerouslySetInnerHTML={{ __html: CURSOR_HTML }} />
+      <div ref={el} className="dfa-cursor" data-demo-cursor aria-hidden="true" data-on="0" dangerouslySetInnerHTML={{ __html: CURSOR_HTML }} />
     </>
   );
 });

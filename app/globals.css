@@ -86,9 +86,9 @@ html[dir="rtl"] :is(pre, code, kbd) {
   --site-chosen: rgb(255 255 255 / 0.82);
   --site-chosen-edge: 0 0 0 0.5px rgb(16 16 40 / 0.1), 0 1px 2px rgb(16 16 40 / 0.08), 0 6px 16px -8px rgb(24 24 60 / 0.22);
   --site-field: rgb(255 255 255 / 0.6);
+  --site-sale: #101014;
   --site-hero-near: rgb(255 255 255 / 0.88);
   --site-hero-mid: rgb(255 255 255 / 0.6);
-  --site-header: rgb(247 247 250 / 0.84);
   --site-dim: #f5f5f8;
   --site-dim-amount: 0.5;
 }
@@ -129,9 +129,9 @@ html[data-theme="dark"] {
   --site-field: rgb(255 255 255 / 0.03);
   --site-leak-a: transparent;
   --site-leak-b: transparent;
+  --site-sale: #222227;
   --site-hero-near: rgb(0 0 0 / 0.66);
   --site-hero-mid: rgb(0 0 0 / 0.4);
-  --site-header: rgb(9 9 10 / 0.82);
   --site-dim: #000000;
   --site-dim-amount: 0.18;
 }
@@ -190,8 +190,8 @@ html[data-theme="dark"] {
   /* Clear glass over moving light: the blur is the browser's, the rim is ours. */
   .site-glass {
     background: var(--site-clear);
-    backdrop-filter: blur(22px) saturate(170%);
     -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
     box-shadow: var(--site-clear-edge);
   }
   /* The chosen one in a list or a switch: a small pane lying on the big one. */
@@ -203,11 +203,60 @@ html[data-theme="dark"] {
   }
   .site-field:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-site-ink) 16%, transparent); }
   .site-field:focus-visible { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-site-ink) 45%, transparent); }
+  /* A sideways scroller fades on the side with more to see, and only there (lib/use-scroll-edges.ts). */
+  .site-edges {
+    --edge: 3rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--edge-start), #000 calc(100% - var(--edge-end)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--edge-start), #000 calc(100% - var(--edge-end)), transparent);
+    transition: --edge-start 260ms var(--ease-site), --edge-end 260ms var(--ease-site);
+  }
+  .site-edges[data-back] { --edge-start: var(--edge); }
+  .site-edges[data-forward] { --edge-end: var(--edge); }
+  [dir="rtl"] .site-edges[data-back] { --edge-start: 0px; --edge-end: var(--edge); }
+  [dir="rtl"] .site-edges[data-forward] { --edge-start: var(--edge); }
+  [dir="rtl"] .site-edges[data-forward]:not([data-back]) { --edge-end: 0px; }
+  @media (max-width: 40rem) { .site-edges { --edge: 1.75rem; } }
+  /* A fold's heading, with a drawn chevron in place of the browser's own triangle. */
+  .site-summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; list-style: none; }
+  .site-summary::-webkit-details-marker { display: none; }
+  .site-summary::after {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate 200ms var(--ease-site);
+  }
+  details[open] > .site-summary::after { rotate: 180deg; }
+  /* The page dissolves under whatever is pinned above it, instead of being cut by a line.
+     Each layer fades itself: on a half-transparent parent the browser has no backdrop to blur. */
+  .site-veil { pointer-events: none; }
+  .site-veil::before, .site-veil::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 260ms var(--ease-site); }
+  .site-veil[data-on]::before, .site-veil[data-on]::after { opacity: 1; }
+  .site-veil::before {
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-mask: linear-gradient(#000 62%, transparent), linear-gradient(to right, transparent, #000 var(--veil-side, 0px));
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(#000 62%, transparent) intersect, linear-gradient(to right, transparent, #000 var(--veil-side, 0px));
+  }
+  .site-veil::after {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--veil-side, 0px));
+    mask-image: linear-gradient(to right, transparent, #000 var(--veil-side, 0px));
+    background: linear-gradient(
+      color-mix(in srgb, var(--color-site-bg) 94%, transparent),
+      color-mix(in srgb, var(--color-site-bg) 88%, transparent) 50%,
+      color-mix(in srgb, var(--color-site-bg) 58%, transparent) 72%,
+      color-mix(in srgb, var(--color-site-bg) 20%, transparent) 88%,
+      transparent);
+  }
   /* Menus and sheets, which open over anything. */
   .site-sheet {
     background: var(--color-site-sheet);
-    backdrop-filter: blur(30px) saturate(180%);
     -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
     box-shadow: var(--site-clear-edge), 0 32px 64px -24px rgb(10 10 30 / 0.35);
   }
   /* Folded light, still, for panels that sell something. Both images are frames of our own optics scene. */
@@ -268,6 +317,9 @@ html[data-theme="dark"] .site-grain::after {
 @media (hover: none) and (pointer: coarse) {
   html[data-theme="dark"] .site-grain::after { content: none; }
 }
+
+@property --edge-start { syntax: "<length>"; initial-value: 0px; inherits: false; }
+@property --edge-end { syntax: "<length>"; initial-value: 0px; inherits: false; }
 
 /* A short arc of accent light that travels around a rounded border. Reserved
    for the one thing a page is selling (the Pro plan). */
@@ -358,7 +410,8 @@ html[data-theme="dark"] .site-hero-light { background: var(--night); }
   .site-hero { --hero-copy: 29rem; }
 }
 @media (min-width: 64rem) {
-  .site-hero { height: clamp(44rem, 100svh, 58rem); }
+  /* The offer bar above the header takes the first 2.75rem. */
+  .site-hero { height: clamp(44rem, 100svh - 2.75rem, 58rem); }
   .site-hero-piece { padding: 3rem 0 4rem 50%; }
   .site-hero-copy { height: 100%; justify-content: center; padding: 3rem 2rem 6rem; }
   .site-hero-shade { background: linear-gradient(90deg, var(--site-hero-near), var(--site-hero-mid) 34%, transparent 58%); }
