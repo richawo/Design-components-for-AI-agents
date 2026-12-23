@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import { useEffect } from "react";
 import { flushSync } from "react-dom";
 import { setSiteTheme, useSiteTheme } from "@/lib/site-theme";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -12,6 +13,17 @@ export function ThemeSwitch() {
   const theme = useSiteTheme();
   const reduce = useReducedMotion();
   const next = theme === "dark" ? "light" : "dark";
+
+  // The browser's own bar wears the page's colour. Each navigation writes the light one again.
+  useEffect(() => {
+    const paper = getComputedStyle(document.documentElement).getPropertyValue("--color-site-bg").trim();
+    if (!paper) return;
+    const wear = () => document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => { if (meta.content !== paper) meta.content = paper; });
+    wear();
+    const watch = new MutationObserver(wear);
+    watch.observe(document.head, { childList: true });
+    return () => watch.disconnect();
+  }, [theme]);
 
   const change = (button: HTMLElement) => {
     if (reduce || !document.startViewTransition) return setSiteTheme(next);
