@@ -6768,7 +6768,7 @@
     ],
     "theme": "dark",
     "previewHeight": 960,
-    "usage": "import { PlanChange } from \"@/components/design-for-ai/billing-plan-change\";\n\n<PlanChange\n  currentPlanId=\"studio\"\n  currentInterval=\"monthly\"\n  seats={8}\n  periodStart=\"2026-09-24\"\n  periodEnd=\"2026-10-23\"\n  today=\"2026-10-10\"\n  paymentLabel=\"•••• 4242\"\n  onConfirm={async (quote) => {\n    await fetch(\"/api/subscription\", { method: \"PATCH\", body: JSON.stringify(quote.to) });\n  }}\n/>",
+    "usage": "import { PlanChange } from \"@/components/design-for-ai/billing-plan-change\";\n\n<PlanChange\n  currentPlanId=\"studio\"\n  currentInterval=\"monthly\"\n  seats={8}\n  periodStart=\"2026-09-24\"\n  periodEnd=\"2026-10-23\"\n  today=\"2026-10-10\"\n  paymentLabel=\"•••• 4242\"\n  onConfirm={async (quote) => {\n    const response = await fetch(\"/api/subscription\", {\n      method: \"PATCH\",\n      headers: { \"Content-Type\": \"application/json\" },\n      body: JSON.stringify(quote.to),\n    });\n    if (!response.ok) throw new Error(\"Subscription change was not confirmed.\");\n  }}\n/>",
     "props": [
       {
         "name": "plans",
@@ -6851,7 +6851,7 @@
       {
         "name": "onConfirm",
         "type": "(quote: PlanChangeQuote) => Promise<void> | void",
-        "description": "Called with the quote the receipt showed. Return a promise to hold the loading state; reject it to show the declined state. Defaults to a 900ms fake."
+        "description": "Called with the displayed local estimate. Return a `Promise` to keep confirmation pending; reject it to show an error. Confirmation is disabled without a handler. The demo supplies a simulated handler."
       },
       {
         "name": "accent",
@@ -49157,7 +49157,7 @@
         "name": "live",
         "type": "boolean",
         "default": "false",
-        "description": "Announce the settled value politely to screen readers. The rolling glyphs are always hidden from them."
+        "description": "Enable polite announcements of the target value. Rolling digits are hidden from assistive technology; one text node exposes the target before the animation finishes."
       },
       {
         "name": "className",
