@@ -19,6 +19,8 @@ Team owners use one of the 10 seats and can invite nine additional email address
 
 Checkout works the price out again when the buyer presses the button. If it has gone up since the page showed it, checkout stops, says so and shows the new price. An open Checkout page keeps the price it was opened at for its hour.
 
+The payment page carries Design for AI's name, icon and colours through `CHECKOUT_LOOK` in `lib/commerce/billing.ts`. The Stripe account's own branding belongs to Yaps: leave it alone.
+
 Each step is its own Stripe price on the same product, with `app` and `plan` metadata, in `STRIPE_PRICE_PRO_LIFETIME_49` and so on in `wrangler.jsonc`. To change the steps: create the Stripe prices, add their variables here and in `CommerceEnv`, then edit `LAUNCH_STEPS`. `tests/launch-price.test.ts` fails if a price has no variable. Never remove the variable of a price that has sold: fulfilment and renewals recognise a plan by it.
 
 ## Entitlements and billing events

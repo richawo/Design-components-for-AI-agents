@@ -47,6 +47,17 @@ async function customerFor(env: CommerceEnv, user: AccountUser, stripe: Stripe) 
   return customer.id;
 }
 
+/**
+ * Stripe's page wears this site's look. The Stripe account is shared with Yaps, whose own name and
+ * colours would otherwise greet the buyer; this changes our checkouts and no others. The icon is read
+ * from the live site, because Stripe can't reach a local one, and checkout still opens without it.
+ */
+const CHECKOUT_LOOK: Stripe.Checkout.SessionCreateParams.BrandingSettings = {
+  display_name: "Design for AI",
+  icon: { type: "url", url: "https://design.yaps.ai/brand/checkout-icon.png" },
+  background_color: "#f5f5f8", button_color: "#101014", border_style: "pill", font_family: "inter",
+};
+
 /** The price went up between showing it and charging it. The buyer sees the new one and decides again. */
 export class PriceMoved extends CommerceError {
   constructor(public sale: Sale) { super(409, "The price has just gone up. Here is the new one, and nothing has been charged."); }
@@ -98,7 +109,7 @@ export async function startCheckout(env: CommerceEnv, user: AccountUser, planId:
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${appUrl(env)}/api/license/claim?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl(env)}/pricing?cancelled=1`, allow_promotion_codes: true,
-      billing_address_collection: "auto", customer_update: { address: "auto" },
+      branding_settings: CHECKOUT_LOOK, billing_address_collection: "auto", customer_update: { address: "auto" },
       metadata: { app: APP, user_id: user.id, plan: plan.id },
       integration_identifier: pending.integration_label, expires_at: pending.expires_at,
       ...(env.STRIPE_AUTOMATIC_TAX === "true" ? { automatic_tax: { enabled: true } } : {}),
