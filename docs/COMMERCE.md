@@ -13,6 +13,14 @@ Design for AI uses email-code sign-in and hosted Stripe Checkout, following the 
 
 Team owners use one of the 10 seats and can invite nine additional email addresses. Each member signs in with the invited address and receives a personal key. Only the owner manages seats and billing. Removing a member disables their key immediately. Invitations are stored before email delivery and can be retried without allocating another seat.
 
+## Launch prices
+
+`LAUNCH_STEPS` in `lib/pricing.ts` holds the lifetime prices and how many sales each lasts for: 50 at $49 (Team $149), 100 at $79 ($229), 150 at $129 ($349), then the list prices of $179 and $499. The step is worked out from the lifetime licences created since `LAUNCH_FROM`, refunds included, so nobody has to change a price by hand and a refund never lowers it. `GET /api/sale` gives today's prices and the number left; every price on the site reads it, and shows nothing until it answers.
+
+Checkout works the price out again when the buyer presses the button. If it has gone up since the page showed it, checkout stops, says so and shows the new price. An open Checkout page keeps the price it was opened at for its hour.
+
+Each step is its own Stripe price on the same product, with `app` and `plan` metadata, in `STRIPE_PRICE_PRO_LIFETIME_49` and so on in `wrangler.jsonc`. To change the steps: create the Stripe prices, add their variables here and in `CommerceEnv`, then edit `LAUNCH_STEPS`. `tests/launch-price.test.ts` fails if a price has no variable. Never remove the variable of a price that has sold: fulfilment and renewals recognise a plan by it.
+
 ## Entitlements and billing events
 
 Version 2 keys carry a signed account identity and licence ID. Every Pro request checks D1 for the current paid period and team membership. This applies to source downloads, registry items, source panels and the remote MCP server. The same key continues working after a paid annual renewal. Version 1 manual keys retain their original expiry and revocation contract.
@@ -66,7 +74,7 @@ The runtime does not need permission to create prices, manage webhook endpoints,
 
 Resend uses a sending-only key restricted to `yaps.ai`. The sender is `Design for AI <hello@yaps.ai>`. Transactional code, licence and invitation emails do not opt users into marketing.
 
-The four price IDs and the dedicated portal configuration are plain variables in `wrangler.jsonc`. Product metadata uses `app=design-yaps`; subscription metadata also binds the account ID. Price validation checks product ownership, currency, amount, cadence and plan before creating checkout.
+The price IDs and the dedicated portal configuration are plain variables in `wrangler.jsonc`. Product metadata uses `app=design-yaps`; subscription metadata also binds the account ID. Price validation checks product ownership, currency, amount, cadence and plan before creating checkout.
 
 ## Tax configuration
 

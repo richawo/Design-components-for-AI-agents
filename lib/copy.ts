@@ -33,6 +33,10 @@ export const PRICING_FAQ: QA[] = [
     a: "Every Pro component's code, natural-language prompt and JSON prompt; access to the private shadcn registry and the Pro tools in the MCP server; and every Pro component we release while your licence is active. Lifetime means exactly that: no renewal.",
   },
   {
+    q: "Will the price go up?",
+    a: "Yes. It starts low and steps up as copies sell, and the number left at today's price is the real one. Whatever you pay is the only payment: a later rise never reaches you, and new components keep arriving.",
+  },
+  {
     q: "Can I use components in client work and products I sell?",
     a: "Yes. Free components are MIT. Pro components can be used in unlimited personal and commercial projects, including client work. What you can't do is redistribute or resell the components themselves, or put them in a competing component library or template marketplace.",
   },
