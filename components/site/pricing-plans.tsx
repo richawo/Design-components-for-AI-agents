@@ -200,7 +200,7 @@ function Card({
         <span className="text-5xl font-semibold tracking-[-0.05em] text-site-fg">
           {price === null ? <span className="invisible">$00</span> : <>$<CountUp value={price} delay={0.45 + order * 0.06} /></>}
         </span>
-        {price !== null && was !== undefined && was > price && <s className="site-rise text-[20px] tracking-[-0.03em] text-site-fg-3">{`$${was}`}</s>}
+        {price !== null && was !== undefined && was > price && <s className="site-rise text-[20px] tracking-[-0.03em] text-site-fg-2">{`$${was}`}</s>}
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
             key={suffix}

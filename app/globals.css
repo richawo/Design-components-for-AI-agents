@@ -123,7 +123,7 @@ html[data-theme="dark"] {
   --site-hover: #e4e4e7;
   --site-silver: linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #8e8e96 100%);
   --site-light: #14080a url("/site/light-dawn.webp") center / cover;
-  --site-plan-light: linear-gradient(rgb(14 12 20 / 0.6), rgb(14 12 20 / 0.86)), url("/site/light-dawn.webp") 60% 30% / cover no-repeat;
+  --site-plan-light: linear-gradient(rgb(14 12 20 / 0.66), rgb(14 12 20 / 0.86)), url("/site/light-dawn.webp") 60% 30% / cover no-repeat;
   --site-chosen: rgb(255 255 255 / 0.08);
   --site-chosen-edge: inset 0 1px 0 rgb(255 255 255 / 0.07);
   --site-field: rgb(255 255 255 / 0.03);

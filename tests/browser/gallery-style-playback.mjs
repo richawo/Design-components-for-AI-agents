@@ -24,7 +24,8 @@ async function context(options = {}, paid = true) {
 async function choose(page, name) {
   // The choice is made on a component page and kept; the gallery wears it from the next visit.
   await page.evaluate(([key, style]) => localStorage.setItem(key, style), [KEY, name.toLowerCase()]);
-  await page.reload();
+  // A fresh visit: a style named in the address would win over the one that was kept.
+  await page.goto(`${base}/components`);
 }
 const readCards = (page) => page.locator(".component-card").evaluateAll((cards, glass) => cards.map((card) => ({
   href: card.getAttribute("href"),

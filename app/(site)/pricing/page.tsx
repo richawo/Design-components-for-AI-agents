@@ -26,7 +26,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const prices = Object.fromEntries(PLANS.map((p) => [p.id, p.price]));
   return (
     localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "pricing")}><div className="relative isolate mx-auto max-w-[86rem] px-5 pb-28 sm:px-8">
-      <div aria-hidden="true" className="site-light absolute -top-16 left-1/2 -z-10 h-[46rem] w-screen -translate-x-1/2 opacity-70 [mask-image:linear-gradient(180deg,#000_30%,transparent)]" />
+      <div aria-hidden="true" className="site-light absolute -top-16 left-1/2 -z-10 h-[46rem] w-screen -translate-x-1/2 opacity-60 sm:opacity-70 [mask-image:linear-gradient(180deg,#000_30%,transparent)]" />
       <JsonLd
         data={[
           faqJsonLd(PRICING_FAQ),
