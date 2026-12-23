@@ -26480,5 +26480,7 @@
   "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "Kaldes når et tema er valgt. Sidefoden ændrer sin egen palet; anvende temaet på resten af ​​siden her.",
   "Dark or light for the whole scene: window, desk and transport.": "Mørk eller lys til hele scenen: vindue, skrivebord og transport.",
   "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "Unikke stabile id'er, etiketter, beskrivelser, valgfrie noter, valgfrit ikon og deaktiveret tilstand. Stabile ID-nøgler bevarer fokuserede muligheder gennem værtsgenbestilling.",
-  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Hvide fliser på #070708, eller blækfliser på #f3f3f4 papir."
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Hvide fliser på #070708, eller blækfliser på #f3f3f4 papir.",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Holder et kort med det angivne id åbent, så programmet, der indlejrer komponenten, kan styre kortstakken. Enhver anden værdi eller null vender tilbage til stakvisningen. Hvis egenskaben ændres, efter at komponenten er monteret, skifter det åbne kort; uden egenskaben åbner den besøgende kort ved at trykke på dem.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Stor titel. En lang titel bliver på én linje ved siden af knappen til at tilføje. Først formindskes skriftstørrelsen, så titlen kan være der; først derefter afkortes teksten."
 }

@@ -26489,5 +26489,7 @@
   "⌘Z undoes · export writes an SVG": "⌘Z يتراجع · التصدير يكتب SVG",
   "⌥Space": "⌥الفضاء",
   "⌥⌘M on a selection": "⌥⌘M على الاختيار",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "تُبقي بطاقة مفتوحة بحسب id كي يتمكن التطبيق الذي يضم المكوّن من التحكم في رزمة البطاقات. أي قيمة أخرى، أو null، تعيد العرض إلى الرزمة. يؤدي تغيير هذه الخاصية بعد تركيب المكوّن في الواجهة إلى تغيير البطاقة المفتوحة؛ وعند إغفالها، يفتح الزائر البطاقات بالنقر عليها.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "عنوان كبير. يبقى العنوان الطويل في سطر واحد بجوار زر الإضافة؛ يُصغَّر حجم الخط أولًا ليلائم المساحة، ثم يُقتطع النص إذا لزم الأمر."
 }

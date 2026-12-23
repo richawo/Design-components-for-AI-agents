@@ -26490,5 +26490,7 @@
   "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "Izsauc, kad ir izvēlēta tēma. Kājene maina savu paleti; piemērojiet tēmu pārējai lapas daļai šeit.",
   "Dark or light for the whole scene: window, desk and transport.": "Tumšs vai gaišs visai ainai: logs, rakstāmgalds un transports.",
   "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "Unikāli stabili ID, etiķetes, apraksti, izvēles piezīmes, izvēles ikona un atspējots stāvoklis. Stabilās ID atslēgas saglabā mērķtiecīgas iespējas, izmantojot resursdatora pārkārtošanu.",
-  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Baltas flīzes uz #070708 vai tintes flīzes uz #f3f3f4 papīra."
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Baltas flīzes uz #070708 vai tintes flīzes uz #f3f3f4 papīra.",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Saglabā kartīti ar norādīto id atvērtu, lai lietotne, kurā komponents ir iekļauts, varētu vadīt kartīšu kaudzi. Jebkura cita vērtība vai null atjauno kaudzes skatu. Mainot šo īpašību pēc komponenta pievienošanas saskarnei, mainās atvērtā kartīte; ja īpašība nav norādīta, apmeklētājs atver kartītes ar pieskārienu.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Liels virsraksts. Garš virsraksts paliek vienā rindā blakus pievienošanas pogai: vispirms tiek samazināts fonta lielums, lai teksts ietilptu, un tikai pēc tam teksts tiek saīsināts."
 }

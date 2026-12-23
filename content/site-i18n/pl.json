@@ -26495,5 +26495,7 @@
   "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "Wywoływana po wybraniu motywu. Stopka zmienia własną paletę; zastosuj motyw do reszty strony tutaj.",
   "Dark or light for the whole scene: window, desk and transport.": "Ciemno lub jasno dla całej sceny: okno, biurko i transport.",
   "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "Unikalne stabilne identyfikatory, etykiety, opisy, opcjonalne notatki, opcjonalna ikona i stan wyłączony. Stabilne klucze identyfikacyjne zachowują skupione opcje poprzez zmianę kolejności hostów.",
-  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Białe kafelki na #070708 lub atramentowe kafelki na papierze #f3f3f4."
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Białe kafelki na #070708 lub atramentowe kafelki na papierze #f3f3f4.",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Utrzymuje otwartą kartę o wskazanym id, aby aplikacja osadzająca komponent mogła sterować stosem kart. Każda inna wartość lub null przywraca widok stosu. Zmiana tej właściwości po zamontowaniu komponentu zmienia otwartą kartę; jeśli właściwość pominięto, użytkownik otwiera karty dotknięciem.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Duży tytuł. Długi tytuł pozostaje w jednym wierszu obok przycisku dodawania: najpierw zmniejsza się rozmiar czcionki, aby tekst się zmieścił, a dopiero potem tekst jest ucinany."
 }

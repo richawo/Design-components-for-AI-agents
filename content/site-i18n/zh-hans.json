@@ -26488,5 +26488,7 @@
   "⌘Z undoes · export writes an SVG": "⌘Z 撤消·导出写入 SVG",
   "⌥Space": "⌥空间",
   "⌥⌘M on a selection": "⌥⌘M 选择一个",
-  "日本語": "日本語"
+  "日本語": "日本語",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "按 id 保持某张卡片展开，让嵌入该组件的应用能够控制卡片堆叠。其他值或 null 会使界面返回卡片堆叠视图。组件挂载后更改此属性会切换展开的卡片；省略此属性时，访客通过轻点打开卡片。",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "大标题。较长的标题仍在添加按钮旁保持单行显示，先缩小字号以适应空间，仍然放不下时才截断文字。"
 }

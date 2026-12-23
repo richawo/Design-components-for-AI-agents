@@ -26490,5 +26490,7 @@
   "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "Helistatakse, kui teema on valitud. Jalus muudab oma paletti; rakendage teemat ülejäänud lehele siin.",
   "Dark or light for the whole scene: window, desk and transport.": "Tume või hele kogu stseeni jaoks: aken, laud ja transport.",
   "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "Unikaalsed stabiilsed ID-d, sildid, kirjeldused, valikulised märkused, valikuline ikoon ja keelatud olek. Stabiilsed ID-võtmed säilitavad hosti ümberjärjestamise kaudu keskendunud valikud.",
-  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Valged plaadid #070708 või tindiplaadid #f3f3f4 paberil."
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Valged plaadid #070708 või tindiplaadid #f3f3f4 paberil.",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Hoiab määratud id-ga kaardi avatuna, et komponenti sisaldav rakendus saaks kaardipakki juhtida. Mis tahes muu väärtus või null viib tagasi kaardipaki vaatesse. Selle omaduse muutmine pärast komponendi lisamist kasutajaliidesesse muudab avatud kaarti; omaduse puudumisel avab külastaja kaarte puudutades.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Suur pealkiri. Pikk pealkiri jääb lisamisnupu kõrvale ühele reale: esmalt vähendatakse fondi suurust, et tekst mahuks, ja alles seejärel kärbitakse teksti."
 }

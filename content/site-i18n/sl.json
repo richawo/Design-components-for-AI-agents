@@ -26489,5 +26489,7 @@
   "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "Pokliče se, ko je izbrana tema. Noga spremeni lastno paleto; tukaj uporabite temo za preostali del strani.",
   "Dark or light for the whole scene: window, desk and transport.": "Temno ali svetlo za celotno sceno: okno, mizo in transport.",
   "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "Edinstveni stabilni ID-ji, oznake, opisi, izbirne opombe, izbirna ikona in onemogočeno stanje. Ključi stabilnega ID-ja ohranijo usmerjene možnosti s prerazporeditvijo gostitelja.",
-  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Bele ploščice na #070708 ali ploščice s črnilom na papirju #f3f3f4."
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Bele ploščice na #070708 ali ploščice s črnilom na papirju #f3f3f4.",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Ohranja odprto kartico z določenim id, tako da lahko aplikacija, ki vključuje komponento, upravlja sklad kartic. Katera koli druga vrednost ali null vrne prikaz sklada. Sprememba te lastnosti po dodajanju komponente v vmesnik spremeni odprto kartico; če lastnost izpustite, obiskovalec odpira kartice z dotikom.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Velik naslov. Dolg naslov ostane v eni vrstici ob gumbu za dodajanje: najprej se zmanjša velikost pisave, da se naslov prilega, šele nato se besedilo skrajša."
 }

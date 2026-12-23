@@ -26493,5 +26493,7 @@
   "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "Apelat atunci când este aleasă o temă. Subsolul își schimbă propria paletă; aplicați tema pentru restul paginii aici.",
   "Dark or light for the whole scene: window, desk and transport.": "Întuneric sau lumină pentru întreaga scenă: fereastră, birou și transport.",
   "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "ID-uri stabile unice, etichete, descrieri, note opționale, pictogramă opțională și stare dezactivată. Cheile ID stabile păstrează opțiunile concentrate prin reordonarea gazdei.",
-  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Dale albe pe #070708 sau plăci cu cerneală pe hârtie #f3f3f4."
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Dale albe pe #070708 sau plăci cu cerneală pe hârtie #f3f3f4.",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Menține deschis un card pe baza valorii id, astfel încât aplicația care încorporează componenta să poată controla stiva de carduri. Orice altă valoare sau null readuce afișarea stivei. Schimbarea acestei proprietăți după montarea componentei schimbă cardul deschis; dacă proprietatea este omisă, vizitatorul deschide cardurile prin atingere.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Titlu mare. Un titlu lung rămâne pe un singur rând lângă butonul de adăugare: mai întâi se micșorează pentru a încăpea și abia apoi este trunchiat."
 }

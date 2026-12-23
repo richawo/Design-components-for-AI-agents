@@ -26483,5 +26483,7 @@
   "Called when a theme is chosen. The footer changes its own palette; apply the theme to the rest of the page here.": "Volá sa, keď je vybratá téma. Päta mení svoju vlastnú paletu; tu použite tému na zvyšok stránky.",
   "Dark or light for the whole scene: window, desk and transport.": "Tmavé alebo svetlé pre celú scénu: okno, stôl a transport.",
   "Unique stable IDs, labels, descriptions, optional notes, optional icon and disabled state. Stable ID keys retain focused options through host reordering.": "Jedinečné stabilné ID, štítky, popisy, voliteľné poznámky, voliteľná ikona a vypnutý stav. Kľúče stabilného ID si zachovávajú cielené možnosti prostredníctvom zmeny poradia hostiteľa.",
-  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Biele dlaždice na #070708 alebo atramentové dlaždice na papieri #f3f3f4."
+  "White tiles on #070708, or ink tiles on #f3f3f4 paper.": "Biele dlaždice na #070708 alebo atramentové dlaždice na papieri #f3f3f4.",
+  "Holds a card open by id so a host can drive the stack. Any other value, or null, returns to the stack. Changes after mount move it; leave it out and the visitor opens cards by tapping.": "Ponechá kartu so zadaným id otvorenú, aby aplikácia, ktorá komponent začleňuje, mohla ovládať balík kariet. Akákoľvek iná hodnota alebo null vráti zobrazenie balíka. Zmena tejto vlastnosti po pripojení komponentu zmení otvorenú kartu; ak vlastnosť vynecháte, návštevník otvára karty klepnutím.",
+  "Large title. A long one stays on one line beside the add button, shrinking to fit before it truncates.": "Veľký nadpis. Dlhý nadpis zostáva v jednom riadku vedľa tlačidla na pridanie. Najprv sa zmenší písmo, aby sa text zmestil; až potom sa text skráti."
 }
