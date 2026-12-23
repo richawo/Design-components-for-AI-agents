@@ -780,9 +780,11 @@ const OVERCAST: GlassPalette = { deep: [128, 133, 146], body: [164, 169, 180], l
 
 function dayLight(room: GlassRoom, lamps: number): GlassPalette {
   const lit = daylight(lightAt(room.warmth, 1));
-  const level = room.on && lamps ? (room.light / 100) ** 0.35 * (room.lamps.length / lamps) ** 0.6 : 0;
+  const power = room.on && lamps ? (room.light / 100) * (room.lamps.length / lamps) : 0;
+  // Colour builds until a third of full power. Beyond that, more light bleaches the room.
+  const level = Math.min(1, power / 0.34) ** 0.9, glare = Math.max(0, power - 0.3) * 0.75;
   const shade = (key: keyof GlassPalette): Rgb => {
-    const [r, g, b] = OVERCAST[key].map((v, i) => Math.round(v + (lit[key][i] - v) * level));
+    const [r, g, b] = OVERCAST[key].map((v, i) => { const c = v + (lit[key][i] - v) * level; return Math.round(c + (255 - c) * glare); });
     return [r, g, b];
   };
   return { deep: shade("deep"), body: shade("body"), light: shade("light"), glint: shade("glint") };
