@@ -10,7 +10,9 @@ afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 function fixture(subscription = false) {
   const { env, sql } = commerceFixture();
-  env.STRIPE_PRICE_PRO_LIFETIME = "price_life";
+  env.STRIPE_PRICE_PRO_LIFETIME = "price_full";
+  env.STRIPE_PRICE_PRO_LIFETIME_49 = "price_life";
+  env.STRIPE_PRICE_PRO_LIFETIME_79 = "price_life_79";
   env.STRIPE_PRICE_PRO_YEARLY = "price_year";
   env.STRIPE_PRICE_TEAM_LIFETIME = "price_team";
   const user = { id: "usr_owner", email: "owner@example.invalid", stripe_customer_id: "cus_design" };
@@ -22,14 +24,14 @@ function fixture(subscription = false) {
     payments: { data: [{ payment: { type: "payment_intent", payment_intent: "pi_design" } }] } };
   const sub = { id: "sub_design", customer: user.stripe_customer_id, metadata: { app: APP, user_id: user.id }, status: "active",
     latest_invoice: invoice, items: { data: [{ price: { id: "price_year" }, current_period_end: Math.floor(Date.now() / 1000) + 365 * 86400 }] } };
-  const charge = { id: "ch_design", payment_intent: "pi_design", amount: 17900, amount_refunded: 0, disputed: false };
+  const charge = { id: "ch_design", payment_intent: "pi_design", amount: 4900, amount_refunded: 0, disputed: false };
   const disputes: { status: string }[] = [];
   const client = {
     checkout: { sessions: { retrieve: vi.fn(async () => session), list: vi.fn(async () => ({ data: [session] })), create: vi.fn(), expire: vi.fn() } },
     subscriptions: { retrieve: vi.fn(async () => sub) }, invoices: { retrieve: vi.fn(async () => invoice) },
     paymentIntents: { retrieve: vi.fn(async () => ({ latest_charge: charge })) }, charges: { retrieve: vi.fn(async () => charge) },
     disputes: { list: vi.fn(async () => ({ data: disputes, has_more: false })) },
-    prices: { retrieve: vi.fn(async () => ({ active: true, currency: "usd", unit_amount: 17900, recurring: null, metadata: { plan: "pro-lifetime" }, product: { metadata: { app: APP } } })) },
+    prices: { retrieve: vi.fn(async () => ({ active: true, currency: "usd", unit_amount: 4900, recurring: null, metadata: { plan: "pro-lifetime" }, product: { metadata: { app: APP } } })) },
     customers: { retrieve: vi.fn(async () => ({ id: user.stripe_customer_id, metadata: { app: APP, user_id: user.id } })), create: vi.fn() },
   };
   const mail = vi.fn(async () => new Response('{}', { status: 200 }));

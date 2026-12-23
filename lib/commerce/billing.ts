@@ -1,11 +1,12 @@
 import "server-only";
 import crypto from "node:crypto";
 import Stripe from "stripe";
-import { PLANS, planById } from "@/lib/pricing";
+import { PLANS, planById, stripePrices, type Sale } from "@/lib/pricing";
 import type { Plan } from "@/lib/license";
 import type { CommerceEnv } from "./env";
 import { CommerceError } from "./env";
 import type { AccountUser } from "./auth";
+import { currentSale } from "./sale";
 
 export const APP = "design-yaps";
 export const objectId = (value: string | { id: string } | null | undefined) => typeof value === "string" ? value : value?.id ?? null;
@@ -16,7 +17,7 @@ export function stripeClient(env: CommerceEnv) {
 }
 
 export function planForPrice(env: CommerceEnv, id: string) {
-  return PLANS.find((p) => env[p.stripePriceEnv as keyof CommerceEnv] === id);
+  return PLANS.find((p) => stripePrices(p).some((known) => env[known.env as keyof CommerceEnv] === id));
 }
 
 export const appUrl = (env: CommerceEnv) => (env.NEXT_PUBLIC_SITE_URL || "https://design.yaps.ai").replace(/\/$/, "");
@@ -46,10 +47,18 @@ async function customerFor(env: CommerceEnv, user: AccountUser, stripe: Stripe) 
   return customer.id;
 }
 
-export async function startCheckout(env: CommerceEnv, user: AccountUser, planId: string, stripe = stripeClient(env)) {
+/** The price went up between showing it and charging it. The buyer sees the new one and decides again. */
+export class PriceMoved extends CommerceError {
+  constructor(public sale: Sale) { super(409, "The price has just gone up. Here is the new one, and nothing has been charged."); }
+}
+
+export async function startCheckout(env: CommerceEnv, user: AccountUser, planId: string, stripe = stripeClient(env), shown?: number) {
   const plan = planById(planId);
   if (!plan) throw new CommerceError(400, "Choose a valid plan.");
-  const priceId = env[plan.stripePriceEnv as keyof CommerceEnv];
+  const sale = await currentSale(env);
+  const amount = sale.prices[plan.id];
+  if (shown !== undefined && shown < amount) throw new PriceMoved(sale);
+  const priceId = env[stripePrices(plan).find((known) => known.price === amount)!.env as keyof CommerceEnv];
   if (typeof priceId !== "string" || !priceId.startsWith("price_")) throw new CommerceError(503, "This plan is temporarily unavailable.");
   return withBillingLock(env, user.id, async () => {
     const existing = await env.COMMERCE_DB.prepare(
@@ -58,7 +67,7 @@ export async function startCheckout(env: CommerceEnv, user: AccountUser, planId:
     if (existing) throw new CommerceError(409, "You already have a licence. Manage it from your account to avoid another charge.");
     const price = await stripe.prices.retrieve(priceId, { expand: ["product"] });
     const product = typeof price.product === "string" ? null : price.product;
-    if (!price.active || price.currency !== "usd" || price.unit_amount !== plan.price * 100 || !product || product.deleted || product.metadata.app !== APP || price.metadata.plan !== plan.id || Boolean(price.recurring) !== (plan.mode === "subscription") || (price.recurring && (price.recurring.interval !== "year" || price.recurring.interval_count !== 1))) {
+    if (!price.active || price.currency !== "usd" || price.unit_amount !== amount * 100 || !product || product.deleted || product.metadata.app !== APP || price.metadata.plan !== plan.id || Boolean(price.recurring) !== (plan.mode === "subscription") || (price.recurring && (price.recurring.interval !== "year" || price.recurring.interval_count !== 1))) {
       throw new Error("Configured price does not match this product");
     }
     const customer = await customerFor(env, user, stripe);
@@ -68,7 +77,8 @@ export async function startCheckout(env: CommerceEnv, user: AccountUser, planId:
       const previous = await stripe.checkout.sessions.retrieve(pending.session_id);
       if (objectId(previous.customer) !== customer || previous.metadata?.user_id !== user.id || previous.metadata?.app !== APP) throw new Error("Pending checkout ownership mismatch");
       if (previous.status === "complete") throw new CommerceError(409, "Your payment is being processed. Your licence will appear in your account shortly.");
-      if (previous.status === "open" && pending.plan_id === plan.id && previous.url) return previous.url;
+      // Someone who opened checkout at a lower price keeps it for the hour that page lasts.
+      if (previous.status === "open" && pending.plan_id === plan.id && previous.url && (previous.amount_subtotal ?? 0) <= amount * 100) return previous.url;
       if (previous.status === "open") await stripe.checkout.sessions.expire(previous.id);
       pending = null;
     } else if (pending && (pending.plan_id !== plan.id || pending.expires_at < Date.now() / 1000 + 1800)) {
@@ -95,7 +105,7 @@ export async function startCheckout(env: CommerceEnv, user: AccountUser, planId:
       ...(plan.mode === "subscription" ? { subscription_data: { metadata: { app: APP, user_id: user.id } } } : { invoice_creation: { enabled: true }, payment_intent_data: { metadata: { app: APP, user_id: user.id } } }),
     };
     // Persist the request before calling Stripe so retries after a timeout use identical parameters and key.
-    const session = await stripe.checkout.sessions.create(params, { idempotencyKey: `${APP}:checkout:${pending.id}` });
+    const session = await stripe.checkout.sessions.create(params, { idempotencyKey: `${APP}:checkout:${pending.id}:${amount}` });
     if (!session.url) throw new Error("Checkout returned no URL");
     await env.COMMERCE_DB.prepare("UPDATE checkout_requests SET session_id=? WHERE user_id=? AND id=?").bind(session.id, user.id, pending.id).run();
     return session.url;

@@ -17,6 +17,13 @@ export type CommerceEnv = {
   STRIPE_PRICE_PRO_LIFETIME?: string;
   STRIPE_PRICE_TEAM_YEARLY?: string;
   STRIPE_PRICE_TEAM_LIFETIME?: string;
+  /** One for each launch price: see LAUNCH_STEPS in lib/pricing.ts. */
+  STRIPE_PRICE_PRO_LIFETIME_49?: string;
+  STRIPE_PRICE_PRO_LIFETIME_79?: string;
+  STRIPE_PRICE_PRO_LIFETIME_129?: string;
+  STRIPE_PRICE_TEAM_LIFETIME_149?: string;
+  STRIPE_PRICE_TEAM_LIFETIME_229?: string;
+  STRIPE_PRICE_TEAM_LIFETIME_349?: string;
 };
 
 export async function commerceEnv(): Promise<CommerceEnv> {

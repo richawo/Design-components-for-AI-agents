@@ -17,3 +17,44 @@ export const PLANS: {
 ];
 
 export const planById = (id: string) => PLANS.find((p) => p.id === id);
+
+/**
+ * The launch prices. Each step lasts until that many lifetime licences, Pro and Team together, have
+ * sold since LAUNCH_FROM; after the last one the prices in PLANS return. Sales alone move the price,
+ * so the number left that the site shows is always the real one.
+ *
+ * Every price needs its own Stripe price, in the plan's variable with the price on the end:
+ * STRIPE_PRICE_PRO_LIFETIME_49.
+ */
+export const LAUNCH_FROM = Date.UTC(2026, 11, 23);
+type LaunchPlan = "pro-lifetime" | "team-lifetime";
+export const LAUNCH_STEPS: ({ until: number } & Record<LaunchPlan, number>)[] = [
+  { until: 50, "pro-lifetime": 49, "team-lifetime": 149 },
+  { until: 150, "pro-lifetime": 79, "team-lifetime": 229 },
+  { until: 300, "pro-lifetime": 129, "team-lifetime": 349 },
+];
+
+export type Sale = {
+  /** What each plan costs now. */
+  prices: Record<Plan, number>;
+  /** Null once the launch is over. */
+  launch: { left: number; of: number; next: Record<LaunchPlan, number> } | null;
+};
+
+export function saleAt(sold: number): Sale {
+  const prices = Object.fromEntries(PLANS.map((plan) => [plan.id, plan.price])) as Sale["prices"];
+  const index = LAUNCH_STEPS.findIndex((step) => sold < step.until);
+  if (index < 0) return { prices, launch: null };
+  const step = LAUNCH_STEPS[index], after = LAUNCH_STEPS[index + 1];
+  const next = { "pro-lifetime": after?.["pro-lifetime"] ?? prices["pro-lifetime"], "team-lifetime": after?.["team-lifetime"] ?? prices["team-lifetime"] };
+  return {
+    prices: { ...prices, "pro-lifetime": step["pro-lifetime"], "team-lifetime": step["team-lifetime"] },
+    launch: { left: step.until - sold, of: step.until - (LAUNCH_STEPS[index - 1]?.until ?? 0), next },
+  };
+}
+
+/** Every price a plan has been or will be sold at, with the variable that holds its Stripe price. */
+export function stripePrices(plan: (typeof PLANS)[number]) {
+  const launch = plan.id === "pro-lifetime" || plan.id === "team-lifetime" ? LAUNCH_STEPS.map((step) => step[plan.id as LaunchPlan]) : [];
+  return [{ price: plan.price, env: plan.stripePriceEnv }, ...launch.map((price) => ({ price, env: `${plan.stripePriceEnv}_${price}` }))];
+}
