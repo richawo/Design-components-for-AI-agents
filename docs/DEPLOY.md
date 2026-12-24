@@ -138,6 +138,22 @@ to `richawo/Design-components-for-AI-agents`, with `main` as the production
 branch and all paths watched. Every push syncs Pro source, validates the
 registry, checks TypeScript, runs the tests, builds the Worker and deploys it.
 
+**Cloudflare stops a build at about thirty minutes.** On 24 December 2026 one was
+cut off 45 seconds after its version went live. What keeps it short, without
+dropping a check:
+
+- `sync-pro.mjs` leaves dated `_site/research/20*` folders behind, apart from
+  the ones the current approval and its translation reviews name. They were
+  1.7 GB of a 2 GB download and grow daily.
+- The public corpus is packed on every core (`pack-public-content.mjs`), with
+  the same bytes as before.
+- The locale audit runs beside the strict registry, and tests use two workers.
+  Each needs up to 3 GB, so two is the limit on an 8 GB builder.
+- Rehearsal uploads skip the static files. The real upload still reads them all.
+
+Each check prints how long it took. If a build passes 25 minutes, find out why
+before the next release.
+
 The build uses an encrypted `PRO_REPO_SSH_KEY`: a read-only deploy key scoped
 to `richawo/Design-for-AI`. It cannot write to either repository. Production
 sync uses `--require-source`, so missing credentials or incomplete Pro source

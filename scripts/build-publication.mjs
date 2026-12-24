@@ -3,7 +3,7 @@
 // before deployment, and the receipt binds them to the request and source inputs.
 import fs from "node:fs";
 import path from "node:path";
-import {execFileSync} from "node:child_process";
+import {spawn} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {publicationBuildIdentity,BUILD_CHECKS} from "./lib/publication-build.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),receiptFile=path.join(root,".open-next/publication-checks.json");
@@ -13,14 +13,25 @@ const commands=[
  ["npm",["run","blog:audit","--","--require-source","--require-locales"]],
  [process.execPath,["scripts/build-registry.mjs","--strict"]],
  ["npm",["run","typecheck"]],
- ["npm",["test","--","--maxWorkers=1"]],
+ ["npm",["test","--","--maxWorkers=2"]],
  [path.join(root,"node_modules/.bin/opennextjs-cloudflare"),["build"]],
 ];
 const identity=publicationBuildIdentity(root),checks=[];
-for(let i=0;i<commands.length;i++){
- const [command,args]=commands[i],started=Date.now();
- execFileSync(command,args,{cwd:root,stdio:"inherit"});
- checks.push({id:BUILD_CHECKS[i],command:[command===process.execPath?"node":command,...args],exitCode:0,milliseconds:Date.now()-started});
+const check=i=>new Promise((resolve,reject)=>{
+ const [command,args]=commands[i],started=Date.now(),child=spawn(command,args,{cwd:root,stdio:"inherit"});
+ child.on("error",reject);
+ child.on("exit",(code,signal)=>{
+  if(code!==0)return reject(new Error(`${BUILD_CHECKS[i]} failed: ${signal??`exit ${code}`}`));
+  checks[i]={id:BUILD_CHECKS[i],command:[command===process.execPath?"node":command,...args],exitCode:0,milliseconds:Date.now()-started};
+  console.log(`check passed: ${BUILD_CHECKS[i]}, ${Math.round((Date.now()-started)/1000)} s`);resolve();
+ });
+});
+// Cloudflare stops a build at about thirty minutes, so stages that don't need
+// each other share the machine. Types, tests and the build read what the
+// registry writes; the locale audit only reads the source.
+for(const stage of [[0,1],[2],[3],[4]]){
+ const results=await Promise.allSettled(stage.map(check)),failed=results.find(result=>result.status==="rejected");
+ if(failed)throw failed.reason;
 }
 if(JSON.stringify(identity)!==JSON.stringify(publicationBuildIdentity(root)))throw new Error("Publication sources changed during production checks");
 fs.mkdirSync(path.dirname(receiptFile),{recursive:true});fs.writeFileSync(receiptFile,JSON.stringify({version:1,node:process.version,identity,checks,finishedAt:new Date().toISOString()},null,2)+"\n");

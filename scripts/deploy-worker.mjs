@@ -19,7 +19,20 @@ const directory = path.join(root, ".open-next", "deploy");
 const archive = path.join(root, ".open-next", "source-maps-full");
 const wrangler = path.join(root, "node_modules", ".bin", "wrangler");
 const openNext = path.join(root, "node_modules", ".bin", "opennextjs-cloudflare");
-const run = (args) => execFileSync(wrangler, [...args, "--config", path.join(root, "wrangler.jsonc")], { cwd: root, stdio: "inherit" });
+// A rehearsal checks the Worker's modules. Reading the 26,000 static files each
+// time took Cloudflare over half a minute, three times, and told us nothing: the
+// upload itself reads and verifies every one of them.
+const rehearsalConfig = path.join(root, ".wrangler.rehearsal.jsonc");
+const liveConfig = fs.readFileSync(path.join(root, "wrangler.jsonc"), "utf8");
+const withoutAssets = liveConfig.replace(/"assets":\s*\{[^}]*\},/, "");
+if (withoutAssets === liveConfig) throw new Error("wrangler.jsonc changed: the static asset setting was not found");
+const run = (args) => {
+  const rehearsal = args.includes("--dry-run");
+  if (rehearsal) fs.writeFileSync(rehearsalConfig, withoutAssets);
+  try {
+    execFileSync(wrangler, [...args, "--config", rehearsal ? rehearsalConfig : path.join(root, "wrangler.jsonc")], { cwd: root, stdio: "inherit" });
+  } finally { if (rehearsal) fs.rmSync(rehearsalConfig, { force: true }); }
+};
 const filesIn = (dir, prefix = "") => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
   const name = path.join(prefix, entry.name);
   return entry.isDirectory() ? filesIn(path.join(dir, entry.name), name) : [name];

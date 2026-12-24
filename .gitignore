@@ -22,5 +22,6 @@ public/cli.tgz
 public/mcp.tgz
 .open-next
 .wrangler
+.wrangler.rehearsal.jsonc
 .dev.vars*
 cloudflare-env.d.ts
