@@ -1256,7 +1256,7 @@ function SortableTableWithColumns({
   const titleId = `${uid}-title`;
   const descId = `${uid}-desc`;
 
-  const sortArrow = (col: DataTableColumn, on: boolean) => (
+  const sortArrow = (on: boolean) => (
     <motion.span
       aria-hidden="true"
       initial={false}
@@ -1324,7 +1324,7 @@ function SortableTableWithColumns({
               }`}
             >
               {col.header}
-              {sortArrow(col, on)}
+              {sortArrow(on)}
             </button>
           );
         })}
@@ -1436,7 +1436,7 @@ function SortableTableWithColumns({
                         } ${FOCUS_RING}`}
                       >
                         {label}
-                        {sortArrow(col, on)}
+                        {sortArrow(on)}
                       </button>
                     ) : (
                       <span

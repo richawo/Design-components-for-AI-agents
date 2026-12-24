@@ -307,7 +307,12 @@ class OpticsRenderer {
   private tone = new Float32Array(MAX_PANELS * 4);
   private extra = new Float32Array(MAX_PANELS * 4);
 
-  constructor(private canvas: HTMLCanvasElement, settings: SceneSettings, private onReady: (ready: boolean) => void) {
+  private canvas: HTMLCanvasElement;
+  private onReady: (ready: boolean) => void;
+
+  constructor(canvas: HTMLCanvasElement, settings: SceneSettings, onReady: (ready: boolean) => void) {
+    this.canvas = canvas;
+    this.onReady = onReady;
     // Without a graphics chip the browser would paint this on the processor, a few
     // frames a second. It refuses instead, and the CSS glass stays.
     const gl = canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: true, alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
@@ -425,7 +430,7 @@ class OpticsRenderer {
   private draw = (now: number) => {
     this.frame = 0;
     if (!this.visible || document.hidden || this.gl.isContextLost()) { this.last = 0; return; }
-    const { gl, canvas, settings, pointer } = this;
+    const { canvas, settings, pointer } = this;
     const step = this.last ? Math.min(now - this.last, 50) / 1000 : 0;
     if (this.last) this.keepPace(now - this.last);
     if (this.retired) return;

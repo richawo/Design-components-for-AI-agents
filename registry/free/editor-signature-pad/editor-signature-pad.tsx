@@ -152,7 +152,7 @@ function penPath(points: InkPoint[], gauge: (typeof GAUGE)[keyof typeof GAUGE]):
     }
   }
   dense.push(points[points.length - 1]);
-  const widths = dense.map((p, i) => {
+  const widths = dense.map((_, i) => {
     const a = dense[Math.max(0, i - 1)];
     const b = dense[Math.min(dense.length - 1, i + 1)];
     const dist = Math.hypot((b.x - a.x) * VW, (b.y - a.y) * VH);

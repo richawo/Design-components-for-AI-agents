@@ -369,7 +369,6 @@ function WaffleWithData({
                 delta={previous ? counts[i] - previous[i] : null}
                 colour={colour(i)}
                 active={focus === i}
-                dim={focus !== null && focus !== i}
                 entered={entered}
                 reduce={reduce}
                 delay={T.rows + i * T.rowStep}
@@ -500,7 +499,6 @@ function LegendRow({
   delta,
   colour,
   active,
-  dim,
   entered,
   reduce,
   delay,
@@ -512,7 +510,6 @@ function LegendRow({
   delta: number | null;
   colour: string;
   active: boolean;
-  dim: boolean;
   entered: boolean;
   reduce: boolean;
   delay: number;

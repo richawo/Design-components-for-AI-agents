@@ -11,7 +11,6 @@ import {
   useReducedMotion,
   useSpring,
   useTransform,
-  type Transition,
 } from "motion/react";
 import { MessageCircle } from "lucide-react";
 
@@ -86,7 +85,6 @@ const PALETTE = {
 const DEFAULT_ACCENT = "#ff8a4c";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const EASE_IN = [0.4, 0, 1, 1] as const;
-const SPRING_UI: Transition = { type: "spring", stiffness: 500, damping: 40 };
 const SPRING_SOFT = { stiffness: 180, damping: 22 };
 
 /** The first-view timeline, in seconds: containers, then text, then figures. */
