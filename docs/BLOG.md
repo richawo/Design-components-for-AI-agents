@@ -162,7 +162,7 @@ the immutable pre-publication review and a separate final delivery record.
 Match the request in `/.well-known/design-build.json` and verify actual editions,
 metadata, assets, links, discovery routes, MCP and licence boundaries before
 marking delivered. See the hosted procedure in
-`skills/design-yaps-articles/references/cloud-publishing.md`.
+`registry/pro/_site/skills/design-yaps-articles/references/cloud-publishing.md`.
 
 `npm run cf:deploy` deploys the built Worker and submits indexable sitemap URLs
 to IndexNow after verifying the live build and public key file. `npm run
