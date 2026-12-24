@@ -1,5 +1,6 @@
 import "server-only";
 import { cataloguePath } from "./catalogue-path";
+import { BLOCK_COLLECTIONS } from "./block-collections.mjs";
 import { BLOCK_LABELS } from "./block-types.mjs";
 import { allDocs, allPosts, getDoc } from "./content";
 import { HOME_FAQ, PRICING_FAQ, planFeatures, YEARLY_RELEASE_ACCESS_NOTE } from "./copy";
@@ -9,6 +10,7 @@ import {
   allBlocks,
   categoriesWithCounts,
   componentsIn,
+  getComponent,
   stats,
 } from "./registry";
 import {
@@ -253,12 +255,19 @@ export async function markdownForPage(path: string): Promise<string | null> {
   if (p === "components") return componentsIndex();
   if (p === "blocks")
     return [
-      front("Complete Pro blocks", "/blocks"),
-      "# Complete Pro blocks",
+      front("Screens and working flows", "/blocks"),
+      "# Screens and working flows",
       "",
-      "Complete dashboards, collaboration and media apps, project workspaces, reports, settings and landing pages composed from the Design for AI catalogue. Installing a block includes its declared component dependencies.",
+      "Whole screens for internal tools, each one self-contained file, then working flows by the job they do, then pages composed from the catalogue. Installing a composed page includes its component dependencies.",
       "",
-      ...allBlocks().flatMap((entry) => [
+      "## Screens",
+      "",
+      ...allBlocks().filter((entry) => entry.blockType === "screen").map(row),
+      "",
+      ...BLOCK_COLLECTIONS.flatMap((group) => [`## ${group.title}`, "", group.description, "", ...group.slugs.flatMap((slug) => { const entry = getComponent(slug); return entry ? [row(entry)] : []; }), ""]),
+      "## More whole pages",
+      "",
+      ...allBlocks().filter((entry) => entry.blockType !== "screen").flatMap((entry) => [
         row(entry),
         "",
         `Page type: ${entry.blockType ? BLOCK_LABELS[entry.blockType] : "Product page"}.`,

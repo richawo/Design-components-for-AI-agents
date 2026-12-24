@@ -2,7 +2,7 @@ import { ComponentStyleProvider } from "./component-style";
 import { siteAlternates } from "@/lib/i18n/metadata";
 import { SiteLink as Link } from "@/components/site/site-link";
 import type { Metadata } from "next";
-import { cataloguePath, BLOCK_LABELS } from "@/lib/catalogue-path";
+import { cataloguePath, BLOCK_LABELS, blockSection } from "@/lib/catalogue-path";
 import type { RegistryEntry } from "@/lib/registry-types";
 import {
   Chip,
@@ -88,7 +88,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
     .filter((c): c is NonNullable<typeof c> => !!c);
   const headings = [
     ["preview", "Preview"],
-    ...(block ? [["built-from", "Built from"]] : []),
+    ...(e.components?.length ? [["built-from", "Built from"]] : []),
     ["when-to-use", "When to use"],
     ["when-not-to-use", "When not to use"],
     ["installation", "Installation"],
@@ -150,7 +150,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
                 name: cat.label,
                 item: absoluteUrl(
                   block
-                    ? `/blocks#${e.blockType}`
+                    ? blockSection(e)
                     : `/categories/${e.category}`,
                 ),
               },
@@ -184,7 +184,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
           <li>
             <Link
               href={
-                block ? `/blocks#${e.blockType}` : `/categories/${e.category}`
+                block ? blockSection(e) : `/categories/${e.category}`
               }
               className="rounded-sm transition-colors duration-150 hover:text-site-fg"
             >
@@ -257,7 +257,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
 
       <div className="mt-14 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-16">
         <article className="min-w-0 space-y-12 sm:space-y-16">
-          {block && (
+          {block && !!e.components?.length && (
             <section id="built-from" className="scroll-mt-24">
               <SectionTitle>Built from</SectionTitle>
               <p className="mt-4 text-[15px] leading-relaxed text-site-fg-2">
@@ -462,7 +462,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
                 <Link
                   href={
                     block
-                      ? `/blocks#${e.blockType}`
+                      ? blockSection(e)
                       : `/categories/${e.category}`
                   }
                   className="rounded-sm text-sm text-site-fg-2 transition-colors hover:text-site-fg"

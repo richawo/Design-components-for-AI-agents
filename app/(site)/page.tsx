@@ -13,6 +13,7 @@ import { HOME_FAQ } from "@/lib/copy";
 import { JsonLd } from "@/components/site/json-ld";
 import { LaunchNote, ProPrice } from "@/components/site/sale";
 import { getComponent, stats, toCard } from "@/lib/registry";
+import { SCREEN_ORDER } from "@/lib/block-collections.mjs";
 import { absoluteUrl, site } from "@/lib/site";
 import totals from "@/registry/__generated__/totals.json";
 import { homeFeature, showcaseCollections } from "@/lib/showcase-collections.mjs";
@@ -39,11 +40,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
   const s = stats();
   const collections = showcaseCollections.map((collection) => ({ ...collection, cards: cardsFor(collection.slugs) }));
   const featured = cardsFor(homeFeature);
-  const blocks = cardsFor(["block-music-workspace", "block-team-workspace", "block-meetings-workspace"]);
+  const screens = cardsFor(SCREEN_ORDER).slice(0, 4);
   const install = `npx shadcn@latest add ${site.url}/r/glass-control-panel.json`;
   const mcp = `claude mcp add --transport http design-for-ai ${site.url}/mcp`;
 
-  return localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "home", [...collections.flatMap(group => group.cards.map(card => card.name)), ...featured.map(card => card.name), ...blocks.map(card => card.name)])}><>
+  return localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "home", [...collections.flatMap(group => group.cards.map(card => card.name)), ...featured.map(card => card.name), ...screens.map(card => card.name)])}><>
     <JsonLd data={[
       { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url, description: site.description, potentialAction: { "@type": "SearchAction", target: `${absoluteUrl("/components")}?q={query}`, "query-input": "required name=query" } },
       { "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, logo: absoluteUrl("/icon.svg"), sameAs: [site.github] },
@@ -65,6 +66,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
       <div className="mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-6 lg:mt-14">
         {featured.map((card, index) => <div key={card.slug} className={`site-reveal ${index % 5 < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}><ComponentCard c={card} imageSizes={index % 5 < 2 ? "(min-width: 1440px) 660px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1440px) 430px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"} /></div>)}
       </div>
+    </section>}
+
+    {screens.length > 0 && <section aria-labelledby="screens-title" className="mx-auto max-w-[86rem] px-5 pt-24 sm:px-8 lg:pt-36">
+      <SectionHead id="screens-title" title="Whole screens, too." href="/blocks" action="See screens and flows">The inbox, the approvals, the admin area. Internal tools that already work, with undo, keyboard shortcuts and a phone layout.</SectionHead>
+      <div className="mt-10 grid gap-x-5 gap-y-9 md:grid-cols-2 lg:mt-14">{screens.map((card) => <div key={card.slug} className="site-reveal"><ComponentCard c={card} imageSizes="(min-width: 1440px) 645px, (min-width: 768px) 50vw, 100vw" /></div>)}</div>
     </section>}
 
     <section aria-labelledby="saved-title" className="mx-auto max-w-[86rem] px-5 py-24 sm:px-8 lg:py-36">
@@ -95,11 +101,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
         </div>
       </div>
     </section>
-
-    {blocks.length > 0 && <section aria-labelledby="blocks-title" className="mx-auto max-w-[86rem] px-5 pb-24 sm:px-8 lg:pb-32">
-      <SectionHead id="blocks-title" title="Whole screens, too." href="/blocks" action={`See all ${s.blocks} blocks`}>Workspaces, dashboards and flows, composed from the same parts.</SectionHead>
-      <div className="mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">{blocks.map((card) => <div key={card.slug} className="site-reveal"><ComponentCard c={card} imageSizes="(min-width: 1280px) 430px, (min-width: 640px) 50vw, 100vw" /></div>)}</div>
-    </section>}
 
     <section aria-labelledby="pro-title" className="mx-auto max-w-[86rem] px-5 pb-24 sm:px-8 lg:pb-32">
       <div className="site-reveal site-light relative isolate overflow-hidden rounded-[32px] px-7 py-16 text-center sm:px-12 lg:py-28">

@@ -3,35 +3,34 @@ import { siteAlternates } from "@/lib/i18n/metadata";
 import { serverI18n, siteCopy } from "@/lib/i18n/server";
 import { SiteLink as Link } from "@/components/site/site-link";
 import type { Metadata } from "next";
-import { ComponentCard } from "@/components/site/component-card";
+import { ComponentCard, cardEntrance } from "@/components/site/component-card";
 import { JsonLd } from "@/components/site/json-ld";
-import { allBlocks, toCard } from "@/lib/registry";
-import { BLOCK_LABELS, cataloguePath } from "@/lib/catalogue-path";
-import { BLOCK_DESCRIPTIONS } from "@/lib/block-types.mjs";
-import type { BlockType } from "@/lib/registry-types";
+import { ProPrice } from "@/components/site/sale";
+import { ScrollRow } from "@/components/site/scroll-row";
+import { allBlocks, getComponent, toCard } from "@/lib/registry";
+import { BLOCK_COLLECTIONS } from "@/lib/block-collections.mjs";
+import { cataloguePath } from "@/lib/catalogue-path";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title:
-    "Complete React blocks: dashboards, collaboration, media and product pages",
+  title: "React blocks and full screens for internal tools",
   description:
-    "Build complete product pages from Design for AI components. Browse dashboards, collaboration and media apps, reports, settings and landing pages with source and AI briefs.",
-  alternates: {
-    canonical: "/blocks",
-    languages: siteAlternates("/blocks"),
-    types: { "text/markdown": "/blocks.md" },
-  },
+    "Whole React screens and working flows for company software: inbox, team chat, approvals, admin, retention, purchase and cancellation, imports, two-factor and more.",
+  alternates: { canonical: "/blocks", languages: siteAlternates("/blocks"), types: { "text/markdown": "/blocks.md" } },
 };
-export default async function BlocksPage({ params }: { params: Promise<{ locale?: string }> }) {
 
+export default async function BlocksPage({ params }: { params: Promise<{ locale?: string }> }) {
   const { locale = "en" } = await params;
   const { localize } = await serverI18n(locale);
   const blocks = allBlocks();
-  const groups = (Object.entries(BLOCK_LABELS) as [BlockType, string][]).filter(([key]) =>
-    blocks.some((block) => block.blockType === key),
-  );
+  const screens = blocks.filter((block) => block.blockType === "screen");
+  const pages = blocks.filter((block) => block.blockType !== "screen");
+  const flows = BLOCK_COLLECTIONS.map((group) => ({ ...group, entries: group.slugs.flatMap((slug) => getComponent(slug) ?? []) }));
+  const listed = [...screens, ...flows.flatMap((group) => group.entries), ...pages];
+  const contents = [{ id: "screens", title: "Screens" }, ...flows, { id: "pages", title: "More whole pages" }];
+
   return (
-    localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "cards", blocks.map(block => block.name))}><div className="mx-auto max-w-[80rem] px-5 pb-28 sm:px-8">
+    localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "cards", listed.map((entry) => entry.name))}><div className="mx-auto max-w-[86rem] px-5 pb-28 sm:px-8">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -40,80 +39,61 @@ export default async function BlocksPage({ params }: { params: Promise<{ locale?
           url: absoluteUrl("/blocks"),
           mainEntity: {
             "@type": "ItemList",
-            numberOfItems: blocks.length,
-            itemListElement: blocks.map((block, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: block.name,
-              url: absoluteUrl(cataloguePath(block)),
-            })),
+            numberOfItems: listed.length,
+            itemListElement: listed.map((entry, index) => ({ "@type": "ListItem", position: index + 1, name: entry.name, url: absoluteUrl(cataloguePath(entry)) })),
           },
         }}
       />
-      <header className="pb-12 pt-14 lg:pb-16 lg:pt-20">
-        <p className="site-in text-[13px] text-site-fg-3">
-          Composed pages / Pro
-        </p>
-        <h1 className="site-in mt-5 max-w-[20ch] text-[clamp(2.6rem,2rem+3vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.055em] [--i:1]">
-          Start with the whole page.
-        </h1>
-        <p className="site-in mt-6 max-w-[64ch] text-[16px] leading-[1.8] text-site-fg-2 [--i:2]">
-          {blocks.length} complete {blocks.length === 1 ? "block" : "blocks"},
-          built from the components in this library. Find the right starting
-          point for an operations dashboard, a team conversation, a listening
-          app or a complete product page.
-        </p>
-        <div className="site-in mt-7 flex flex-wrap gap-3 [--i:3]">
-          <Link
-            href="/pricing"
-            className="site-btn site-btn-accent min-h-11 px-5"
-          >
-            Get Pro access
-          </Link>
-          <Link
-            href="/components"
-            className="site-btn site-btn-secondary min-h-11 px-5"
-          >
-            Explore the components
-          </Link>
+      <header className="pb-10 pt-14 lg:pb-12 lg:pt-20">
+        <h1 className="site-in text-[clamp(2.75rem,1.9rem+3.6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.055em]"><span className="block">Whole screens.</span> <span className="block">Working flows.</span></h1>
+        <p className="site-in mt-6 max-w-[56ch] text-[17px] leading-[1.6] text-site-fg-2 [--i:1]">The software companies build for themselves: the inbox, the approvals, the admin area, the import that has to be right. Each one works end to end, with undo, keyboard shortcuts and a phone layout. Connect your data and it’s yours.</p>
+        <div className="site-in mt-8 flex flex-wrap gap-3 [--i:2]">
+          <Link href="/pricing" className="site-btn site-btn-primary h-12 px-6 text-[15px]"><span>Get Pro</span> <ProPrice was /></Link>
+          <Link href="/components" className="site-btn site-btn-secondary h-12 px-6 text-[15px]">Browse components</Link>
         </div>
       </header>
-      <nav
-        aria-label="Block types"
-        className="mb-14 flex flex-wrap gap-x-7 gap-y-4 border-y border-site-line py-5"
-      >
-        {groups.map(([key, label]) => (
-          <a
-            key={key}
-            href={`#${key}`}
-            className="rounded-sm text-sm text-site-fg-2 transition-colors hover:text-site-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-site-accent"
-          >
-            {label}
-            <span className="ml-2 font-mono text-xs text-site-fg-3">
-              {blocks.filter((block) => block.blockType === key).length}
-            </span>
-          </a>
-        ))}
-      </nav>
-      <div className="space-y-16">
-        {groups.map(([key, label]) => (
-          <section key={key} id={key} className="scroll-mt-24">
-            <div className="mb-6">
-              <h2 className="text-2xl font-medium tracking-tight">{label}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-site-fg-2">
-                {BLOCK_DESCRIPTIONS[key]}
-              </p>
-            </div>
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {blocks
-                .filter((block) => block.blockType === key)
-                .map((block) => (
-                  <ComponentCard key={block.slug} c={toCard(block)} />
-                ))}
-            </div>
-          </section>
-        ))}
-      </div>
+      <ScrollRow label="On this page">
+        {contents.map((group) => <a key={group.id} href={`#${group.id}`} className="site-btn site-btn-secondary h-9 shrink-0 px-4 text-[13.5px]">{group.title}</a>)}
+      </ScrollRow>
+
+      <section id="screens" aria-labelledby="screens-title" className="scroll-mt-24 pt-12 lg:pt-16">
+        <GroupHead id="screens-title" title="Screens">Open one and use it. Every button does something.</GroupHead>
+        <div className="mt-8 grid gap-x-5 gap-y-10 md:grid-cols-2">
+          {screens.map((entry, index) => {
+            const wide = index === 0 && screens.length % 2 === 1, entrance = cardEntrance(index, 3);
+            return <div key={entry.slug} className={`${entrance.className} ${wide ? "md:col-span-2" : ""}`} style={entrance.style}><ComponentCard c={toCard(entry)} priority={index === 0} imageSizes={wide ? "(min-width: 1440px) 1310px, 100vw" : "(min-width: 1440px) 645px, (min-width: 768px) 50vw, 100vw"} /></div>;
+          })}
+        </div>
+      </section>
+
+      {flows.map((group) => (
+        <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24 pt-20 lg:pt-28">
+          <GroupHead id={`${group.id}-title`} title={group.title}>{group.description}</GroupHead>
+          <CardGrid entries={group.entries} />
+        </section>
+      ))}
+
+      <section id="pages" aria-labelledby="pages-title" className="scroll-mt-24 pt-20 lg:pt-28">
+        <GroupHead id="pages-title" title="More whole pages">Dashboards, reports and a landing page, put together from components in the library.</GroupHead>
+        <CardGrid entries={pages} />
+      </section>
     </div></SiteI18n>)
+  );
+}
+
+function GroupHead({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <div className="site-reveal">
+      <h2 id={id} className="text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.045em]">{title}</h2>
+      <p className="mt-3 max-w-[60ch] text-[16px] leading-[1.55] text-site-fg-2">{children}</p>
+    </div>
+  );
+}
+
+function CardGrid({ entries }: { entries: ReturnType<typeof allBlocks> }) {
+  return (
+    <div className="mt-8 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      {entries.map((entry) => <div key={entry.slug} className="site-reveal"><ComponentCard c={toCard(entry)} imageSizes="(min-width: 1440px) 425px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" /></div>)}
+    </div>
   );
 }

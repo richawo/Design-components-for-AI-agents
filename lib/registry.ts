@@ -19,6 +19,7 @@ import {
 } from "@/registry/__generated__/server-data";
 import type { CardStylePreviews, CardStylePosters, DaylightMedia } from "./card-style-media";
 import type { VisualStyle } from "./visual-styles";
+import { SCREEN_ORDER } from "./block-collections.mjs";
 import { frameFocus, type CardFocus } from "./card-focus";
 import cardFocus from "@/content/card-focus.json";
 import styleFrames from "@/content/style-frames.json";
@@ -33,8 +34,10 @@ export function individualComponents(): RegistryEntry[] {
   return entries.filter((entry) => entry.kind !== "block");
 }
 
+/** Screens first, in their chosen order. */
 export function allBlocks(): RegistryEntry[] {
-  return entries.filter((entry) => entry.kind === "block");
+  const place = (entry: RegistryEntry) => entry.blockType !== "screen" ? Infinity : SCREEN_ORDER.includes(entry.slug) ? SCREEN_ORDER.indexOf(entry.slug) : SCREEN_ORDER.length;
+  return entries.filter((entry) => entry.kind === "block").sort((a, b) => Math.sign(place(a) - place(b)) || 0);
 }
 
 export function getComponent(slug: string): RegistryEntry | undefined {

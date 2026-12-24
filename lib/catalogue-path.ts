@@ -5,4 +5,7 @@ export const isBlock = (entry: Pick<ComponentMeta, "kind">) =>
 export const cataloguePath = (entry: Pick<ComponentMeta, "slug" | "kind">) =>
   `${isBlock(entry) ? "/blocks" : "/components"}/${entry.slug}`;
 
+/** Where a block sits on the Blocks page. */
+export const blockSection = (entry: Pick<ComponentMeta, "blockType">) => `/blocks#${entry.blockType === "screen" ? "screens" : "pages"}`;
+
 export { BLOCK_LABELS } from "./block-types.mjs";
