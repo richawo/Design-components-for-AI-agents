@@ -21,6 +21,11 @@ function fixture() {
 const fs = require("node:fs"), path = require("node:path");
 const args = process.argv.slice(2), env = process.env;
 const authFile = env.GIT_ASKPASS || /-i '([^']+)'/.exec(env.GIT_SSH_COMMAND || "")?.[1];
+// Everything after the clone runs inside it, and may still fetch, so it needs the same credentials.
+if (!args.includes("clone")) {
+  fs.appendFileSync(env.TEST_GIT_LOG + ".after", JSON.stringify(args) + "\\n");
+  process.exit(authFile && fs.existsSync(authFile) ? 0 : 1);
+}
 fs.writeFileSync(env.TEST_GIT_LOG, JSON.stringify({args, authFile, mode:authFile && fs.statSync(authFile).mode & 0o777, ssh:env.GIT_SSH_COMMAND}));
 if (env.TEST_GIT_FAIL) process.exit(1);
 const dest = args.at(-1);
@@ -78,6 +83,24 @@ describe("production Pro sync", () => {
     expect(f.run().status).toBe(0);
   });
 
+  it("leaves the old research behind, but brings the reviews the approval rests on", () => {
+    const f = pinnedFixture(), site = path.join(f.source, "_site");
+    const write = (name: string, text: string) => { fs.mkdirSync(path.dirname(path.join(site, name)), {recursive:true}); fs.writeFileSync(path.join(site, name), text); };
+    write("research/EDITORIAL_RULES.md", "rules");
+    write("research/2026-01-01-old/evidence.json", "{}");
+    write("research/2026-01-02-new/article.json", JSON.stringify({translationReviews:[{review:"research/2026-01-03-words/fr.json"}]}));
+    write("research/2026-01-03-words/fr.json", "{}");
+    write("publication/approved-batch.json", JSON.stringify({articles:[{review:"research/2026-01-02-new/article.json"}]}, null, 2));
+    const git = (...args: string[]) => execFileSync("git", ["-C", f.source, "-c", "user.name=Publication QA", "-c", "user.email=qa@example.test", ...args], {encoding:"utf8"}).trim();
+    git("add", "."); git("commit", "-m", "research"); f.request(git("rev-parse", "HEAD"));
+    const result = f.run(), has = (name: string) => fs.existsSync(path.join(f.dest, "_site", name));
+    expect(result.status, result.stderr).toBe(0);
+    expect(["research/EDITORIAL_RULES.md", "research/2026-01-02-new/article.json", "research/2026-01-03-words/fr.json", "blog/fixture.md"].filter((name) => !has(name))).toEqual([]);
+    expect(has("research/2026-01-01-old")).toBe(false);
+    expect(execFileSync("git", ["-C", f.dest, "status", "--porcelain"], {encoding:"utf8"})).toBe("");
+    expect(f.run().status).toBe(0);
+  });
+
   it("does not fall back to remote main when the pinned commit is unavailable", () => {
     const f = pinnedFixture();f.request("a".repeat(40));
     expect(f.run().status).toBe(1);
@@ -118,6 +141,9 @@ describe("production Pro sync", () => {
     const result = f.run({ PRO_REPO_TOKEN: token });
     expect(result.status).toBe(0);
     expect(JSON.stringify(f.log().args) + result.stdout + result.stderr).not.toContain(token);
+    const after = fs.readFileSync(path.join(f.dir, "git.json.after"), "utf8");
+    expect(after).toContain('"checkout"');
+    expect(after).not.toContain(token);
     expect(f.log().args).toContain("https://github.com/richawo/Design-for-AI.git");
     expect(fs.existsSync(f.log().authFile)).toBe(false);
   });

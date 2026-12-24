@@ -17,8 +17,18 @@ const token = process.env.PRO_REPO_TOKEN;
 const sshKey = process.env.PRO_REPO_SSH_KEY;
 const required = process.argv.includes("--require-source");
 const checkout = fs.existsSync(path.join(dest, ".git"));
+// Old editorial research is most of the private repository and grows every day.
+// Nothing in a build reads it, except the reviews behind the current approval.
+const ARCHIVE = "/_site/research/20*/";
 const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`;
 let authDir;
+
+/** The dated research folders that hold the reviews named in some private files. */
+function reviewFolders(names) {
+  const found = names.map((name) => path.join(dest, "_site", name)).filter((file) => fs.existsSync(file))
+    .flatMap((file) => [...fs.readFileSync(file, "utf8").matchAll(/"review":\s*"(research\/(20[\w.-]+)\/[^"]+)"/g)]);
+  return { folders: [...new Set(found.map((match) => match[2]))], reviews: [...new Set(found.map((match) => match[1]))] };
+}
 
 function sync() {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error("PRO_REPO must be a GitHub owner/repository name");
@@ -69,10 +79,21 @@ function sync() {
   } else {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     try {
-      execFileSync("git", [...gitArgs, "clone", "--depth", "1", ...(revision ? ["--no-checkout"] : []), remote, dest], { env, stdio: "inherit" });
+      const git = (...args) => execFileSync("git", [...gitArgs, "-C", dest, ...args], { env, stdio: "inherit" });
+      execFileSync("git", [...gitArgs, "clone", "--depth", "1", "--filter=blob:none", "--no-checkout", remote, dest], { env, stdio: "inherit" });
+      const keep = (...reviews) => git("sparse-checkout", "set", "--no-cone", "/*", `!${ARCHIVE}`, ...reviews.map((name) => `/_site/research/${name}/`));
+      keep();
+      if (revision) git("fetch", "--depth", "1", "--filter=blob:none", "origin", revision);
+      git("checkout", ...(revision ? ["--detach", revision] : []));
+      // The approval names one review for each article, and those name the
+      // reviews of each translation.
+      const approved = reviewFolders(["publication/approved-batch.json"]);
+      if (approved.folders.length) {
+        keep(...approved.folders);
+        const folders = new Set([...approved.folders, ...reviewFolders(approved.reviews).folders]);
+        if (folders.size > approved.folders.length) keep(...folders);
+      }
       if (revision) {
-        execFileSync("git", [...gitArgs, "-C", dest, "fetch", "--depth", "1", remote, revision], { env, stdio: "inherit" });
-        execFileSync("git", ["-C", dest, "checkout", "--detach", revision], { env, stdio: "inherit" });
         const head = execFileSync("git", ["-C", dest, "rev-parse", "HEAD"], { env, encoding: "utf8" }).trim();
         if (head !== revision) throw new Error("Pro sync did not materialize the pinned publication commit");
       }
@@ -85,7 +106,9 @@ function sync() {
   const stylePin = styleSourcePin(root);
   if (stylePin) {
     try { execFileSync("git", ["-C", dest, "cat-file", "-e", stylePin.commit + "^{commit}"], { env, stdio: "ignore" }); }
-    catch { execFileSync("git", [...gitArgs, "-C", dest, "fetch", "--depth", "1", remote, stylePin.commit], { env, stdio: "inherit" }); }
+    catch { execFileSync("git", [...gitArgs, "-C", dest, "fetch", "--depth", "1", ...(checkout ? [remote] : ["--filter=blob:none", "origin"]), stylePin.commit], { env, stdio: "inherit" }); }
+    // Bring its files over while the credentials are at hand.
+    for (const file of stylePin.files) execFileSync("git", [...gitArgs, "-C", dest, "cat-file", "blob", `${stylePin.commit}:${file.path}`], { env, stdio: "ignore" });
     materializeStyleSource(root, dest, stylePin);
     console.log(`pro: pinned visual style ${stylePin.commit}`);
   }
