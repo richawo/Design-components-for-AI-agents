@@ -9,18 +9,30 @@
 
 **Bring taste to what your agent ships.**
 
-Animated React, Tailwind CSS and React Native components for Claude Code, Cursor, Codex and other AI coding agents. Every component comes with source code, a design brief and a JSON prompt.
+Animated React, Tailwind CSS and React Native components for Claude Code, Cursor, Codex and other AI coding agents. Every component comes with source code, a design brief and a JSON prompt. More than 100 are free under MIT.
 
 [Explore components](https://design.yaps.ai/components) · [Documentation](https://design.yaps.ai/docs) · [Connect your agent](https://design.yaps.ai/docs/agents) · [Design principles](https://design.yaps.ai/docs/principles) · [Pricing](https://design.yaps.ai/pricing)
 
-<a href="https://design.yaps.ai/components">
+<a href="https://design.yaps.ai/categories/glass">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/showcase-still.png">
-    <img src=".github/assets/showcase.gif" alt="Design for AI component collection: an animated AI agent terminal, a portfolio chart, a Three.js particle sphere and React Native navigation" width="100%">
+    <img src=".github/assets/showcase.webp" alt="Four free glass components in motion: a room control panel, a music player, a tab bar and an action menu, each bending the coloured light behind it" width="100%">
   </picture>
 </a>
 
 </div>
+
+## Glass that bends light, free
+
+The four components above refract the scene behind them, with dispersion at the edges and droplets that join and split. They draw with WebGL2 in Chrome, Safari and Firefox, and fall back to `backdrop-filter` elsewhere. Each one is a single file, and all four are MIT.
+
+[Control panel](https://design.yaps.ai/components/glass-control-panel) · [Music player](https://design.yaps.ai/components/glass-now-playing) · [Tab bar](https://design.yaps.ai/components/glass-tab-bar) · [Action menu](https://design.yaps.ai/components/glass-action-menu)
+
+```bash
+npx shadcn@latest add https://design.yaps.ai/r/glass-control-panel.json
+```
+
+If it's useful, a star helps other people find it.
 
 ## Why Design for AI?
 
@@ -29,9 +41,9 @@ Animated React, Tailwind CSS and React Native components for Claude Code, Cursor
 - **Motion with a purpose.** Chart ranges morph, replies stream, navigation moves on springs, and loading resolves into a result. Preview the behaviour before using it.
 - **Your code, your stack.** Free components are MIT. Components live in your project, with typed props and explicit dependencies. Pro source is licensed separately.
 
-## See the components in motion
+## More free components in motion
 
-These are recordings of the actual components. Open any preview to try its controls, see the code or copy its brief. Readers with reduced motion enabled see still images.
+These are recordings of the actual components, all free. Open any preview to try its controls, see the code or copy its brief. Readers with reduced motion enabled see still images.
 
 <table>
   <tr>
@@ -39,64 +51,44 @@ These are recordings of the actual components. Open any preview to try its contr
       <a href="https://design.yaps.ai/components/hero-terminal-agent">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/hero-terminal-agent.png">
-          <img src=".github/assets/hero-terminal-agent.gif" alt="Animated React AI agent hero with a terminal that plans work, writes files and runs tests" width="100%">
+          <img src=".github/assets/hero-terminal-agent.webp" alt="Animated React hero for an AI agent, with a terminal that plans work, writes files and runs tests" width="100%">
         </picture>
       </a>
-      <p><strong>AI agent hero</strong><br>A live terminal session, ordered reveals and a copyable install command.<br><a href="https://design.yaps.ai/components/hero-terminal-agent">Try the component</a> · Free</p>
+      <p><strong>AI agent hero</strong><br>A live terminal session, ordered reveals and a copyable install command.<br><a href="https://design.yaps.ai/components/hero-terminal-agent">Try the component</a></p>
     </td>
-    <td width="50%" valign="top">
-      <a href="https://design.yaps.ai/components/three-globe-arcs">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/three-globe-arcs.png">
-          <img src=".github/assets/three-globe-arcs.gif" alt="Animated Three.js globe with illuminated routes and live network metrics" width="100%">
-        </picture>
-      </a>
-      <p><strong>WebGL globe</strong><br>A rotating point globe with flight arcs and a quiet, precise readout.<br><a href="https://design.yaps.ai/components/three-globe-arcs">Try the component</a> · Pro</p>
-    </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://design.yaps.ai/components/chart-portfolio">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/chart-portfolio.png">
-          <img src=".github/assets/chart-portfolio.gif" alt="Animated React portfolio chart with a crosshair, changing ranges and live price readouts" width="100%">
+          <img src=".github/assets/chart-portfolio.webp" alt="Animated React portfolio chart with a crosshair, changing ranges and live price readouts" width="100%">
         </picture>
       </a>
-      <p><strong>Portfolio chart</strong><br>A hand-drawn SVG chart with range morphs, volume and a crosshair.<br><a href="https://design.yaps.ai/components/chart-portfolio">Try the component</a> · Free</p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://design.yaps.ai/components/bento-grid">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/bento-grid.png">
-          <img src=".github/assets/bento-grid.gif" alt="Animated React analytics bento grid with a drawing chart, counting metrics and activity tiles" width="100%">
-        </picture>
-      </a>
-      <p><strong>Live analytics bento</strong><br>Drawing charts, counting figures and six tiles that tell one story.<br><a href="https://design.yaps.ai/components/bento-grid">Try the component</a> · Pro</p>
+      <p><strong>Portfolio chart</strong><br>A hand-drawn SVG chart with range morphs, volume and a crosshair.<br><a href="https://design.yaps.ai/components/chart-portfolio">Try the component</a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://design.yaps.ai/components/agent-tool-call">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/agent-tool-call.png">
+          <img src=".github/assets/agent-tool-call.webp" alt="Agent tool call log with arguments, results, timings and a failed command that can be retried" width="100%">
+        </picture>
+      </a>
+      <p><strong>Agent tool calls</strong><br>Arguments, results and timings for each call, with failures you can retry.<br><a href="https://design.yaps.ai/components/agent-tool-call">Try the component</a></p>
+    </td>
+    <td width="50%" valign="top">
       <a href="https://design.yaps.ai/components/mobile-tab-bar">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/mobile-tab-bar.png">
-          <img src=".github/assets/mobile-tab-bar.gif" alt="Animated React Native glass tab bar with morphing icons, a spring lens and a radial action menu" width="100%">
+          <img src=".github/assets/mobile-tab-bar.webp" alt="Animated React Native glass tab bar with morphing icons, a spring lens and a radial action menu" width="100%">
         </picture>
       </a>
-      <p><strong>React Native navigation</strong><br>Glass, morphing icons and a spring-driven lens, with an arc menu.<br><a href="https://design.yaps.ai/components/mobile-tab-bar">Try the component</a> · Free</p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://design.yaps.ai/components/three-particle-sphere">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/three-particle-sphere.png">
-          <img src=".github/assets/three-particle-sphere.gif" alt="Animated Three.js particle sphere with a breathing, flowing surface of silver points" width="100%">
-        </picture>
-      </a>
-      <p><strong>Particle sphere</strong><br>A living point cloud with depth, rhythm and a restrained silver palette.<br><a href="https://design.yaps.ai/components/three-particle-sphere">Try the component</a> · Pro</p>
+      <p><strong>React Native navigation</strong><br>Glass, morphing icons and a spring-driven lens, with an arc menu.<br><a href="https://design.yaps.ai/components/mobile-tab-bar">Try the component</a></p>
     </td>
   </tr>
 </table>
 
-[Browse the full component library →](https://design.yaps.ai/components)
+[Browse the full component library](https://design.yaps.ai/components)
 
 ## What you get with every component
 
@@ -148,7 +140,11 @@ npx https://design.yaps.ai/cli.tgz prompt auth-sign-in   # the design brief, for
 
 ### Claude skill
 
-Copy [`skills/design-for-ai`](skills/design-for-ai) into `.claude/skills/` (one project) or `~/.claude/skills/` (every project). It teaches your agent when to reach for a component, how to adapt one without flattening it, and the checklist to run before it says it's done.
+```bash
+npx skills add richawo/Design-components-for-AI-agents
+```
+
+Or copy [`skills/design-for-ai`](skills/design-for-ai) into `.claude/skills/` (one project) or `~/.claude/skills/` (every project). It teaches your agent when to reach for a component, how to adapt one without flattening it, and the checklist to run before it says it's done.
 
 ### Paste the brief
 
@@ -202,6 +198,6 @@ New free components are welcome, and the bar is high on purpose. Read [`docs/COM
 
 ## Licence
 
-Free components, the site and the tooling are [MIT](LICENSE). Pro components are licensed separately; see [design.yaps.ai/docs/license](https://design.yaps.ai/docs/license).
+Everything in this repository is [MIT](LICENSE): the free components, the site and the tooling. Pro components are not in it. Their source is distributed separately under [its own licence](https://design.yaps.ai/docs/license).
 
 <sub>Design for AI is a [Yaps](https://www.yaps.ai) project.</sub>
