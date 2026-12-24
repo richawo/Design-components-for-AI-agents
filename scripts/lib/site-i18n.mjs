@@ -45,7 +45,7 @@ const codeLike = (key) => /^(?:const |let |var |export |import |return |async |a
   || /^\d+\s+(?:[a-z0-9-]+\.)+[a-z]{2,}\//i.test(key)
   || /^at\s+[\w.$]+\s*\([^)]*:\d+:\d+\)/.test(key)
   || /^[^,\n]+,[^,\s]+,\d+(?:\.\d+)?,[^\s,]+@[^\s,]+$/.test(key)
-  || /^(?:before|after|hover|focus|focus-visible|active|disabled|group-hover):/.test(key)
+  || /^(?:before|after|hover|focus|focus-visible|active|disabled|group-hover|pointer-coarse|pointer-fine):/.test(key)
   || /^from:\([^)]*\) in:/.test(key)
   || /^\{[\s\S]*\}\.?$/.test(key)
   || /(?:^|\s)(?:Control|Meta|Alt|Shift)\+/.test(key)

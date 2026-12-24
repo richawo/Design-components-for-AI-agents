@@ -26,7 +26,8 @@
       "@/*": [
         "./*"
       ]
-    }
+    },
+    "checkers": 1
   },
   "include": [
     "next-env.d.ts",

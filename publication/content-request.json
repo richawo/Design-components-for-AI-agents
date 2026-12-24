@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-23-editorial-five",
+  "requestId": "2026-12-24-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-23T22:05:46.736Z",
-  "privateContentCommit": "87075d8a2cc24cb18a11ca393bb7c1f3a9cd749a",
-  "sourceInputsSha256": "9d5afcd1ca556a16a720546b0c455a81fb7d25e2b6ffd65537b69fc8b3c823fd",
-  "approvalSha256": "1d1ef9b5797dde582eeaed47d4226f0ec46cb116628fa53dd4823e325b9a660e",
+  "requestedAt": "2026-12-24T08:04:56.808474+00:00",
+  "privateContentCommit": "1f6823f2de2c7f9c5fbcd6c1d8af3499abdc9314",
+  "sourceInputsSha256": "3fe02bd6ef4c253433d313323e1f46cf76fd6b3ae4d320372be0dd730c0875ac",
+  "approvalSha256": "3142d4252a2ea2d1e4c8f7f14e2973371155c978ad5aac7695934dfdd6de783c",
   "articleSlugs": [
-    "react-subscription-proration-ui",
-    "react-document-tabs-unsaved-changes",
-    "react-animated-number-counter",
-    "react-product-tour-component",
-    "react-photo-upload-gallery"
+    "react-api-key-management-ui",
+    "react-two-factor-authentication-setup-ui",
+    "react-sso-setup-ui",
+    "react-team-chat-ui",
+    "react-project-tracker-ui"
   ]
 }
