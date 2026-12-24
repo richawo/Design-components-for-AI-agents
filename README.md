@@ -1,13 +1,13 @@
 <div align="center">
 
+<p>
 <a href="https://design.yaps.ai/categories/glass">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/showcase-still.png">
     <img src=".github/assets/showcase.webp" alt="Four free glass components in motion, side by side: an action menu, a room control panel, a music player and a tab bar, each bending the coloured light behind it" width="100%">
   </picture>
 </a>
-
-<br>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wordmark-dark.png">
