@@ -7,8 +7,6 @@
   </picture>
 </a>
 
-<br><br>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wordmark-dark.png">
   <img src=".github/assets/wordmark-light.png" alt="Design for AI" width="360">
