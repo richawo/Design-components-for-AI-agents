@@ -45,6 +45,12 @@ export function validateComposition(meta, code, catalogue) {
   if (meta.platform !== "web") errors.push("blocks currently target web");
   if (!BLOCK_TYPES.includes(meta.blockType))
     errors.push("blockType must name a supported page pattern");
+  // A screen is one self-contained file; every other block is put together from the catalogue.
+  if (meta.blockType === "screen") {
+    if (meta.components !== undefined || local.length)
+      errors.push("screens are self-contained and declare no components");
+    return errors;
+  }
   if (
     !Array.isArray(meta.components) ||
     meta.components.length < 2 ||

@@ -635,3 +635,31 @@ The Design for AI CLI resolves and fetches the entire composition before writing
 any file. Blocks must expose real data and callback contracts, preserve the
 underlying components' keyboard behaviour, provide an honest offline demo, and
 receive narrow-layout, reduced-motion and integration checks.
+
+## Whole screens
+
+A screen is the piece of software a company opens every morning: an inbox, an
+admin area, an approvals desk. It is a block with `blockType: "screen"`, is always
+Pro, and fills the window it is given (`className="h-dvh"`).
+
+- **It is one file and imports nothing from the catalogue**, so it declares no
+  `components`. The rail, menus, dialogs, toasts, palette and buttons come from the
+  private kit in `registry/pro/_kit/screen-kit.tsx`. Name the parts you use in
+  `/* @screen-kit Button Menu */ … /* @screen-kit end */` and run
+  `node scripts/sync-screen-kit.mjs`. Edit the kit, never a copy.
+  `tests/screen-kit.test.ts` fails on drift, and if the kit reaches this repository.
+- **Every control does something.** Changes show at once, can be undone, and roll back
+  exactly when a callback rejects, with the reason in words.
+- **It keeps your place.** Acting on a row, sorting or sending never swaps what is open
+  or moves someone who has scrolled up. What you just sent is always in view.
+- **Keyboard first:** ⌘K jumps anywhere, J and K move, single letters act, Escape goes
+  back one step. Shortcuts stay quiet while typing or while a dialog is open.
+- **Four looks and four widths:** `theme` light and dark, `look` solid and glass, at
+  1440, 1100, 820 and 390. At 390 it is a phone layout with 44px targets, not a squeeze.
+- **Sums add up**, dates are measured from a `now` prop, and names and addresses are
+  invented (`.example`). Include long names, an empty view and a refusal.
+- **Record it** with `--frame-viewport --web-width=1216 --web-height=760`, so the card
+  shows the whole screen.
+
+Screens and the flows beside them are ordered in `lib/block-collections.mjs`, which
+the Blocks page, the home page and `/blocks.md` share.
