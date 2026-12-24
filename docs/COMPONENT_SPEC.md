@@ -663,3 +663,5 @@ Pro, and fills the window it is given (`className="h-dvh"`).
 
 Screens and the flows beside them are ordered in `lib/block-collections.mjs`, which
 the Blocks page, the home page and `/blocks.md` share.
+
+**Record both.** A component written to open light still keeps its dark recording in `public/previews/<slug>` and its light one in `public/previews/light/<slug>` (`record-demos.mjs <slug> --surface=light`), so the card matches the site by day and by night.
