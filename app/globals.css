@@ -552,6 +552,47 @@ details.site-disclosure[open]::details-content {
   }
 }
 
+/* The price bar catches the light now and then, and the old price is struck out as the new one lands. */
+.site-sale::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 38rem;
+  max-width: 90%;
+  background:
+    radial-gradient(50% 120% at 50% 100%, rgb(255 190 150 / 0.2), transparent 70%),
+    linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.13) 50%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  animation: site-sale-light 10s cubic-bezier(0.35, 0.1, 0.65, 0.9) 1.4s infinite;
+}
+.site-sale-price s { position: relative; display: inline-block; text-decoration: none; }
+.site-sale-price s::after {
+  content: "";
+  position: absolute;
+  inset: 54% -1px auto;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+[dir="rtl"] .site-sale-price s::after { transform-origin: right; }
+.site-sale-price[data-known] s::after { animation: site-sale-strike 520ms var(--ease-site) 420ms backwards; }
+.site-sale-arrow { animation: site-sale-nudge 10s var(--ease-site) 1.4s infinite; }
+.site-sale:hover .site-sale-arrow { animation: none; }
+@keyframes site-sale-light {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10%, 38% { opacity: 1; }
+  48%, 100% { transform: translateX(calc(100vw + 20%)); opacity: 0; }
+}
+@keyframes site-sale-strike { from { transform: scaleX(0); } }
+@keyframes site-sale-nudge { 0%, 26%, 40%, 100% { translate: 0; } 32% { translate: 3px; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-sale::before { display: none; }
+  .site-sale-price[data-known] s::after, .site-sale-arrow { animation: none; }
+}
+
 /* Long-form prose for blog posts and docs. */
 @layer components {
   .site-prose {

@@ -11,7 +11,7 @@ import { CopyButton } from "@/components/site/copy-button";
 import { Faq, faqJsonLd } from "@/components/site/faq";
 import { HOME_FAQ } from "@/lib/copy";
 import { JsonLd } from "@/components/site/json-ld";
-import { LaunchNote, PriceLine, ProPrice } from "@/components/site/sale";
+import { LaunchNote, ProPrice } from "@/components/site/sale";
 import { getComponent, stats, toCard } from "@/lib/registry";
 import { absoluteUrl, site } from "@/lib/site";
 import totals from "@/registry/__generated__/totals.json";
@@ -54,10 +54,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
       <h1 id="home-title" className="site-in text-[clamp(2.9rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.058em] text-site-fg">The beautiful part is already built.</h1>
       <p className="site-in mt-6 max-w-[31rem] text-[17px] leading-[1.55] tracking-[-0.012em] text-site-lit sm:text-[18px] [--i:1]">{s.total} React and native components with the motion, states and small details already worked out. Your agent installs them. You keep your tokens, and the time.</p>
       <div className="site-in mt-8 flex flex-wrap items-center gap-3 [--i:2]">
-        <Link href="/components" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]">Explore the library</Link>
-        <Link href="/docs/agents" className="site-btn site-btn-secondary h-[52px] px-6 text-[16px]">Set up your agent</Link>
+        <Link href="/pricing" className="site-btn site-btn-primary h-[52px] px-7 text-[16px]"><span>Get Pro</span> <ProPrice was /></Link>
+        <Link href="/components" className="site-btn site-btn-secondary h-[52px] px-6 text-[16px]">Explore the library</Link>
       </div>
-      <PriceLine className="site-in mt-5 text-[14px] text-site-lit [--i:3]"><span>Start free. Pro is one payment:</span></PriceLine>
+      <div className="site-in mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-site-lit [--i:3]"><Link href="/docs/agents" className="rounded-sm font-medium text-site-fg underline decoration-site-ink/25 underline-offset-4 transition-colors hover:decoration-site-ink/60">Set up your agent</Link><LaunchNote /></div>
     </HeroStage>
 
     {featured.length > 0 && <section aria-labelledby="new-title" className="mx-auto max-w-[86rem] px-5 pt-20 sm:px-8 lg:pt-28">
@@ -87,7 +87,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
         <div>
           <h2 id="agent-title" className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.048em]">Ask for it by name.</h2>
           <p className="mt-5 max-w-[42ch] text-[17px] leading-[1.6] text-site-fg-2">Connect the library once. Your agent finds the right component, installs the source and adapts it to your brand. Works with Claude Code, Cursor, Codex and any MCP client.</p>
-          <Link href="/docs/agents" className="site-btn site-btn-primary mt-8 h-[52px] px-7 text-[16px]">Set up your agent</Link>
+          <Link href="/docs/agents" className="site-btn site-btn-secondary mt-8 h-[52px] px-7 text-[16px]">Set up your agent</Link>
         </div>
         <div className="grid min-w-0 gap-3">
           <Command title="Connect your agent" text={mcp} label="Copy" />

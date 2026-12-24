@@ -123,8 +123,8 @@ export default async function BlogPost({ slug, locale = "en" }: { slug: string; 
           <span>{config.cta.body}</span>
         </div>
         <div>
-          <Link href="/components" className="site-btn site-btn-primary min-h-11 px-5 text-sm">{t("Browse components")}</Link>
-          <Link href="/docs/agents" className="site-btn site-btn-secondary min-h-11 px-5 text-sm">{t("Connect your agent")}</Link>
+          <Link href="/pricing" className="site-btn site-btn-primary min-h-11 px-5 text-sm">{t("Get Pro")}</Link>
+          <Link href="/components" className="site-btn site-btn-secondary min-h-11 px-5 text-sm">{t("Browse components")}</Link>
         </div>
       </aside>
       <BlogLanguages locale={locale} sourceSlug={meta.sourceSlug} footer />
