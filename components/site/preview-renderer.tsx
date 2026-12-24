@@ -205,9 +205,11 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, s
     `[style*="${token}"]{${token}:${effectiveAccent}!important;${token === "--accent" ? `--on:${accentInk(effectiveAccent)}!important;` : ""}}` +
     `[class~="bg-(${token})"],[class~="bg-[var(${token})]"]{color:${accentInk(effectiveAccent)}!important;}`
   ).join("\n") : "";
+  // A component that comes in both is dark at night, whichever it was written to open in.
+  const night = surface ? "dark" : ownTheme;
   // Glass follows the component's own light or dark surface, and opens some of them light.
-  const theme = day ? "light" : styleMaterial ? glassTheme ?? ownTheme : ownTheme;
-  const surfaceProps = day && surface ? { [surface]: "light" } : {};
+  const theme = day ? "light" : styleMaterial ? glassTheme ?? night : night;
+  const surfaceProps = surface && (day || ownTheme === "light") ? { [surface]: day ? "light" : "dark" } : {};
   const asked = overrides[surface ?? "theme"], tone = worn ?? (asked === "light" || asked === "dark" ? asked : theme);
   const node = <>{styleMaterial && <style data-licensed-visual-style>{styleMaterial}</style>}{accentCss && <style data-preview-accent>{accentCss}</style>}{Comp ? <Comp key={mount} locale={initialLocale ?? formatLocale(locale === "en" ? "en-US" : locale)} {...accentProps} {...(theme !== ownTheme && !day ? { theme } : {})} {...surfaceProps} {...overrides} /> : null}</>;
 

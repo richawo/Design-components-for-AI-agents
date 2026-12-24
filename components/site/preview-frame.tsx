@@ -74,7 +74,7 @@ export function PreviewFrame({
   // Components that come in both follow the site: light by day, dark at night.
   const surface = useMemo(() => surfaceProp(suppliedControls), [suppliedControls]);
   const daylit = useSiteTheme() === "light", day = daylit && !!surface;
-  const opensLight = glass && !styleLocked && glassTheme === "light", theme = opensLight || day ? "light" : ownTheme;
+  const opensLight = glass && !styleLocked && glassTheme === "light", theme = opensLight || day ? "light" : surface ? "dark" : ownTheme;
   const controls = useMemo(() => previewControls(suppliedControls, locale).map((control) => (opensLight && control.prop === "theme" ? { ...control, default: "light" } : control)), [suppliedControls, locale, opensLight]);
   const film = daylit ? films?.day ?? films : films;
   const filming = glass && styleLocked && !live && !!film;
@@ -101,7 +101,7 @@ export function PreviewFrame({
   const accent = useAccent();
   const accentProp = previewAccent("", controls, props).prop;
   const [tuned, setTuned] = useState<Record<string, ControlValue>>({});
-  const values = useMemo(() => ({ ...defaultValues(controls), ...(day && surface ? { [surface]: "light" } : {}), ...(accent && accentProp ? { [accentProp]: accent } : {}), ...tuned }), [controls, day, surface, accent, accentProp, tuned]);
+  const values = useMemo(() => ({ ...defaultValues(controls), ...(surface && (day || ownTheme === "light") ? { [surface]: day ? "light" : "dark" } : {}), ...(accent && accentProp ? { [accentProp]: accent } : {}), ...tuned }), [controls, day, surface, ownTheme, accent, accentProp, tuned]);
   const [actions, setActions] = useState<Record<string, ControlValue>>({});
   const [playing, setPlaying] = useState(false);
   const ready = useRef(false);

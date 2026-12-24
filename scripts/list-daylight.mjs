@@ -11,5 +11,5 @@ for (const entry of entries) {
   if (!turns(entry) || !(entry.demo || fs.existsSync(path.join(root, "public/previews", `${entry.slug}.mp4`)))) continue;
   const glass = entry.visualStyles?.includes("glass") || styled.has(entry.slug);
   if (glass && entry.glassTheme !== "light" && entry.theme !== "light") console.log(`glass:${entry.slug}`);
-  if (entry.theme !== "light" && (entry.tier === "free" || !glass)) console.log(`original:${entry.slug}`);
+  if (entry.tier === "free" || !glass) console.log(`original:${entry.slug}`);
 }
