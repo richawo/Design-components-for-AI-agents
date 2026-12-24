@@ -5882,5 +5882,200 @@
       "media-crop-workbench"
     ],
     "updated": "2026-12-22"
+  },
+  "screen-shared-inbox": {
+    "useWhen": "A team answers customers from the same addresses and needs to see who has what, what was promised and what is late, without two people replying at once.",
+    "avoidWhen": "A personal mail client, or a contact form that gets a handful of messages a week. A list and a reply box will do.",
+    "integration": [
+      "Pass your threads through `conversations`, with `mailboxes`, `teammates` and `currentUserId`. IDs must be stable: selection, drafts and undo all key on them.",
+      "Send mail from `onSend` and save everything else from `onChange`. Both may return a promise; a rejection puts the conversation back as it was and says why.",
+      "Give `now` from your server so reply times are measured by one clock, and refresh it about once a minute."
+    ],
+    "related": [
+      "saas-support-triage",
+      "saas-notification-inbox",
+      "screen-team-chat"
+    ],
+    "updated": "2026-12-24"
+  },
+  "screen-admin-console": {
+    "useWhen": "A business product needs one place for members, roles, security rules, the audit log and seats, and an administrator has to trust what each change will do.",
+    "avoidWhen": "A product with a single role and no teams. A short settings page is kinder.",
+    "integration": [
+      "Load `members`, `roles`, `areas`, `security`, `billing` and `events` from your server, and check every permission there again. The view-only state here is a courtesy, not a lock.",
+      "Handle each change in `onChange`. Reject the promise to roll the screen back exactly, with your message as the reason.",
+      "Stream new audit entries through `subscribe`, and connect `onVerifyDomain` and `onTestSignOn` to the real checks."
+    ],
+    "related": [
+      "app-permission-matrix",
+      "saas-audit-trail",
+      "billing-seat-manager"
+    ],
+    "updated": "2026-12-24"
+  },
+  "screen-approvals": {
+    "useWhen": "Managers or finance sign off spending, access, contracts, leave or discounts, and need the budget, the policy and the next signature in view before they decide.",
+    "avoidWhen": "One person approves one kind of request. A single list with two buttons is quicker to build and to use.",
+    "integration": [
+      "Describe your policy with `rules` and `budgets`, and pass live `requests`. The route and the checks are worked out from them as an amount is typed.",
+      "Record decisions in `onDecide`. It runs after the undo time has passed, so treat it as final and check the limits again on your server.",
+      "Take new requests from `onRequest` and holiday cover from `onAway`."
+    ],
+    "related": [
+      "finance-expense-review",
+      "hr-leave-approval",
+      "saas-access-requests"
+    ],
+    "updated": "2026-12-24"
+  },
+  "screen-team-chat": {
+    "useWhen": "A product needs its own team chat: channels, direct messages, threads and mentions, beside the work people are already doing.",
+    "avoidWhen": "Comments on one document or ticket. Use a comment thread attached to the thing itself.",
+    "integration": [
+      "Pass `channels`, `people` and `messages`, and append to `messages` as your socket delivers them. The screen keeps the reader's place.",
+      "Return a promise from `onSend`. A message that fails stays where it was, with Retry.",
+      "Save unfinished messages from `onDraft`, and fetch history from `onLoadOlder` as people scroll up."
+    ],
+    "related": [
+      "collab-message-list",
+      "collab-comment-thread",
+      "screen-shared-inbox"
+    ],
+    "updated": "2026-12-24"
+  },
+  "screen-accounts": {
+    "useWhen": "A sales or success team works through a book of accounts every day: sorting, filtering, editing in place and opening one record after another.",
+    "avoidWhen": "A read-only customer list, or tens of thousands of rows. Page or search on the server first and pass what is on screen.",
+    "integration": [
+      "Pass `accounts`, `owners` and `stages`. Totals follow the filters, so send figures in one `currency`.",
+      "Save edits from `onChange`, new accounts from `onCreate` and calls from `onLog`. A rejected promise restores the old value and shows your reason.",
+      "Load a record's history when it opens with `onLoadTimeline`, and keep saved views with `onSaveView`."
+    ],
+    "related": [
+      "saas-customer-health",
+      "commerce-customer-timeline",
+      "data-table-sortable"
+    ],
+    "updated": "2026-12-24"
+  },
+  "billing-purchase-flow": {
+    "useWhen": "A company buys seats: volume prices, tax numbers, purchase orders, an invoice or a card, and sometimes a colleague who has to agree first.",
+    "avoidWhen": "A one-price purchase by one person. Send them straight to your payment provider's page.",
+    "integration": [
+      "Pass your own `plans`, `addOns` and `countries`, then work the total out again on your server. Never charge a figure sent by the browser.",
+      "Put your payment provider's fields in `renderCard`. The example fields are for the preview and must never take a real card.",
+      "Take the money in `onPurchase`, with `orderId` as the idempotency key. Without it the flow pretends the payment worked."
+    ],
+    "related": [
+      "billing-plan-change",
+      "billing-seat-manager",
+      "billing-cancel-flow"
+    ],
+    "updated": "2026-12-24"
+  },
+  "data-import-wizard": {
+    "useWhen": "Customers bring their own spreadsheet and it has to land clean: headings that don't match yours, mixed dates, duplicates and a few rows that will be refused.",
+    "avoidWhen": "A file your own system wrote, in a format you control. Read it on the server and show the result.",
+    "integration": [
+      "Describe your records with `fields`, including `aliases` for the headings people really use. Check every value again on your server.",
+      "Save each batch in `onImport` with its import id and row numbers, so a retry can't create the same record twice. Return the rows you refused, with a reason a person can act on.",
+      "Look up records you already hold in `onFindExisting`. Pass `onUndo` only if you can really take an import back."
+    ],
+    "related": [
+      "commerce-catalog-import",
+      "data-bulk-action-review",
+      "data-grid-fill"
+    ],
+    "updated": "2026-12-24"
+  },
+  "screen-retention": {
+    "useWhen": "A product team needs to know who stays, when people leave and what the ones who stayed did first, and wants to open the people behind any number.",
+    "avoidWhen": "You have fewer than a few months of sign-ups, or only need one retention figure. A single line chart says it sooner.",
+    "integration": [
+      "Pass `customers` with the day each joined, their traits and the weeks they were active. Every figure on the screen is counted from these, so nothing can disagree.",
+      "Name what active means in `levels` and what people do first in `weekOneActions`, in words your team already uses.",
+      "Keep saved segments with `onSaveSegment`, and store a view in `onShare` to return a link that `defaultView` can reopen."
+    ],
+    "related": [
+      "chart-cohort-retention",
+      "saas-customer-health",
+      "screen-accounts"
+    ],
+    "updated": "2026-12-24"
+  },
+  "auth-two-factor-setup": {
+    "useWhen": "People turn on a second step for signing in: a passkey, an authenticator app or a text message, with recovery codes they have really saved.",
+    "avoidWhen": "You only need the box for a one-time code. Use the exported `CodeInput`, or the one-time password component.",
+    "integration": [
+      "Create and check secrets on your server from `methods`. The browser should see the setup key once and never decide that a code is right.",
+      "Issue recovery codes in `recovery`, store them hashed, and let each one work once.",
+      "Use the exported `TwoFactorChallenge` when people sign in, and limit attempts on your server as well as here."
+    ],
+    "related": [
+      "auth-otp",
+      "auth-passkey",
+      "auth-recovery-codes"
+    ],
+    "updated": "2026-12-24"
+  },
+  "screen-back-office": {
+    "useWhen": "Support and finance staff look customers up all day and put things right: refunds, credit, a wrong email, a held order, with limits and a record of who did what.",
+    "avoidWhen": "Customers help themselves, or staff only need to read an order. A plain order page is safer than one that can move money.",
+    "integration": [
+      "Carry out each action in `onAction` and check the person's limits on your server. The limits in `policies` shape the page; they don't protect it.",
+      "Send private details masked in `customers`, and fetch the full value in `onReveal` only after the reason has been recorded.",
+      "Take actions back in `onUndo`, and give amounts in the smallest unit of `currency`."
+    ],
+    "related": [
+      "commerce-customer-timeline",
+      "commerce-return-desk",
+      "screen-approvals"
+    ],
+    "updated": "2026-12-24"
+  },
+  "devtools-api-keys": {
+    "useWhen": "Your customers' developers create, limit, rotate and revoke keys, and need to see what a webhook sent and what came back.",
+    "avoidWhen": "One key per account with no limits on it. A single field with copy and regenerate is enough.",
+    "integration": [
+      "Return a new secret once from `onCreateKey` or `onRotateKey` and store only a hash. The block forgets it when the dialog closes.",
+      "Honour the overlap from `onRotateKey` on your server: accept both secrets until the time given, or until `onEndOverlap`.",
+      "Keep `deliveries` coming as they happen. They are matched by id, so sending the whole list again is fine."
+    ],
+    "related": [
+      "devtools-webhook-inspector",
+      "devtools-env-vars",
+      "devtools-api-playground"
+    ],
+    "updated": "2026-12-24"
+  },
+  "auth-sso-setup": {
+    "useWhen": "A customer's IT admin connects their company sign-in to your product, often with help from whoever runs their DNS, and needs to test it before anyone else is affected.",
+    "avoidWhen": "People are only signing in. Use a sign-in form that spots the company domain, and keep this for the admin settings.",
+    "integration": [
+      "Do the real work on your server: look up DNS in `onCheckDomain`, fetch the file in `onReadMetadata`, and check signatures in `onTest`.",
+      "Save progress from `onDraftChange` and pass it back as `defaultValue`. The client secret is left out on purpose, so store it separately.",
+      "When `onTest` fails, name the stage, the reason and the step that fixes it, and the flow takes the admin there."
+    ],
+    "related": [
+      "auth-sso-detect",
+      "auth-two-factor-setup",
+      "auth-sign-in"
+    ],
+    "updated": "2026-12-24"
+  },
+  "screen-project-tracker": {
+    "useWhen": "A team plans linked work together and needs the same tasks as a list, a board and a timeline, with warnings when dates clash or somebody has too much on.",
+    "avoidWhen": "You only need a few cards to drag between columns. A single board is lighter and quicker to learn.",
+    "integration": [
+      "Store each edit in `onChange`. It receives the task's id and only the fields that changed; reject it and the screen puts the old values back.",
+      "`tasks` is read when the screen mounts. Give the component a new `key` when you load a different project or refresh from your server.",
+      "Pass the real time as `now` and your team's `timeZone`, because today, late and this week all depend on them."
+    ],
+    "related": [
+      "data-kanban-compact",
+      "agents-dependency-board",
+      "screen-approvals"
+    ],
+    "updated": "2026-12-24"
   }
 }

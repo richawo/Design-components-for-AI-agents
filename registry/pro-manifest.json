@@ -4503,6 +4503,547 @@
     ]
   },
   {
+    "slug": "auth-sso-setup",
+    "name": "Single Sign-On Setup",
+    "tier": "pro",
+    "platform": "web",
+    "category": "auth",
+    "description": "Six guided steps to connect company sign-in: domain proof, metadata that fills itself in, role matching, a live test and a dated roll-out.",
+    "tags": [
+      "sso",
+      "saml",
+      "openid connect",
+      "single sign-on",
+      "onboarding",
+      "enterprise",
+      "domain verification",
+      "certificate",
+      "wizard"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { SsoSetup } from \"@/components/design-for-ai/auth-sso-setup\";\n\n<SsoSetup\n  className=\"min-h-dvh\"\n  company={company.name}\n  service={service}\n  record={domainRecord}\n  defaultValue={savedDraft}\n  now={new Date().toISOString()}\n  onDraftChange={(draft) => api.saveSsoDraft(draft)}\n  onCheckDomain={(domain, signal) => api.checkDomain(domain, { signal })}\n  onReadMetadata={(url, signal) => api.fetchMetadata(url, { signal })}\n  onTest={(draft, { signal, onStage }) => api.testSignOn(draft, { signal, onStage })}\n  onTurnOn={(draft) => api.enableSso(draft)}\n  onTurnOff={() => api.disableSso()}\n  onRenewCertificate={(certificate) => api.addCertificate(certificate)}\n  onShare={(message) => api.sendStep(message)}\n/>",
+    "props": [
+      {
+        "name": "product",
+        "type": "string",
+        "default": "\"Almanac\"",
+        "description": "Your product’s name, used throughout the copy."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile."
+      },
+      {
+        "name": "company",
+        "type": "string",
+        "default": "\"Harbour & Finch\"",
+        "description": "The customer who is connecting."
+      },
+      {
+        "name": "providers",
+        "type": "SsoProvider[]",
+        "description": "{ id, name, protocol, summary, mark?, where?, metadataUrl?, fields? }. {domain} in metadataUrl is filled in."
+      },
+      {
+        "name": "roles",
+        "type": "SsoRole[]",
+        "description": "{ id, label }, from highest to lowest. Someone in several groups gets the highest."
+      },
+      {
+        "name": "teams",
+        "type": "SsoTeam[]",
+        "description": "{ id, name, people }. Who can start before everyone else."
+      },
+      {
+        "name": "admins",
+        "type": "SsoAdmin[]",
+        "description": "{ id, name, email, src? }. One of them keeps a password."
+      },
+      {
+        "name": "samples",
+        "type": "SsoSample[]",
+        "description": "{ id, attributes }. At least one real person as the provider describes them, for the preview."
+      },
+      {
+        "name": "signIns",
+        "type": "SsoSignIn[]",
+        "default": "[]",
+        "description": "{ id, name, at, refused? }, newest first. The card shows four."
+      },
+      {
+        "name": "people",
+        "type": "{ total: number; guests: number }",
+        "description": "Everyone at the domain, and guests who keep their passwords."
+      },
+      {
+        "name": "service",
+        "type": "{ entityId: string; replyUrl: string; redirectUrl: string }",
+        "description": "Your side of the exchange, to copy into the provider."
+      },
+      {
+        "name": "record",
+        "type": "{ name: string; value: string }",
+        "description": "The TXT record that proves the domain."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that expiry and roll-out dates count from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time on the page."
+      },
+      {
+        "name": "defaultValue",
+        "type": "Partial<SsoDraft>",
+        "description": "Saved progress to pick up from."
+      },
+      {
+        "name": "defaultStep",
+        "type": "SsoStep | \"status\"",
+        "default": "\"provider\"",
+        "description": "Opens on this step, or on the card shown once it is on."
+      },
+      {
+        "name": "checkEvery",
+        "type": "number",
+        "default": "10",
+        "description": "Seconds between looks at the domain."
+      },
+      {
+        "name": "onDraftChange",
+        "type": "(draft: SsoDraft) => void | Promise<void>",
+        "description": "Save progress shortly after each change. The client secret is always left out."
+      },
+      {
+        "name": "onCheckDomain",
+        "type": "(domain: string, signal: AbortSignal) => Promise<DomainCheck>",
+        "description": "Look for the record. Answer found, missing, or wrong with the value you did find."
+      },
+      {
+        "name": "onReadMetadata",
+        "type": "(url: string, signal: AbortSignal) => Promise<string>",
+        "description": "Fetch the provider’s published file on your server and return its text."
+      },
+      {
+        "name": "onTest",
+        "type": "(draft: SsoDraft, run: { signal: AbortSignal; onStage: (stage: SsoStage, ms: number) => void }) => Promise<SsoTestResult>",
+        "description": "Open the provider’s sign-in and report each stage. On failure give the stage, the reason and the step that fixes it."
+      },
+      {
+        "name": "onTurnOn",
+        "type": "(draft: SsoDraft) => Promise<void | { refused: string }>",
+        "description": "Turn it on or save a change. Return refused to show why not."
+      },
+      {
+        "name": "onTurnOff",
+        "type": "() => Promise<void>",
+        "description": "Give everyone their password back. Reject to keep it on."
+      },
+      {
+        "name": "onRenewCertificate",
+        "type": "(certificate: string) => Promise<void | { refused: string }>",
+        "description": "Accept the new certificate beside the old one until the old one expires."
+      },
+      {
+        "name": "onShare",
+        "type": "(message: { step: SsoStep; email: string; text: string }) => Promise<void>",
+        "description": "Email the step’s summary. Without it, only copying is offered."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same flow in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, the chosen provider and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as min-h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@read",
+        "wait:1500",
+        "click:@next",
+        "wait:1300"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultStep",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "details",
+        "remount": true,
+        "options": [
+          {
+            "value": "provider",
+            "label": "Provider"
+          },
+          {
+            "value": "domain",
+            "label": "Domain"
+          },
+          {
+            "value": "details",
+            "label": "Details"
+          },
+          {
+            "value": "fields",
+            "label": "People and roles"
+          },
+          {
+            "value": "test",
+            "label": "Test"
+          },
+          {
+            "value": "rollout",
+            "label": "Roll out"
+          },
+          {
+            "value": "status",
+            "label": "Once it is on"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "auth-two-factor-setup",
+    "name": "Two-Factor Setup",
+    "tier": "pro",
+    "platform": "web",
+    "category": "auth",
+    "description": "Two-factor sign-in from choosing a method to saved recovery codes: QR code, passkey, text message, six-digit entry and the sign-in side too.",
+    "tags": [
+      "two-factor",
+      "2fa",
+      "mfa",
+      "otp input",
+      "one-time code",
+      "authenticator",
+      "passkey",
+      "qr code",
+      "recovery codes",
+      "security",
+      "sign in"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 760,
+    "usage": "import { TwoFactorSetup, TwoFactorChallenge, CodeInput } from \"@/components/design-for-ai/auth-two-factor-setup\";\n\n<TwoFactorSetup\n  className=\"min-h-dvh\"\n  product=\"Fennel & Co\"\n  account={{ name: user.name, email: user.email }}\n  methods={{\n    passkey: { add: (signal) => api.addPasskey(signal) },\n    app: { start: () => api.startTotp(), verify: (code) => api.verifyTotp(code) },\n    sms: { send: (phone) => api.sendSms(phone), verify: (code, phone) => api.verifySms(phone, code) },\n  }}\n  recovery={{ issue: () => api.issueRecoveryCodes(), check: (index, code) => api.checkRecoveryCode(index, code) }}\n  devices={devices}\n  now={new Date().toISOString()}\n  onTrustChange={(id, trusted) => api.trustDevice(id, trusted)}\n  onSignOutOthers={() => api.signOutOthers()}\n  onDone={() => router.push(\"/settings/security\")}\n/>\n\n// The sign-in side\n<TwoFactorChallenge\n  className=\"min-h-dvh\"\n  ways={[{ id: \"app\" }, { id: \"sms\", hint: \"+44 •••• •••142\" }]}\n  onVerify={(way, code, { trust }) => api.verifySignIn(way, code, trust)}\n  onSend={() => api.sendSignInSms()}\n  onSignedIn={() => router.push(\"/\")}\n/>\n\n// The code entry on its own, in your page\n<CodeInput theme=\"light\" autoFocus onVerify={(code) => api.verify(code)} onAccepted={next} />",
+    "props": [
+      {
+        "name": "product",
+        "type": "string",
+        "default": "\"Fennel & Co\"",
+        "description": "Your product’s name, in the title of the recovery codes and under the QR code."
+      },
+      {
+        "name": "account",
+        "type": "TwoFactorAccount",
+        "description": "{ name, email } of whoever is signed in."
+      },
+      {
+        "name": "methods",
+        "type": "TwoFactorHost",
+        "description": "{ passkey?: { add(signal) }, app?: { start(), verify(code) }, sms?: { send(phone), verify(code, phone) } }. Each one you pass is offered; with only one, the choice is skipped. start returns { secret, uri }; verify returns { ok: true } or a reason: wrong with attemptsLeft, expired, or locked with retryIn seconds. Reject when it could not be checked and the code is kept."
+      },
+      {
+        "name": "recommended",
+        "type": "\"passkey\" | \"app\" | \"sms\"",
+        "default": "\"passkey\"",
+        "description": "The method listed first and marked."
+      },
+      {
+        "name": "defaultMethod",
+        "type": "\"passkey\" | \"app\" | \"sms\"",
+        "description": "Open straight on one method, for a link such as “add a passkey”."
+      },
+      {
+        "name": "askIdentity",
+        "type": "boolean",
+        "default": "false",
+        "description": "Ask for the password first. Set it when the session is older than you allow."
+      },
+      {
+        "name": "onConfirmIdentity",
+        "type": "(password: string) => Promise<boolean>",
+        "description": "Check the password. Resolve false when it is wrong."
+      },
+      {
+        "name": "recovery",
+        "type": "RecoveryHost",
+        "description": "{ issue(): { codes, ask }, check(index, code): boolean }. ask is the index of the code asked for afterwards."
+      },
+      {
+        "name": "devices",
+        "type": "SignedInDevice[]",
+        "description": "{ id, name, place, lastSeen, current?, trustedUntil? }. Listed at the end."
+      },
+      {
+        "name": "onTrustChange",
+        "type": "(id: string, trusted: boolean) => void | Promise<void>",
+        "description": "Stop or resume trusting a device. Reject to put it back."
+      },
+      {
+        "name": "onSignOutOthers",
+        "type": "() => void | Promise<void>",
+        "description": "Sign out every other device. Reject to keep the list as it was."
+      },
+      {
+        "name": "onDone",
+        "type": "() => void",
+        "description": "They have finished."
+      },
+      {
+        "name": "defaultCountry",
+        "type": "string",
+        "default": "\"GB\"",
+        "description": "Country chosen first for a text message, from the exported COUNTRIES."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that “2 hours ago” and the date on the codes count from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every date."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "description": "One quiet line under the card, such as a link to help."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete. The QR code stays dark on white in both."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same card in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, the cell you are on and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as min-h-dvh."
+      },
+      {
+        "name": "flow",
+        "type": "\"setup\" | \"challenge\"",
+        "default": "\"setup\"",
+        "description": "Only on the example (the default export): which side to show. In your app, import the one you need."
+      },
+      {
+        "name": "TwoFactorChallenge",
+        "type": "component",
+        "description": "The sign-in side. ways: { id, hint? }[], trustDays (30; 0 leaves it out), onVerify(way, code, { trust }), onSend(), onPasskey(signal, { trust }), onSignedIn(), autoFocus, and product, account, footer, theme, look, accent and className as above."
+      },
+      {
+        "name": "CodeInput",
+        "type": "component",
+        "description": "The code entry alone. length (6), label, onVerify(code), onAccepted(), hint, expired, autoFocus, theme and className."
+      },
+      {
+        "name": "QrSquare, qrMatrix",
+        "type": "component, function",
+        "description": "The QR code by itself: text, label and className, or the grid of true and false behind it."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@way-app",
+        "wait:1300",
+        "click:@code:0.08,0.5",
+        "type:123456",
+        "wait:3200"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "flow",
+        "label": "Showing",
+        "kind": "segmented",
+        "default": "setup",
+        "remount": true,
+        "options": [
+          {
+            "value": "setup",
+            "label": "Setting up"
+          },
+          {
+            "value": "challenge",
+            "label": "Signing in"
+          }
+        ]
+      },
+      {
+        "prop": "askIdentity",
+        "label": "Ask for password first",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      },
+      {
+        "prop": "defaultMethod",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "choose",
+        "remount": true,
+        "options": [
+          {
+            "value": "choose",
+            "label": "The choice"
+          },
+          {
+            "value": "app",
+            "label": "Authenticator app"
+          },
+          {
+            "value": "passkey",
+            "label": "Passkey"
+          },
+          {
+            "value": "sms",
+            "label": "Text message"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "bento-grid",
     "name": "Live Bento Grid",
     "tier": "pro",
@@ -6969,6 +7510,300 @@
       }
     ],
     "added": "2026-10-10"
+  },
+  {
+    "slug": "billing-purchase-flow",
+    "name": "Purchase Flow",
+    "tier": "pro",
+    "platform": "web",
+    "category": "billing",
+    "description": "A business purchase from plan to receipt: volume seat prices, VAT checks, card or invoice, colleague approval and an order that adds up live.",
+    "tags": [
+      "purchase",
+      "checkout",
+      "billing",
+      "pricing",
+      "subscription",
+      "seats",
+      "vat",
+      "invoice",
+      "saas",
+      "enterprise"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 760,
+    "usage": "import { PurchaseFlow } from \"@/components/design-for-ai/billing-purchase-flow\";\n\n<PurchaseFlow\n  className=\"min-h-dvh\"\n  product=\"Almanac\"\n  currency=\"GBP\"\n  now={new Date().toISOString()}\n  plans={plans}\n  addOns={addOns}\n  countries={countries}\n  defaultValue={savedDraft}\n  onDraftChange={(draft) => drafts.save(draft)}\n  onCheckTaxId={(country, taxId, signal) => api.checkTaxId(country, taxId, { signal })}\n  onApplyPromo={(code) => api.promo(code)}\n  renderCard={(slot) => <YourProviderFields {...slot} />}\n  onPurchase={(order) => api.purchase(order)}\n  onDownloadReceipt={(number) => api.downloadReceipt(number)}\n  onInvite={(emails) => api.invite(emails)}\n/>",
+    "props": [
+      {
+        "name": "product",
+        "type": "string",
+        "default": "\"Almanac\"",
+        "description": "What is being bought, in headings and the renewal sentence."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in the tile beside the name."
+      },
+      {
+        "name": "seller",
+        "type": "{ name, address, taxId, country, email }",
+        "description": "Printed on the receipt. Its country decides where the reverse charge applies; line breaks in the address are kept."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO code. Every amount is in its smallest unit: pence, cents or whole yen."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How dates and money are written."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant the first period starts from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone that decides which day it is."
+      },
+      {
+        "name": "plans",
+        "type": "PurchasePlan[]",
+        "description": "{ id, name, summary, bands: { from, price }[] }. A band’s price is for one seat for one month and applies to every seat."
+      },
+      {
+        "name": "differences",
+        "type": "PlanDifference[]",
+        "description": "{ label, values: { [planId]: string | boolean } }. Only the rows that change between plans."
+      },
+      {
+        "name": "addOns",
+        "type": "AddOn[]",
+        "description": "{ id, name, summary, price, perSeat?, includedIn? }. Prices are for one month."
+      },
+      {
+        "name": "countries",
+        "type": "BillingCountry[]",
+        "description": "Code, name, tax name and rate, address wording, regions with their own rates, tax number format and whether the reverse charge applies."
+      },
+      {
+        "name": "freeMonths",
+        "type": "number",
+        "default": "3",
+        "description": "Months not charged when paying yearly."
+      },
+      {
+        "name": "maxSeats",
+        "type": "number",
+        "default": "500",
+        "description": "The most that can be bought here. Above it the buyer is pointed to the seller’s email."
+      },
+      {
+        "name": "invoiceFrom",
+        "type": "number",
+        "description": "Smallest total, in minor units, that can be paid by invoice."
+      },
+      {
+        "name": "invoiceTerms",
+        "type": "number[]",
+        "default": "[14, 30, 60]",
+        "description": "Days to pay that can be chosen."
+      },
+      {
+        "name": "links",
+        "type": "{ terms, data }",
+        "description": "Where the terms and the data agreement open."
+      },
+      {
+        "name": "defaultValue",
+        "type": "Partial<PurchaseDraft>",
+        "description": "A saved draft, or what you already know about the customer. Read on mount, including the step."
+      },
+      {
+        "name": "onDraftChange",
+        "type": "(draft: PurchaseDraft | null) => void",
+        "description": "Called on every change so a refresh loses nothing, and with null once the order is placed. Card details are never in it."
+      },
+      {
+        "name": "onCheckTaxId",
+        "type": "(country: string, taxId: string, signal: AbortSignal) => Promise<{ status: \"valid\"; name? } | { status: \"invalid\" }>",
+        "description": "Ask the tax register. Reject when it can’t be reached: the buyer can carry on, with tax added."
+      },
+      {
+        "name": "onApplyPromo",
+        "type": "(code: string) => Promise<Promo | { refused: string }>",
+        "description": "Return the offer, or the reason to show."
+      },
+      {
+        "name": "renderCard",
+        "type": "(slot: CardSlot) => ReactNode",
+        "description": "Your payment provider’s own fields. They stay mounted through every step. Call onReady as they become complete. Without it, example fields that keep nothing are shown."
+      },
+      {
+        "name": "onPurchase",
+        "type": "(order: PurchaseOrder) => Promise<PurchaseResult>",
+        "description": "Take the money or raise the invoice: paid, invoiced, approval, declined with a reason, or verify with the bank. Use orderId as the idempotency key. Reject only when no answer came. Pass it before launch: without it the flow pretends every payment succeeds, for previews only."
+      },
+      {
+        "name": "onDownloadReceipt",
+        "type": "(number: string) => Promise<void>",
+        "description": "Save the receipt or invoice."
+      },
+      {
+        "name": "onInvite",
+        "type": "(emails: string[]) => Promise<void>",
+        "description": "Invite people from the receipt. Reject to keep the addresses."
+      },
+      {
+        "name": "onDone",
+        "type": "() => void",
+        "description": "Shows a button into the product at the end."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same flow in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary button, chosen plan, seat bar and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as min-h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@next",
+        "wait:500",
+        "click:@more",
+        "wait:900",
+        "click:@take",
+        "wait:1000",
+        "click:@addon-sso",
+        "wait:1100"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "kind": "segmented",
+        "default": "GBP",
+        "remount": true,
+        "options": [
+          {
+            "value": "GBP",
+            "label": "GBP"
+          },
+          {
+            "value": "EUR",
+            "label": "EUR"
+          },
+          {
+            "value": "USD",
+            "label": "USD"
+          },
+          {
+            "value": "JPY",
+            "label": "JPY"
+          }
+        ]
+      },
+      {
+        "prop": "freeMonths",
+        "label": "Months free, paid yearly",
+        "kind": "slider",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "prop": "locale",
+        "label": "Dates and figures",
+        "kind": "segmented",
+        "default": "en-GB",
+        "options": [
+          {
+            "value": "en-GB",
+            "label": "British"
+          },
+          {
+            "value": "en-US",
+            "label": "American"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "billing-seat-manager",
@@ -17255,6 +18090,251 @@
     }
   },
   {
+    "slug": "data-import-wizard",
+    "name": "Data Import Wizard",
+    "tier": "pro",
+    "platform": "web",
+    "category": "data",
+    "description": "A CSV import that finishes the job: column matching, date questions, in-grid fixes, duplicates, batches with pause, retry and undo.",
+    "tags": [
+      "csv import",
+      "spreadsheet",
+      "column mapping",
+      "data cleaning",
+      "duplicates",
+      "bulk upload",
+      "onboarding",
+      "internal tool",
+      "enterprise"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 760,
+    "usage": "import { ImportWizard } from \"@/components/design-for-ai/data-import-wizard\";\n\n<ImportWizard\n  className=\"min-h-dvh\"\n  title=\"Import customers\"\n  noun={{ one: \"customer\", many: \"customers\" }}\n  fields={[\n    { id: \"name\", label: \"Name\", required: true, aliases: [\"full name\"] },\n    { id: \"email\", label: \"Email\", kind: \"email\", required: true, unique: true },\n    { id: \"joined\", label: \"Customer since\", kind: \"date\" },\n    { id: \"limit\", label: \"Credit limit\", kind: \"money\", validate: (value) => (Number(value) > 50_000 ? \"Limits above £50,000 need approval.\" : null) },\n  ]}\n  matchOn=\"email\"\n  onFindExisting={(emails) => api.customers.findByEmail(emails)}\n  onImport={({ importId, records }) => api.customers.importBatch(importId, records)}\n  onUndo={(importId) => api.customers.undoImport(importId)}\n  resultHref=\"/customers\"\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Import customers\"",
+        "description": "The name of the flow, at the top of the card."
+      },
+      {
+        "name": "noun",
+        "type": "{ one: string; many: string }",
+        "default": "{ one: \"customer\", many: \"customers\" }",
+        "description": "What one row is. Used in every sentence and count."
+      },
+      {
+        "name": "fields",
+        "type": "ImportField[]",
+        "description": "Your fields: { id, label, kind?, required?, unique?, aliases?, options?, half?, validate? }. kind is text, email, phone, date, money or choice. validate returns what is wrong in a sentence. Keep the array stable between renders."
+      },
+      {
+        "name": "example",
+        "type": "ImportSource",
+        "description": "{ name, text }. Offered as “Use the example file”. Leave it out to hide the offer."
+      },
+      {
+        "name": "file",
+        "type": "ImportSource",
+        "description": "{ name, text }. A file you already hold, read on mount."
+      },
+      {
+        "name": "defaultStep",
+        "type": "\"file\" | \"match\" | \"check\" | \"review\"",
+        "default": "\"file\"",
+        "description": "Where to open when file is given. Stops earlier if a column or a date order still needs an answer."
+      },
+      {
+        "name": "matchOn",
+        "type": "string",
+        "default": "\"email\"",
+        "description": "The id of the field that says two records are the same one."
+      },
+      {
+        "name": "onFindExisting",
+        "type": "(values: string[]) => Promise<ExistingRecord[]>",
+        "description": "Return the records that already hold any of these values. Each value is asked about once. Reject to show a retry."
+      },
+      {
+        "name": "onImport",
+        "type": "(batch: ImportBatch) => Promise<ImportReply | void>",
+        "description": "Save { importId, records }. Each record says create or update, with its row number. Return { refused: [{ row, reason }] } for the ones you turn down, or reject if none of the batch was saved."
+      },
+      {
+        "name": "onUndo",
+        "type": "(importId: string) => Promise<void>",
+        "description": "Take the whole import back. Leave it out where that isn’t possible and the offer goes."
+      },
+      {
+        "name": "undoMinutes",
+        "type": "number",
+        "default": "60",
+        "description": "How long “Undo this import” stays on offer."
+      },
+      {
+        "name": "onFinish",
+        "type": "(summary: ImportSummary) => void",
+        "description": "Called when every batch has been answered: { importId, created, updated, refused }."
+      },
+      {
+        "name": "resultHref",
+        "type": "string",
+        "description": "Where the imported records can be seen."
+      },
+      {
+        "name": "dateOrder",
+        "type": "\"day\" | \"month\"",
+        "description": "Set it when you know where files come from, and 03/04 is never asked about."
+      },
+      {
+        "name": "callingCode",
+        "type": "string",
+        "default": "\"44\"",
+        "description": "The country code given to local phone numbers."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO code. Amounts in another currency are flagged, never converted."
+      },
+      {
+        "name": "batchSize",
+        "type": "number",
+        "default": "25",
+        "description": "Records sent to onImport at a time."
+      },
+      {
+        "name": "maxRows",
+        "type": "number",
+        "default": "50000",
+        "description": "Files with more rows are turned away with an explanation."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same card in a clear pane over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, the chosen cell and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as min-h-dvh. On a phone the card fills the screen."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@example",
+        "wait:350",
+        "click:@next",
+        "wait:400",
+        "click:@order-day",
+        "wait:200",
+        "click:@next",
+        "wait:650",
+        "click:@group-country-unreadable",
+        "wait:350",
+        "click:@fixes",
+        "wait:800"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultStep",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "file",
+        "remount": true,
+        "options": [
+          {
+            "value": "file",
+            "label": "File"
+          },
+          {
+            "value": "match",
+            "label": "Match"
+          },
+          {
+            "value": "check",
+            "label": "Check"
+          },
+          {
+            "value": "review",
+            "label": "Review"
+          }
+        ]
+      },
+      {
+        "prop": "title",
+        "label": "Title",
+        "kind": "text",
+        "default": "Import customers"
+      }
+    ]
+  },
+  {
     "slug": "data-kanban-compact",
     "name": "Accessible Sprint Board",
     "tier": "pro",
@@ -18324,6 +19404,276 @@
         "label": "Read only",
         "kind": "toggle",
         "default": false
+      }
+    ]
+  },
+  {
+    "slug": "devtools-api-keys",
+    "name": "API Keys and Webhooks",
+    "tier": "pro",
+    "platform": "web",
+    "category": "devtools",
+    "description": "API keys that explain themselves: scopes in plain words, a secret shown once, rotation with an overlap, safe revoking, and webhooks with retries.",
+    "tags": [
+      "api keys",
+      "webhooks",
+      "scopes",
+      "secrets",
+      "key rotation",
+      "developer settings",
+      "deliveries",
+      "enterprise"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 760,
+    "usage": "import { ApiKeys } from \"@/components/design-for-ai/devtools-api-keys\";\n\n<ApiKeys\n  className=\"min-h-dvh\"\n  workspace=\"Harrow & Quay\"\n  keys={keys}\n  resources={resources}\n  presets={presets}\n  endpoints={endpoints}\n  events={events}\n  deliveries={deliveries}\n  now={new Date().toISOString()}\n  onCreateKey={(draft) => api.keys.create(draft)}\n  onRotateKey={(id, oldStopsAt) => api.keys.rotate(id, { oldStopsAt })}\n  onRevokeKey={(id) => api.keys.revoke(id)}\n  onCreateEndpoint={(draft) => api.webhooks.create(draft)}\n  onChangeEndpoint={(id, patch) => api.webhooks.update(id, patch)}\n  onRemoveEndpoint={(id) => api.webhooks.remove(id)}\n  onRotateSigningSecret={(id, oldStopsAt) => api.webhooks.rotate(id, { oldStopsAt })}\n  onEndOverlap={(kind, id) => api.endOverlap(kind, id)}\n  onSendTest={(endpointId, event) => api.webhooks.test(endpointId, event)}\n  onResend={(deliveryId) => api.deliveries.resend(deliveryId)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "description": "Whose keys these are, at the top of the page."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "keys",
+        "type": "ApiKey[]",
+        "description": "Read on mount: id, name, environment, prefix, lastFour, scopes, createdBy, createdAt, usage (requests a day, today last), and optional expiresAt, addresses, lastUsed and overlap. Never pass the whole secret."
+      },
+      {
+        "name": "resources",
+        "type": "ApiResource[]",
+        "description": "{ id, label, about, readOnly? }. What a key can be allowed to read or change."
+      },
+      {
+        "name": "presets",
+        "type": "ScopePreset[]",
+        "description": "{ id, label, scopes }. Common sets of access, one press each."
+      },
+      {
+        "name": "endpoints",
+        "type": "WebhookEndpoint[]",
+        "description": "Read on mount: { id, url, events, on, prefix, lastFour, overlap? }."
+      },
+      {
+        "name": "events",
+        "type": "WebhookEvent[]",
+        "description": "{ id, about }. Everything an endpoint can be told about."
+      },
+      {
+        "name": "deliveries",
+        "type": "WebhookDelivery[]",
+        "description": "Recent deliveries with their body, response and every attempt. Later arrays are merged in by id, so a live feed can keep passing them."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant the page keeps time from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time on the page."
+      },
+      {
+        "name": "defaultTab",
+        "type": "\"keys\" | \"webhooks\"",
+        "default": "\"keys\"",
+        "description": "Which tab is open first."
+      },
+      {
+        "name": "canManage",
+        "type": "boolean",
+        "default": "true",
+        "description": "False leaves everything readable and hides whatever changes something."
+      },
+      {
+        "name": "warnDays",
+        "type": "number",
+        "default": "14",
+        "description": "An expiry this many days away, or fewer, turns amber and counts down."
+      },
+      {
+        "name": "retryMinutes",
+        "type": "number[]",
+        "default": "[5, 60, 240, 1440]",
+        "description": "Minutes between automatic tries after a failure, used to draw the ones still to come."
+      },
+      {
+        "name": "onCreateKey",
+        "type": "(draft: KeyDraft) => Promise<{ key: ApiKey; secret: string }>",
+        "description": "Make the key and return its secret, which is shown once and then dropped. Reject to keep the draft and show your message."
+      },
+      {
+        "name": "onRotateKey",
+        "type": "(id: string, oldStopsAt: string) => Promise<{ key: ApiKey; secret: string }>",
+        "description": "Make a new secret and keep the old one working until the time given."
+      },
+      {
+        "name": "onRevokeKey",
+        "type": "(id: string) => Promise<void>",
+        "description": "Reject with an Error to put the key back where it was and show why."
+      },
+      {
+        "name": "onCreateEndpoint",
+        "type": "(draft: { url: string; events: string[] }) => Promise<{ endpoint: WebhookEndpoint; secret: string }>",
+        "description": "Add an endpoint and return its signing secret, shown once."
+      },
+      {
+        "name": "onChangeEndpoint",
+        "type": "(id: string, patch: Partial<Pick<WebhookEndpoint, \"url\" | \"events\" | \"on\">>) => Promise<void>",
+        "description": "Save a new address, set of events, or pause. Reject to roll back."
+      },
+      {
+        "name": "onRemoveEndpoint",
+        "type": "(id: string) => Promise<void>",
+        "description": "Remove an endpoint for good. Reject to put it back."
+      },
+      {
+        "name": "onRotateSigningSecret",
+        "type": "(endpointId: string, oldStopsAt: string) => Promise<{ endpoint: WebhookEndpoint; secret: string }>",
+        "description": "Sign with both secrets until the time given."
+      },
+      {
+        "name": "onEndOverlap",
+        "type": "(kind: \"key\" | \"endpoint\", id: string) => Promise<void>",
+        "description": "Stop an old secret before its time."
+      },
+      {
+        "name": "onSendTest",
+        "type": "(endpointId: string, event: string) => Promise<WebhookDelivery>",
+        "description": "Send an example event and return what came back."
+      },
+      {
+        "name": "onResend",
+        "type": "(deliveryId: string) => Promise<WebhookDelivery>",
+        "description": "Try a delivery again and return it with the new attempt."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same card in a clear pane over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, switches, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as min-h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@create",
+        "wait:300",
+        "type:Returns desk",
+        "click:@preset-shop",
+        "wait:400",
+        "click:@submit",
+        "wait:950",
+        "click:@copy",
+        "wait:300",
+        "click:@saved",
+        "wait:700"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultTab",
+        "label": "Opens on",
+        "kind": "segmented",
+        "default": "keys",
+        "remount": true,
+        "options": [
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "webhooks",
+            "label": "Webhooks"
+          }
+        ]
+      },
+      {
+        "prop": "canManage",
+        "label": "Can make changes",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "warnDays",
+        "label": "Expiry warning (days)",
+        "kind": "slider",
+        "default": 14,
+        "min": 0,
+        "max": 60,
+        "step": 1
       }
     ]
   },
@@ -47703,6 +49053,2090 @@
         "label": "Loading",
         "kind": "toggle",
         "default": false
+      }
+    ]
+  },
+  {
+    "slug": "screen-accounts",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Customer Accounts Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "A whole CRM accounts screen: sortable table and board, filters that recount the totals, saved views, inline edits and a record that slides in.",
+    "tags": [
+      "crm",
+      "accounts",
+      "customers",
+      "sales",
+      "customer success",
+      "data table",
+      "kanban",
+      "pipeline",
+      "internal tool",
+      "enterprise",
+      "keyboard"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { AccountsScreen } from \"@/components/design-for-ai/screen-accounts\";\n\n<AccountsScreen\n  className=\"h-dvh\"\n  accounts={accounts}\n  owners={owners}\n  stages={stages}\n  currentUserId={user.id}\n  now={new Date().toISOString()}\n  onChange={(ids, patch) => api.updateAccounts(ids, patch)}\n  onCreate={(draft) => api.createAccount(draft)}\n  onLoadTimeline={(id) => api.timeline(id)}\n  onLog={(id, entry) => api.log(id, entry)}\n  onSaveView={(id, view) => api.saveView(id, view)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Larkspur\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "accounts",
+        "type": "Account[]",
+        "description": "Read on mount: name, domain, stage, owner?, health, weekly usage, annual value, seats, renews?, nextStep?, contacts, deals. readOnly gives the reason this reader can’t change it."
+      },
+      {
+        "name": "owners",
+        "type": "AccountOwner[]",
+        "description": "{ id, name, src? }. Everyone an account can belong to."
+      },
+      {
+        "name": "stages",
+        "type": "AccountStage[]",
+        "description": "{ id, label, progress, ended? } in order. They become the board’s columns; progress fills the small dial."
+      },
+      {
+        "name": "views",
+        "type": "AccountView[]",
+        "description": "{ id, label, icon?, filters, sort?, columns?, own? }. Shown in the sidebar with live counts. own marks one this reader may change."
+      },
+      {
+        "name": "lists",
+        "type": "AccountList[]",
+        "description": "{ id, label, accountIds }. Hand-picked accounts, kept from the selection bar."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"maya\"",
+        "description": "Who “My accounts” and the due count belong to."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that due dates, renewals and quarters count from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every date on the page."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO 4217 code for every amount."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "default": "\"all\"",
+        "description": "A view id, or list:<id>."
+      },
+      {
+        "name": "defaultLayout",
+        "type": "\"table\" | \"board\"",
+        "default": "\"table\"",
+        "description": "Which way the accounts are laid out first."
+      },
+      {
+        "name": "defaultDensity",
+        "type": "\"comfortable\" | \"compact\"",
+        "default": "\"comfortable\"",
+        "description": "42px or 34px rows."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows placeholder rows until the accounts are ready."
+      },
+      {
+        "name": "onChange",
+        "type": "(ids: string[], patch: AccountPatch) => void | Promise<void>",
+        "description": "Save a stage, owner or next step for one or many accounts. Reject to roll back exactly those."
+      },
+      {
+        "name": "onCreate",
+        "type": "(draft: AccountDraft) => Promise<Account>",
+        "description": "Create an account and return it. Reject to keep the form as it was."
+      },
+      {
+        "name": "onLoadTimeline",
+        "type": "(accountId: string) => Promise<TimelineEvent[]>",
+        "description": "Fetch one account’s history when it is first opened. Reject to offer another try."
+      },
+      {
+        "name": "onLog",
+        "type": "(accountId: string, entry: { kind: \"call\" | \"note\"; contactId?: string; body: string }) => Promise<TimelineEvent>",
+        "description": "Store a call or note and return it. Reject to keep the words."
+      },
+      {
+        "name": "onSaveView",
+        "type": "(id: string, view: AccountView | null) => void | Promise<void>",
+        "description": "Save, replace or, with null, delete one of the reader’s own views."
+      },
+      {
+        "name": "onChangeList",
+        "type": "(listId: string, accountIds: string[]) => void | Promise<void>",
+        "description": "Save which accounts are on a list."
+      },
+      {
+        "name": "onExport",
+        "type": "(ids: string[], csv: string) => void | Promise<void>",
+        "description": "Take over the export. Without it, the browser downloads the CSV."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@filter",
+        "wait:250",
+        "key:Enter",
+        "wait:250",
+        "click:@value-risk",
+        "wait:750",
+        "key:Escape",
+        "wait:250",
+        "click:@row-pemberton:0.12,0.5",
+        "wait:950",
+        "key:j",
+        "wait:900"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultLayout",
+        "label": "Layout",
+        "kind": "segmented",
+        "default": "table",
+        "remount": true,
+        "options": [
+          {
+            "value": "table",
+            "label": "Table"
+          },
+          {
+            "value": "board",
+            "label": "Board"
+          }
+        ]
+      },
+      {
+        "prop": "defaultDensity",
+        "label": "Rows",
+        "kind": "segmented",
+        "default": "comfortable",
+        "remount": true,
+        "options": [
+          {
+            "value": "comfortable",
+            "label": "Comfortable"
+          },
+          {
+            "value": "compact",
+            "label": "Compact"
+          }
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "all",
+        "remount": true,
+        "options": [
+          {
+            "value": "all",
+            "label": "All accounts"
+          },
+          {
+            "value": "mine",
+            "label": "My accounts"
+          },
+          {
+            "value": "renewing",
+            "label": "Renewing this quarter"
+          },
+          {
+            "value": "risk",
+            "label": "At risk"
+          },
+          {
+            "value": "expansion",
+            "label": "Expansion"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "screen-admin-console",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Admin Console Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "The admin area of a business product: members, a permission grid for roles, security rules, an audit log with before and after, and seats.",
+    "tags": [
+      "admin",
+      "settings",
+      "members",
+      "roles and permissions",
+      "rbac",
+      "audit log",
+      "sso",
+      "seats",
+      "billing",
+      "enterprise",
+      "internal tool",
+      "keyboard"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { AdminConsole } from \"@/components/design-for-ai/screen-admin-console\";\n\n<AdminConsole\n  className=\"h-dvh\"\n  company=\"Tidewell\"\n  teams={teams}\n  members={members}\n  roles={roles}\n  areas={areas}\n  security={security}\n  billing={billing}\n  events={auditEvents}\n  currentUserId={user.id}\n  currentIp={request.ip}\n  now={new Date().toISOString()}\n  onChange={(change) => api.admin.apply(change)}\n  onVerifyDomain={(domain) => api.domains.verify(domain)}\n  onTestSignOn={() => api.sso.test()}\n  onExport={(events) => downloadCsv(events)}\n  onDownloadInvoice={(invoice) => api.invoices.download(invoice.id)}\n  subscribe={(push) => api.audit.listen(push)}\n/>",
+    "props": [
+      {
+        "name": "company",
+        "type": "string",
+        "default": "\"Tidewell\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "teams",
+        "type": "AdminTeam[]",
+        "description": "{ id, name }. Each gets a place in the sidebar that opens its members."
+      },
+      {
+        "name": "members",
+        "type": "AdminMember[]",
+        "description": "Read on mount: name, email, role, team, status, joined, lastActive?, twoFactor, groups? and sessions?. The role with id owner is protected: one active owner always stays."
+      },
+      {
+        "name": "areas",
+        "type": "AdminArea[]",
+        "description": "{ id, label, group, actions }. The rows of the permission grid. members, roles, security, audit and billing also decide what the signed-in person can do here."
+      },
+      {
+        "name": "roles",
+        "type": "AdminRole[]",
+        "description": "{ id, name, description?, builtIn?, permissions }, with permissions such as reports:edit. Built-in roles can only be copied."
+      },
+      {
+        "name": "security",
+        "type": "AdminSecurity",
+        "description": "Single sign-on, two-factor, session length, domains and the address allow-list."
+      },
+      {
+        "name": "billing",
+        "type": "AdminBilling",
+        "description": "Plan, seat price, seats bought, the current period and invoices."
+      },
+      {
+        "name": "events",
+        "type": "AuditEvent[]",
+        "description": "The audit log on mount, newest first, with optional before and after for each change."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"nadia\"",
+        "description": "Who is signed in. Their role’s permissions decide which pages and controls they get."
+      },
+      {
+        "name": "currentIp",
+        "type": "string",
+        "description": "The address they are on, so the allow-list can’t lock them out."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant every age, date and prorated price counts from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time on the page."
+      },
+      {
+        "name": "defaultPage",
+        "type": "\"members\" | \"roles\" | \"security\" | \"audit\" | \"billing\"",
+        "default": "\"members\"",
+        "description": "The page it opens on."
+      },
+      {
+        "name": "onChange",
+        "type": "(change: AdminChange) => void | Promise<void>",
+        "description": "Save one change: people, invitations, sessions, a role, a security rule or seats. Reject to roll back exactly that change and its line in the log."
+      },
+      {
+        "name": "onVerifyDomain",
+        "type": "(domain: string) => Promise<boolean>",
+        "description": "Look for the TXT record. Resolve true once it is there."
+      },
+      {
+        "name": "onTestSignOn",
+        "type": "() => Promise<void>",
+        "description": "Try the identity provider. Reject if it didn’t answer."
+      },
+      {
+        "name": "onExport",
+        "type": "(events: AuditEvent[]) => Promise<void>",
+        "description": "Receives the lines shown, after filters. The button is hidden without it."
+      },
+      {
+        "name": "onDownloadInvoice",
+        "type": "(invoice: AdminInvoice) => Promise<void>",
+        "description": "Fetch one invoice. The button is hidden without it."
+      },
+      {
+        "name": "subscribe",
+        "type": "(push: (event: AuditEvent) => void) => () => void",
+        "description": "Called on mount. Push events as they happen; they wait behind a button instead of moving the page. Keep the function stable and return a clean-up."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@pick-beatrice:0.5,0.5",
+        "wait:150",
+        "click:@pick-callum:0.5,0.5",
+        "wait:250",
+        "click:@bulk-role",
+        "wait:400",
+        "key:v",
+        "wait:150",
+        "key:Enter",
+        "wait:700",
+        "key:4",
+        "wait:450",
+        "click:@audit-row",
+        "wait:1200"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultPage",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "members",
+        "remount": true,
+        "options": [
+          {
+            "value": "members",
+            "label": "Members"
+          },
+          {
+            "value": "roles",
+            "label": "Roles"
+          },
+          {
+            "value": "security",
+            "label": "Security"
+          },
+          {
+            "value": "audit",
+            "label": "Audit log"
+          },
+          {
+            "value": "billing",
+            "label": "Billing and seats"
+          }
+        ]
+      },
+      {
+        "prop": "currentUserId",
+        "label": "Signed in as",
+        "kind": "select",
+        "default": "nadia",
+        "options": [
+          {
+            "value": "nadia",
+            "label": "Nadia, owner"
+          },
+          {
+            "value": "charlotte",
+            "label": "Charlotte, billing manager"
+          },
+          {
+            "value": "petra",
+            "label": "Petra, auditor"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "screen-approvals",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Approvals Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "An approvals desk for managers and finance: spend, orders, access, contracts, leave and discounts, with policy checks, a live route and undo.",
+    "tags": [
+      "approvals",
+      "finance",
+      "procurement",
+      "purchase orders",
+      "workflow",
+      "policy",
+      "delegation",
+      "internal tool",
+      "enterprise",
+      "keyboard"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { ApprovalsDesk } from \"@/components/design-for-ai/screen-approvals\";\n\n<ApprovalsDesk\n  className=\"h-dvh\"\n  people={people}\n  requests={requests}\n  budgets={budgets}\n  rules={rules}\n  currency=\"GBP\"\n  rates={{ EUR: 0.86, USD: 0.78 }}\n  currentUserId={user.id}\n  now={new Date().toISOString()}\n  onDecide={(ids, decision) => api.decide(ids, decision)}\n  onComment={(id, body) => api.comment(id, body)}\n  onRequest={(request) => api.raise(request)}\n  onAway={(away) => api.setAway(away)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Pellow Instruments\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "people",
+        "type": "DeskPerson[]",
+        "description": "{ id, name, role, src?, manager?, away? }. The manager signs first; someone away names who covers."
+      },
+      {
+        "name": "requests",
+        "type": "ApprovalRequest[]",
+        "description": "Read on mount. kind, title, ask (one sentence), why, from, at, due?, status, size?, budget?, lines?, facts?, quotes?, history?, calendar?, files?, checks, signatures and thread. Lines add up to the size."
+      },
+      {
+        "name": "budgets",
+        "type": "DeskBudget[]",
+        "description": "{ id, label, total, spent, promised } in the base currency. The budget check is worked out from these as amounts change."
+      },
+      {
+        "name": "rules",
+        "type": "ApprovalRule[]",
+        "description": "{ id, kinds, signers, above? }, in order. signers is \"manager\" or person ids; several ids sign side by side. above is in the base currency, or percent or days."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"naledi\"",
+        "description": "Who is deciding. Nobody can sign their own request or sign twice."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO code that limits and budgets are kept in."
+      },
+      {
+        "name": "rates",
+        "type": "Record<string, number>",
+        "description": "What one unit of each other currency is worth in the base one. Without a rate, every limit applies."
+      },
+      {
+        "name": "bulkLimit",
+        "type": "number",
+        "default": "2500",
+        "description": "The largest request, in the base currency, that can be approved along with others."
+      },
+      {
+        "name": "systems",
+        "type": "string[]",
+        "description": "Systems offered in an access request."
+      },
+      {
+        "name": "holidays",
+        "type": "string[]",
+        "description": "YYYY-MM-DD days that don’t count as leave."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that waiting times and deadlines count from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time on the page."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "default": "\"waiting\"",
+        "description": "waiting, returned, mine, all, done, or a kind: spend, order, access, contract, leave, discount."
+      },
+      {
+        "name": "undoSeconds",
+        "type": "number",
+        "default": "6",
+        "description": "How long a decision can be taken back before onDecide is called."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the shape of the desk until the first requests arrive."
+      },
+      {
+        "name": "onDecide",
+        "type": "(ids: string[], decision: Decision) => void | Promise<void>",
+        "description": "Called once the undo time is over: approve (amount?, conditions?), return, decline or answer (note), hand (to) or withdraw. Reject to put exactly those requests back."
+      },
+      {
+        "name": "onComment",
+        "type": "(requestId: string, body: string) => Promise<DeskMessage>",
+        "description": "Save a comment and return it as stored. Reject to keep the words in the box."
+      },
+      {
+        "name": "onRequest",
+        "type": "(request: Omit<ApprovalRequest, \"id\">) => Promise<{ id: string }>",
+        "description": "Store a new request and return its number. Reject to keep the form as it was."
+      },
+      {
+        "name": "onAway",
+        "type": "(away: Away | null) => void | Promise<void>",
+        "description": "{ since, until, cover, waiting }, or null when back. Reject to roll back."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@change",
+        "wait:350",
+        "type:7660",
+        "wait:1200",
+        "click:@submit",
+        "wait:1500"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "waiting",
+        "remount": true,
+        "options": [
+          {
+            "value": "waiting",
+            "label": "Waiting for me"
+          },
+          {
+            "value": "returned",
+            "label": "Sent back"
+          },
+          {
+            "value": "mine",
+            "label": "Requested by me"
+          },
+          {
+            "value": "contract",
+            "label": "Contracts"
+          },
+          {
+            "value": "leave",
+            "label": "Time off"
+          },
+          {
+            "value": "done",
+            "label": "Done"
+          }
+        ]
+      },
+      {
+        "prop": "bulkLimit",
+        "label": "Approve together up to",
+        "kind": "slider",
+        "min": 0,
+        "max": 8000,
+        "step": 250,
+        "unit": " GBP",
+        "default": 2500
+      }
+    ]
+  },
+  {
+    "slug": "screen-back-office",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Back Office Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "Look up a customer and put things right: refunds with staff limits and approvals, masked details, held orders and a record of every action.",
+    "tags": [
+      "back office",
+      "customer lookup",
+      "refunds",
+      "support console",
+      "approvals",
+      "admin",
+      "internal tool",
+      "audit trail",
+      "enterprise"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { BackOffice } from \"@/components/design-for-ai/screen-back-office\";\n\n<BackOffice\n  className=\"h-dvh\"\n  role={user.role}\n  staff={{ name: user.name, refundedToday: user.refundedToday }}\n  policies={policies}\n  customers={customers}\n  queue={queue}\n  requests={requests}\n  now={new Date().toISOString()}\n  onAction={(action) => api.backOffice.run(action)}\n  onUndo={(action) => api.backOffice.undo(action)}\n  onReveal={(customerId, field) => api.customers.reveal(customerId, field)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Marlow & Fen\"",
+        "description": "The company name in the sidebar and in the customer’s own view."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "role",
+        "type": "\"support\" | \"finance\"",
+        "default": "\"support\"",
+        "description": "Picks the policy, so limits and approval buttons change with it. Check it on your server too."
+      },
+      {
+        "name": "staff",
+        "type": "StaffMember",
+        "description": "{ name, refundedToday }. Who is signed in and what they have already paid back today, in the smallest unit."
+      },
+      {
+        "name": "policies",
+        "type": "Record<StaffRole, StaffPolicy>",
+        "description": "{ title, refund, day, credit, approver, approves } for each role. Anything above a limit becomes a request to the approver."
+      },
+      {
+        "name": "customers",
+        "type": "Customer[]",
+        "description": "Contact, standing, flags, orders with lines, payments with their steps, subscriptions, sessions, sign-ins, messages, notes and past staff activity. Amounts are in the smallest unit."
+      },
+      {
+        "name": "queue",
+        "type": "QueueItem[]",
+        "description": "{ id, kind, customerId, at, text, detail, amount?, orderId?, paymentId? }. Failed payments, flagged orders and identity checks."
+      },
+      {
+        "name": "requests",
+        "type": "ApprovalRequest[]",
+        "description": "{ id, customerId, by, at, ask }. Refunds and credit waiting for someone with a higher limit."
+      },
+      {
+        "name": "recent",
+        "type": "string[]",
+        "description": "Customer ids looked up lately, latest first."
+      },
+      {
+        "name": "defaultCustomer",
+        "type": "string",
+        "description": "Opens on one customer instead of the search."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO currency for every amount."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that today and every age count from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time on the page."
+      },
+      {
+        "name": "onAction",
+        "type": "(action: BackOfficeAction) => void | Promise<void>",
+        "description": "Carries out one action, told apart by `type`. Reject to roll back exactly that one; an open form keeps what was typed."
+      },
+      {
+        "name": "onUndo",
+        "type": "(action: BackOfficeAction) => void | Promise<void>",
+        "description": "Takes an action back. Only called for those that can be. Reject and it stands again."
+      },
+      {
+        "name": "onReveal",
+        "type": "(customerId: string, field: PrivateField) => Promise<string>",
+        "description": "Fetches a private value after onAction has recorded who asked and why. Pass masked values in contact to keep the full ones off the page."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, chosen reasons, focus and the viewing banner. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:200",
+        "click:@search",
+        "type:0418",
+        "wait:200",
+        "key:Enter",
+        "wait:450",
+        "click:@refund",
+        "wait:250",
+        "click:@more-units",
+        "click:@more-units",
+        "click:@reason",
+        "wait:100",
+        "click:@submit",
+        "wait:1250"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "role",
+        "label": "Signed in as",
+        "kind": "segmented",
+        "default": "support",
+        "options": [
+          {
+            "value": "support",
+            "label": "Support"
+          },
+          {
+            "value": "finance",
+            "label": "Finance"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultCustomer",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "",
+        "remount": true,
+        "options": [
+          {
+            "value": "",
+            "label": "The search"
+          },
+          {
+            "value": "nora",
+            "label": "A good customer"
+          },
+          {
+            "value": "idris",
+            "label": "A held order"
+          },
+          {
+            "value": "rosalind",
+            "label": "A refund to approve"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "screen-project-tracker",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Project Tracker Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "One set of tasks as a list, a draggable board and a timeline that warns when dates clash, with quick add, bulk edits, undo and a workload strip.",
+    "tags": [
+      "project management",
+      "task tracker",
+      "kanban board",
+      "gantt timeline",
+      "issue tracker",
+      "workload",
+      "burn-up",
+      "keyboard shortcuts",
+      "operations"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { ProjectTracker } from \"@/components/design-for-ai/screen-project-tracker\";\n\n<ProjectTracker\n  className=\"h-dvh\"\n  workspace=\"Harbour & Hale\"\n  tasks={tasks}\n  members={members}\n  labels={labels}\n  cycle={cycle}\n  views={savedViews}\n  currentUserId={me.id}\n  now={new Date().toISOString()}\n  timeZone={me.timeZone}\n  // Reject any of these and the screen puts back what it changed and shows your message.\n  onChange={(changes) => api.tasks.updateMany(changes)}\n  onCreate={(task) => api.tasks.create(task)}\n  onComment={(taskId, body) => api.comments.create(taskId, body)}\n  onViewsChange={(views) => api.views.save(views)}\n/>",
+    "props": [
+      {
+        "name": "tasks",
+        "type": "TrackerTask[]",
+        "description": "Read once, when the screen mounts. Each has an id, title, status, priority, owner, estimate in working days, labels, start and due days, rank, sub-tasks, blockers and activity. Remount with a new key to replace them."
+      },
+      {
+        "name": "members",
+        "type": "TrackerMember[]",
+        "description": "People who can own work: id, name, optional photo, and capacity in days a week (5 unless set)."
+      },
+      {
+        "name": "labels",
+        "type": "TaskLabel[]",
+        "description": "id, label and a colour. Each one also gets a view in the sidebar."
+      },
+      {
+        "name": "cycle",
+        "type": "TrackerCycle | null",
+        "description": "Name, start, end and one { date, scope, done } for each finished working day. Today is counted from the tasks. Null hides the strip."
+      },
+      {
+        "name": "views",
+        "type": "TrackerView[]",
+        "default": "[]",
+        "description": "Saved views: a filter with an optional grouping and layout."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"maya\"",
+        "description": "Whose tasks “My tasks” shows, and who comments are from."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that today, lateness and this week are worked out from."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "Decides which day it is and how times of day read."
+      },
+      {
+        "name": "defaultLayout",
+        "type": "\"list\" | \"board\" | \"timeline\"",
+        "default": "\"list\"",
+        "description": "The view it opens on."
+      },
+      {
+        "name": "defaultGroup",
+        "type": "\"status\" | \"owner\" | \"priority\"",
+        "default": "\"status\"",
+        "description": "How the list and board are grouped at first."
+      },
+      {
+        "name": "showCycle",
+        "type": "boolean",
+        "default": "true",
+        "description": "The strip with the burn-up and this week’s workload."
+      },
+      {
+        "name": "onChange",
+        "type": "(changes: TaskChange[]) => void | Promise<void>",
+        "description": "Every edit, move, archive and undo, as { id, patch } with only the fields that changed. Cleared fields are null. Reject to roll back exactly those fields."
+      },
+      {
+        "name": "onCreate",
+        "type": "(task: NewTask) => Promise<TrackerTask>",
+        "description": "Store a new task and return it with its id. Reject to hand the typed line back with your message."
+      },
+      {
+        "name": "onComment",
+        "type": "(taskId: string, body: string) => Promise<TaskEvent>",
+        "description": "Store a comment and return it. Reject to keep the draft."
+      },
+      {
+        "name": "onViewsChange",
+        "type": "(views: TrackerView[]) => void | Promise<void>",
+        "description": "The full list of saved views after one is added or deleted."
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Harbour & Hale\"",
+        "description": "Name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, shown in the 24px square beside the name."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Colour for primary buttons, ticks, the drop line, today and focus."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@layout:0.84,0.5",
+        "wait:600",
+        "hover:@bar-wh-119",
+        "wait:100",
+        "drag:0.72,0.7",
+        "wait:1100",
+        "click:@layout:0.42,0.5",
+        "wait:1500"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "defaultLayout",
+        "label": "Opens on",
+        "kind": "segmented",
+        "default": "list",
+        "remount": true,
+        "options": [
+          {
+            "value": "list",
+            "label": "List"
+          },
+          {
+            "value": "board",
+            "label": "Board"
+          },
+          {
+            "value": "timeline",
+            "label": "Timeline"
+          }
+        ]
+      },
+      {
+        "prop": "defaultGroup",
+        "label": "Grouped by",
+        "kind": "select",
+        "default": "status",
+        "remount": true,
+        "options": [
+          {
+            "value": "status",
+            "label": "Status"
+          },
+          {
+            "value": "owner",
+            "label": "Owner"
+          },
+          {
+            "value": "priority",
+            "label": "Priority"
+          }
+        ]
+      },
+      {
+        "prop": "showCycle",
+        "label": "Cycle strip",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "screen-retention",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Retention Analytics Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "charts",
+    "description": "Who stays, who leaves and when: a cohort triangle and its curves on shared columns, segments to compare, net revenue and the people in every cell.",
+    "tags": [
+      "retention",
+      "cohort analysis",
+      "churn",
+      "product analytics",
+      "heatmap",
+      "net revenue retention",
+      "segments",
+      "growth",
+      "enterprise",
+      "dashboard"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { RetentionScreen } from \"@/components/design-for-ai/screen-retention\";\n\n<RetentionScreen\n  className=\"h-dvh\"\n  workspace={team.name}\n  customers={customers}\n  fields={[{ id: \"plan\", label: \"Plan\" }, { id: \"source\", label: \"Source\" }]}\n  weekOneActions={weekOneActions}\n  levels={levels}\n  segments={segments}\n  now={new Date().toISOString()}\n  timeZone={team.timeZone}\n  defaultView={viewFromLink}\n  onShare={(view) => api.createLink(view)}\n  onSaveSegment={(segment) => api.saveSegment(segment)}\n  onDeleteSegment={(id) => api.deleteSegment(id)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Halden Rota\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "customers",
+        "type": "RetentionCustomer[]",
+        "description": "Everything is counted from these. Each has who they are, the day they joined, their traits, what they did in week one, and one activity level and one monthly payment for each week since joining."
+      },
+      {
+        "name": "fields",
+        "type": "RetentionField[]",
+        "description": "{ id, label }. The traits people can filter by. The first two also become ready-made segments in the sidebar."
+      },
+      {
+        "name": "weekOneActions",
+        "type": "WeekOneAction[]",
+        "description": "{ id, did, didnt }. Each action said both ways, because the list shows whichever goes with leaving."
+      },
+      {
+        "name": "levels",
+        "type": "ActivityLevel[]",
+        "description": "{ id, label, meaning }, loosest first. What “active” can mean, in words. The second is chosen to start with."
+      },
+      {
+        "name": "segments",
+        "type": "RetentionSegment[]",
+        "description": "{ id, name, rules }. Saved segments, read on mount."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that decides which week and month are still running. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone that decides which day it is."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO currency code for what people pay."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "With no customers yet, shows the page’s shape. With customers, dims them until the new ones arrive."
+      },
+      {
+        "name": "defaultGrain",
+        "type": "\"month\" | \"week\"",
+        "default": "\"month\"",
+        "description": "Count by calendar month or by week, Monday to Sunday."
+      },
+      {
+        "name": "defaultMeasure",
+        "type": "\"percent\" | \"count\" | \"revenue\"",
+        "default": "\"percent\"",
+        "description": "Revenue is net revenue retention, so it can pass 100%."
+      },
+      {
+        "name": "defaultView",
+        "type": "Partial<RetentionView>",
+        "description": "A view handed to onShare, to reopen exactly that page. Wins over the two defaults above."
+      },
+      {
+        "name": "onShare",
+        "type": "(view: RetentionView) => Promise<string>",
+        "description": "Store the view and return its link, which is copied. Leave it out to hide Share."
+      },
+      {
+        "name": "onSaveSegment",
+        "type": "(segment: Omit<RetentionSegment, \"id\">) => Promise<RetentionSegment>",
+        "description": "Save a segment and return it with its id. Reject with a message to show it under the name, which is kept."
+      },
+      {
+        "name": "onDeleteSegment",
+        "type": "(id: string) => void | Promise<void>",
+        "description": "Delete a saved segment. Reject to bring it back. Undo saves it again through onSaveSegment."
+      },
+      {
+        "name": "onExport",
+        "type": "(customers: RetentionCustomer[], name: string) => void | Promise<void>",
+        "description": "Handle the export yourself. Without it, a CSV file downloads."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete, including the heat scale and the lines."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@cell-4-2",
+        "wait:300",
+        "hover:@cell-4-6",
+        "wait:400",
+        "click:@cohort-4",
+        "wait:700",
+        "click:@cell-4-6",
+        "wait:1200"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "defaultMeasure",
+        "label": "Shows",
+        "kind": "segmented",
+        "default": "percent",
+        "remount": true,
+        "options": [
+          {
+            "value": "percent",
+            "label": "Percentage"
+          },
+          {
+            "value": "count",
+            "label": "Count"
+          },
+          {
+            "value": "revenue",
+            "label": "Revenue"
+          }
+        ]
+      },
+      {
+        "prop": "defaultGrain",
+        "label": "Counts by",
+        "kind": "segmented",
+        "default": "month",
+        "remount": true,
+        "options": [
+          {
+            "value": "month",
+            "label": "Month"
+          },
+          {
+            "value": "week",
+            "label": "Week"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "loading",
+        "label": "First load",
+        "kind": "toggle",
+        "default": false
+      }
+    ]
+  },
+  {
+    "slug": "screen-shared-inbox",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Shared Inbox Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "A whole team inbox: mailboxes, promised reply times, assignment, snooze, bulk triage with undo, team notes, saved replies and customer context.",
+    "tags": [
+      "inbox",
+      "email",
+      "support",
+      "helpdesk",
+      "triage",
+      "internal tool",
+      "enterprise",
+      "keyboard"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { SharedInbox } from \"@/components/design-for-ai/screen-shared-inbox\";\n\n<SharedInbox\n  className=\"h-dvh\"\n  mailboxes={mailboxes}\n  teammates={teammates}\n  conversations={conversations}\n  currentUserId={user.id}\n  now={new Date().toISOString()}\n  onChange={(ids, patch) => api.updateConversations(ids, patch)}\n  onSend={(id, message) => api.send(id, message)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Fennel & Co\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "mailboxes",
+        "type": "Mailbox[]",
+        "description": "{ id, label, color }. Each gets a place in the sidebar and a dot on its conversations."
+      },
+      {
+        "name": "teammates",
+        "type": "InboxTeammate[]",
+        "description": "{ id, name, src?, online? }. Everyone a conversation can be assigned to."
+      },
+      {
+        "name": "conversations",
+        "type": "Conversation[]",
+        "description": "Read on mount: mailbox, subject, customer, messages (oldest first), status, assignee?, tags?, unread?, until? and replyBy? as ISO instants. Late promises sort first."
+      },
+      {
+        "name": "savedReplies",
+        "type": "SavedReply[]",
+        "description": "{ id, title, body }. {name} and {me} are filled in."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"ines\"",
+        "description": "Whose “Assigned to me” this is."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that ages, promises and snooze times count from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time on the page."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "default": "\"open\"",
+        "description": "mine, unassigned, open, snoozed, done, box:<id> or person:<id>."
+      },
+      {
+        "name": "onChange",
+        "type": "(ids: string[], patch: ConversationPatch) => void | Promise<void>",
+        "description": "Save a status, assignee, snooze or read change to one or many conversations. Reject to roll back exactly those."
+      },
+      {
+        "name": "onSend",
+        "type": "(conversationId: string, message: { kind: \"out\" | \"note\"; body: string }) => Promise<InboxMessage>",
+        "description": "Deliver a reply or save a note and return the stored message. Reject to keep the draft."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@pick-c5:0.5,0.5",
+        "wait:200",
+        "click:@pick-c2:0.5,0.5",
+        "wait:250",
+        "click:@bulk-done",
+        "wait:900",
+        "click:@saved",
+        "wait:450",
+        "key:Enter",
+        "wait:600",
+        "click:@send",
+        "wait:850"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "open",
+        "remount": true,
+        "options": [
+          {
+            "value": "open",
+            "label": "All open"
+          },
+          {
+            "value": "mine",
+            "label": "Assigned to me"
+          },
+          {
+            "value": "unassigned",
+            "label": "Unassigned"
+          },
+          {
+            "value": "snoozed",
+            "label": "Snoozed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "screen-team-chat",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Team Chat Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "collaboration",
+    "description": "A whole company chat: channels, direct messages, threads, mentions, drafts, reactions, a jump palette and messages that survive a dropped line.",
+    "tags": [
+      "chat",
+      "messaging",
+      "channels",
+      "threads",
+      "mentions",
+      "collaboration",
+      "internal tool",
+      "enterprise",
+      "keyboard"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { TeamChat } from \"@/components/design-for-ai/screen-team-chat\";\n\n<TeamChat\n  className=\"h-dvh\"\n  workspace=\"Parcelwick\"\n  people={people}\n  channels={channels}\n  messages={messages}\n  currentUserId={user.id}\n  now={new Date().toISOString()}\n  onSend={(message) => api.send(message)}\n  onChange={(change) => api.apply(change)}\n  onLoadOlder={(channel, before) => api.history(channel, before)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Parcelwick\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "people",
+        "type": "ChatPerson[]",
+        "description": "{ id, name, src?, title?, online?, status? }. The id is also the handle people type after @."
+      },
+      {
+        "name": "channels",
+        "type": "ChatChannel[]",
+        "description": "{ id, kind: public, private or direct, name?, topic?, members, memberCount?, group?, notify?, lastRead?, canPost?, hasOlder? }. Shown in the order given."
+      },
+      {
+        "name": "messages",
+        "type": "ChatMessage[]",
+        "description": "Every loaded message: { id, channel, author, at, body, parent?, reactions?, files?, edited?, saved?, pinned?, event? }. Pass a new array as they arrive. Bodies read @id, #channel, `code`, fenced blocks, **bold** and links."
+      },
+      {
+        "name": "drafts",
+        "type": "ChatDraft[]",
+        "description": "Unsent words to start from, by channel and thread."
+      },
+      {
+        "name": "typing",
+        "type": "{ channel: string; parent?: string; person: string }[]",
+        "description": "Who is writing, and where. Keep it current from your socket."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"nadia\"",
+        "description": "Whose workspace this is."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that days and new messages count from. Pass the current time."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time on the page."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "default": "\"incidents\"",
+        "description": "A channel id, or unread, mentions, drafts or saved."
+      },
+      {
+        "name": "defaultThread",
+        "type": "string",
+        "description": "Id of a message whose thread starts open beside the channel, where there is room."
+      },
+      {
+        "name": "reactions",
+        "type": "string[]",
+        "description": "The short set offered on every message."
+      },
+      {
+        "name": "messageUrl",
+        "type": "(message: ChatMessage) => string",
+        "description": "What Copy link copies."
+      },
+      {
+        "name": "onSend",
+        "type": "(message: ChatOutgoing) => Promise<ChatMessage>",
+        "description": "Deliver a message and return the stored one. Its key stays the same on Retry, so a server can ignore repeats. Reject to leave it in place, unsent."
+      },
+      {
+        "name": "onChange",
+        "type": "(change: ChatChange) => void | Promise<void>",
+        "description": "Save a reaction, edit, deletion, saved mark, pin, read point or notification choice. Reject to roll back exactly that."
+      },
+      {
+        "name": "onDraft",
+        "type": "(draft: ChatDraft) => void",
+        "description": "Store unsent words. An empty body means the draft is gone."
+      },
+      {
+        "name": "onAttach",
+        "type": "() => Promise<ChatFile[]>",
+        "description": "Open your file picker and return what was chosen: { name, size, href? }."
+      },
+      {
+        "name": "onOpenFile",
+        "type": "(file: ChatFile) => void | Promise<void>",
+        "description": "Open a file card."
+      },
+      {
+        "name": "onOpenDirect",
+        "type": "(person: string) => Promise<ChatChannel>",
+        "description": "Create a direct conversation with someone new."
+      },
+      {
+        "name": "onLoadOlder",
+        "type": "(channel: string, before: string) => Promise<{ messages: ChatMessage[]; more: boolean }>",
+        "description": "Fetch history for channels marked hasOlder. The page stays where it was."
+      },
+      {
+        "name": "onTyping",
+        "type": "(channel: string, parent?: string) => void",
+        "description": "The person is writing. Tell the others."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Send, counts and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-24",
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@go-launch",
+        "wait:300",
+        "click:@composer",
+        "type:@ra",
+        "wait:250",
+        "key:Enter",
+        "type:yes, Crewe can.",
+        "wait:150",
+        "key:Enter",
+        "wait:3000"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "incidents",
+        "remount": true,
+        "options": [
+          {
+            "value": "incidents",
+            "label": "An incident"
+          },
+          {
+            "value": "launch",
+            "label": "A launch"
+          },
+          {
+            "value": "hiring",
+            "label": "A decision"
+          },
+          {
+            "value": "lunch",
+            "label": "Lunch"
+          },
+          {
+            "value": "unread",
+            "label": "Unread"
+          },
+          {
+            "value": "mentions",
+            "label": "Mentions"
+          }
+        ]
+      },
+      {
+        "prop": "timeZone",
+        "label": "Time zone",
+        "kind": "select",
+        "default": "Europe/London",
+        "options": [
+          {
+            "value": "Europe/London",
+            "label": "London"
+          },
+          {
+            "value": "Europe/Berlin",
+            "label": "Berlin"
+          },
+          {
+            "value": "America/New_York",
+            "label": "New York"
+          },
+          {
+            "value": "Asia/Tokyo",
+            "label": "Tokyo"
+          }
+        ]
       }
     ]
   },
