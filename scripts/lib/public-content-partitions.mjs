@@ -3,14 +3,14 @@ import { Buffer } from "node:buffer";
 
 const MAX_PARTITION_BYTES = 2 * 1024 * 1024;
 
-function partitionFiles(files) {
+function partitionFiles(files, pack) {
   const entries = Object.entries(files);
   const sizes = entries.map(([name, value]) => Buffer.byteLength(JSON.stringify({ [name]: value })) - 2);
   const split = (start, end) => {
     const bytes = 2 + sizes.slice(start, end).reduce((sum, size) => sum + size, 0) + Math.max(0, end - start - 1);
     if (bytes < MAX_PARTITION_BYTES) {
       const part = Object.fromEntries(entries.slice(start, end));
-      return [{ files: Object.keys(part), packed: packContent(part) }];
+      return [{ files: Object.keys(part), packed: pack(part) }];
     }
     if (end - start === 1) throw new Error(`Public article exceeds the 2 MiB partition limit: ${entries[start][0]}`);
     let middle = start + 1, left = sizes[start];
@@ -22,14 +22,14 @@ function partitionFiles(files) {
 
 // Keep the public corpus compressed in the shared server module. Expanding all
 // thirty editions at module initialization exceeds the Worker's memory limit.
-export function packPublicContent(content) {
+export function packPublicContent(content, pack = packContent) {
   const { blog = {}, localizedBlog = {}, ...core } = content;
   return {
     encoding: "partitioned-public-v2",
     fields: Object.keys(content),
-    core: packContent(core),
+    core: pack(core),
     locales: Object.fromEntries(Object.entries({ en: blog, ...localizedBlog }).map(([locale, files]) => [locale, {
-      files: Object.keys(files), partitions: partitionFiles(files),
+      files: Object.keys(files), partitions: partitionFiles(files, pack),
     }])),
   };
 }

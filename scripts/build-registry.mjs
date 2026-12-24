@@ -44,7 +44,7 @@ import { makeStyledSource } from "./lib/glass/compile.mjs";
 import { packStyleSource, sharedStyleText } from "./lib/style-delta.mjs";
 import { loadStylePack, styleSourceIdentity, styleSourcePin } from "./lib/style-source.mjs";
 import { writePublicContentRuntime } from "./lib/public-content-runtime.mjs";
-import { packPublicContent } from "./lib/public-content-partitions.mjs";
+import { packPublicContentInParallel } from "./lib/pack-public-content.mjs";
 import { verifyPublicationRequest } from "./lib/publication-request.mjs";
 import { daylightManifest, stylePreviewManifest } from "./lib/style-previews.mjs";
 import { renameRetired } from "./lib/retired-names.mjs";
@@ -503,11 +503,12 @@ buildSiteI18n(root);
 writeJson(path.join(outDir, "content.json"), siteContent);
 const publicPackPath=path.join(outDir,"content-packed.json"),publicPackReceiptPath=path.join(outDir,"content-pack-cache.json");
 const readPackCache=file=>{try{return JSON.parse(fs.readFileSync(file,"utf8"));}catch{return null;}};
-const publicPack=packCachedContent(siteContent,{
+const publicPack=await packCachedContent(siteContent,{
   previous:readPackCache(publicPackPath),receipt:readPackCache(publicPackReceiptPath),
   codecIdentity:createHash("sha256").update(fs.readFileSync(path.join(root,"scripts/lib/content-pack.mjs")))
-    .update(fs.readFileSync(path.join(root,"scripts/lib/public-content-partitions.mjs"))).digest("hex"),
-  encode:packPublicContent,
+    .update(fs.readFileSync(path.join(root,"scripts/lib/public-content-partitions.mjs")))
+    .update(fs.readFileSync(path.join(root,"scripts/lib/pack-public-content.mjs"))).digest("hex"),
+  encode:packPublicContentInParallel,
 });
 const packedPublicContent=publicPack.packed;
 writeJson(publicPackPath,packedPublicContent);

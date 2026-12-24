@@ -12,6 +12,8 @@ export function packCachedContent(content,{previous=null,receipt=null,codecIdent
       if(receipt.packedSha256===packedSha256&&JSON.stringify(unpackContent(previous))===serialized)return{packed:previous,receipt,reused:true};
     }catch{/* Damaged cache data is rebuilt from the current authoritative inputs. */}
   }
+  const seal=packed=>({packed,receipt:{version:1,inputSha256,codecIdentity,packedSha256:sha(JSON.stringify(packed))},reused:false});
   const packed=encode(content);
-  return{packed,receipt:{version:1,inputSha256,codecIdentity,packedSha256:sha(JSON.stringify(packed))},reused:false};
+  // An encoder that uses every core answers with a promise, and so does this.
+  return typeof packed?.then==="function"?packed.then(seal):seal(packed);
 }
