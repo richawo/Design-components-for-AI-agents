@@ -87,7 +87,7 @@ export function AccountPanel({ welcome, pending, plan }: { welcome: boolean; pen
       if (account.user) {
         identify(account.user.id);
         reportAccount("signed-in", account.licences);
-        setState({ status: "signed-in", account }); return;
+        setState({ status: "signed-in", account }); return account;
       }
     } else if (response.status !== 401) {
       const data = await response.json();
@@ -175,7 +175,9 @@ export function AccountPanel({ welcome, pending, plan }: { welcome: boolean; pen
               const origin = root.current?.ownerDocument.activeElement;
               actionFocus.current = origin instanceof HTMLElement && origin.closest('form[aria-label="Sign in to your account"]') ? origin : null;
               returnField.current = null;
-              await load();
+              const account = await load();
+              // They pressed Get Pro, then signed in to do it. Go on to the payment page: the button below is for a second try.
+              if (selected?.price && !welcome && !pending && account && !account.pendingCheckout && !account.licences.some((l: { active: boolean }) => l.active)) await action("checkout", checkout);
             }} onBusyChange={(pending) => { setBusy(pending ? "signin" : null); if (pending) setError(null); }} />
             <div className={`site-in min-w-0 px-1 py-3 lg:py-8 ${selected ? "max-lg:order-first" : ""}`}>
               <h2 className="text-2xl font-semibold tracking-[-0.035em]">{selected ? names[selected.id] : "Make something worth shipping."}</h2>
