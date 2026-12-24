@@ -94,6 +94,19 @@ existing lazy and authorization boundaries. An unexpected generated declaration
 or mismatched manifest stops preparation. The final package uses the same entry,
 total-runtime and source-map limits above.
 
+Preparation also restores bounded reuse of OpenNext's inlined Next JSON
+manifests. The adapter otherwise constructs a fresh multi-MiB prerender manifest
+on each read. Each cached value must match the complete generated build JSON,
+including routing, cache, preview and header fields. Cache keys come only from
+that finite verified set; caller paths cannot grow it. Values are lazy and
+deeply frozen, matching Next's normal cached-manifest contract. Explicitly
+uncached reads stay fresh and mutable. Unknown and optional manifest behaviour,
+the build ID and the lazy server boundary remain unchanged. The preparation
+receipt is `.open-next/readonly-next-manifests.json`. This caches build data,
+never requests, responses, account state or licensed source. Keep the complete
+Worker sweep and before/after mounted-preview checks; a small isolated
+allocation regression alone does not establish runtime recovery.
+
 After `npm run deploy:dry-run`, exercise that exact package with
 `npx wrangler dev .open-next/deploy/worker.js --no-bundle --port 4189`.
 For a large prepared assets directory on macOS, start this local check with

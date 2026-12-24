@@ -3,6 +3,33 @@
 For the individual-page loading and Cloudflare recovery follow-up, see
 [the 17 October comparison](COMPONENT_LOADING_2026-10-17.md).
 
+## Generated Next manifest reuse (23 December 2026)
+
+A complete local article, discovery, Markdown and MCP sweep exhausted V8 heap
+in a fresh prepared Worker. After its full resource cooldown, an unchanged
+diagnostic replay reproduced the failure. Sampling located the largest
+retained allocation growth in Next's generated `loadManifest` function.
+OpenNext inlined the complete 5,569,482-byte prerender manifest as an object
+expression but constructed a fresh object on every read.
+
+Preparation now verifies every static JSON return against its complete
+generated build source and lazily shares deeply frozen values. The finite
+build data bounds the cache; arbitrary request paths cannot add keys. Explicit
+uncached reads remain fresh and mutable. Routing fields, cache headers, preview
+properties, optional-manifest behaviour, authorization and the lazy server
+boundary stay intact. No article or language edition is removed.
+
+The exact failed loader's isolated Node regression retains sixteen distinct
+objects before and one afterward. Sampled retained heap growth for those reads
+was about 49.6 MB before and 7.8 MB after. All 39 static manifest
+branches match their full source data, with thirteen distinct JSON payloads.
+The cache is bounded to the thirty-nine verified manifest filenames.
+This isolated regression is not a whole-Worker memory measurement or proof
+that the Cloudflare incident is eliminated. The full ordered source checks,
+final no-bundle package, complete affected Worker sweep and before/after
+mounted-preview replay remain release requirements. Original failed runtime
+logs and resource deadlines are retained privately.
+
 Updated on 12 October 2026. The changes preserve the existing navigation,
 preview controls and visible animation design.
 

@@ -11,6 +11,7 @@ import { prepareBinaryPublicContent, assertBinaryPublicContentCopy, PUBLIC_CONTE
 import { loadRegistryContentPacks, prepareBinaryRegistryContent, assertBinaryRegistryContentCopy, REGISTRY_CONTENT_BINARY } from "./lib/registry-content-binary.mjs";
 import { packRouterManifest } from "./lib/router-manifest-pack.mjs";
 import { omitUnusedCacheManifest } from "./lib/unused-cache-manifest.mjs";
+import { cacheReadonlyNextManifests, loadReadonlyNextManifestSources } from "./lib/readonly-next-manifests.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 assertPublicationBuildReceipt(root);
@@ -67,7 +68,19 @@ const binaryPublic = prepareBinaryPublicContent(
 );
 const registryPacks = loadRegistryContentPacks(root);
 const binaryRegistry = prepareBinaryRegistryContent(binaryPublic.code, registryPacks, { sourceMap: binaryPublic.map ?? undefined });
-fs.writeFileSync(lazyServer, binaryRegistry.code);
+// The adapter's inlined loadManifest otherwise allocates a fresh multi-MiB
+// prerender manifest for every request. Share only verified immutable build JSON.
+const readonlyManifests = cacheReadonlyNextManifests(binaryRegistry.code,
+  loadReadonlyNextManifestSources(path.join(root, ".open-next/server-functions/default/.next")),
+  { sourceMap: binaryRegistry.map ?? undefined });
+fs.writeFileSync(lazyServer, readonlyManifests.code);
+fs.writeFileSync(path.join(root, ".open-next/readonly-next-manifests.json"), JSON.stringify({
+  loaders: readonlyManifests.loaders, manifests: readonlyManifests.manifests,
+  uniqueManifestValues: readonlyManifests.uniqueManifestValues,
+  finiteCacheLimit: readonlyManifests.finiteCacheLimit,
+  beforeBytes: readonlyManifests.beforeBytes, afterBytes: readonlyManifests.afterBytes,
+}, null, 2));
+console.log(`Next manifests: ${readonlyManifests.manifests.length} complete source matches, ${readonlyManifests.finiteCacheLimit} bounded immutable values`);
 const copied = copyPreparedServerAssets({
   preparedDirectory: serverDirectory,
   destination: lazyDirectory,
@@ -102,7 +115,7 @@ const unusedManifest = omitUnusedCacheManifest({
 });
 fs.writeFileSync(path.join(root, ".open-next/unused-cache-manifest.json"), JSON.stringify(unusedManifest, null, 2));
 if (unusedManifest.omitted) console.log(`Prepared runtime: omitted ${unusedManifest.bytes} unused tag-cache SQL bytes; original preserved`);
-if (binaryRegistry.map) fs.writeFileSync(path.join(directory, "lazy-modules/lazy-server.mjs.map"), JSON.stringify(binaryRegistry.map));
+if (readonlyManifests.map) fs.writeFileSync(path.join(directory, "lazy-modules/lazy-server.mjs.map"), JSON.stringify(readonlyManifests.map));
 if (!fs.existsSync(path.join(directory, "lazy-modules/lazy-server.mjs")) ||
     fs.statSync(path.join(directory, "worker.js")).size >= 4 * 1024 * 1024) {
   throw new Error("The public Worker entrypoint lost its small lazy-server boundary");
@@ -149,6 +162,7 @@ if (!/\/\/# sourceMappingURL=/.test(fs.readFileSync(entry, "utf8"))) {
 const verifiedDirectory = path.join(root, ".open-next", "deploy-verified");
 run(["deploy", entry, "--no-bundle", "--dry-run", "--outdir", verifiedDirectory]);
 const verifiedServer = fs.readFileSync(path.join(verifiedDirectory, "lazy-modules/lazy-server.mjs"), "utf8");
+if (verifiedServer !== readonlyManifests.code) throw new Error("Final no-bundle server lost the verified readonly manifest preparation");
 assertBinaryPublicContentCopy(verifiedServer, fs.readFileSync(path.join(verifiedDirectory, "lazy-modules", PUBLIC_CONTENT_BINARY)), publicPack);
 assertBinaryRegistryContentCopy(verifiedServer, fs.readFileSync(path.join(verifiedDirectory, "lazy-modules", REGISTRY_CONTENT_BINARY)), registryPacks, binaryRegistry.payloads);
 const verifiedEntryBytes = fs.statSync(path.join(verifiedDirectory, "worker.js")).size;
