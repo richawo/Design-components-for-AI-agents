@@ -5,7 +5,7 @@ import { SiteLink as Link } from "@/components/site/site-link";
 import { useSiteI18n } from "@/components/site/site-i18n";
 import { licenceSeen, onLicenceSeen } from "@/lib/pro-source-client";
 import { rememberWanted } from "@/lib/wanted-component";
-import { LaunchNote, ProPrice } from "./sale";
+import { LaunchNote, ProOnce } from "./sale";
 import { track } from "@/lib/analytics/client";
 
 /** Pricing link that remembers which component the visitor wants. */
@@ -29,7 +29,7 @@ export function ProOffer({ slug, name, others }: { slug: string; name: string; o
       ) : (
         <ProLink slug={slug} surface="header" className="site-btn site-btn-primary h-11 gap-2 px-6 text-[14px]">
           <span>Get Pro</span>
-          <span className="opacity-60"><ProPrice /> <span>once</span></span>
+          <ProOnce />
         </ProLink>
       )}
       <p className="text-[13px] text-site-fg-3">{licensed ? "Included in your licence" : `This and ${others} more, yours for good`}</p>

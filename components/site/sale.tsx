@@ -23,6 +23,14 @@ export function ProPrice({ was = false, className = "" }: { /** Show the full pr
   );
 }
 
+/** "$49 once", beside the words on a button. Both arrive together, or neither does. */
+export function ProOnce() {
+  const { localize } = useSiteI18n();
+  const known = useSale();
+  if (useSaleMissing()) return null;
+  return localize(<span className="opacity-60"><ProPrice /> <span className={`transition-opacity duration-300 ${known ? "" : "opacity-0"}`}>once</span></span>);
+}
+
 /** One line on what happens to the price next. Says nothing once the launch is over. */
 export function LaunchNote({ plan = "pro-lifetime", className = "" }: { plan?: "pro-lifetime" | "team-lifetime"; className?: string }) {
   const { localize } = useSiteI18n();
