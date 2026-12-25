@@ -445,7 +445,7 @@ export default function ThemeToggleDemo({ set, mode: modeOverride, theme = "dark
   const s = STAGE[resolved];
 
   return (
-    <div data-theme={resolved} className="@container min-h-[460px] w-full font-sans" style={{ minHeight: theme === "light" ? "100dvh" : undefined, background: s.bg, color: s.ink, colorScheme: resolved }}>
+    <div data-theme={resolved} className="@container min-h-[max(460px,100dvh)] w-full font-sans" style={{ background: s.bg, color: s.ink, colorScheme: resolved }}>
       <header className="flex h-14 items-center justify-between border-b px-4 @md:px-6" style={{ borderColor: s.hair }}>
         <span className="font-display text-[15px] font-semibold tracking-[-0.03em]">Margin</span>
         <div className="flex items-center gap-1">

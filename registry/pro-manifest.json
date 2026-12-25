@@ -1864,7 +1864,7 @@
         "name": "theme",
         "type": "\"dark\" | \"light\"",
         "default": "\"dark\"",
-        "description": "Greyscale surfaces and ink. The accent stays the same in both themes."
+        "description": "Greyscale surfaces and ink. On light a near-white accent becomes a graphite highlighter."
       },
       {
         "name": "className",
@@ -1938,6 +1938,22 @@
           "#a3e635",
           "#ededef"
         ]
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark"
       }
     ]
   },
@@ -2344,6 +2360,12 @@
         "description": "Render as a polite role=\"status\" live region. Turn it off for decorative repeats of an indicator announced elsewhere."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "The surface the indicator is drawn on. On light a near-white accent turns to ink and a bright one deepens until it holds 3:1."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -2473,6 +2495,23 @@
         "unit": "%",
         "default": 70,
         "group": "Voice"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -3925,6 +3964,12 @@
         "description": "Accessible name of the whole control."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "A near-black pill, or a white one with a hairline and a soft shadow. Match it to the page it floats over."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -4023,6 +4068,23 @@
         ],
         "default": "hover",
         "group": "Pill"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -9400,6 +9462,12 @@
         "description": "Swap the clipboard (Tauri, Electron, tests). A rejection shows the blocked state."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Match the header the mark sits in. The menu, the hint and the ink of the copied wordmark all follow it."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -9513,6 +9581,23 @@
         "kind": "text",
         "default": "Hum",
         "group": "Brand"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -10209,6 +10294,12 @@
         "description": "Try again in the unavailable state."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass on graphite, or frosted acrylic on a white desk."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -10256,6 +10347,22 @@
           "loading",
           "unavailable"
         ]
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark"
       }
     ],
     "demo": {
@@ -14846,6 +14953,22 @@
         "label": "Offline source",
         "kind": "toggle",
         "default": false
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark"
       }
     ]
   },
@@ -16725,7 +16848,7 @@
     "tier": "pro",
     "platform": "web",
     "category": "cta",
-    "description": "A dark trial card where a pen writes “nothing to pay today” in the margin, draws an arrow to the button, and one sheen sweeps it: reassurance at the moment of hesitation.",
+    "description": "A trial card where a pen writes “nothing to pay today” in the margin, draws an arrow to the button, and one sheen sweeps it: reassurance at the moment of hesitation.",
     "tags": [
       "call to action",
       "free trial",
@@ -16862,6 +16985,12 @@
         "description": "Change it to erase and write the note again, e.g. after the plan changes."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "A graphite card with a chalk note, or a white card with a pen note and an ink button."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -16940,6 +17069,23 @@
         "kind": "toggle",
         "default": true,
         "group": "Button"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -23820,6 +23966,12 @@
         "description": "Total height in px; the document scrolls inside it."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Near-black page with lit highlights, or white paper with real highlighter. Set it to match the app around it."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -23901,6 +24053,23 @@
           "#5fd38d",
           "#f28fb0"
         ],
+        "group": "Look"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
         "group": "Look"
       },
       {
@@ -25392,6 +25561,12 @@
         "description": "Overall opacity of the moving light (0–1)."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "The surface underneath. On `light` the comet is drawn in ink and pale accents deepen until they read on white."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -25485,6 +25660,22 @@
         "step": 2,
         "unit": "px",
         "default": 20
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark"
       }
     ],
     "demo": {
@@ -27751,7 +27942,7 @@
     "tier": "pro",
     "platform": "web",
     "category": "features",
-    "description": "A dark feature grid where each card holds a live, looping micro-scene of the product instead of an icon. One plays at a time; hover takes over; touch gets a snap rail.",
+    "description": "A feature grid where each card holds a live, looping micro-scene of the product instead of an icon. One plays at a time; hover takes over; touch gets a snap rail.",
     "tags": [
       "features",
       "feature grid",
@@ -27811,6 +28002,12 @@
         "type": "string | null",
         "default": "\"From the briefing room to filed copy.\"",
         "description": "Section heading. null hides the header row (the section is then labelled \"Features\")."
+      },
+      {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Near-black cards, or white cards with their scenes redrawn for daylight."
       },
       {
         "name": "className",
@@ -27899,6 +28096,22 @@
         "label": "Coming soon card",
         "kind": "toggle",
         "default": false
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark"
       },
       {
         "prop": "$replay",
@@ -28042,6 +28255,12 @@
         "description": "Shows “Clear done” in the Done tab's footer."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "A near-black pill and panel, or white ones on a pale page. On light a near-white accent turns to ink."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -28126,6 +28345,23 @@
           "#f5c542",
           "#e5484d"
         ],
+        "group": "Look"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
         "group": "Look"
       },
       {
@@ -31756,7 +31992,7 @@
     "tier": "pro",
     "platform": "web",
     "category": "headers",
-    "description": "A dark pill header that morphs like a dynamic island into search, a live deploy notification and an account menu: one blob spring, staggered contents.",
+    "description": "A pill header that morphs like a dynamic island into search, a live deploy notification and an account menu: one blob spring, staggered contents, dark or light.",
     "tags": [
       "dynamic island",
       "header",
@@ -31827,6 +32063,12 @@
         "type": "number",
         "default": "3200",
         "description": "Milliseconds a success stays before folding away. Hovering holds it."
+      },
+      {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Near-black island on a black page, or a white one lifted by a hairline and a soft shadow. Match it to the page underneath."
       },
       {
         "name": "className",
@@ -31919,6 +32161,23 @@
         ],
         "default": 0,
         "group": "Pill"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -34831,6 +35090,22 @@
           "#a3e635",
           "#ededef"
         ]
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark"
       }
     ]
   },
@@ -35155,6 +35430,12 @@
         "description": "Fires once a change settles: pointer release, a key, Enter, a released stepper or Reset. Return a promise to show Saving, Saved and a Retry on rejection; the value stays where the user put it."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "A gunmetal knob in a graphite housing, or brushed aluminium in a white one. The LED deepens on light so the arc stays legible."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -35208,6 +35489,22 @@
         "label": "Disabled",
         "kind": "toggle",
         "default": false
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark"
       }
     ],
     "demo": {
@@ -38857,6 +39154,12 @@
         "description": "Transcript window height in whole lines (26px each), so no line is ever sliced."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Graphite card with a lit waveform, or a white card with an inked one."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -38954,6 +39257,23 @@
           "#f5d547"
         ],
         "group": "Playback"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -39279,6 +39599,12 @@
         "description": "Seconds an arrow key moves; Page Up/Down move six steps."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Graphite card or white card. Speaker colours deepen on light so the ribbon stays legible."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -39365,6 +39691,23 @@
         "kind": "toggle",
         "default": false,
         "group": "Layout"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -44907,6 +45250,12 @@
         "description": "The primary button and the send pill, as #rrggbb. The label turns black or white to suit."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Graphite tray on black, or white paper on a pale page. On light, the default white button becomes ink."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -44982,6 +45331,22 @@
           }
         ],
         "default": "en-GB"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark"
       },
       {
         "prop": "$replay",
@@ -45709,6 +46074,12 @@
         "type": "boolean",
         "default": "true",
         "description": "Stage only, not a NavigationSidebarRail prop. Shows or hides the demo's background jobs; used by the Customize panel."
+      },
+      {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Near-black rail, or a pale grey one whose active pill is white paper. On light a near-grey accent becomes ink and a bright one deepens until it reads."
       }
     ],
     "added": "2026-11-03",
@@ -45793,6 +46164,23 @@
         "label": "Background jobs",
         "kind": "toggle",
         "default": true,
+        "group": "Look"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
         "group": "Look"
       },
       {
@@ -46060,6 +46448,12 @@
         "description": "Spotlight scrim strength. Use ~0.25 on light surfaces; dark ones need more for the hole to read."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "The guide’s ink, cursor and note for a dark or a light product. The light marker is a real highlighter pen on white."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -46152,6 +46546,23 @@
         "kind": "toggle",
         "default": true,
         "group": "Guide"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -47366,6 +47777,12 @@
         "name": "run",
         "type": "\"wave\" | \"together\"",
         "description": "Stage only, not an icon prop. Plays every glyph on the specimen sheet, staggered 40 ms or at once."
+      },
+      {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Stage only, not an icon prop. The icons draw in the text colour they inherit, so they need no theme of their own; this turns the specimen sheet light."
       }
     ],
     "added": "2026-11-03",
@@ -47455,6 +47872,23 @@
           "#f5d547"
         ],
         "group": "Drawing"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -52009,6 +52443,12 @@
         "description": "Empty-library body copy."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Graphite panel with lit orbs, or a white one where each orb sits in its own coloured shadow."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -52136,6 +52576,23 @@
           }
         ],
         "group": "State"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -52394,6 +52851,12 @@
         "description": "The element the statement renders as."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Light inside the letters on a dark page, or ink inside them on a white one. Every effect is recoloured, not inverted."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -52482,6 +52945,23 @@
         "kind": "toggle",
         "default": true,
         "group": "Effect"
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark",
+        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -52594,6 +53074,12 @@
         "description": "Enable polite announcements of the target value. Rolling digits are hidden from assistive technology; one text node exposes the target before the animation finishes."
       },
       {
+        "name": "theme",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Stage only, not a component prop: the figure inherits its colour, so it already works on either. Turns the demo card light or dark; used by the Customize panel."
+      },
+      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -52651,6 +53137,22 @@
         "label": "Group digits",
         "kind": "toggle",
         "default": true
+      },
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ],
+        "default": "dark"
       }
     ],
     "demo": {

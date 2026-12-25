@@ -68,7 +68,7 @@
   "button-magnetic": {"s":1,"x":-0.3,"y":7,"lift":true,"v":"fg2-5l0x"},
   "button-press-depth": {"s":1.274,"x":0,"y":-11.8,"lift":true,"v":"epu-1rdv"},
   "button-shimmer-track": {"s":1.8,"x":0,"y":-3.8,"lift":true,"v":"8z8-yen"},
-  "button-theme-toggle": {"s":1,"x":-0.3,"y":-3,"lift":true,"v":"864-1pbj"},
+  "button-theme-toggle": {"s":1,"x":0,"y":0.4,"lift":true,"v":"9li-28g5"},
   "calendar-week-canvas": {"s":1,"x":0,"y":0,"v":"pja-498v"},
   "card-profile-stats": {"s":1.8,"x":0,"y":-15.3,"lift":true,"v":"f8m-29ac"},
   "cards-event-ticket": {"s":1.8,"x":0,"y":-41.6,"lift":true,"v":"cmq-xpo"},
