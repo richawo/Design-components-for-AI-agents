@@ -50705,6 +50705,281 @@
     ]
   },
   {
+    "slug": "screen-invoicing",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Invoicing Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "Get paid: write an invoice beside the page it becomes, split one bank payment across several, chase on a schedule, credit by the line and see debts by age.",
+    "tags": [
+      "invoicing",
+      "accounts receivable",
+      "payments",
+      "reconciliation",
+      "reminders",
+      "credit note",
+      "aged debt",
+      "vat",
+      "finance",
+      "enterprise"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { Invoicing } from \"@/components/design-for-ai/screen-invoicing\";\n\n<Invoicing\n  className=\"h-dvh\"\n  business={business}\n  customers={customers}\n  invoices={invoices}\n  receipts={receipts}\n  steps={reminderSteps}\n  vatRates={[20, 5, 0]}\n  currency=\"GBP\"\n  now={now}\n  onSaveDraft={(invoice) => api.saveDraft(invoice)}\n  onDeleteDraft={(id) => api.deleteDraft(id)}\n  onSend={(invoice) => api.send(invoice)}\n  onPlace={(receiptId, placement) => api.place(receiptId, placement)}\n  onCredit={(credit) => api.credit(credit)}\n  onRemind={(customerId, message) => api.remind(customerId, message)}\n  onCustomer={(customerId, change) => api.customer(customerId, change)}\n  onSteps={(steps) => api.reminderSteps(steps)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Pennyroyal Tiles\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "business",
+        "type": "Business",
+        "description": "{ name, address, email, taxNumber?, bank }. Printed on every invoice."
+      },
+      {
+        "name": "user",
+        "type": "{ name, role, src? }",
+        "description": "Who is signed in. Their first name signs the letters."
+      },
+      {
+        "name": "customers",
+        "type": "Customer[]",
+        "description": "Read on mount. { id, name, contact, email, address, terms, promise?, hold?, reminded? }. terms is days to pay."
+      },
+      {
+        "name": "invoices",
+        "type": "Invoice[]",
+        "description": "Read on mount. Drafts and sent ones, with their lines and any plan to pay in parts. Prices are whole pennies before VAT."
+      },
+      {
+        "name": "receipts",
+        "type": "Receipt[]",
+        "description": "Read on mount. Bank payments and credit notes, each with the parts already placed on invoices. Leave customer out when you don’t know who paid."
+      },
+      {
+        "name": "steps",
+        "type": "ReminderStep[]",
+        "description": "{ id, day, label, words }. day counts from the due date and can be negative. words may hold {first}, {total}, {oldest}, {number} and {me}."
+      },
+      {
+        "name": "vatRates",
+        "type": "number[]",
+        "default": "[20, 5, 0]",
+        "description": "The rates a line can have, the usual one first."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO code for every amount."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that lateness counts from."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "default": "\"owed\"",
+        "description": "owed, money, reminders, invoices, or customer:, invoice: or receipt: with an id."
+      },
+      {
+        "name": "undoSeconds",
+        "type": "number",
+        "default": "6",
+        "description": "How long an invoice, a letter or a deleted draft can be taken back before you are told about it."
+      },
+      {
+        "name": "onSaveDraft",
+        "type": "(invoice: Invoice) => void | Promise<void>",
+        "description": "Called shortly after typing stops. Reject and the screen says the draft isn’t saved, keeping the words."
+      },
+      {
+        "name": "onDeleteDraft",
+        "type": "(invoiceId: string) => void | Promise<void>",
+        "description": "Called once Undo has passed."
+      },
+      {
+        "name": "onSend",
+        "type": "(invoice: Invoice) => void | Promise<void>",
+        "description": "Called once Undo has passed. Reject to turn it back into a draft."
+      },
+      {
+        "name": "onPlace",
+        "type": "(receiptId: string, placement: Placement) => void | Promise<void>",
+        "description": "Where a payment went: { customer, parts, rest? }. A part can close a small gap as a bank charge. Undo calls it again with the earlier placement."
+      },
+      {
+        "name": "onCredit",
+        "type": "(credit: Receipt) => void | Promise<void>",
+        "description": "A credit note, with the lines and quantities it takes off."
+      },
+      {
+        "name": "onRemind",
+        "type": "(customerId: string, message: { step, body, sum }) => void | Promise<void>",
+        "description": "One letter that covers everything chosen. Called once Undo has passed."
+      },
+      {
+        "name": "onCustomer",
+        "type": "(customerId: string, change) => void | Promise<void>",
+        "description": "A promise to pay, or reminders held."
+      },
+      {
+        "name": "onSteps",
+        "type": "(steps: ReminderStep[]) => void | Promise<void>",
+        "description": "The whole schedule after a change."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete. The invoice stays white paper in both."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-25",
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@to-place",
+        "wait:900",
+        "click:@charge",
+        "wait:450",
+        "click:@place",
+        "wait:550",
+        "click:@next",
+        "wait:650",
+        "click:@place",
+        "wait:800"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "owed",
+        "remount": true,
+        "options": [
+          {
+            "value": "owed",
+            "label": "Owed to you"
+          },
+          {
+            "value": "receipt:r9",
+            "label": "A payment"
+          },
+          {
+            "value": "invoice:1049",
+            "label": "A draft"
+          },
+          {
+            "value": "reminders",
+            "label": "Reminders"
+          },
+          {
+            "value": "customer:castellan",
+            "label": "A customer"
+          }
+        ]
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "kind": "segmented",
+        "default": "GBP",
+        "options": [
+          {
+            "value": "GBP",
+            "label": "£"
+          },
+          {
+            "value": "EUR",
+            "label": "€"
+          },
+          {
+            "value": "USD",
+            "label": "$"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "screen-project-tracker",
     "kind": "block",
     "blockType": "screen",

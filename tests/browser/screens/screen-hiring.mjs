@@ -120,6 +120,17 @@ export async function check({ page, mount, assert }) {
   for (let i = 0; i < 2; i++) await page.keyboard.press("PageUp");
   await dialog.getByText("You are busy until 12:00, Review.").waitFor();
 
+  // Saying no to somebody unread keeps their name hidden on the page, and puts it in what is sent.
+  await mount(HOST);
+  await page.click("[data-open=new]");
+  await page.keyboard.press("x");
+  await page.getByText("Dear applicant 7,").waitFor();
+  await page.getByRole("checkbox", { name: "Plans well" }).click();
+  assert.ok(!(await body()).includes("Nadia"));
+  await page.click("[data-demo=send-letter]");
+  await until(1);
+  assert.ok((await calls())[0][1].new.body.startsWith("Dear Nadia,"));
+
   // A letter needs a reason, warns about empty words, waits until their morning and can be taken back.
   await mount(HOST);
   await page.click("[data-open=rdy]");
