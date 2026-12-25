@@ -6078,6 +6078,21 @@
     ],
     "updated": "2026-12-24"
   },
+  "landing-developer-tool": {
+    "useWhen": "An API, queue or infrastructure product needs a whole launch page that proves reliability by letting visitors cause the failure themselves.",
+    "avoidWhen": "A product whose value isn't about surviving a fault, or a page for buyers who won't touch a demonstration.",
+    "integration": [
+      "Describe one real job in `hero.steps` and mark the step that must never repeat with `costly`. Visitors watch that count go wrong in the second lane.",
+      "Tag each line in `hero.samples` with its step, so the running line lights up in every language.",
+      "Everything runs in the browser. Connect `onCopy`, `onPowerChange` and `onChoosePlan` to your analytics and signup."
+    ],
+    "related": [
+      "landing-glass-ai",
+      "block-saas-landing",
+      "agent-run-trace"
+    ],
+    "updated": "2026-12-25"
+  },
   "landing-glass-ai": {
     "useWhen": "An AI product needs a whole launch page whose hero lets visitors try the idea: a lens over a real document that shows its plain meaning.",
     "avoidWhen": "A product with no before and after to show under the glass, or a page that has to work as an email or a static image.",

@@ -8,7 +8,7 @@ import { launchChromium } from "../../scripts/lib/browser.mjs";
 import { waitForPreview } from "../../scripts/lib/preview-ready.mjs";
 
 const base = process.env.TEST_BASE || "http://localhost:3000";
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ["landing-glass-ai"];
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ["landing-glass-ai", "landing-developer-tool"];
 const axe = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
 const open = async (browser, slug, { width = 1440, light = true, ...options } = {}) => {
@@ -33,6 +33,44 @@ const walk = async (page, each = async () => {}) => {
   await page.waitForTimeout(700);
 };
 const contexts = (page) => page.evaluate(() => [...document.querySelectorAll("canvas")].filter((canvas) => { const gl = canvas.getContext("webgl2"); return gl && !gl.isContextLost(); }).length);
+
+/** What only this page does. */
+const own = {
+  async "landing-developer-tool"(browser) {
+    const { page, close } = await open(browser, "landing-developer-tool");
+    const charged = (lane) => page.getByText(/^Card charged/).nth(lane).innerText(), lit = () => page.locator("[data-power]").getAttribute("data-power");
+    await page.waitForFunction(() => /Card charged once/.test(document.querySelector("#top").innerText));
+    // Pulled out by hand, not by its button.
+    const plug = await page.locator("[data-demo=plug]").boundingBox(), x = plug.x + plug.width / 2, y = plug.y + 50;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - 60, y + 20, { steps: 6 });
+    await page.mouse.move(x - 220, y + 60, { steps: 12 });
+    assert.equal(await lit(), "off", "pulling the plug cuts the power");
+    await page.mouse.up();
+    await page.waitForTimeout(900);
+    await page.locator("[data-demo=power]").click();
+    await page.waitForFunction(() => document.querySelector("[data-power]").dataset.power === "on");
+    await page.getByText("Card charged twice").waitFor({ timeout: 8000 });
+    assert.equal(await charged(0), "Card charged once", "the kept lane never repeats a finished step");
+    // The visitor's own numbers.
+    await page.getByText("You pulled the plug once.").waitFor();
+    // Mending the field lets the stopped run finish; the wrong value doesn't.
+    await page.locator("[data-demo=replay]").click();
+    await page.waitForTimeout(900);
+    assert.equal(await page.getByText("Stopped at step 3 of 5").count(), 1, "a wrong value stops again");
+    await page.locator("[data-demo=mend]").fill("2");
+    await page.locator("[data-demo=replay]").click();
+    await page.getByText("Finished", { exact: true }).last().waitFor({ timeout: 8000 });
+    // Numbers in the code answer to the keyboard.
+    const tries = page.getByRole("slider", { name: "Tries", exact: true });
+    await tries.focus();
+    await page.keyboard.press("Home");
+    assert.equal(await tries.getAttribute("aria-valuetext"), "1");
+    await page.getByText("The only try lands inside the outage").waitFor();
+    await close();
+  },
+};
 
 const browser = await launchChromium({ args: [] }), flat = await launchChromium({ args: ["--disable-gpu", "--disable-3d-apis"] });
 try {
@@ -78,6 +116,7 @@ try {
     await desk.page.waitForTimeout(900);
     assert.notEqual(await pricing.innerText(), before, `${slug}: yearly prices`);
     await desk.close();
+    await own[slug]?.(browser);
     console.log(`${slug}: fine`);
   }
 } finally {

@@ -35887,6 +35887,192 @@
     ]
   },
   {
+    "slug": "landing-developer-tool",
+    "kind": "block",
+    "blockType": "landing-page",
+    "name": "Pull the Plug Developer Landing Page",
+    "tier": "pro",
+    "platform": "web",
+    "category": "hero",
+    "description": "A complete landing page for an API or infrastructure product. Visitors pull a real cord out of a running job and watch it carry on where it stopped.",
+    "tags": [
+      "landing page",
+      "developer tools",
+      "api",
+      "infrastructure",
+      "background jobs",
+      "code",
+      "interactive demo",
+      "rope physics",
+      "marketing",
+      "pricing",
+      "hero"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 900,
+    "usage": "import { LandingDeveloperTool } from \"@/components/design-for-ai/landing-developer-tool\";\n\n<LandingDeveloperTool\n  brand=\"yourname\"\n  signal=\"#ff5a1f\"\n  proof={null}\n  onCopy={(command) => track(\"copied\", command)}\n  onChoosePlan={(plan, billing, steps) => start(plan, billing, steps)}\n/>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "default": "\"pawl\"",
+        "description": "Product name in the bar and the footer."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn at 26px beside the name."
+      },
+      {
+        "name": "nav",
+        "type": "{ links: Link[]; cta: Link }",
+        "description": "Bar links and the one button. In-page links glide: #retries, #sleep, #fair, #log, #pricing, #questions, #start."
+      },
+      {
+        "name": "hero",
+        "type": "HeroContent",
+        "description": "The two-line title, the command to copy, the job's steps and its code in each language. Every step has a name, a length and, if the outside world notices it, an effect. Lines of code name their step, so the running line lights up."
+      },
+      {
+        "name": "proof",
+        "type": "ProofContent | null",
+        "description": "The visitor's own count of what went wrong, then a quote and names. placeholder: true labels a quote or a name as a placeholder on the page. null removes the section."
+      },
+      {
+        "name": "retries",
+        "type": "RetryContent | null",
+        "description": "Starting numbers for the retry policy. Visitors drag them inside the code, set an outage, and see which try gets through."
+      },
+      {
+        "name": "sleep",
+        "type": "SleepContent | null",
+        "description": "How long the job sleeps at first, and how often the team ships."
+      },
+      {
+        "name": "fair",
+        "type": "FairContent | null",
+        "description": "Three customers, how many jobs run at once, and the size of the flood one of them can send."
+      },
+      {
+        "name": "log",
+        "type": "LogContent | null",
+        "description": "A stopped run: each step's input and output, and the one field that has to be mended before it can go on."
+      },
+      {
+        "name": "pricing",
+        "type": "PricingContent | null",
+        "description": "Plans priced from a base, an allowance and a rate. One fader sets the usage and every plan recalculates; the cheapest is marked."
+      },
+      {
+        "name": "questions",
+        "type": "{ title: string; items: { question: string; answer: string }[] } | null",
+        "description": "Questions with their answers in view."
+      },
+      {
+        "name": "closing",
+        "type": "ClosingContent | null",
+        "description": "The other end of the cord. title shows in the dark, lit shows once it's plugged in."
+      },
+      {
+        "name": "footer",
+        "type": "FooterContent",
+        "description": "Link columns and one line about the company."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Pale grey equipment, or the same in graphite."
+      },
+      {
+        "name": "signal",
+        "type": "string",
+        "default": "\"#ff5a1f\"",
+        "description": "Hex colour of the cord and of anything alive. Black text sits on it, so keep it bright."
+      },
+      {
+        "name": "power",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether the page is plugged in. Change it to pull the plug from outside."
+      },
+      {
+        "name": "onPowerChange",
+        "type": "(on: boolean) => void",
+        "description": "Called when a visitor pulls the plug or puts it back."
+      },
+      {
+        "name": "onCopy",
+        "type": "(command: string) => void",
+        "description": "Called when the install command is copied."
+      },
+      {
+        "name": "onChoosePlan",
+        "type": "(planId: string, billing: \"monthly\" | \"yearly\", steps: number) => void",
+        "description": "Called with the plan, the billing period and the usage on the fader."
+      }
+    ],
+    "added": "2026-12-25",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "power",
+        "label": "Plugged in",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "signal",
+        "label": "Cord",
+        "kind": "color",
+        "default": "#ff5a1f",
+        "options": [
+          "#ff5a1f",
+          "#ffc21a",
+          "#3ddc84",
+          "#4fb3ff",
+          "#ff7ab8"
+        ]
+      },
+      {
+        "prop": "brand",
+        "label": "Name",
+        "kind": "text",
+        "default": "pawl"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:1500",
+        "click:@power",
+        "wait:1500",
+        "click:@power",
+        "wait:2300"
+      ],
+      "loop": false
+    }
+  },
+  {
     "slug": "landing-glass-ai",
     "kind": "block",
     "blockType": "landing-page",

@@ -5,7 +5,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import index from "@/registry/__generated__/index.json";
 
-const pages = [{ slug: "landing-glass-ai", sections: ["proof", "compare", "dates", "privacy", "reply", "pricing", "questions", "closing"] }];
+const pages = [
+  { slug: "landing-glass-ai", sections: ["proof", "compare", "dates", "privacy", "reply", "pricing", "questions", "closing"] },
+  { slug: "landing-developer-tool", sections: ["proof", "retries", "sleep", "fair", "log", "pricing", "questions", "closing"] },
+];
 const folder = (slug: string) => path.join("registry/pro", slug);
 // The private source isn't there in a public checkout.
 const present = pages.filter(({ slug }) => fs.existsSync(folder(slug)));
