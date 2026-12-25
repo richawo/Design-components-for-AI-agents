@@ -46,7 +46,7 @@ export default async function BlocksPage({ params }: { params: Promise<{ locale?
       />
       <header className="pb-10 pt-14 lg:pb-12 lg:pt-20">
         <h1 className="site-in text-[clamp(2.75rem,1.9rem+3.6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.055em]"><span className="block">Whole screens.</span> <span className="block">Working flows.</span></h1>
-        <p className="site-in mt-6 max-w-[56ch] text-[17px] leading-[1.6] text-site-fg-2 [--i:1]">The software companies build for themselves: the inbox, the approvals, the admin area, the import that has to be right. Each one works end to end, with undo, keyboard shortcuts and a phone layout. Connect your data and it’s yours.</p>
+        <p className="site-in mt-6 max-w-[56ch] text-[17px] leading-[1.6] text-site-fg-2 [--i:1]">The tools that companies build for themselves: the inbox, the approvals, the admin area, the import that has to be right. Each one works end to end, with undo, keyboard shortcuts and a phone layout. Connect your data and it’s yours.</p>
         <div className="site-in mt-8 flex flex-wrap gap-3 [--i:2]">
           <Link href="/pricing" className="site-btn site-btn-primary h-12 px-6 text-[15px]"><span>Get Pro</span> <ProPrice was /></Link>
           <Link href="/components" className="site-btn site-btn-secondary h-12 px-6 text-[15px]">Browse components</Link>

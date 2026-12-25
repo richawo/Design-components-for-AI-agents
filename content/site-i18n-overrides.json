@@ -88,7 +88,12 @@
     "One payment. Every component. For good.": "Un seul paiement. Tous les composants. Pour toujours.",
     "Start free. Pro is one payment:": "Commencez gratuitement. Pro, c’est un seul paiement :",
     "Last one at this price.": "Dernier à ce prix.",
-    "It's live. Close the menu and it melts back together.": "C’est interactif. Fermez le menu et tout se refond."
+    "It's live. Close the menu and it melts back together.": "C’est interactif. Fermez le menu et tout se refond.",
+    "Working flows.": "Des parcours qui fonctionnent.",
+    "Get Pro {{0}}": "Passer à Pro {{0}}",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, un seul paiement",
+    "Team lifetime": "Équipe, un seul paiement"
   },
   "it": {
     "A monochrome, dark-first React Native inbox: rows rise from blur, swipe actions fill at their thresholds, a full swipe archives with glass undo, and new mail lands.": "Una casella di posta React Native monocromatica, scura per impostazione predefinita: le righe emergono dalla sfocatura, le azioni di scorrimento si riempiono alle rispettive soglie, uno scorrimento completo archivia con un comando Annulla dall’effetto vetro e i nuovi messaggi arrivano.",
@@ -127,7 +132,18 @@
     "One payment. Every component. For good.": "Un solo pagamento. Tutti i componenti. Per sempre.",
     "Start free. Pro is one payment:": "Inizia gratis. Pro è un solo pagamento:",
     "Last one at this price.": "Ultimo a questo prezzo.",
-    "It's live. Close the menu and it melts back together.": "È interattivo. Chiudi il menu e si fonde di nuovo."
+    "It's live. Close the menu and it melts back together.": "È interattivo. Chiudi il menu e si fonde di nuovo.",
+    "Get Pro": "Ottieni Pro",
+    "Working flows.": "Flussi che funzionano.",
+    "Everything in Pro": "Tutto in Pro",
+    "One step to Pro.": "A un passo da Pro.",
+    "Explore Pro": "Esplora Pro",
+    "Get Pro {{0}}": "Ottieni Pro {{0}}",
+    "Free and Pro": "Gratis e Pro",
+    "is Pro": "è Pro",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, un solo pagamento",
+    "Team lifetime": "Team, un solo pagamento"
   },
   "sv": {
     "Kestrel Bank partner portal": "Partnerportal för Kestrel Bank",
@@ -168,7 +184,11 @@
     "One payment. Every component. For good.": "En betalning. Alla komponenter. För alltid.",
     "Start free. Pro is one payment:": "Börja gratis. Pro är en enda betalning:",
     "Last one at this price.": "Sista till det här priset.",
-    "It's live. Close the menu and it melts back together.": "Den är interaktiv. Stäng menyn så smälter den ihop igen."
+    "It's live. Close the menu and it melts back together.": "Den är interaktiv. Stäng menyn så smälter den ihop igen.",
+    "Working flows.": "Flöden som fungerar.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, en betalning",
+    "Team lifetime": "Team, en betalning"
   },
   "da": {
     "Kestrel Bank partner portal": "Partnerportal til Kestrel Bank",
@@ -209,7 +229,11 @@
     "One payment. Every component. For good.": "Én betaling. Alle komponenter. For altid.",
     "Start free. Pro is one payment:": "Start gratis. Pro er én betaling:",
     "Last one at this price.": "Sidste til denne pris.",
-    "It's live. Close the menu and it melts back together.": "Den er interaktiv. Luk menuen, så smelter den sammen igen."
+    "It's live. Close the menu and it melts back together.": "Den er interaktiv. Luk menuen, så smelter den sammen igen.",
+    "Working flows.": "Flows, der virker.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, én betaling",
+    "Team lifetime": "Team, én betaling"
   },
   "de": {
     "Underline Tabs": "Tabs mit Unterstreichung",
@@ -258,7 +282,12 @@
     "One payment. Every component. For good.": "Eine Zahlung. Alle Komponenten. Für immer.",
     "Start free. Pro is one payment:": "Kostenlos starten. Pro ist eine einmalige Zahlung:",
     "Last one at this price.": "Letztes Exemplar zu diesem Preis.",
-    "It's live. Close the menu and it melts back together.": "Es ist interaktiv. Schließen Sie das Menü, und es verschmilzt wieder."
+    "It's live. Close the menu and it melts back together.": "Es ist interaktiv. Schließen Sie das Menü, und es verschmilzt wieder.",
+    "Working flows.": "Abläufe, die funktionieren.",
+    "One step to Pro.": "Nur noch ein Schritt zu Pro.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, eine Zahlung",
+    "Team lifetime": "Team, eine Zahlung"
   },
   "cs": {
     "Deep work: onboarding flow": "Soustředěná práce: průběh úvodního nastavení",
@@ -297,7 +326,11 @@
     "One payment. Every component. For good.": "Jedna platba. Všechny komponenty. Navždy.",
     "Start free. Pro is one payment:": "Začněte zdarma. Pro je jedna platba:",
     "Last one at this price.": "Poslední za tuto cenu.",
-    "It's live. Close the menu and it melts back together.": "Je to interaktivní. Zavřete nabídku a znovu splyne."
+    "It's live. Close the menu and it melts back together.": "Je to interaktivní. Zavřete nabídku a znovu splyne.",
+    "Working flows.": "Postupy, které fungují.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, jedna platba",
+    "Team lifetime": "Tým, jedna platba"
   },
   "sk": {
     "Deep work: onboarding flow": "Sústredená práca: priebeh úvodného nastavenia",
@@ -336,7 +369,11 @@
     "One payment. Every component. For good.": "Jedna platba. Všetky komponenty. Navždy.",
     "Start free. Pro is one payment:": "Začnite zadarmo. Pro je jedna platba:",
     "Last one at this price.": "Posledný za túto cenu.",
-    "It's live. Close the menu and it melts back together.": "Je to interaktívne. Zatvorte ponuku a znova splynie."
+    "It's live. Close the menu and it melts back together.": "Je to interaktívne. Zatvorte ponuku a znova splynie.",
+    "Working flows.": "Postupy, ktoré fungujú.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, jedna platba",
+    "Team lifetime": "Tím, jedna platba"
   },
   "hu": {
     "Dependency downgrade: @northwind/search 3.2 → 3.0": "Függőség visszaállítása korábbi verzióra: @northwind/search 3.2 → 3.0",
@@ -378,7 +415,11 @@
     "One payment. Every component. For good.": "Egyetlen fizetés. Minden komponens. Örökre.",
     "Start free. Pro is one payment:": "Kezdje ingyen. A Pro egyetlen fizetés:",
     "Last one at this price.": "Az utolsó ezen az áron.",
-    "It's live. Close the menu and it melts back together.": "Kipróbálható. Zárja be a menüt, és újra összeolvad."
+    "It's live. Close the menu and it melts back together.": "Kipróbálható. Zárja be a menüt, és újra összeolvad.",
+    "Working flows.": "Működő folyamatok.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, egyetlen fizetés",
+    "Team lifetime": "Csapat, egyetlen fizetés"
   },
   "es": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Estado controlado de la solicitud, con la misma estructura que useChat de AI SDK. Si no se define, simula pensar → transmitir → listo.",
@@ -427,7 +468,18 @@
     "One payment. Every component. For good.": "Un solo pago. Todos los componentes. Para siempre.",
     "Start free. Pro is one payment:": "Empieza gratis. Pro es un solo pago:",
     "Last one at this price.": "Último a este precio.",
-    "It's live. Close the menu and it melts back together.": "Es interactivo. Cierra el menú y vuelve a fundirse."
+    "It's live. Close the menu and it melts back together.": "Es interactivo. Cierra el menú y vuelve a fundirse.",
+    "Get Pro": "Obtener Pro",
+    "Working flows.": "Flujos que funcionan.",
+    "One step to Pro.": "A un paso de Pro.",
+    "Explore Pro": "Explorar Pro",
+    "Get Pro {{0}}": "Obtener Pro {{0}}",
+    "Get Pro access": "Obtén acceso a Pro",
+    "Free and Pro": "Gratis y Pro",
+    "is Pro": "es Pro",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, un solo pago",
+    "Team lifetime": "Equipo, un solo pago"
   },
   "ro": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Starea controlată a cererii, cu aceeași structură ca useChat din AI SDK. O valoare nedefinită simulează gândire → streaming → gata.",
@@ -466,7 +518,11 @@
     "One payment. Every component. For good.": "O singură plată. Toate componentele. Pentru totdeauna.",
     "Start free. Pro is one payment:": "Începe gratuit. Pro este o singură plată:",
     "Last one at this price.": "Ultimul la acest preț.",
-    "It's live. Close the menu and it melts back together.": "Este interactiv. Închide meniul și se contopește la loc."
+    "It's live. Close the menu and it melts back together.": "Este interactiv. Închide meniul și se contopește la loc.",
+    "Working flows.": "Fluxuri care funcționează.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, o singură plată",
+    "Team lifetime": "Team, o singură plată"
   },
   "ja": {
     "Interactive example": "操作できる例",
@@ -514,7 +570,21 @@
     "One payment. Every component. For good.": "お支払いは一度だけ。すべてのコンポーネントを、ずっと。",
     "Start free. Pro is one payment:": "まずは無料で。Proは買い切り：",
     "Last one at this price.": "この価格はあと1点。",
-    "It's live. Close the menu and it melts back together.": "実際に動きます。メニューを閉じると、また溶け合います。"
+    "It's live. Close the menu and it melts back together.": "実際に動きます。メニューを閉じると、また溶け合います。",
+    "Get Pro": "Proを入手",
+    "Working flows.": "きちんと動くフロー。",
+    "Everything in Pro": "Proのすべて",
+    "One step to Pro.": "Proまであと一歩。",
+    "Explore Pro": "Proを見る",
+    "Get Pro {{0}}": "Proを入手 {{0}}",
+    "Get Pro access": "Proを利用する",
+    "Free and Pro": "無料とPro",
+    "Pro licence active": "Proライセンスは有効です",
+    "is Pro": "はProです",
+    "Pro yearly": "Pro（年額）",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro、お支払いは一度だけ",
+    "Team lifetime": "チーム、お支払いは一度だけ"
   },
   "ar": {
     "Interactive example": "مثال تفاعلي",
@@ -562,7 +632,20 @@
     "One payment. Every component. For good.": "دفعة واحدة. كل المكونات. إلى الأبد.",
     "Start free. Pro is one payment:": "ابدأ مجانًا. Pro دفعة واحدة:",
     "Last one at this price.": "آخر نسخة بهذا السعر.",
-    "It's live. Close the menu and it melts back together.": "إنه تفاعلي. أغلق القائمة فتندمج من جديد."
+    "It's live. Close the menu and it melts back together.": "إنه تفاعلي. أغلق القائمة فتندمج من جديد.",
+    "Get Pro": "احصل على Pro",
+    "Everything in Pro": "كل ما في Pro",
+    "One step to Pro.": "خطوة واحدة إلى Pro.",
+    "Explore Pro": "اكتشف Pro",
+    "Get Pro {{0}}": "احصل على Pro {{0}}",
+    "Get Pro access": "احصل على وصول Pro",
+    "Free and Pro": "مجاني وPro",
+    "Pro licence active": "ترخيص Pro نشط",
+    "is Pro": "ضمن Pro",
+    "Pro yearly": "Pro سنويًا",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro، دفعة واحدة",
+    "Team lifetime": "فريق، دفعة واحدة"
   },
   "vi": {
     "Interactive example": "Ví dụ tương tác",
@@ -610,7 +693,18 @@
     "One payment. Every component. For good.": "Thanh toán một lần. Mọi thành phần. Mãi mãi.",
     "Start free. Pro is one payment:": "Bắt đầu miễn phí. Pro chỉ thanh toán một lần:",
     "Last one at this price.": "Suất cuối cùng ở mức giá này.",
-    "It's live. Close the menu and it melts back together.": "Bạn có thể thao tác trực tiếp. Đóng menu và nó hòa lại làm một."
+    "It's live. Close the menu and it melts back together.": "Bạn có thể thao tác trực tiếp. Đóng menu và nó hòa lại làm một.",
+    "Get Pro": "Mua Pro",
+    "Working flows.": "Quy trình thực sự hoạt động.",
+    "Explore Pro": "Khám phá Pro",
+    "Get Pro {{0}}": "Mua Pro {{0}}",
+    "Free and Pro": "Miễn phí và Pro",
+    "Pro licence active": "Giấy phép Pro đang hoạt động",
+    "is Pro": "là Pro",
+    "Pro yearly": "Pro, hàng năm",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, thanh toán một lần",
+    "Team lifetime": "Nhóm, thanh toán một lần"
   },
   "pt-br": {
     "Interactive example": "Exemplo interativo",
@@ -657,7 +751,16 @@
     "One payment. Every component. For good.": "Um único pagamento. Todos os componentes. Para sempre.",
     "Start free. Pro is one payment:": "Comece grátis. O Pro é um único pagamento:",
     "Last one at this price.": "Último por este preço.",
-    "It's live. Close the menu and it melts back together.": "É interativo. Feche o menu e ele se funde de novo."
+    "It's live. Close the menu and it melts back together.": "É interativo. Feche o menu e ele se funde de novo.",
+    "Get Pro": "Obter o Pro",
+    "Working flows.": "Fluxos que funcionam.",
+    "Everything in Pro": "Tudo no Pro",
+    "Get Pro {{0}}": "Obter o Pro {{0}}",
+    "Free and Pro": "Grátis e Pro",
+    "is Pro": "é Pro",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, um único pagamento",
+    "Team lifetime": "Equipe, um único pagamento"
   },
   "ru": {
     "Interactive example": "Интерактивный пример",
@@ -696,7 +799,19 @@
     "One payment. Every component. For good.": "Один платёж. Все компоненты. Навсегда.",
     "Start free. Pro is one payment:": "Начните бесплатно. Pro — это один платёж:",
     "Last one at this price.": "Последний по этой цене.",
-    "It's live. Close the menu and it melts back together.": "Это живой пример. Закройте меню, и оно снова сольётся."
+    "It's live. Close the menu and it melts back together.": "Это живой пример. Закройте меню, и оно снова сольётся.",
+    "Get Pro": "Получить Pro",
+    "Working flows.": "Сценарии, которые работают.",
+    "Everything in Pro": "Всё из Pro",
+    "One step to Pro.": "Один шаг до Pro.",
+    "Explore Pro": "Посмотреть Pro",
+    "Get Pro {{0}}": "Получить Pro {{0}}",
+    "Free and Pro": "Бесплатные и Pro",
+    "is Pro": "— Pro",
+    "Pro yearly": "Pro, ежегодно",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, один платёж",
+    "Team lifetime": "Команда, один платёж"
   },
   "nl": {
     "Interactive example": "Interactief voorbeeld",
@@ -734,7 +849,11 @@
     "One payment. Every component. For good.": "Eén betaling. Alle componenten. Voor altijd.",
     "Start free. Pro is one payment:": "Begin gratis. Pro is één betaling:",
     "Last one at this price.": "Laatste voor deze prijs.",
-    "It's live. Close the menu and it melts back together.": "Het is interactief. Sluit het menu en het smelt weer samen."
+    "It's live. Close the menu and it melts back together.": "Het is interactief. Sluit het menu en het smelt weer samen.",
+    "Working flows.": "Flows die werken.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, eén betaling",
+    "Team lifetime": "Team, eén betaling"
   },
   "pl": {
     "Interactive example": "Interaktywny przykład",
@@ -772,7 +891,14 @@
     "One payment. Every component. For good.": "Jedna płatność. Wszystkie komponenty. Na zawsze.",
     "Start free. Pro is one payment:": "Zacznij za darmo. Pro to jedna płatność:",
     "Last one at this price.": "Ostatnia sztuka w tej cenie.",
-    "It's live. Close the menu and it melts back together.": "To działa na żywo. Zamknij menu, a znów stopi się w całość."
+    "It's live. Close the menu and it melts back together.": "To działa na żywo. Zamknij menu, a znów stopi się w całość.",
+    "Working flows.": "Procesy, które działają.",
+    "Free and Pro": "Bezpłatne i Pro",
+    "is Pro": "to Pro",
+    "Pro yearly": "Pro, rocznie",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, jedna płatność",
+    "Team lifetime": "Zespół, jedna płatność"
   },
   "fi": {
     "Interactive example": "Interaktiivinen esimerkki",
@@ -810,7 +936,10 @@
     "One payment. Every component. For good.": "Yksi maksu. Kaikki komponentit. Pysyvästi.",
     "Start free. Pro is one payment:": "Aloita ilmaiseksi. Pro on yksi maksu:",
     "Last one at this price.": "Viimeinen tähän hintaan.",
-    "It's live. Close the menu and it melts back together.": "Se on interaktiivinen. Sulje valikko, niin se sulautuu taas yhteen."
+    "It's live. Close the menu and it melts back together.": "Se on interaktiivinen. Sulje valikko, niin se sulautuu taas yhteen.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, yksi maksu",
+    "Team lifetime": "Team, yksi maksu"
   },
   "hr": {
     "Interactive example": "Interaktivni primjer",
@@ -848,7 +977,11 @@
     "One payment. Every component. For good.": "Jedno plaćanje. Sve komponente. Zauvijek.",
     "Start free. Pro is one payment:": "Počnite besplatno. Pro je jedno plaćanje:",
     "Last one at this price.": "Posljednji po ovoj cijeni.",
-    "It's live. Close the menu and it melts back together.": "Interaktivno je. Zatvorite izbornik i ponovno će se stopiti."
+    "It's live. Close the menu and it melts back together.": "Interaktivno je. Zatvorite izbornik i ponovno će se stopiti.",
+    "One step to Pro.": "Jedan korak do Pro.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, jedno plaćanje",
+    "Team lifetime": "Tim, jedno plaćanje"
   },
   "sl": {
     "Interactive example": "Interaktivni primer",
@@ -886,7 +1019,11 @@
     "One payment. Every component. For good.": "Eno plačilo. Vse komponente. Za vedno.",
     "Start free. Pro is one payment:": "Začnite brezplačno. Pro je eno plačilo:",
     "Last one at this price.": "Zadnji po tej ceni.",
-    "It's live. Close the menu and it melts back together.": "Je interaktivno. Zaprite meni in spet se zlije."
+    "It's live. Close the menu and it melts back together.": "Je interaktivno. Zaprite meni in spet se zlije.",
+    "One step to Pro.": "En korak do Pro.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, eno plačilo",
+    "Team lifetime": "Ekipa, eno plačilo"
   },
   "uk": {
     "Interactive example": "Інтерактивний приклад",
@@ -924,7 +1061,12 @@
     "One payment. Every component. For good.": "Один платіж. Усі компоненти. Назавжди.",
     "Start free. Pro is one payment:": "Почніть безкоштовно. Pro — це один платіж:",
     "Last one at this price.": "Останній за цією ціною.",
-    "It's live. Close the menu and it melts back together.": "Це живий приклад. Закрийте меню, і воно знову зіллється."
+    "It's live. Close the menu and it melts back together.": "Це живий приклад. Закрийте меню, і воно знову зіллється.",
+    "Working flows.": "Сценарії, які працюють.",
+    "Pro yearly": "Pro, щорічно",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, один платіж",
+    "Team lifetime": "Команда, один платіж"
   },
   "bg": {
     "Interactive example": "Интерактивен пример",
@@ -962,7 +1104,15 @@
     "One payment. Every component. For good.": "Едно плащане. Всички компоненти. Завинаги.",
     "Start free. Pro is one payment:": "Започнете безплатно. Pro е едно плащане:",
     "Last one at this price.": "Последен на тази цена.",
-    "It's live. Close the menu and it melts back together.": "Интерактивно е. Затворете менюто и то отново се слива."
+    "It's live. Close the menu and it melts back together.": "Интерактивно е. Затворете менюто и то отново се слива.",
+    "Working flows.": "Процеси, които работят.",
+    "Free and Pro": "Безплатни и Pro",
+    "Pro licence active": "Активен лиценз Pro",
+    "is Pro": "е Pro",
+    "Pro yearly": "Pro, годишно",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, едно плащане",
+    "Team lifetime": "Екип, едно плащане"
   },
   "el": {
     "Interactive example": "Διαδραστικό παράδειγμα",
@@ -1005,7 +1155,12 @@
     "One payment. Every component. For good.": "Μία πληρωμή. Όλα τα στοιχεία. Για πάντα.",
     "Start free. Pro is one payment:": "Ξεκινήστε δωρεάν. Το Pro είναι μία πληρωμή:",
     "Last one at this price.": "Το τελευταίο σε αυτή την τιμή.",
-    "It's live. Close the menu and it melts back together.": "Είναι διαδραστικό. Κλείστε το μενού και ενώνεται ξανά."
+    "It's live. Close the menu and it melts back together.": "Είναι διαδραστικό. Κλείστε το μενού και ενώνεται ξανά.",
+    "Get Pro": "Αποκτήστε το Pro",
+    "Working flows.": "Ροές που λειτουργούν.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, μία πληρωμή",
+    "Team lifetime": "Ομάδα, μία πληρωμή"
   },
   "et": {
     "Interactive example": "Interaktiivne näide",
@@ -1052,7 +1207,10 @@
     "One payment. Every component. For good.": "Üks makse. Kõik komponendid. Igaveseks.",
     "Start free. Pro is one payment:": "Alusta tasuta. Pro on üks makse:",
     "Last one at this price.": "Viimane selle hinnaga.",
-    "It's live. Close the menu and it melts back together.": "See on interaktiivne. Sulge menüü ja see sulab taas kokku."
+    "It's live. Close the menu and it melts back together.": "See on interaktiivne. Sulge menüü ja see sulab taas kokku.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, üks makse",
+    "Team lifetime": "Meeskond, üks makse"
   },
   "lv": {
     "Interactive example": "Interaktīvs piemērs",
@@ -1099,7 +1257,10 @@
     "One payment. Every component. For good.": "Viens maksājums. Visi komponenti. Uz visiem laikiem.",
     "Start free. Pro is one payment:": "Sāciet bez maksas. Pro ir viens maksājums:",
     "Last one at this price.": "Pēdējais par šo cenu.",
-    "It's live. Close the menu and it melts back together.": "Tas ir interaktīvs. Aizveriet izvēlni, un tā atkal saplūst."
+    "It's live. Close the menu and it melts back together.": "Tas ir interaktīvs. Aizveriet izvēlni, un tā atkal saplūst.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, viens maksājums",
+    "Team lifetime": "Komanda, viens maksājums"
   },
   "lt": {
     "Interactive example": "Interaktyvus pavyzdys",
@@ -1146,7 +1307,10 @@
     "One payment. Every component. For good.": "Vienas mokėjimas. Visi komponentai. Visam laikui.",
     "Start free. Pro is one payment:": "Pradėkite nemokamai. Pro – vienas mokėjimas:",
     "Last one at this price.": "Paskutinis už šią kainą.",
-    "It's live. Close the menu and it melts back together.": "Tai interaktyvu. Uždarykite meniu ir jis vėl susilies."
+    "It's live. Close the menu and it melts back together.": "Tai interaktyvu. Uždarykite meniu ir jis vėl susilies.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, vienas mokėjimas",
+    "Team lifetime": "Komanda, vienas mokėjimas"
   },
   "mt": {
     "Interactive example": "Eżempju interattiv",
@@ -1193,7 +1357,10 @@
     "One payment. Every component. For good.": "Ħlas wieħed. Il-komponenti kollha. Għal dejjem.",
     "Start free. Pro is one payment:": "Ibda b’xejn. Pro huwa ħlas wieħed:",
     "Last one at this price.": "L-aħħar wieħed b’dan il-prezz.",
-    "It's live. Close the menu and it melts back together.": "Huwa interattiv. Agħlaq il-menu u jerġa’ jingħaqad."
+    "It's live. Close the menu and it melts back together.": "Huwa interattiv. Agħlaq il-menu u jerġa’ jingħaqad.",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, ħlas wieħed",
+    "Team lifetime": "Team, ħlas wieħed"
   },
   "ko": {
     "Interactive example": "인터랙티브 예제",
@@ -1240,7 +1407,19 @@
     "One payment. Every component. For good.": "한 번만 결제하세요. 모든 컴포넌트를 평생.",
     "Start free. Pro is one payment:": "무료로 시작하세요. Pro는 한 번만 결제:",
     "Last one at this price.": "이 가격 마지막 1개.",
-    "It's live. Close the menu and it melts back together.": "직접 움직여 보세요. 메뉴를 닫으면 다시 하나로 합쳐집니다."
+    "It's live. Close the menu and it melts back together.": "직접 움직여 보세요. 메뉴를 닫으면 다시 하나로 합쳐집니다.",
+    "Get Pro": "Pro 구매하기",
+    "Working flows.": "제대로 작동하는 플로우.",
+    "Everything in Pro": "Pro의 모든 것",
+    "One step to Pro.": "Pro까지 한 걸음.",
+    "Explore Pro": "Pro 둘러보기",
+    "Get Pro {{0}}": "Pro 구매하기 {{0}}",
+    "Free and Pro": "무료 및 Pro",
+    "is Pro": "은(는) Pro입니다",
+    "Pro yearly": "Pro 연간",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro, 한 번만 결제",
+    "Team lifetime": "팀, 한 번만 결제"
   },
   "zh-hans": {
     "Interactive example": "交互示例",
@@ -1287,6 +1466,20 @@
     "One payment. Every component. For good.": "一次付费。全部组件。永久使用。",
     "Start free. Pro is one payment:": "免费开始。Pro 只需付费一次：",
     "Last one at this price.": "此价格仅剩最后一份。",
-    "It's live. Close the menu and it melts back together.": "可以直接操作。关闭菜单，它会重新融合在一起。"
+    "It's live. Close the menu and it melts back together.": "可以直接操作。关闭菜单，它会重新融合在一起。",
+    "Get Pro": "获取 Pro",
+    "Working flows.": "真正可用的流程。",
+    "Everything in Pro": "Pro 的全部内容",
+    "One step to Pro.": "距离 Pro 仅一步。",
+    "Explore Pro": "探索 Pro",
+    "Get Pro {{0}}": "获取 Pro {{0}}",
+    "Get Pro access": "获取 Pro 访问权限",
+    "Free and Pro": "免费与 Pro",
+    "Pro licence active": "Pro 许可证已激活",
+    "is Pro": "属于 Pro",
+    "Pro yearly": "Pro，按年",
+    "Pro": "Pro",
+    "Pro lifetime": "Pro，一次付费",
+    "Team lifetime": "团队，一次付费"
   }
 }
