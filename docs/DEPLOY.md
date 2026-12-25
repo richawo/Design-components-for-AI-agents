@@ -100,7 +100,9 @@ on each read. Each cached value must match the complete generated build JSON,
 including routing, cache, preview and header fields. Cache keys come only from
 that finite verified set; caller paths cannot grow it. Values are lazy and
 deeply frozen, matching Next's normal cached-manifest contract. Explicitly
-uncached reads stay fresh and mutable. Unknown and optional manifest behaviour,
+uncached reads stay fresh and mutable. A manifest of 64 KiB or more is stored compressed inside
+its own reader, after the unpacked JSON has been compared byte for byte with the
+build's, and is unpacked on first use. Unknown and optional manifest behaviour,
 the build ID and the lazy server boundary remain unchanged. The preparation
 receipt is `.open-next/readonly-next-manifests.json`. This caches build data,
 never requests, responses, account state or licensed source. Keep the complete

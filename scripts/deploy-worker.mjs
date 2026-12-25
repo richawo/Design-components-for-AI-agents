@@ -93,7 +93,7 @@ fs.writeFileSync(path.join(root, ".open-next/readonly-next-manifests.json"), JSO
   finiteCacheLimit: readonlyManifests.finiteCacheLimit,
   beforeBytes: readonlyManifests.beforeBytes, afterBytes: readonlyManifests.afterBytes,
 }, null, 2));
-console.log(`Next manifests: ${readonlyManifests.manifests.length} complete source matches, ${readonlyManifests.finiteCacheLimit} bounded immutable values`);
+console.log(`Next manifests: ${readonlyManifests.manifests.length} complete source matches, ${readonlyManifests.finiteCacheLimit} bounded immutable values, ${readonlyManifests.manifests.filter(({ encoding }) => encoding).length} packed; ${readonlyManifests.beforeBytes} to ${readonlyManifests.afterBytes} bytes`);
 const copied = copyPreparedServerAssets({
   preparedDirectory: serverDirectory,
   destination: lazyDirectory,

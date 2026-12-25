@@ -1,3 +1,4 @@
+import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import MagicString from "magic-string";
 import { TraceMap, originalPositionFor } from "@jridgewell/trace-mapping";
@@ -43,6 +44,30 @@ describe("readonly generated Next manifests", () => {
     const [a,b] = new Function(result.code + ";return[read,other]")();
     expect(result.loaders).toBe(2);expect(result.manifests).toHaveLength(4);expect(result.finiteCacheLimit).toBe(2);
     expect(a("/.next/routes-manifest.json")).toBe(b("/.next/routes-manifest.json"));
+  });
+
+  it("stores a large manifest compressed and reads back the same data", () => {
+    const routes = Object.fromEntries(Array.from({ length: 9000 }, (_, i) => [`/fr/components/part-${i}`, { initialRevalidateSeconds: false, srcRoute: "/[locale]/[[...path]]", dataRoute: `/fr/components/part-${i}.rsc`, initialHeaders: { "x-é": `“${i}”` } }]));
+    for (const [count, encoding, unpack] of [[600, "gzip-base64", "gunzipSync"], [9000, "brotli-base64", "brotliDecompressSync"]] as const) {
+      const big = { ...prerender, routes: Object.fromEntries(Object.entries(routes).slice(0, count)) }, data = { ...expected, "/prerender-manifest.json": big };
+      const source = loader().replace(JSON.stringify(JSON.stringify(prerender)), () => JSON.stringify(JSON.stringify(big)));
+      const result = cacheReadonlyNextManifests(source, data), [small, large] = result.manifests;
+      expect(small.encoding).toBeNull();
+      expect(large.encoding).toBe(encoding);
+      expect(result.afterBytes).toBeLessThan(result.beforeBytes / 4);
+      const [first, second, ...rest] = result.code.split("\n");
+      expect(first).toBe(`import { ${unpack} as __dfa_manifest_${encoding === "gzip-base64" ? "gunzip" : "brotli"} } from "node:zlib";`);
+      expect(second).toBe('import { Buffer as __dfa_manifest_buffer } from "node:buffer";');
+      const { read } = new Function("__dfa_manifest_gunzip", "__dfa_manifest_brotli", "__dfa_manifest_buffer", rest.join("\n") + ";return{read}")(gunzipSync, brotliDecompressSync, Buffer);
+      const cached = read("/.next/prerender-manifest.json"), fresh = read("/.next/prerender-manifest.json", false);
+      expect(JSON.stringify(cached)).toBe(JSON.stringify(big));
+      expect(cached).toBe(read("/.next/prerender-manifest.json"));
+      expect(Object.isFrozen(cached.routes)).toBe(true);
+      expect(fresh).not.toBe(cached);
+      expect(Object.isFrozen(fresh)).toBe(false);
+      expect(() => cacheReadonlyNextManifests(source, expected)).toThrow(/differs/);
+      expect(() => cacheReadonlyNextManifests(result.code, data)).toThrow(/collision/);
+    }
   });
 
   it("fails closed for changed or missing complete source data", () => {

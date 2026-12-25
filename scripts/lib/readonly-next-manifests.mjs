@@ -5,6 +5,7 @@ import { isDeepStrictEqual } from "node:util";
 import { parseExpression } from "@babel/parser";
 import MagicString from "magic-string";
 import remapping from "@jridgewell/remapping";
+import { packContent, unpackContent } from "./content-pack.mjs";
 
 const marker = "Unexpected loadManifest(";
 const helperName = "__dfa_readonly_next_manifest";
@@ -12,6 +13,10 @@ const helper = `const __dfa_next_manifest_values=new Map();
 function __dfa_freeze_next_manifest(value){if(value&&typeof value==="object"&&!Object.isFrozen(value)){for(const child of Object.values(value))__dfa_freeze_next_manifest(child);Object.freeze(value)}return value}
 function ${helperName}(key,read,shouldCache){if(!shouldCache)return read();if(!__dfa_next_manifest_values.has(key))__dfa_next_manifest_values.set(key,__dfa_freeze_next_manifest(read()));return __dfa_next_manifest_values.get(key)}
 `;
+// Route lists repeat the same words thousands of times, so a big one is stored
+// compressed and unpacked by its own reader. A small one isn't worth the call.
+const PACK_FROM = 64 * 1024;
+const unpackers = { "brotli-base64": ["__dfa_manifest_brotli", "brotliDecompressSync"], "gzip-base64": ["__dfa_manifest_gunzip", "gunzipSync"] };
 const sha = value => createHash("sha256").update(value).digest("hex");
 
 export function loadReadonlyNextManifestSources(directory) {
@@ -68,10 +73,11 @@ export function findInlinedManifestLoaders(source) {
   return result;
 }
 
-/** Memoize finite, verified build-time JSON only. No request, auth or content cache. */
-export function cacheReadonlyNextManifests(source, expected, { sourceMap, file = "lazy-server.mjs" } = {}) {
-  if (source.includes(helperName) || source.includes("__dfa_next_manifest_values")) throw Error("Next manifest cache helper collision");
-  const loaders = findInlinedManifestLoaders(source), edited = new MagicString(source), manifests = [];
+/** Memoize finite, verified build-time JSON only, large values compressed. No request, auth or content cache. */
+export function cacheReadonlyNextManifests(source, expected, { sourceMap, file = "lazy-server.mjs", packFrom = PACK_FROM } = {}) {
+  if (!Number.isSafeInteger(packFrom) || packFrom < 0) throw Error("Invalid manifest packing threshold");
+  if (source.includes(helperName) || source.includes("__dfa_next_manifest_values") || source.includes("__dfa_manifest_")) throw Error("Next manifest cache helper collision");
+  const loaders = findInlinedManifestLoaders(source), edited = new MagicString(source), manifests = [], used = new Set();
   for (const loader of loaders) {
     const path = loader.node.params[0].name, shouldCache = loader.node.params[1].left.name;
     let count = 0;
@@ -87,12 +93,20 @@ export function cacheReadonlyNextManifests(source, expected, { sourceMap, file =
       if (!Object.hasOwn(expected, suffix) || !isDeepStrictEqual(value, expected[suffix]) || json !== JSON.stringify(expected[suffix])) throw Error("Inlined Next manifest differs from its complete build source: " + suffix);
       const start = loader.start + returned.argument.start, end = loader.start + returned.argument.end;
       const literal = source.slice(start, end), key = sha(json);
-      edited.overwrite(start, end, `(${helperName}(${JSON.stringify(suffix)},()=>(${literal}),${shouldCache}))`);
-      manifests.push({ suffix, sha256: key, jsonBytes: Buffer.byteLength(json), loader: loader.node.id.name });count++;
+      let read = literal, encoding = null;
+      if (Buffer.byteLength(json) >= packFrom) {
+        const packed = packContent(value), unpacker = unpackers[packed.encoding];
+        if (!unpacker || JSON.stringify(unpackContent(packed)) !== json) throw Error("Packed Next manifest lost data: " + suffix);
+        const smaller = `JSON.parse(${unpacker[0]}(__dfa_manifest_buffer.from(${JSON.stringify(packed.data)},"base64")).toString("utf8"))`;
+        if (smaller.length < Buffer.byteLength(literal)) { read = smaller; encoding = packed.encoding; used.add(encoding); }
+      }
+      edited.overwrite(start, end, `(${helperName}(${JSON.stringify(suffix)},()=>(${read}),${shouldCache}))`);
+      manifests.push({ suffix, sha256: key, jsonBytes: Buffer.byteLength(json), storedBytes: Buffer.byteLength(read), encoding, loader: loader.node.id.name });count++;
     }
     if (!count) throw Error("Generated loader has no verified JSON manifests");
   }
-  edited.prepend(helper);
+  const imports = used.size ? `import { ${[...used].map(name => `${unpackers[name][1]} as ${unpackers[name][0]}`).join(", ")} } from "node:zlib";\nimport { Buffer as __dfa_manifest_buffer } from "node:buffer";\n` : "";
+  edited.prepend(imports + helper);
   const code = edited.toString();
   const map = sourceMap ? remapping([JSON.parse(edited.generateMap({ file, source: file, includeContent: false, hires: "boundary" }).toString()), sourceMap], () => null) : null;
   return { code, map, loaders: loaders.length, manifests, uniqueManifestValues: new Set(manifests.map(x => x.sha256)).size, finiteCacheLimit: new Set(manifests.map(x => x.suffix)).size, beforeBytes: Buffer.byteLength(source), afterBytes: Buffer.byteLength(code) };
