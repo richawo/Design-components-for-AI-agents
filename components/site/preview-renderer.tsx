@@ -3,8 +3,8 @@ import { useSiteI18n } from "@/components/site/site-i18n";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType } from "react";
 import { useAccent } from "@/lib/accent-client";
-import { accentInk, parseAccent } from "@/lib/accent";
-import type { PreviewAccent } from "@/lib/preview-accent";
+import { parseAccent } from "@/lib/accent";
+import { previewAccentCss, type PreviewAccent } from "@/lib/preview-accent";
 import { loadPreview } from "@/lib/preview-loader";
 import { formatLocale } from "@/lib/i18n/routing";
 import { DemoAborted, DemoPlayer, whenSmooth, type CursorHandle } from "@/lib/demo/player";
@@ -201,10 +201,7 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, s
 
   const effectiveAccent = (accentConfig.prop && parseAccent(overrides[accentConfig.prop])) || accent;
   const accentProps = accent && accentConfig.prop ? { [accentConfig.prop]: accent } : {};
-  const accentCss = effectiveAccent ? accentConfig.variables.map(token =>
-    `[style*="${token}"]{${token}:${effectiveAccent}!important;${token === "--accent" ? `--on:${accentInk(effectiveAccent)}!important;` : ""}}` +
-    `[class~="bg-(${token})"],[class~="bg-[var(${token})]"]{color:${accentInk(effectiveAccent)}!important;}`
-  ).join("\n") : "";
+  const accentCss = effectiveAccent ? previewAccentCss(accentConfig.variables, effectiveAccent) : "";
   // A component that comes in both is dark at night, whichever it was written to open in.
   const night = surface ? "dark" : ownTheme;
   // Glass follows the component's own light or dark surface, and opens some of them light.

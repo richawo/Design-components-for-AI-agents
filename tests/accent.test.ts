@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { ACCENT_KEY, accentInk, parseAccent } from "@/lib/accent";
-import { previewAccent } from "@/lib/preview-accent";
+import { previewAccent, previewAccentCss } from "@/lib/preview-accent";
 
 afterEach(() => vi.unstubAllGlobals());
 it("accepts arbitrary hex colours without accepting CSS or script", () => {
@@ -51,4 +51,11 @@ it("maps brand properties and CSS tokens without remapping semantic colours", ()
   expect(previewAccent('"--rd-accent": "#123456", "--rd-error": "#ff0000"', [{prop:"accent",label:"Accent",kind:"color",default:"#123456"}], [])).toEqual({prop:"accent",variables:["--rd-accent"]});
   expect(previewAccent('"--accent"', [], [{name:"accent",type:"string",description:"Brand colour"}])).toEqual({prop:"accent",variables:["--accent"]});
   expect(previewAccent('"--success"; "--error"; "--up"; "--down"', [{prop:"errorColor",kind:"color",label:"Error",default:"#ff0000"}], [])).toEqual({prop:undefined,variables:[]});
+});
+it("keeps text on the accent readable instead of painting it the accent", () => {
+  const { variables } = previewAccent('"--k-accent": accent, "--k-on-accent": ink', [], []);
+  const pale = previewAccentCss(variables, "#ffee88"), deep = previewAccentCss(variables, "#112244");
+  expect(pale).toContain("--k-accent:#ffee88!important");
+  expect(pale).toContain("--k-on-accent:#000000!important");
+  expect(deep).toContain("--k-on-accent:#ffffff!important");
 });
