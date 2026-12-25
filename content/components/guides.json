@@ -6121,5 +6121,95 @@
       "mobile-onboarding"
     ],
     "updated": "2026-12-25"
+  },
+  "screen-agent-operations": {
+    "useWhen": "A team runs AI agents that act on real systems and someone has to watch them: answer their questions, approve what they are about to do, take over, and find out where a run went wrong.",
+    "avoidWhen": "One assistant in a chat window, or a developer trace viewer with no people to answer and nothing to approve.",
+    "integration": [
+      "Read every on… handler in the props table before wiring: each one shows its change at once and expects a promise. Rejecting puts back exactly what changed.",
+      "Stopping and approving have real consequences, so check the signed-in person's rights on your server too.",
+      "Keep the example's clock out of production: pass your own `now`."
+    ],
+    "related": [
+      "agent-approval-gate",
+      "agents-run-replay",
+      "screen-approvals"
+    ],
+    "updated": "2026-12-25"
+  },
+  "screen-hiring": {
+    "useWhen": "Several people meet each candidate and have to decide together, and you want written views before discussion and a reason with every no.",
+    "avoidWhen": "A public careers page, or ranking applicants automatically. It has no scores on purpose.",
+    "integration": [
+      "Never send `marks` for a scorecard the signed-in person may not read yet. The covers are not a security boundary; your server is.",
+      "Return the interviews with every scorecard opened from `onScorecard`, and keep unfinished ones with `onDraft`.",
+      "`onClose` gives each letter a `sendAt` for nine the next morning in the candidate's own time zone. Hold it until then so it can be taken back."
+    ],
+    "related": [
+      "screen-accounts",
+      "screen-approvals",
+      "screen-project-tracker"
+    ],
+    "updated": "2026-12-25"
+  },
+  "screen-invoicing": {
+    "useWhen": "A small company sends invoices and has to match what the bank reports to what it is owed, then chase the rest politely.",
+    "avoidWhen": "Full double-entry accounts, or paying suppliers. It covers money coming in only.",
+    "integration": [
+      "Send every amount in whole pennies before VAT. VAT is worked out once per rate, so your server should round the same way.",
+      "Leave `customer` out of a receipt when the bank doesn't say who paid. The screen suggests one only when the amount fits.",
+      "`onSend` and `onRemind` are called after Undo has passed. `onPlace` is called at once, and again with the earlier placement if it is undone."
+    ],
+    "related": [
+      "finance-invoice-composer",
+      "finance-reconciliation",
+      "billing-invoice-list"
+    ],
+    "updated": "2026-12-25"
+  },
+  "screen-calendar": {
+    "useWhen": "A team shares calendars and needs to see each other's weeks, move events by hand and find a time that suits people in several time zones.",
+    "avoidWhen": "You only need somebody to pick a date or book one slot. A date picker or a booking form is lighter.",
+    "integration": [
+      "Save everything `onChange` gives you together. It is one list of add, update and remove, because moving one date of a repeating event touches two. Reject it and the calendar goes back, with your message shown.",
+      "`events` is read when the screen mounts. Give the component a new `key` when you load different calendars.",
+      "Pass the real time as `now` and the viewer's time zone, because today, clashes and working hours all depend on them."
+    ],
+    "related": [
+      "screen-project-tracker",
+      "screen-knowledge-base",
+      "screen-team-chat"
+    ],
+    "updated": "2026-12-25"
+  },
+  "screen-analytics": {
+    "useWhen": "Somebody has to explain why sales, orders or refunds moved, and the explanation has to add up exactly to the change.",
+    "avoidWhen": "You want a wall of unrelated charts, or your numbers can't be broken into parts that multiply or add up.",
+    "integration": [
+      "Pass measures that add up, such as visits, orders and sales, as one row per combination of segments with a number a day. Rates are worked out from them.",
+      "Say what each metric is made of with `is`. The first metric is the headline, and its parts make the equation.",
+      "Give it at least a year before the period people look at, so it can say whether a change is usual."
+    ],
+    "related": [
+      "screen-accounts",
+      "screen-back-office",
+      "screen-retention"
+    ],
+    "updated": "2026-12-25"
+  },
+  "screen-knowledge-base": {
+    "useWhen": "A company keeps its handbook in pages and people need to know whether each one is still true, who looks after it and what has changed.",
+    "avoidWhen": "You publish help articles for customers and nobody edits them in the product. A plain article page is simpler.",
+    "integration": [
+      "Handle each `onChange` by its type. Typing is gathered up before an `edit` is sent, and words are kept on screen and retried if you reject it.",
+      "Store `versions` and `threads` with the page. The list of changes since the last check is worked out from them.",
+      "`canEdit` only changes the screen. Check permission again on your server before you save."
+    ],
+    "related": [
+      "screen-project-tracker",
+      "screen-team-chat",
+      "screen-admin-console"
+    ],
+    "updated": "2026-12-25"
   }
 }
