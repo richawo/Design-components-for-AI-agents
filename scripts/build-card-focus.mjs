@@ -90,6 +90,8 @@ function measure(images) {
   const lift = dark ? { lift: true } : {};
   if (right <= left || bottom <= top) return { s: 1, x: 0, y: 0, ...lift };
   const wide = right - left, tall = bottom - top;
+  // A whole screen already fills the card. Moving it would cut off its header and bare the stage.
+  if (wide > W * 0.9 && tall > H * 0.9) return { s: 1, x: 0, y: 0, ...lift };
   const s = Math.max(1, Math.min(MAX, (W * FILL) / wide, Math.max((H * FILL) / tall, H / (KEEP * tall))));
   const shift = (centre, size) => Number(((0.5 - centre / size) * 100 * s).toFixed(1));
   // When it runs off the card, frame the part that moves; otherwise centre it.
