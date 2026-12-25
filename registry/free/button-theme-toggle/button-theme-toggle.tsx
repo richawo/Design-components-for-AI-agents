@@ -23,6 +23,8 @@ export type ResolvedTheme = "light" | "dark";
 export type ThemeToggleProps = {
   /** The chosen mode. "system" follows the operating system. */
   mode?: ThemeMode;
+  /** Where an uncontrolled toggle starts. Change it later and the toggle follows; a press still wins after that. */
+  theme?: ResolvedTheme;
   onModeChange?: (mode: ThemeMode) => void;
   /** "icon" is a single sun/moon button; "segmented" adds System. */
   variant?: "icon" | "segmented";
@@ -44,7 +46,7 @@ export type ThemeToggleProps = {
 
 const INK = {
   dark: { ink: "#ededef", soft: "#a0a0a8", wash: "rgba(255,255,255,0.06)", well: "rgba(255,255,255,0.04)", hair: "rgba(255,255,255,0.09)", pill: "rgba(255,255,255,0.1)", ring: "#ededef" },
-  light: { ink: "#111113", soft: "#6b6b73", wash: "rgba(0,0,0,0.05)", well: "rgba(0,0,0,0.035)", hair: "rgba(0,0,0,0.08)", pill: "#ffffff", ring: "#111113" },
+  light: { ink: "#111113", soft: "#5f5f67", wash: "rgba(0,0,0,0.05)", well: "rgba(0,0,0,0.035)", hair: "rgba(0,0,0,0.08)", pill: "#ffffff", ring: "#111113" },
 } as const;
 
 /** cubic-bezier(0.2, 0, 0, 1): fast out of the gate, long settle, no overshoot. */
@@ -236,6 +238,7 @@ function SunMoon({ dark }: { dark: boolean }) {
 
 export function ThemeToggle({
   mode: modeProp,
+  theme = "dark",
   onModeChange,
   variant = "icon",
   reveal = true,
@@ -247,10 +250,12 @@ export function ThemeToggle({
 }: ThemeToggleProps) {
   const reduce = useLiveReducedMotion();
   const system = useSystemTheme();
-  const [ownMode, setOwnMode] = useState<ThemeMode>("dark");
+  const [ownMode, setOwnMode] = useState<ThemeMode>(theme);
+  useEffect(() => setOwnMode(theme), [theme]);
   const mode = modeProp ?? ownMode;
   const resolved: ResolvedTheme = mode === "system" ? system : mode;
-  const ink = INK[surface ?? resolved];
+  const tone = surface ?? resolved;
+  const ink = INK[tone];
   const { run, settle } = useCircularReveal(reveal, revealMs);
   const pillId = useId();
   const groupRef = useRef<HTMLDivElement>(null);
@@ -283,7 +288,7 @@ export function ThemeToggle({
     const dark = resolved === "dark";
     const label = dark ? "Switch to light theme" : "Switch to dark theme";
     return (
-      <span className={`inline-flex ${className}`} style={vars}>
+      <span data-theme={tone} className={`inline-flex ${className}`} style={vars}>
         <style>{CSS}</style>
         <button
           type="button"
@@ -321,6 +326,7 @@ export function ThemeToggle({
   return (
     <div
       ref={groupRef}
+      data-theme={tone}
       role="radiogroup"
       aria-label="Theme"
       onKeyDown={onKeyDown}
@@ -351,7 +357,7 @@ export function ThemeToggle({
                 className="absolute inset-0 rounded-[8px]"
                 style={{
                   background: ink.pill,
-                  boxShadow: surface === "light" || (!surface && resolved === "light")
+                  boxShadow: tone === "light"
                     ? "0 1px 2px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.06)"
                     : "inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(0,0,0,0.4)",
                 }}
@@ -414,14 +420,21 @@ type DemoStage = {
 
 const STAGE = {
   dark: { bg: "#08080a", card: "#0f0f11", ink: "#ededef", soft: "#8b8b93", hair: "rgba(255,255,255,0.08)", bar: "rgba(255,255,255,0.08)" },
-  light: { bg: "#f6f6f4", card: "#ffffff", ink: "#111113", soft: "#6b6b73", hair: "rgba(0,0,0,0.08)", bar: "rgba(0,0,0,0.07)" },
+  light: { bg: "#f5f5f6", card: "#ffffff", ink: "#111113", soft: "#5f5f67", hair: "rgba(0,0,0,0.08)", bar: "rgba(0,0,0,0.09)" },
 } as const;
 
 type ThemeToggleDemoProps = Partial<ThemeToggleProps> & DemoStage;
 
-export default function ThemeToggleDemo({ set, mode: modeOverride, ...overrides }: ThemeToggleDemoProps = {}) {
-  const [mode, setMode] = useState<ThemeMode>(modeOverride ?? "dark");
+export default function ThemeToggleDemo({ set, mode: modeOverride, theme = "dark", ...overrides }: ThemeToggleDemoProps = {}) {
+  const [mode, setMode] = useState<ThemeMode>(modeOverride ?? theme);
   const system = useSystemTheme();
+  // The prop sets where the page starts and moves it when it changes. In between, the toggles own the mode.
+  const started = useRef(theme);
+  useEffect(() => {
+    if (started.current === theme) return;
+    started.current = theme;
+    setMode(theme);
+  }, [theme]);
   useEffect(() => {
     if (set) setMode(set);
   }, [set]);
@@ -432,7 +445,7 @@ export default function ThemeToggleDemo({ set, mode: modeOverride, ...overrides 
   const s = STAGE[resolved];
 
   return (
-    <div className="@container min-h-[460px] w-full font-sans" style={{ background: s.bg, color: s.ink, colorScheme: resolved }}>
+    <div data-theme={resolved} className="@container min-h-[460px] w-full font-sans" style={{ minHeight: theme === "light" ? "100dvh" : undefined, background: s.bg, color: s.ink, colorScheme: resolved }}>
       <header className="flex h-14 items-center justify-between border-b px-4 @md:px-6" style={{ borderColor: s.hair }}>
         <span className="font-display text-[15px] font-semibold tracking-[-0.03em]">Margin</span>
         <div className="flex items-center gap-1">
@@ -443,7 +456,7 @@ export default function ThemeToggleDemo({ set, mode: modeOverride, ...overrides 
         </div>
       </header>
       <div className="mx-auto flex max-w-[560px] flex-col gap-6 px-5 py-10 @md:py-14">
-        <article className="rounded-[16px] border p-5 @md:p-6" style={{ background: s.card, borderColor: s.hair, boxShadow: resolved === "dark" ? "inset 0 1px 0 rgba(255,255,255,0.04)" : "0 1px 2px rgba(0,0,0,0.04)" }}>
+        <article className="rounded-[16px] border p-5 @md:p-6" style={{ background: s.card, borderColor: s.hair, boxShadow: resolved === "dark" ? "inset 0 1px 0 rgba(255,255,255,0.04)" : "0 1px 2px rgba(23,23,25,0.04), 0 6px 16px -10px rgba(23,23,25,0.12), 0 22px 40px -32px rgba(23,23,25,0.2)" }}>
           <p className="font-mono text-[11px] uppercase tracking-[0.08em]" style={{ color: s.soft }}>
             Reading · 6 min
           </p>

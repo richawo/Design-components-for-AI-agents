@@ -14,7 +14,10 @@ export type PixelMatrixDisplayProps = {
   text?: string;
   /** Scenes to cycle through, in order. */
   scenes?: SceneKey[];
-  /** Lit-dot colour: the display’s one accent. Also tints the bloom. */
+  /**
+   * Lit-dot colour: the display’s one accent. Also tints the bloom. Leave it out for the
+   * theme’s own: warm white by night, ink by day, when a pale colour is deepened to read.
+   */
   color?: string;
   /** Matrix size. 16 rows renders type at 2× scale. */
   cols?: number;
@@ -29,6 +32,8 @@ export type PixelMatrixDisplayProps = {
   scene?: SceneKey;
   /** Called whenever the shown scene changes (auto-advance, prev/next, the mic or `scene`). */
   onSceneChange?: (scene: SceneKey) => void;
+  /** The panel: a black LED board, or a white one whose dots are printed in ink. */
+  theme?: "dark" | "light";
   className?: string;
 };
 
@@ -36,16 +41,83 @@ export type PixelMatrixDisplayProps = {
 /* Tokens                                                               */
 /* ------------------------------------------------------------------ */
 
-const PALETTE = {
-  panel: "#070707",
-  line: "rgba(255,255,255,0.08)",
-  off: "rgba(255,255,255,0.055)", // unlit dots
-  caption: "rgba(255,255,255,0.65)",
-  control: "rgba(255,255,255,0.6)",
-  controlHover: "rgba(255,255,255,0.06)",
-  track: "rgba(255,255,255,0.1)",
-  blocked: "#f87171",
+const PALETTES = {
+  dark: {
+    panel: "#070707",
+    line: "rgba(255,255,255,0.08)",
+    lit: "#f5f5f0",
+    off: "rgba(255,255,255,0.055)", // unlit dots
+    caption: "rgba(255,255,255,0.65)",
+    control: "rgba(255,255,255,0.6)",
+    controlHover: "rgba(255,255,255,0.06)",
+    track: "rgba(255,255,255,0.1)",
+    blocked: "#f87171",
+  },
+  light: {
+    panel: "#ffffff",
+    line: "rgba(23,23,25,0.09)",
+    lit: "#171719",
+    off: "rgba(23,23,25,0.075)",
+    caption: "rgba(23,23,25,0.7)",
+    control: "rgba(23,23,25,0.7)",
+    controlHover: "rgba(23,23,25,0.06)",
+    track: "rgba(23,23,25,0.14)",
+    blocked: "#b91c1c",
+  },
 } as const;
+
+type Theme = keyof typeof PALETTES;
+
+/** The classes that carry a neutral, once per surface. */
+const THEMES = {
+  dark: {
+    stage: "flex min-h-dvh w-full items-center justify-center bg-black px-4 py-12 sm:px-10",
+    panel:
+      "relative overflow-hidden rounded-[20px] border p-[clamp(12px,2.6cqi,22px)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),inset_0_0_40px_rgba(0,0,0,0.9),0_30px_80px_-30px_rgba(0,0,0,0.9)]",
+    sheen: "pointer-events-none absolute inset-0 rounded-[20px] bg-[linear-gradient(180deg,rgba(255,255,255,0.05),transparent_38%)]",
+    empty: "w-full rounded-xl border border-neutral-700 bg-neutral-950 p-8 text-neutral-300",
+    control:
+      "flex items-center justify-center rounded-full transition-[color,background-color,transform] duration-150 hover:bg-[var(--pmd-controlHover)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white/70 active:scale-90",
+    listening: "bg-white/[0.08] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]",
+  },
+  light: {
+    stage: "flex min-h-dvh w-full items-center justify-center bg-[#f4f4f5] px-4 py-12 [color-scheme:light] sm:px-10",
+    panel:
+      "relative overflow-hidden rounded-[20px] border p-[clamp(12px,2.6cqi,22px)] shadow-[0_1px_2px_rgba(23,23,25,0.05),0_6px_16px_-8px_rgba(23,23,25,0.1),0_24px_48px_-32px_rgba(23,23,25,0.26)]",
+    // The panel is a shallow tray: a breath of shade under its top lip.
+    sheen: "pointer-events-none absolute inset-0 rounded-[20px] shadow-[inset_0_2px_10px_rgba(23,23,25,0.05)]",
+    empty: "w-full rounded-xl border border-neutral-300 bg-white p-8 text-neutral-700",
+    control:
+      "flex items-center justify-center rounded-full transition-[color,background-color,transform] duration-150 hover:bg-[var(--pmd-controlHover)] hover:text-[#171719] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#171719]/70 active:scale-90",
+    listening: "bg-white text-[#171719] shadow-[0_0_0_1px_rgba(23,23,25,0.1),0_1px_3px_rgba(23,23,25,0.12)]",
+  },
+} as const;
+
+/**
+ * Daylight only: lowers a colour's lightness, keeping its hue, until it stands
+ * 3:1 against white. A pale screen colour would vanish on paper. Colours that
+ * already print, and anything that isn't a hex value, pass through untouched.
+ */
+function printable(color: string) {
+  const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(color.trim())?.[1];
+  if (!hex) return color;
+  const rgb = (hex.length === 3 ? hex.replace(/./g, "$&$&") : hex).match(/../g)!.map((c) => parseInt(c, 16) / 255);
+  const top = Math.max(...rgb);
+  const low = Math.min(...rgb);
+  const light = (top + low) / 2;
+  const sat = top === low ? 0 : (top - low) / (1 - Math.abs(2 * light - 1));
+  const at = (l: number) => {
+    const chroma = (1 - Math.abs(2 * l - 1)) * sat;
+    return rgb.map((c) => (top === low ? l : l + chroma * ((c - low) / (top - low) - 0.5)));
+  };
+  const contrast = (c: number[]) => {
+    const [r, g, b] = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+  };
+  let l = light;
+  while (l > 0 && contrast(at(l)) < 3) l -= 0.01;
+  return l === light ? color : `rgb(${at(l).map((c) => Math.round(c * 255)).join(" ")})`;
+}
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const EASE_IN = [0.4, 0, 1, 1] as const;
@@ -66,12 +138,12 @@ const MOTION = {
   fade: 0.15, // reduced motion
 } as const;
 
-const DOT = { radius: 0.34, levels: 5, reach: 4.2, bloom: 0.4, bloomStep: 0.18, nearLevels: 3 } as const;
+const DOT = { radius: 0.34, levels: 5, reach: 4.2, bloom: 0.4, bloomStep: 0.18, nearLevels: 3, shade: "rgba(23,23,25,0.34)", shadeDrop: 0.14, shadeBlur: 0.3 } as const;
 const MARQUEE_SPEED = 14; // dots per second
 
-function cssVars(): CSSProperties {
+function cssVars(theme: Theme): CSSProperties {
   const vars: Record<string, string> = {};
-  for (const [k, v] of Object.entries(PALETTE)) vars[`--pmd-${k}`] = v;
+  for (const [k, v] of Object.entries(PALETTES[theme])) vars[`--pmd-${k}`] = v;
   return vars as CSSProperties;
 }
 
@@ -389,6 +461,7 @@ function useMatrixCanvas({
   text,
   sceneKey,
   color,
+  theme,
   cols,
   rows,
   reduce,
@@ -401,6 +474,7 @@ function useMatrixCanvas({
   text: string;
   sceneKey: string;
   color: string;
+  theme: Theme;
   cols: number;
   rows: number;
   reduce: boolean;
@@ -493,18 +567,22 @@ function useMatrixCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cols * pitch, rows * pitch);
       ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
       ctx.globalAlpha = 1;
-      ctx.fillStyle = PALETTE.off;
+      ctx.fillStyle = PALETTES[theme].off;
       ctx.fill(off);
       ctx.fillStyle = color;
       near.forEach((p, l) => {
         ctx.globalAlpha = 0.18 + l * 0.15;
         ctx.fill(p);
       });
-      ctx.shadowColor = color;
+      // Lit dots bloom by night. By day nothing glows: they stand off the board on a short shadow.
+      const day = theme === "light";
+      ctx.shadowColor = day ? DOT.shade : color;
+      if (day) ctx.shadowOffsetY = pitch * DOT.shadeDrop * dpr;
       lit.forEach((p, l) => {
         ctx.globalAlpha = 0.25 + (0.75 * (l + 1)) / DOT.levels;
-        ctx.shadowBlur = pitch * (DOT.bloom + l * DOT.bloomStep);
+        ctx.shadowBlur = day ? pitch * DOT.shadeBlur * dpr : pitch * (DOT.bloom + l * DOT.bloomStep);
         ctx.fill(p);
       });
       ctx.globalAlpha = 1;
@@ -515,7 +593,7 @@ function useMatrixCanvas({
       ro.disconnect();
       io.disconnect();
     };
-  }, [canvasRef, wrapRef, liveRef, audioRef, micRef, text, sceneKey, color, cols, rows, reduce]);
+  }, [canvasRef, wrapRef, liveRef, audioRef, micRef, text, sceneKey, color, theme, cols, rows, reduce]);
 }
 
 function enter(play: boolean, delay: number, reduce: boolean) {
@@ -534,7 +612,7 @@ function enter(play: boolean, delay: number, reduce: boolean) {
 export function PixelMatrixDisplay({
   text = "DESIGN FOR AI   ",
   scenes = ["marquee", "clock", "equalizer", "pulse", "orbit"],
-  color = "#f5f5f0",
+  color: colorProp,
   cols = 72,
   rows = 16,
   interval = 4800,
@@ -542,8 +620,12 @@ export function PixelMatrixDisplay({
   microphone = true,
   scene,
   onSceneChange,
+  theme = "dark",
   className = "",
 }: PixelMatrixDisplayProps) {
+  const palette = PALETTES[theme];
+  const look = THEMES[theme];
+  const color = !colorProp ? palette.lit : theme === "light" ? printable(colorProp) : colorProp;
   const reduce = useReducedMotion() ?? false;
   const root = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -598,7 +680,7 @@ export function PixelMatrixDisplay({
     if (shown) reportRef.current?.(shown);
   }, [cycle.index, sceneKey]);
 
-  useMatrixCanvas({ canvas: canvasRef, wrap: wrapRef, live: liveRef, audio: audioRef, mic: mic.mic, text, sceneKey, color, cols, rows, reduce });
+  useMatrixCanvas({ canvas: canvasRef, wrap: wrapRef, live: liveRef, audio: audioRef, mic: mic.mic, text, sceneKey, color, theme, cols, rows, reduce });
 
   // Arrival: the panel lands, then the dots power on in a sweep, then scenes begin to cycle.
   useEffect(() => {
@@ -627,14 +709,14 @@ export function PixelMatrixDisplay({
 
   const current = scenes[cycle.index] ?? scenes[0] ?? "marquee";
   const label = SCENE_LABELS[current];
-  if (!scenes.length) return <div ref={root} className={`w-full rounded-xl border border-neutral-700 bg-neutral-950 p-8 text-neutral-300 ${className}`}><p role="status" className="text-sm">No scenes configured.</p></div>;
+  if (!scenes.length) return <div ref={root} className={`${look.empty} ${className}`}><p role="status" className="text-sm">No scenes configured.</p></div>;
 
   return (
-    <div ref={root} className={`@container w-full font-sans ${className}`} style={cssVars()}>
+    <div ref={root} className={`@container w-full font-sans ${className}`} style={cssVars(theme)}>
       <motion.div
         {...enter(play, 0, reduce)}
-        className="relative overflow-hidden rounded-[20px] border p-[clamp(12px,2.6cqi,22px)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),inset_0_0_40px_rgba(0,0,0,0.9),0_30px_80px_-30px_rgba(0,0,0,0.9)]"
-        style={{ background: PALETTE.panel, borderColor: PALETTE.line }}
+        className={look.panel}
+        style={{ background: palette.panel, borderColor: palette.line }}
       >
         <div
           ref={wrapRef}
@@ -656,8 +738,8 @@ export function PixelMatrixDisplay({
         >
           <canvas ref={canvasRef} role="img" aria-label={`Dot-matrix display showing ${label.toLowerCase()}${current === "marquee" ? `: ${text.trim()}` : ""}`} className="block" />
         </div>
-        {/* A faint glass sheen over the dots. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[20px] bg-[linear-gradient(180deg,rgba(255,255,255,0.05),transparent_38%)]" />
+        {/* The surface over the dots: a faint glass sheen, or a lip of shade by day. */}
+        <div aria-hidden="true" className={look.sheen} />
       </motion.div>
 
       {chrome && (
@@ -670,13 +752,14 @@ export function PixelMatrixDisplay({
           live={mic.state === "on" && current === "equalizer"}
           progress={cycle.progress}
           color={color}
+          theme={theme}
           showProgress={!reduce && scenes.length > 1}
         >
-          {microphone && scenes.includes("equalizer") && <MicButton state={mic.state} color={color} onToggle={() => void mic.toggle()} />}
-          <IconButton demo="prev" label="Previous scene" onClick={() => step(-1)}>
+          {microphone && scenes.includes("equalizer") && <MicButton theme={theme} state={mic.state} color={color} onToggle={() => void mic.toggle()} />}
+          <IconButton theme={theme} demo="prev" label="Previous scene" onClick={() => step(-1)}>
             <path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </IconButton>
-          <IconButton demo="pause" label={paused ? "Resume" : "Pause"} pressed={paused} onClick={() => setPaused((p) => !p)}>
+          <IconButton theme={theme} demo="pause" label={paused ? "Resume" : "Pause"} pressed={paused} onClick={() => setPaused((p) => !p)}>
             {paused ? (
               <path d="M5 3.5v9l7-4.5z" fill="currentColor" />
             ) : (
@@ -686,7 +769,7 @@ export function PixelMatrixDisplay({
               </>
             )}
           </IconButton>
-          <IconButton demo="next" label="Next scene" onClick={() => step(1)}>
+          <IconButton theme={theme} demo="next" label="Next scene" onClick={() => step(1)}>
             <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </IconButton>
         </Caption>
@@ -708,6 +791,7 @@ function Caption({
   live,
   progress,
   color,
+  theme,
   showProgress,
   children,
 }: {
@@ -719,15 +803,17 @@ function Caption({
   live: boolean;
   progress: MotionValue<number>;
   color: string;
+  theme: Theme;
   showProgress: boolean;
   children: ReactNode;
 }) {
+  const palette = PALETTES[theme];
   const pad = (n: number) => String(n).padStart(2, "0");
   return (
-    <div className="mt-3 flex items-center justify-between gap-2 px-1 @md:gap-4 font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: PALETTE.caption }}>
+    <div className="mt-3 flex items-center justify-between gap-2 px-1 @md:gap-4 font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: palette.caption }}>
       <motion.span {...enter(play, MOTION.captionAt, reduce)} className="flex min-w-0 items-center gap-3 tabular-nums">
         {showProgress && (
-          <span className="relative block h-px w-10 shrink-0 overflow-hidden" style={{ background: PALETTE.track }} aria-hidden="true">
+          <span className="relative block h-px w-10 shrink-0 overflow-hidden" style={{ background: palette.track }} aria-hidden="true">
             {/* Fills over the scene’s duration; holds while the scene is held. */}
             <motion.span className="absolute inset-0 origin-left" style={{ scaleX: progress, background: `color-mix(in srgb, ${color} 70%, transparent)` }} />
           </span>
@@ -755,12 +841,9 @@ function Caption({
   );
 }
 
-const controlCls =
-  "flex items-center justify-center rounded-full transition-[color,background-color,transform] duration-150 hover:bg-[var(--pmd-controlHover)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white/70 active:scale-90";
-
-function IconButton({ label, pressed, demo, onClick, children }: { label: string; pressed?: boolean; demo?: string; onClick: () => void; children: ReactNode }) {
+function IconButton({ theme, label, pressed, demo, onClick, children }: { theme: Theme; label: string; pressed?: boolean; demo?: string; onClick: () => void; children: ReactNode }) {
   return (
-    <button type="button" data-demo={demo} aria-label={label} aria-pressed={pressed} onClick={onClick} className={`size-8 text-[var(--pmd-control)] ${controlCls}`}>
+    <button type="button" data-demo={demo} aria-label={label} aria-pressed={pressed} onClick={onClick} className={`size-8 text-[var(--pmd-control)] ${THEMES[theme].control}`}>
       <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
         {children}
       </svg>
@@ -768,7 +851,7 @@ function IconButton({ label, pressed, demo, onClick, children }: { label: string
   );
 }
 
-function MicButton({ state, color, onToggle }: { state: "off" | "asking" | "on" | "blocked"; color: string; onToggle: () => void }) {
+function MicButton({ theme, state, color, onToggle }: { theme: Theme; state: "off" | "asking" | "on" | "blocked"; color: string; onToggle: () => void }) {
   const on = state === "on";
   return (
     <button
@@ -779,8 +862,8 @@ function MicButton({ state, color, onToggle }: { state: "off" | "asking" | "on" 
       title={state === "blocked" ? "Microphone blocked. Allow it in your browser to try again." : undefined}
       onClick={onToggle}
       disabled={state === "asking"}
-      className={`mr-1 h-8 min-w-8 gap-2 whitespace-nowrap px-2.5 font-mono @md:px-3 text-[10px] uppercase tracking-[0.16em] disabled:opacity-60 ${controlCls} ${
-        on ? "bg-white/[0.08] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]" : state === "blocked" ? "text-[var(--pmd-blocked)]" : "text-[var(--pmd-control)]"
+      className={`mr-1 h-8 min-w-8 gap-2 whitespace-nowrap px-2.5 font-mono @md:px-3 text-[10px] uppercase tracking-[0.16em] disabled:opacity-60 ${THEMES[theme].control} ${
+        on ? THEMES[theme].listening : state === "blocked" ? "text-[var(--pmd-blocked)]" : "text-[var(--pmd-control)]"
       }`}
     >
       <span className="relative flex size-2" aria-hidden="true">
@@ -807,12 +890,13 @@ function sameSettings(a: Partial<PixelMatrixDisplayProps>, b: Partial<PixelMatri
 }
 
 /**
- * Demo: the display on a black stage. Overrides are spread on the featured instance. The shown
+ * Demo: the display on its stage. The first colour swatch stands for the theme's own dots, so
+ * it reads on both. Overrides are spread on the featured instance. The shown
  * scene lives here (synced through onSceneChange), so a Scene action jumps there even after the
  * visitor has stepped away with prev/next, and editing the marquee text brings the marquee up.
  */
 export default function PixelMatrixDisplayDemo(props: Partial<PixelMatrixDisplayProps> = {}) {
-  const { scene: forced, onSceneChange, ...overrides } = props;
+  const { scene: forced, onSceneChange, theme = "dark", color, ...overrides } = props;
   const [shown, setShown] = useState<SceneKey | undefined>(forced);
   const last = useRef<Partial<PixelMatrixDisplayProps> | null>(null);
 
@@ -826,10 +910,12 @@ export default function PixelMatrixDisplayDemo(props: Partial<PixelMatrixDisplay
   }, [props, forced]);
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center bg-black px-4 py-12 sm:px-10">
+    <div className={THEMES[theme].stage}>
       <div className="w-full max-w-3xl">
         <PixelMatrixDisplay
           {...overrides}
+          theme={theme}
+          color={color === PALETTES.dark.lit ? undefined : color}
           scene={shown}
           onSceneChange={(s) => {
             setShown(s);

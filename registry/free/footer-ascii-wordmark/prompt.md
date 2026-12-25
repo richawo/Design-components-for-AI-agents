@@ -1,4 +1,4 @@
-Build a black site footer in React + Tailwind CSS v4 (`motion/react` for the text entrances) whose giant wordmark is a field of monospace characters drawn on a 2D canvas. The cursor is a lens: under it the glyphs scramble, brighten and thicken. Everything else stays quiet.
+Build a site footer, black by default with a paper-white version, in React + Tailwind CSS v4 (`motion/react` for the text entrances) whose giant wordmark is a field of monospace characters drawn on a 2D canvas. The cursor is a lens: under it the glyphs scramble, brighten and thicken. Everything else stays quiet.
 
 **Layout**
 - `<footer>` is the `@container`, `bg-black`, `overflow-hidden`. Content column max-width 1440px, gutters 20px → 40px at `@2xl`.
@@ -31,6 +31,11 @@ Keep the field in small pure functions: `rasterise` (one word → true ink box),
 
 **Accessibility**
 The canvas is `role="img"` with "fieldnote wordmark drawn in characters". Links are real anchors in a labelled `nav` with a 2px `white/70%` focus outline; hovering one dims its siblings to `white/40%`. External links announce "(opens in a new tab)".
+
+**Light theme** (`theme="light"`, default `"dark"`)
+- Paper `#fafafa`, characters in ink `#171719`; it should read as something printed, not an inverted screen. Kicker, legal line and hint are ink/70, links ink/75, the sign-off ink/90, the rule ink/10, focus outlines ink/70.
+- Thin dark glyphs on paper look lighter than thin bright ones on black, so raise every cell's alpha to the power 0.62: the word prints firmly and the dot field stays just visible.
+- `ink` left unset uses the theme's own. Any pale `ink` or `accent` is lowered in lightness, hue kept, until it reaches 3:1 on white (`#ff7a3d` becomes a deeper orange).
 
 **Don't**
 - No green-on-black Matrix rain, no katakana, no CRT scanlines or glow.

@@ -36,6 +36,12 @@ Build a dot-matrix LED display in React + Tailwind CSS v4 + `motion/react` (for 
 - With reduced motion: no autoplay (prev/next still work), no sweep, no pointer glow, 150ms fades; each scene freezes on a representative still (marquee and clock at t = 0, the rest at t = 2).
 - The canvas has `role="img"` and an aria-label describing the current scene.
 
+**Light theme** (`theme="light"`, default `"dark"`)
+- A white board, printed rather than lit. Panel `#ffffff` on a `#f4f4f5` stage, ink/9 border, layered soft shadow, and a breath of shade inside its lip instead of the glass sheen.
+- Lit dots are ink `#171719`; unlit dots ink at 7.5%. No bloom: each lit dot stands off the board on a short shadow (`rgba(23,23,25,0.34)`, 0.14 × pitch down, 0.3 × pitch blur), still batched per brightness level.
+- `color` left unset uses the theme's own. A pale one is lowered in lightness, hue kept, until it reaches 3:1 on white.
+- Caption and controls are ink/70 (hover ink on ink/6), progress track ink/14, blocked mic `#b91c1c`, focus outlines ink/70.
+
 **Don't**
 - No rainbow colours, CRT scanline kitsch or emoji. No CSS keyframe progress lines. Never pop in fully lit.
 - No DOM node per dot.

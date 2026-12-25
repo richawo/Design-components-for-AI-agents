@@ -49,8 +49,8 @@
     {
       "name": "flashColor",
       "type": "string",
-      "default": "\"#ffffff\"",
-      "description": "Colour of the flash as each character lands."
+      "default": "the theme's own: \"#ffffff\" dark, \"#000000\" light",
+      "description": "Colour of the flash as each character lands. On the light theme a pale colour is deepened until it reads on white."
     },
     {
       "name": "delay",
@@ -73,6 +73,12 @@
       "name": "onDone",
       "type": "() => void",
       "description": "Called when a decode finishes."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "The surface the text sits on: letters land with a spark of white light on dark, and as wet black ink on light. The text keeps its own colour."
     }
   ],
   "added": "2026-10-09",
@@ -143,6 +149,22 @@
         "#8ab4ff",
         "#ff7a9c"
       ]
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark"
     },
     {
       "prop": "$replay",

@@ -4,7 +4,7 @@
   "tier": "free",
   "platform": "web",
   "category": "pixel",
-  "description": "A glowing dot-matrix display that powers on in a sweep, then dissolves between a marquee, a live clock, a mic-driven equaliser, a heartbeat and an orbit.",
+  "description": "A dot-matrix display, glowing on black or inked on white, that powers on in a sweep, then dissolves between a marquee, live clock, mic equaliser, heartbeat and orbit.",
   "tags": [
     "pixel art",
     "dot matrix",
@@ -37,8 +37,8 @@
     {
       "name": "color",
       "type": "string",
-      "default": "\"#f5f5f0\"",
-      "description": "Lit dot colour, the display’s one accent; also tints the bloom, the caption’s progress line and the live mic dot."
+      "default": "the theme's own: \"#f5f5f0\" dark, \"#171719\" light",
+      "description": "Lit dot colour, the display’s one accent; also tints the bloom, the caption’s progress line and the live mic dot. On the light theme a pale colour is deepened until it reads on white."
     },
     {
       "name": "cols",
@@ -79,6 +79,12 @@
       "name": "onSceneChange",
       "type": "(scene: SceneKey) => void",
       "description": "Called whenever the shown scene changes (auto-advance, prev/next, the mic or `scene`), so a host can keep `scene` in sync."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "A black LED board, or a white one whose dots are printed in ink. Set it to match the surface the display sits on."
     }
   ],
   "added": "2026-10-07",
@@ -167,6 +173,22 @@
       "label": "Caption and controls",
       "kind": "toggle",
       "default": true
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark"
     }
   ]
 }

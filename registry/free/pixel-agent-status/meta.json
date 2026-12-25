@@ -37,7 +37,13 @@
     {
       "name": "color",
       "type": "string",
-      "description": "Override the state’s colour. Work-in-progress states default to currentColor, idle to #a1a1aa, done #34d399, error #f87171 (see STATE_COLORS). On the gallery it tints only the work-in-progress tiles."
+      "description": "Override the state’s colour. Work-in-progress states default to currentColor, idle to #a1a1aa, done #34d399, error #f87171 (see STATE_COLORS, and STATE_COLORS_LIGHT for the deeper light set). On the gallery it tints only the work-in-progress tiles."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "The surface the glyphs sit on. Light deepens the done, error and idle colours and trades the LED glow for a soft shadow; on the gallery it also turns the card white."
     },
     {
       "name": "grid",
@@ -153,6 +159,22 @@
         "#c4b5fd",
         "#fb923c"
       ]
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark"
     }
   ]
 }

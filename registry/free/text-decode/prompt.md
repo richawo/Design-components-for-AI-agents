@@ -31,5 +31,9 @@ Build a text decode effect in React + Tailwind CSS v4 (`motion/react` only for `
 - Screen readers get the full text once from an `sr-only` span; the per-character layer is `aria-hidden`.
 - Reduced motion: show the final text immediately, no scramble on hover or text change.
 
+**Light theme** (`theme="light"`, default `"dark"`)
+- White can't flash on white, so the landing changes idea: each letter arrives as wet ink, pure `#000000` with a tight 9px halo at 26%, and dries back to the text's own colour over the same 560ms. A pale `flashColor` is lowered in lightness, hue kept, until it reaches 3:1.
+- Demo stage `#fafafa`, ink `#171719`, muted text ink/70, links ink/75, index numbers ink/65, rule ink/10, live dot `#0f8f5b`. Replay is a white pill with a hairline ring and a soft shadow that deepens on hover. Focus rings are ink, offset on the stage colour.
+
 **Don't**
 - No random Unicode, emoji or katakana rain. No colour cycling, no blur, no glow beyond the 560ms landing flash. No layout shift. No per-frame React state.

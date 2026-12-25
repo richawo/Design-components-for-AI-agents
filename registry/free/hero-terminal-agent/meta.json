@@ -4,7 +4,7 @@
   "tier": "free",
   "platform": "web",
   "category": "hero",
-  "description": "A dark devtool hero: headline lines blur in, then a monochrome terminal assembles and an agent plans, writes files, passes tests and opens a PR.",
+  "description": "A devtool hero in dark or light: headline lines blur in, then a monochrome terminal assembles and an agent plans, writes files, passes tests and opens a PR.",
   "tags": [
     "hero",
     "developer tool",
@@ -12,6 +12,7 @@
     "ai agent",
     "cli",
     "dark",
+    "light",
     "landing page",
     "monochrome"
   ],
@@ -99,6 +100,12 @@
       "name": "onPlaybackChange",
       "type": "(playback: \"play\" | \"pause\") => void",
       "description": "Called when the pause button in the tab bar holds or resumes the session."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "A near-black page and terminal, or a white terminal on a pale page. Set it to match the site around the hero."
     }
   ],
   "added": "2026-10-07",
@@ -188,6 +195,23 @@
       ],
       "default": "boring parts",
       "group": "Copy"
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark",
+      "group": "Look"
     },
     {
       "prop": "$replay",

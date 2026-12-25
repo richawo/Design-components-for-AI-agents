@@ -1,6 +1,6 @@
 {
   "component": "FooterWordmark",
-  "intent": "A dark, premium studio footer that closes the page with a big line, link columns, a newsletter, a live local clock, and a giant wordmark measured to span the container exactly and cut off above its baseline. It reveals once on scroll: rules draw, words and columns stagger out of a blur, the clock counts up, and the wordmark rises out of the floor.",
+  "intent": "A premium studio footer, dark or light, that closes the page with a big line, link columns, a newsletter, a live local clock, and a giant wordmark measured to span the container exactly and cut off above its baseline. It reveals once on scroll: rules draw, words and columns stagger out of a blur, the clock counts up, and the wordmark rises out of the floor.",
   "platform": "web",
   "stack": {
     "framework": "React 19",
@@ -76,7 +76,19 @@
     "errorText": "#fca5a5",
     "muted": "white at 45-60%",
     "wordmark": "vertical metal gradient #ffffff 90% → #a1a1aa 50% → #3f3f46 5% (gradient id from useId)",
-    "hairline": "top hairline fading out at both ends; no glow, no radial light, no accent colour"
+    "hairline": "top hairline fading out at both ends; no glow, no radial light, no accent colour",
+    "light": {
+      "field": "#f5f5f6 on a white page",
+      "text": "#171719; muted ink/70, placeholder ink/65",
+      "buttons": "solid ink with white text, hover #000000",
+      "input": "white pill, 1px ink/12 border, soft layered shadow; focus ink/45 border + 3px ink/8 halo",
+      "errorBorder": "#dc2626",
+      "errorText": "#b91c1c",
+      "rules": "2px full ink under the closing line, ink/10 elsewhere",
+      "wordmark": "solid ink to 30%, then fading to nothing at the floor",
+      "focus": "ink/70 rings"
+    },
+    "theme": "theme prop: \"dark\" (default, the values above) or \"light\""
   },
   "motion": {
     "reveal": "four blocks (closing line, column grid, wordmark, legal bar), each once at 25% visible; a shared clock keeps blocks that arrive together in order while one scrolled to later starts at once. Items rise 12px out of an 8px blur, 600ms cubic-bezier(0.22,1,0.36,1)",

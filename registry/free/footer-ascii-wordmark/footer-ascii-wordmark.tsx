@@ -16,14 +16,16 @@ export type FooterAsciiWordmarkProps = {
   links?: FooterAsciiLink[];
   legal?: string;
   legalLinks?: FooterAsciiLink[];
-  /** Field colour. */
+  /** Field colour. Leave it out for the theme's own: warm white by night, black ink by day. */
   ink?: string;
-  /** The one accent: the hottest scrambling glyphs under the lens, and the hint dot. */
+  /** The one accent: the hottest scrambling glyphs under the lens, and the hint dot. By day a pale one is deepened until it prints on paper. */
   accent?: string;
   /** Density ramp, lightest first. The first character is empty space. */
   ramp?: string;
   /** Glyphs the lens scrambles through. */
   glyphs?: string;
+  /** The surface: a black terminal, or white paper printed in ink. */
+  theme?: "dark" | "light";
   className?: string;
 };
 
@@ -31,7 +33,69 @@ export type FooterAsciiWordmarkProps = {
 /* Tokens                                                              */
 /* ------------------------------------------------------------------ */
 
-const DEFAULTS = { ink: "#ece9e2", accent: "#ff7a3d", ramp: " .·:-=+*#%@", glyphs: "/\\|<>{}[]=+*#%&$@01?" } as const;
+const DEFAULTS = { accent: "#ff7a3d", ramp: " .·:-=+*#%@", glyphs: "/\\|<>{}[]=+*#%&$@01?" } as const;
+
+/** Every class that carries a neutral, once per surface, and the field's own ink. */
+const THEMES = {
+  dark: {
+    ink: "#ece9e2",
+    press: 1,
+    stage: "flex min-h-dvh flex-col justify-end bg-black",
+    footer: "@container relative isolate overflow-hidden bg-black text-white",
+    rule: "absolute inset-x-0 top-0 h-px origin-left bg-white/[0.08]",
+    kicker: "font-mono text-[11px] uppercase tracking-[0.16em] text-white/65",
+    signOff: "mt-3 max-w-[34ch] text-pretty text-[17px] leading-[1.5] tracking-[-0.01em] text-white/80",
+    link: "inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-[14.5px] text-white/65 transition-[color] duration-150 group-has-[a:hover]/links:text-white/65 hover:text-white! focus-visible:text-white! focus-visible:outline-offset-0 active:translate-y-px @4xl:min-h-9",
+    legal:
+      "flex flex-col gap-2 py-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/65 @2xl:flex-row @2xl:items-center @2xl:justify-between",
+    legalLink:
+      "inline-flex min-h-11 items-center rounded-sm px-2 transition-[color] duration-150 hover:text-white focus-visible:outline-offset-2 active:translate-y-px @lg:px-0 @2xl:min-h-8",
+    hint: "hidden items-center gap-2 text-white/65 @2xl:inline-flex",
+    focus: "focus-visible:outline-2 focus-visible:outline-white/70",
+  },
+  light: {
+    ink: "#171719",
+    press: 0.62,
+    stage: "flex min-h-dvh flex-col justify-end bg-[#fafafa]",
+    footer: "@container relative isolate overflow-hidden bg-[#fafafa] text-[#171719] [color-scheme:light]",
+    rule: "absolute inset-x-0 top-0 h-px origin-left bg-[#171719]/10",
+    kicker: "font-mono text-[11px] uppercase tracking-[0.16em] text-[#171719]/70",
+    signOff: "mt-3 max-w-[34ch] text-pretty text-[17px] leading-[1.5] tracking-[-0.01em] text-[#171719]/90",
+    link: "inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-[14.5px] text-[#171719]/75 transition-[color] duration-150 group-has-[a:hover]/links:text-[#171719]/65 hover:text-[#171719]! focus-visible:text-[#171719]! focus-visible:outline-offset-0 active:translate-y-px @4xl:min-h-9",
+    legal:
+      "flex flex-col gap-2 py-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#171719]/70 @2xl:flex-row @2xl:items-center @2xl:justify-between",
+    legalLink:
+      "inline-flex min-h-11 items-center rounded-sm px-2 transition-[color] duration-150 hover:text-[#171719] focus-visible:outline-offset-2 active:translate-y-px @lg:px-0 @2xl:min-h-8",
+    hint: "hidden items-center gap-2 text-[#171719]/70 @2xl:inline-flex",
+    focus: "focus-visible:outline-2 focus-visible:outline-[#171719]/70",
+  },
+} as const;
+
+/**
+ * Daylight only: lowers a colour's lightness, keeping its hue, until it stands
+ * 3:1 against white. A pale screen colour would vanish on paper. Colours that
+ * already print, and anything that isn't a hex value, pass through untouched.
+ */
+function printable(color: string) {
+  const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(color.trim())?.[1];
+  if (!hex) return color;
+  const rgb = (hex.length === 3 ? hex.replace(/./g, "$&$&") : hex).match(/../g)!.map((c) => parseInt(c, 16) / 255);
+  const top = Math.max(...rgb);
+  const low = Math.min(...rgb);
+  const light = (top + low) / 2;
+  const sat = top === low ? 0 : (top - low) / (1 - Math.abs(2 * light - 1));
+  const at = (l: number) => {
+    const chroma = (1 - Math.abs(2 * l - 1)) * sat;
+    return rgb.map((c) => (top === low ? l : l + chroma * ((c - low) / (top - low) - 0.5)));
+  };
+  const contrast = (c: number[]) => {
+    const [r, g, b] = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+  };
+  let l = light;
+  while (l > 0 && contrast(at(l)) < 3) l -= 0.01;
+  return l === light ? color : `rgb(${at(l).map((c) => Math.round(c * 255)).join(" ")})`;
+}
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -113,7 +177,6 @@ const fade: Variants = {
 };
 
 const GUTTER = "mx-auto w-full max-w-[1440px] px-5 @2xl:px-10";
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-white/70";
 
 /* ------------------------------------------------------------------ */
 /* Hooks                                                               */
@@ -159,12 +222,16 @@ export function FooterAsciiWordmark({
     { label: "Privacy", href: "#privacy" },
     { label: "Terms", href: "#terms" },
   ],
-  ink = DEFAULTS.ink,
-  accent = DEFAULTS.accent,
+  ink: inkProp,
+  accent: accentProp = DEFAULTS.accent,
   ramp = DEFAULTS.ramp,
   glyphs = DEFAULTS.glyphs,
+  theme = "dark",
   className = "",
 }: FooterAsciiWordmarkProps) {
+  const look = THEMES[theme];
+  const ink = !inkProp ? look.ink : theme === "light" ? printable(inkProp) : inkProp;
+  const accent = theme === "light" ? printable(accentProp) : accentProp;
   const reduce = !!useReducedMotion();
   const clock = useRef<number | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
@@ -179,15 +246,15 @@ export function FooterAsciiWordmark({
   const state = (start: number | null) => (start === null ? "hidden" : "show");
 
   return (
-    <footer style={{ "--fa-accent": accent } as CSSProperties} className={`@container relative isolate overflow-hidden bg-black text-white ${className}`}>
+    <footer style={{ "--fa-accent": accent } as CSSProperties} className={`${look.footer} ${className}`}>
       <motion.div ref={topRef} initial="hidden" animate={state(topAt)} className={GUTTER}>
         <div className="relative flex flex-col gap-8 pb-10 pt-10 @2xl:pb-12 @2xl:pt-12 @4xl:flex-row @4xl:items-end @4xl:justify-between @4xl:gap-12 @4xl:pb-14 @4xl:pt-14">
-          <motion.span aria-hidden="true" variants={reduce ? fade : drawX} custom={at(topAt, T.rule)} className="absolute inset-x-0 top-0 h-px origin-left bg-white/[0.08]" />
+          <motion.span aria-hidden="true" variants={reduce ? fade : drawX} custom={at(topAt, T.rule)} className={look.rule} />
           <div>
-            <motion.p variants={v} custom={at(topAt, T.kicker)} className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/65">
+            <motion.p variants={v} custom={at(topAt, T.kicker)} className={look.kicker}>
               {kicker}
             </motion.p>
-            <motion.p variants={v} custom={at(topAt, T.signOff)} className="mt-3 max-w-[34ch] text-pretty text-[17px] leading-[1.5] tracking-[-0.01em] text-white/80">
+            <motion.p variants={v} custom={at(topAt, T.signOff)} className={look.signOff}>
               {signOff}
             </motion.p>
           </div>
@@ -199,7 +266,7 @@ export function FooterAsciiWordmark({
                     href={l.href}
                     target={l.external ? "_blank" : undefined}
                     rel={l.external ? "noreferrer" : undefined}
-                    className={`inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-[14.5px] text-white/65 transition-[color] duration-150 group-has-[a:hover]/links:text-white/65 hover:text-white! focus-visible:text-white! focus-visible:outline-offset-0 active:translate-y-px @4xl:min-h-9 ${FOCUS}`}
+                    className={`${look.link} ${look.focus}`}
                   >
                     {l.label}
                     {l.external ? (
@@ -223,6 +290,7 @@ export function FooterAsciiWordmark({
           label={wordmark}
           ink={ink}
           accent={accent}
+        press={look.press}
           ramp={ramp}
           glyphs={glyphs}
           start={fieldAt}
@@ -231,7 +299,7 @@ export function FooterAsciiWordmark({
       </div>
 
       <motion.div ref={bottomRef} initial="hidden" animate={state(bottomAt)} className={GUTTER}>
-        <div className="flex flex-col gap-2 py-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/65 @2xl:flex-row @2xl:items-center @2xl:justify-between">
+        <div className={look.legal}>
           <div className="flex flex-col gap-1 @lg:flex-row @lg:items-center @lg:gap-5">
             <motion.span variants={v} custom={at(bottomAt, 0)}>
               {legal}
@@ -243,7 +311,7 @@ export function FooterAsciiWordmark({
                   href={l.href}
                   variants={v}
                   custom={at(bottomAt, (i + 1) * T.bottomStep)}
-                  className={`inline-flex min-h-11 items-center rounded-sm px-2 transition-[color] duration-150 hover:text-white focus-visible:outline-offset-2 active:translate-y-px @lg:px-0 @2xl:min-h-8 ${FOCUS}`}
+                  className={`${look.legalLink} ${look.focus}`}
                 >
                   {l.label}
                 </motion.a>
@@ -255,7 +323,7 @@ export function FooterAsciiWordmark({
               aria-hidden="true"
               variants={v}
               custom={at(bottomAt, (legalLinks.length + 1) * T.bottomStep)}
-              className="hidden items-center gap-2 text-white/65 @2xl:inline-flex"
+              className={look.hint}
             >
               <motion.span variants={pop} custom={at(bottomAt, (legalLinks.length + 3) * T.bottomStep)} className="inline-block size-1.5 rounded-full bg-(--fa-accent)" />
               <span className="[@media(hover:hover)]:hidden">Drag across the mark</span>
@@ -333,6 +401,8 @@ type Field = {
   atlas: HTMLCanvasElement;
   base: HTMLCanvasElement;
   glyph: Glyphs;
+  /** Eases every alpha up on paper, where thin dark glyphs read lighter than thin bright ones do on black. */
+  press: number;
 };
 
 /** Glyph indices into the atlas. -1 is empty space. */
@@ -355,7 +425,7 @@ const levelOf = (f: Field, v: number) => (v < FIELD.empty ? 1 : Math.min(f.glyph
 
 /** Ink alpha: coverage, a little per-cell grain, and light that falls off toward the floor. */
 const alphaOf = (f: Field, v: number, i: number) =>
-  v < FIELD.empty ? FIELD.emptyAlpha : Math.min(1, (0.3 + 0.66 * Math.pow(v, 0.9) + (f.seed[i] - 0.5) * 0.12) * (f.fade[Math.floor(i / f.cols)] ?? 1));
+  (v < FIELD.empty ? FIELD.emptyAlpha : Math.min(1, (0.3 + 0.66 * Math.pow(v, 0.9) + (f.seed[i] - 0.5) * 0.12) * (f.fade[Math.floor(i / f.cols)] ?? 1))) ** f.press;
 
 /**
  * Samples the words into a character grid sized to the canvas. The ink is
@@ -373,6 +443,7 @@ function buildField(opts: {
   glyph: Glyphs;
   ink: string;
   accent: string;
+  press: number;
 }): Field {
   const { canvas, ctx, width: W, words, glyph, ink, accent } = opts;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -456,7 +527,7 @@ function buildField(opts: {
     ac.fillText(c, gi * cw + cw / 2, ch + ch / 2 + 0.5);
   });
 
-  const field: Field = { dpr, cols, rows, cw, ch, ox, cov, seed, fade, stamp: new Uint32Array(cols * rows), atlas, base: document.createElement("canvas"), glyph };
+  const field: Field = { dpr, cols, rows, cw, ch, ox, cov, seed, fade, stamp: new Uint32Array(cols * rows), atlas, base: document.createElement("canvas"), glyph, press: opts.press };
 
   // The resting field, cached so a frame only redraws the cells that change.
   field.base.width = canvas.width;
@@ -623,6 +694,7 @@ type FieldProps = {
   label: string;
   ink: string;
   accent: string;
+  press: number;
   ramp: string;
   glyphs: string;
   /** Seconds until the first-view sweep starts, or null while the field is still hidden. */
@@ -635,7 +707,7 @@ type FieldProps = {
  * blits it and redraws only the cells the reveal, lens or shimmer touch.
  * The loop runs only while the field is on screen and the tab is visible.
  */
-function AsciiField({ lines, stacked, label, ink, accent, ramp, glyphs, start, reduce }: FieldProps) {
+function AsciiField({ lines, stacked, label, ink, accent, press, ramp, glyphs, start, reduce }: FieldProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const displayProbe = useRef<HTMLSpanElement>(null);
@@ -673,7 +745,7 @@ function AsciiField({ lines, stacked, label, ink, accent, ramp, glyphs, start, r
       const wr = wrap.getBoundingClientRect();
       const fr = frameRef.current?.getBoundingClientRect() ?? wr;
       const words = W < FIELD.stackBelow && stackedKey ? stackedKey.split("\n") : linesKey.split("\n");
-      field = buildField({ canvas, ctx, width: W, inkLeft: fr.left - wr.left, inkWidth: fr.width, words, displayFamily, monoFamily, glyph, ink, accent });
+      field = buildField({ canvas, ctx, width: W, inkLeft: fr.left - wr.left, inkWidth: fr.width, words, displayFamily, monoFamily, glyph, ink, accent, press });
       setReady(true);
     };
 
@@ -785,7 +857,7 @@ function AsciiField({ lines, stacked, label, ink, accent, ramp, glyphs, start, r
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [linesKey, stackedKey, ink, accent, ramp, glyphs, reduce, pointer]);
+  }, [linesKey, stackedKey, ink, accent, press, ramp, glyphs, reduce, pointer]);
 
   return (
     <div ref={wrapRef} data-demo="wordmark" className="relative w-full touch-pan-y select-none" style={ready ? undefined : { aspectRatio: "5.4 / 1" }} {...handlers}>
@@ -817,15 +889,16 @@ function AsciiField({ lines, stacked, label, ink, accent, ramp, glyphs, start, r
 /**
  * Demo: the footer at the end of a quiet page. Overrides are spread onto the
  * featured instance. A new `wordmark` brings its own stacked lines (split in
- * half) unless `stacked` is passed too, so narrow widths stay legible.
+ * half) unless `stacked` is passed too, so narrow widths stay legible. The first
+ * ink swatch stands for the theme's own ink, so it reads on both surfaces.
  */
-export default function FooterAsciiWordmarkDemo({ wordmark, stacked, ...overrides }: Partial<FooterAsciiWordmarkProps> = {}) {
+export default function FooterAsciiWordmarkDemo({ wordmark, stacked, theme = "dark", ink, ...overrides }: Partial<FooterAsciiWordmarkProps> = {}) {
   const word = (wordmark ?? "").trim();
   const half = Math.ceil(word.length / 2);
   const lines = stacked ?? (word ? (word.length >= 6 ? [word.slice(0, half), word.slice(half)] : []) : undefined);
   return (
-    <div className="flex min-h-dvh flex-col justify-end bg-black">
-      <FooterAsciiWordmark {...overrides} wordmark={word || undefined} stacked={lines} />
+    <div className={THEMES[theme].stage}>
+      <FooterAsciiWordmark {...overrides} theme={theme} ink={ink === THEMES.dark.ink ? undefined : ink} wordmark={word || undefined} stacked={lines} />
     </div>
   );
 }

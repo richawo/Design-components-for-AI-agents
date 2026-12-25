@@ -4,7 +4,7 @@
   "tier": "free",
   "platform": "web",
   "category": "footers",
-  "description": "A black footer whose giant wordmark is a canvas field of mono characters that sweeps on as you arrive. The cursor is a lens: glyphs scramble and brighten beneath it.",
+  "description": "A footer, black or paper white, whose giant wordmark is a canvas field of mono characters that sweeps on. The cursor is a lens: glyphs scramble and thicken beneath it.",
   "tags": [
     "footer",
     "ascii",
@@ -65,14 +65,14 @@
     {
       "name": "ink",
       "type": "string",
-      "default": "\"#ece9e2\"",
-      "description": "Colour of the character field."
+      "default": "the theme's own: \"#ece9e2\" dark, \"#171719\" light",
+      "description": "Colour of the character field. On the light theme a pale colour is deepened until it reads on paper."
     },
     {
       "name": "accent",
       "type": "string",
       "default": "\"#ff7a3d\"",
-      "description": "The one accent: the hottest scrambling glyphs under the lens, the reveal's leading edge and the hint dot."
+      "description": "The one accent: the hottest scrambling glyphs under the lens, the reveal's leading edge and the hint dot. On the light theme a pale colour is deepened until it reads on paper."
     },
     {
       "name": "ramp",
@@ -85,6 +85,12 @@
       "type": "string",
       "default": "\"/\\\\|<>{}[]=+*#%&$@01?\"",
       "description": "Glyphs the lens scrambles through. A new set sweeps across the field once."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "Warm white characters on black, or black ink on white paper. Set it to match the page the footer closes."
     }
   ],
   "added": "2026-10-09",
@@ -112,6 +118,23 @@
       "kind": "text",
       "default": "Production notes for teams of one to fifty. Written by people who still get paged.",
       "group": "Content"
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark",
+      "group": "Look"
     },
     {
       "prop": "ink",

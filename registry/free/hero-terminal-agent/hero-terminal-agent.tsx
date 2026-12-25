@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import {
   AnimatePresence,
   animate,
@@ -75,6 +75,8 @@ export type HeroTerminalAgentProps = {
   onPlaybackChange?: (playback: "play" | "pause") => void;
   /** Clock multiplier for the scripted session: 1 is real pace, 3 plays it three times faster. */
   speed?: number;
+  /** The surface: a near-black page and terminal, or a white terminal on a pale one. */
+  theme?: "dark" | "light";
 };
 
 /* ------------------------------------------------------------------ */
@@ -82,12 +84,72 @@ export type HeroTerminalAgentProps = {
 /* ------------------------------------------------------------------ */
 
 const COLORS = {
-  page: "#09090b",
-  surface: "#0f0f11",
-  ink: "#f4f4f5",
-  /** Text on the accent and on the ink button. */
-  onLight: "#09090b",
+  dark: {
+    page: "#09090b",
+    surface: "#0f0f11",
+    ink: "#f4f4f5",
+    /** Text on the ink button. */
+    onLight: "#09090b",
+  },
+  light: {
+    page: "#f7f7f8",
+    surface: "#ffffff",
+    ink: "#171719",
+    onLight: "#ffffff",
+  },
 } as const;
+
+/** The classes that differ between the two surfaces. Everything else reads the ink from --ta-ink. */
+const THEMES = {
+  dark: {
+    quiet: "whitespace-nowrap text-(--ta-ink)/65",
+    grid: "absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_80%_70%_at_70%_45%,#000_20%,transparent_75%)]",
+    primary:
+      "group inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] bg-(--ta-ink) px-5 text-[15px] font-semibold text-(--ta-on-light) transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]",
+    chip: "group inline-flex h-12 min-w-0 items-center justify-between gap-4 rounded-[10px] border border-(--ta-ink)/15 bg-(--ta-surface) pl-4 pr-2 font-mono text-[13.5px] text-(--ta-ink)/85 transition-[border-color,transform] duration-150 hover:border-(--ta-ink)/30 active:scale-[0.98]",
+    copied: "bg-(--ta-accent) text-(--ta-on-light)",
+    copy: "bg-(--ta-ink)/[0.07] text-(--ta-ink)/70 group-hover:bg-(--ta-ink)/[0.12] group-hover:text-(--ta-ink)",
+    frame:
+      "relative overflow-hidden rounded-[14px] border border-(--ta-ink)/[0.09] bg-(--ta-surface) shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_50px_100px_-40px_rgba(0,0,0,0.9),0_20px_40px_-20px_rgba(0,0,0,0.6)]",
+    header: "relative flex h-11 items-stretch justify-between pr-3 font-mono text-[12px] text-(--ta-ink)/65",
+    tab: "relative flex min-w-0 items-center gap-2.5 border-x border-(--ta-ink)/[0.07] bg-(--ta-ink)/[0.03] px-4 text-(--ta-ink)/85",
+    body: "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ta-ink) h-[380px] overflow-y-auto px-4 py-4 font-mono text-[12px] leading-[1.75] text-(--ta-ink)/85 [scrollbar-color:rgba(255,255,255,0.12)_transparent] [scrollbar-width:thin] @md:h-[440px] @md:px-5 @md:text-[13px] @5xl:h-[480px]",
+    status:
+      "relative flex h-8 items-center justify-between gap-4 bg-(--ta-ink)/[0.02] px-4 font-mono text-[11px] tabular-nums text-(--ta-ink)/65",
+  },
+  light: {
+    quiet: "whitespace-nowrap text-[#77777e]",
+    grid: "absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(23,23,25,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(23,23,25,0.05)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_80%_70%_at_70%_45%,#000_20%,transparent_75%)]",
+    primary:
+      "group inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] bg-(--ta-ink) px-5 text-[15px] font-semibold text-(--ta-on-light) shadow-[0_1px_2px_rgba(23,23,25,0.2),0_10px_20px_-10px_rgba(23,23,25,0.45)] transition-[background-color,transform] duration-150 hover:bg-[#303034] active:scale-[0.98]",
+    chip: "group inline-flex h-12 min-w-0 items-center justify-between gap-4 rounded-[10px] border border-(--ta-ink)/12 bg-(--ta-surface) pl-4 pr-2 font-mono text-[13.5px] text-(--ta-ink)/90 shadow-[0_1px_2px_rgba(23,23,25,0.05),0_8px_18px_-12px_rgba(23,23,25,0.2)] transition-[border-color,transform] duration-150 hover:border-(--ta-ink)/30 active:scale-[0.98]",
+    copied: "bg-(--ta-accent) text-(--ta-on-accent) shadow-[inset_0_0_0_1px_rgba(23,23,25,0.1)]",
+    copy: "bg-(--ta-ink)/[0.05] text-(--ta-ink)/75 group-hover:bg-(--ta-ink)/[0.09] group-hover:text-(--ta-ink)",
+    frame:
+      "relative overflow-hidden rounded-[14px] border border-(--ta-ink)/10 bg-(--ta-surface) shadow-[0_1px_2px_rgba(23,23,25,0.05),0_18px_36px_-20px_rgba(23,23,25,0.2),0_60px_100px_-48px_rgba(23,23,25,0.36)]",
+    // The bar is tinted and the open tab is the same white as the page below it, so the two read as one sheet.
+    header: "relative flex h-11 items-stretch justify-between bg-(--ta-ink)/[0.035] pr-3 font-mono text-[12px] text-(--ta-ink)/70",
+    tab: "relative z-10 flex min-w-0 items-center gap-2.5 border-x border-(--ta-ink)/[0.08] bg-(--ta-surface) px-4 text-(--ta-ink)/90",
+    body: "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ta-ink) h-[380px] overflow-y-auto px-4 py-4 font-mono text-[12px] leading-[1.75] text-(--ta-ink)/90 [scrollbar-color:rgba(23,23,25,0.2)_transparent] [scrollbar-width:thin] @md:h-[440px] @md:px-5 @md:text-[13px] @5xl:h-[480px]",
+    status:
+      "relative flex h-8 items-center justify-between gap-4 bg-(--ta-ink)/[0.035] px-4 font-mono text-[11px] tabular-nums text-(--ta-ink)/70",
+  },
+} as const;
+
+type Theme = keyof typeof THEMES;
+/** The parts read their classes from here, so only the hero takes the prop. */
+const Look = createContext<(typeof THEMES)[Theme]>(THEMES.dark);
+
+/** Black or white, whichever reads better on a fill. */
+function inkOn(fill: string) {
+  const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(fill.trim())?.[1];
+  if (!hex) return "#171719";
+  const [r, g, b] = (hex.length === 3 ? hex.replace(/./g, "$&$&") : hex).match(/../g)!.map((c) => {
+    const v = parseInt(c, 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? "#171719" : "#ffffff";
+}
 
 const DEFAULT_ACCENT = "#d4ff3a";
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -326,18 +388,22 @@ export function HeroTerminalAgent({
   playback,
   onPlaybackChange,
   speed = 1,
+  theme = "dark",
 }: HeroTerminalAgentProps) {
   const rootRef = useRef<HTMLElement>(null);
   const headingId = useId();
   const reduce = !!useReducedMotion();
   // Reveal once, when a fifth of the hero is on screen.
   const inView = useInView(rootRef, { once: true, amount: 0.2 });
+  const look = THEMES[theme];
+  const colors = COLORS[theme];
   const vars = {
-    "--ta-page": COLORS.page,
-    "--ta-surface": COLORS.surface,
-    "--ta-ink": COLORS.ink,
-    "--ta-on-light": COLORS.onLight,
+    "--ta-page": colors.page,
+    "--ta-surface": colors.surface,
+    "--ta-ink": colors.ink,
+    "--ta-on-light": colors.onLight,
     "--ta-accent": accent,
+    ...(theme === "light" ? { "--ta-on-accent": inkOn(accent), colorScheme: "light" } : null),
   } as CSSProperties;
   const v = (variants: Variants) => (reduce ? fade : variants);
 
@@ -350,67 +416,71 @@ export function HeroTerminalAgent({
       animate={inView ? "show" : "hidden"}
       className="@container relative isolate overflow-hidden bg-(--ta-page) text-(--ta-ink)"
     >
-      {/* A hairline grid, faded out toward the edges: texture, not decoration. */}
-      <motion.div
-        aria-hidden="true"
-        variants={fade}
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_80%_70%_at_70%_45%,#000_20%,transparent_75%)]"
-      />
-      <div className="mx-auto grid max-w-7xl gap-x-12 gap-y-14 px-5 py-16 @xl:px-8 @xl:py-20 @5xl:grid-cols-12 @5xl:items-center @5xl:px-12 @5xl:py-28">
-        <div className="@5xl:col-span-6">
-          <h1
-            id={headingId}
-            className="font-display text-[clamp(2.75rem,1.4rem+4.6cqi,5.25rem)] font-bold leading-[0.95] tracking-[-0.05em]"
-          >
-            {headline.map((line, i) => (
-              <motion.span key={i} variants={v(reveal)} custom={T.line + i * T.lineStep} className="block">
-                <Emphasised text={line} phrase={emphasis} />
-              </motion.span>
-            ))}
-          </h1>
-          <motion.p variants={v(reveal)} custom={T.body} className="mt-7 max-w-[46ch] text-[17px] leading-[1.6] text-(--ta-ink)/65">
-            {body}
-          </motion.p>
-          <motion.div variants={v(reveal)} custom={T.actions} className="mt-9 flex flex-col gap-3 @md:flex-row @md:flex-wrap @md:items-center">
-            <PrimaryLink link={primary} />
-            <CopyCommand command={installCommand} />
-          </motion.div>
-          <ul className="mt-9 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em] text-(--ta-ink)/65">
-            {facts.map((f, i) => (
-              <motion.li key={f} variants={v(reveal)} custom={T.facts + i * T.factStep} className="flex items-center gap-2">
-                <span className="h-px w-3 bg-(--ta-ink)/30" aria-hidden="true" />
-                {f}
-              </motion.li>
-            ))}
-          </ul>
-        </div>
+      <Look value={look}>
+        {/* A hairline grid, faded out toward the edges: texture, not decoration. */}
+        <motion.div
+          aria-hidden="true"
+          variants={fade}
+          className={look.grid}
+        />
+        <div className="mx-auto grid max-w-7xl gap-x-12 gap-y-14 px-5 py-16 @xl:px-8 @xl:py-20 @5xl:grid-cols-12 @5xl:items-center @5xl:px-12 @5xl:py-28">
+          <div className="@5xl:col-span-6">
+            <h1
+              id={headingId}
+              className="font-display text-[clamp(2.75rem,1.4rem+4.6cqi,5.25rem)] font-bold leading-[0.95] tracking-[-0.05em]"
+            >
+              {headline.map((line, i) => (
+                <motion.span key={i} variants={v(reveal)} custom={T.line + i * T.lineStep} className="block">
+                  <Emphasised text={line} phrase={emphasis} />
+                </motion.span>
+              ))}
+            </h1>
+            <motion.p variants={v(reveal)} custom={T.body} className="mt-7 max-w-[46ch] text-[17px] leading-[1.6] text-(--ta-ink)/65">
+              {body}
+            </motion.p>
+            <motion.div variants={v(reveal)} custom={T.actions} className="mt-9 flex flex-col gap-3 @md:flex-row @md:flex-wrap @md:items-center">
+              <PrimaryLink link={primary} />
+              <CopyCommand command={installCommand} />
+            </motion.div>
+            <ul className="mt-9 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em] text-(--ta-ink)/65">
+              {facts.map((f, i) => (
+                <motion.li key={f} variants={v(reveal)} custom={T.facts + i * T.factStep} className="flex items-center gap-2">
+                  <span className="h-px w-3 bg-(--ta-ink)/30" aria-hidden="true" />
+                  {f}
+                </motion.li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="relative min-w-0 @5xl:col-span-6">
-          <Terminal session={session} tabTitle={tabTitle} version={version} loopPause={loopPause} playback={playback} onPlaybackChange={onPlaybackChange} speed={speed} reduce={reduce} variants={v} />
+          <div className="relative min-w-0 @5xl:col-span-6">
+            <Terminal session={session} tabTitle={tabTitle} version={version} loopPause={loopPause} playback={playback} onPlaybackChange={onPlaybackChange} speed={speed} reduce={reduce} variants={v} />
+          </div>
         </div>
-      </div>
+      </Look>
     </motion.section>
   );
 }
 
 /** Sets a phrase of a line at 45% ink: two tones of one voice, no colour. */
 function Emphasised({ text, phrase }: { text: string; phrase: string }) {
+  const look = useContext(Look);
   const i = phrase ? text.indexOf(phrase) : -1;
   if (i < 0) return <>{text}</>;
   return (
     <>
       {text.slice(0, i)}
-      <span className="whitespace-nowrap text-(--ta-ink)/65">{phrase}</span>
+      <span className={look.quiet}>{phrase}</span>
       {text.slice(i + phrase.length)}
     </>
   );
 }
 
 function PrimaryLink({ link }: { link: Link }) {
+  const look = useContext(Look);
   return (
     <a
       href={link.href}
-      className={`group inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] bg-(--ta-ink) px-5 text-[15px] font-semibold text-(--ta-on-light) transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] ${FOCUS}`}
+      className={`${look.primary} ${FOCUS}`}
     >
       {link.label}
       <svg viewBox="0 0 16 16" className="size-4 transition-transform duration-150 group-hover:translate-x-[3px]" fill="none" aria-hidden="true">
@@ -425,6 +495,7 @@ function PrimaryLink({ link }: { link: Link }) {
 /* ------------------------------------------------------------------ */
 
 function CopyCommand({ command }: { command: string }) {
+  const look = useContext(Look);
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -447,7 +518,7 @@ function CopyCommand({ command }: { command: string }) {
       onClick={copy}
       aria-label={`Copy install command: ${command}`}
       data-demo="copy-command"
-      className={`group inline-flex h-12 min-w-0 items-center justify-between gap-4 rounded-[10px] border border-(--ta-ink)/15 bg-(--ta-surface) pl-4 pr-2 font-mono text-[13.5px] text-(--ta-ink)/85 transition-[border-color,transform] duration-150 hover:border-(--ta-ink)/30 active:scale-[0.98] ${FOCUS}`}
+      className={`${look.chip} ${FOCUS}`}
     >
       <span className="truncate">
         <span className="select-none text-(--ta-ink)/65">$ </span>
@@ -456,7 +527,7 @@ function CopyCommand({ command }: { command: string }) {
       {/* The accent appears here and only here: it confirms the copy. */}
       <span
         className={`flex h-8 shrink-0 items-center gap-1.5 rounded-[7px] px-2.5 font-sans text-[12px] font-medium transition-colors duration-200 ${
-          copied ? "bg-(--ta-accent) text-(--ta-on-light)" : "bg-(--ta-ink)/[0.07] text-(--ta-ink)/70 group-hover:bg-(--ta-ink)/[0.12] group-hover:text-(--ta-ink)"
+          copied ? look.copied : look.copy
         }`}
       >
         <AnimatePresence mode="popLayout" initial={false}>
@@ -513,6 +584,7 @@ function Terminal({
   reduce: boolean;
   variants: VariantPicker;
 }) {
+  const look = useContext(Look);
   const frameRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const following = useRef(true);
@@ -567,10 +639,10 @@ function Terminal({
       style={{ rotateX: tilt.rotateX, rotateY: tilt.rotateY, transformPerspective: 1400 }}
       onPointerMove={tilt.onPointerMove}
       onPointerLeave={tilt.onPointerLeave}
-      className="relative overflow-hidden rounded-[14px] border border-(--ta-ink)/[0.09] bg-(--ta-surface) shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_50px_100px_-40px_rgba(0,0,0,0.9),0_20px_40px_-20px_rgba(0,0,0,0.6)]"
+      className={look.frame}
     >
       {/* Header: a tab, not traffic lights. */}
-      <div className="relative flex h-11 items-stretch justify-between pr-3 font-mono text-[12px] text-(--ta-ink)/65">
+      <div className={look.header}>
         <div className="flex min-w-0 items-stretch">
           <motion.div variants={v(reveal)} custom={T.header} className="flex">
             <HoldButton held={held} disabled={reduce} onToggle={toggleHold} />
@@ -578,7 +650,7 @@ function Terminal({
           <motion.div
             variants={v(reveal)}
             custom={T.header + T.headerStep}
-            className="relative flex min-w-0 items-center gap-2.5 border-x border-(--ta-ink)/[0.07] bg-(--ta-ink)/[0.03] px-4 text-(--ta-ink)/85"
+            className={look.tab}
           >
             <span className="truncate">{tabTitle}</span>
             <span className="hidden text-(--ta-ink)/65 @md:inline">— relay ship</span>
@@ -615,7 +687,7 @@ function Terminal({
             following.current = el.scrollHeight - el.scrollTop - el.clientHeight <= 2;
           }
         }}
-        className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ta-ink) h-[380px] overflow-y-auto px-4 py-4 font-mono text-[12px] leading-[1.75] text-(--ta-ink)/85 [scrollbar-color:rgba(255,255,255,0.12)_transparent] [scrollbar-width:thin] @md:h-[440px] @md:px-5 @md:text-[13px] @5xl:h-[480px]"
+        className={look.body}
       >
         {visible.map((r, i) => (
           <motion.div
@@ -634,7 +706,7 @@ function Terminal({
       <motion.div
         variants={v(reveal)}
         custom={T.status}
-        className="relative flex h-8 items-center justify-between gap-4 bg-(--ta-ink)/[0.02] px-4 font-mono text-[11px] tabular-nums text-(--ta-ink)/65"
+        className={look.status}
       >
         <motion.span variants={v(drawX)} custom={T.status} className="absolute inset-x-0 top-0 h-px origin-left bg-(--ta-ink)/[0.07]" aria-hidden="true" />
         <span className="flex min-w-0 items-center gap-3 truncate">
@@ -882,12 +954,12 @@ function TerminalRow({ row, now, spin, session }: { row: Row; now: number; spin:
 }
 
 /** The featured instance. Overrides from the page's controls win over the demo's own props. */
-export default function HeroTerminalAgentDemo({ playback: forced, ...overrides }: Partial<HeroTerminalAgentProps> = {}) {
+export default function HeroTerminalAgentDemo({ playback: forced, theme = "dark", ...overrides }: Partial<HeroTerminalAgentProps> = {}) {
   // The page's Session buttons force a state; the in-terminal button keeps the same state in step.
   const [playback, setPlayback] = useState<"play" | "pause" | undefined>(forced);
   useEffect(() => {
     if (forced) setPlayback(forced);
   }, [forced]);
   // 3x: the plan, files, tests and PR land inside a short loop.
-  return <HeroTerminalAgent speed={3} {...overrides} playback={playback} onPlaybackChange={setPlayback} />;
+  return <HeroTerminalAgent speed={3} {...overrides} theme={theme} playback={playback} onPlaybackChange={setPlayback} />;
 }

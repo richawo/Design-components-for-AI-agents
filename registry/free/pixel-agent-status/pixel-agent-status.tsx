@@ -13,6 +13,8 @@ export type PixelStatusProps = {
   state: AgentState;
   /** Rendered size in px (the glyph is a 9×9 grid). */
   size?: number;
+  /** The surface it sits on. Light deepens the outcome colours and swaps the LED glow for a soft shadow. */
+  theme?: "dark" | "light";
   /** Override the state’s colour. Work-in-progress states use currentColor, so they follow your text. */
   color?: string;
   /** Show the unlit grid behind the glyph. */
@@ -50,6 +52,23 @@ export const STATE_COLORS: Record<AgentState, string> = {
   error: "#f87171",
   idle: "#a1a1aa",
 };
+
+/** The same roles on a light surface, deep enough to read on white. */
+export const STATE_COLORS_LIGHT: Record<AgentState, string> = {
+  ...STATE_COLORS,
+  done: "#0a8f62",
+  error: "#dc2626",
+  idle: "#74747d",
+};
+
+const COLORS = { dark: STATE_COLORS, light: STATE_COLORS_LIGHT } as const;
+type Theme = keyof typeof COLORS;
+
+/** Behind the lit cells: light spilling off an LED by night; by day, the shadow of a raised key. */
+const GLOW = {
+  dark: { opacity: LIT.glowOpacity, blur: LIT.glowBlur, drop: undefined },
+  light: { opacity: 0.2, blur: 3, drop: "translate(0 3.4)" },
+} as const;
 
 const LABELS: Record<AgentState, string> = {
   thinking: "Thinking",
@@ -233,12 +252,13 @@ function usePixelClock(ref: RefObject<SVGSVGElement | null>, state: AgentState, 
   }, [ref, state, replay, active]);
 }
 
-export function PixelStatus({ state, size = 24, color, grid = true, label, replay = 0, active = true, className = "" }: PixelStatusProps) {
+export function PixelStatus({ state, size = 24, theme = "dark", color, grid = true, label, replay = 0, active = true, className = "" }: PixelStatusProps) {
   const ref = useRef<SVGSVGElement>(null);
   const dots = useRef<(SVGRectElement | null)[]>([]);
   const glows = useRef<(SVGRectElement | null)[]>([]);
   const filterId = `${useId().replace(/[^a-zA-Z0-9_-]/g, "")}-glow`;
-  const c = color ?? STATE_COLORS[state];
+  const c = color ?? COLORS[theme][state];
+  const halo = GLOW[theme];
   const dot = size < DOT.smallBelow ? DOT.small : DOT.large;
   const glow = size >= DOT.glowFrom;
   const inset = (CELL - dot.size) / 2;
@@ -265,10 +285,10 @@ export function PixelStatus({ state, size = 24, color, grid = true, label, repla
         <>
           <defs>
             <filter id={filterId} x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation={LIT.glowBlur} />
+              <feGaussianBlur stdDeviation={halo.blur} />
             </filter>
           </defs>
-          <g filter={`url(#${filterId})`} opacity={LIT.glowOpacity} fill={c}>
+          <g filter={`url(#${filterId})`} opacity={halo.opacity} transform={halo.drop} fill={c}>
             {Array.from({ length: N * N }, (_, i) => (
               <rect
                 key={i}
@@ -307,16 +327,47 @@ export function PixelStatus({ state, size = 24, color, grid = true, label, repla
 /* Gallery: the set, plus a glyph used inline in a live agent run       */
 /* ------------------------------------------------------------------ */
 
-const PALETTE = {
-  surface: "#0b0b0c",
-  tile: "#0b0b0c",
-  tileHover: "#111113",
-  line: "rgba(255,255,255,0.08)",
-  divider: "rgba(255,255,255,0.06)",
-  ink: "#f4f4f5",
-  muted: "#a1a1aa",
-  faint: "#8a8a93",
-  pill: "rgba(255,255,255,0.03)",
+const PALETTES = {
+  dark: {
+    surface: "#0b0b0c",
+    tile: "#0b0b0c",
+    tileHover: "#111113",
+    line: "rgba(255,255,255,0.08)",
+    divider: "rgba(255,255,255,0.06)",
+    ink: "#f4f4f5",
+    muted: "#a1a1aa",
+    faint: "#8a8a93",
+    pill: "rgba(255,255,255,0.03)",
+  },
+  light: {
+    surface: "#ffffff",
+    tile: "#ffffff",
+    tileHover: "#f7f7f8",
+    line: "rgba(23,23,25,0.08)",
+    divider: "rgba(23,23,25,0.055)",
+    ink: "#171719",
+    muted: "#55555d",
+    faint: "#6b6b74",
+    pill: "#f7f7f8",
+  },
+} as const;
+
+/** The classes that carry a neutral, once per surface. */
+const THEMES = {
+  dark: {
+    stage: "flex min-h-dvh w-full items-center justify-center bg-black px-4 py-10 sm:px-10",
+    card: "@container w-full rounded-[22px] border p-5 font-sans antialiased shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] @xl:p-7",
+    tile: "group relative flex w-full flex-col p-4 text-left transition-[background-color,transform] duration-150 hover:bg-[var(--pas-hover)] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white/70 active:scale-[0.985] @xl:p-5",
+    copied: "text-white",
+    code: "text-white/65 transition-colors group-hover:text-white/60",
+  },
+  light: {
+    stage: "flex min-h-dvh w-full items-center justify-center bg-[#f4f4f5] px-4 py-10 sm:px-10",
+    card: "@container w-full rounded-[22px] border p-5 font-sans antialiased [color-scheme:light] shadow-[0_1px_2px_rgba(23,23,25,0.04),0_8px_20px_-12px_rgba(23,23,25,0.1),0_40px_80px_-48px_rgba(23,23,25,0.3)] @xl:p-7",
+    tile: "group relative flex w-full flex-col p-4 text-left transition-[background-color,transform] duration-150 hover:bg-[var(--pas-hover)] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#171719]/70 active:scale-[0.985] @xl:p-5",
+    copied: "text-[#171719]",
+    code: "text-[#171719]/70 transition-colors group-hover:text-[#171719]/80",
+  },
 } as const;
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -407,10 +458,13 @@ export type PixelAgentStatusProps = {
   color?: string;
   /** Show the faint unlit dots behind each tile’s glyph. */
   grid?: boolean;
+  /** The surface: a near-black card, or a white one with ink glyphs. */
+  theme?: "dark" | "light";
   className?: string;
 };
 
-export function PixelAgentStatus({ state: heldState, size = 96, color, grid = true, className = "" }: PixelAgentStatusProps) {
+export function PixelAgentStatus({ state: heldState, size = 96, color, grid = true, theme = "dark", className = "" }: PixelAgentStatusProps) {
+  const palette = PALETTES[theme];
   const held = heldState && heldState in HELD_TEXT ? heldState : undefined; // anything else (e.g. "auto") resumes the run
   const reduce = useReducedMotion() ?? false;
   const root = useRef<HTMLElement>(null);
@@ -424,12 +478,12 @@ export function PixelAgentStatus({ state: heldState, size = 96, color, grid = tr
     <motion.section
       ref={root}
       {...enter(play, 0, reduce)}
-      style={{ background: PALETTE.surface, borderColor: PALETTE.line, color: PALETTE.ink, "--pas-hover": PALETTE.tileHover } as CSSProperties}
-      className={`@container w-full rounded-[22px] border p-5 font-sans antialiased shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] @xl:p-7 ${className}`}
+      style={{ background: palette.surface, borderColor: palette.line, color: palette.ink, "--pas-hover": palette.tileHover } as CSSProperties}
+      className={`${THEMES[theme].card} ${className}`}
     >
       <header className="flex flex-col gap-4 @2xl:flex-row @2xl:items-end @2xl:justify-between">
         <div>
-          <motion.p {...enter(play, MOTION.step, reduce)} className="font-mono text-[11px] uppercase tracking-[0.18em]" style={{ color: PALETTE.faint }}>
+          <motion.p {...enter(play, MOTION.step, reduce)} className="font-mono text-[11px] uppercase tracking-[0.18em]" style={{ color: palette.faint }}>
             Pixel status · 9×9
           </motion.p>
           <motion.h2 {...enter(play, MOTION.step * 2, reduce)} className="mt-2 text-balance text-[clamp(1.5rem,1.1rem+1.6cqi,2rem)] font-medium tracking-[-0.035em]">
@@ -440,11 +494,11 @@ export function PixelAgentStatus({ state: heldState, size = 96, color, grid = tr
         <motion.div
           {...enter(play, MOTION.step * 3, reduce)}
           className="flex min-w-0 items-center gap-3 overflow-hidden rounded-full border py-2 pl-2.5 pr-4 @2xl:max-w-[60%]"
-          style={{ borderColor: PALETTE.line, background: PALETTE.pill }}
+          style={{ borderColor: palette.line, background: palette.pill }}
           aria-live="polite"
         >
-          <PixelStatus state={current.state} size={18} grid={false} active={pillLive} />
-          <span className="-mr-2 shrink-0 text-[13px]" style={{ color: PALETTE.faint }}>
+          <PixelStatus state={current.state} theme={theme} size={18} grid={false} active={pillLive} />
+          <span className="-mr-2 shrink-0 text-[13px]" style={{ color: palette.faint }}>
             Atlas ·
           </span>
           <span className="relative block min-w-0 flex-1">
@@ -457,7 +511,7 @@ export function PixelAgentStatus({ state: heldState, size = 96, color, grid = tr
                 exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10, filter: "blur(3px)", transition: { duration: 0.2, ease: EASE_IN } }}
                 transition={{ duration: 0.32, ease: EASE_OUT }}
                 className="block truncate text-[13px]"
-                style={{ color: PALETTE.muted }}
+                style={{ color: palette.muted }}
               >
                 {current.text}
                 {current.state !== "done" ? "…" : ""}
@@ -468,12 +522,12 @@ export function PixelAgentStatus({ state: heldState, size = 96, color, grid = tr
       </header>
 
       {/* Hairlines come from each tile’s own 1px ring (into the 1px gap), so they arrive with the tiles instead of sitting there as an empty grey panel. */}
-      <ul className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border @2xl:grid-cols-4" style={{ borderColor: PALETTE.divider }}>
+      <ul className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border @2xl:grid-cols-4" style={{ borderColor: palette.divider }}>
         {STATES.map(({ state, note }, i) => {
           const delay = MOTION.tilesAt + i * MOTION.tileStep;
           return (
-            <motion.li key={state} {...enter(play, delay, reduce)} style={{ background: PALETTE.tile, boxShadow: `0 0 0 1px ${PALETTE.divider}` }}>
-              <Tile state={state} note={note} reduce={reduce} powerOnAt={delay + MOTION.powerOn} play={play} size={size} color={color} grid={grid} />
+            <motion.li key={state} {...enter(play, delay, reduce)} style={{ background: palette.tile, boxShadow: `0 0 0 1px ${palette.divider}` }}>
+              <Tile state={state} note={note} reduce={reduce} powerOnAt={delay + MOTION.powerOn} play={play} size={size} color={color} grid={grid} theme={theme} />
             </motion.li>
           );
         })}
@@ -492,6 +546,7 @@ function Tile({
   size,
   color,
   grid,
+  theme,
 }: {
   state: AgentState;
   note: string;
@@ -501,7 +556,11 @@ function Tile({
   size: number;
   color?: string;
   grid: boolean;
+  theme: Theme;
 }) {
+  const palette = PALETTES[theme];
+  const look = THEMES[theme];
+  const tint = COLORS[theme][state];
   const [replay, setReplay] = useState(0);
   const [copied, setCopied] = useState(false);
   const on = useAfter(play, powerOnAt, reduce);
@@ -527,21 +586,21 @@ function Tile({
         timer.current = setTimeout(() => setCopied(false), MOTION.copiedMs);
       }}
       aria-label={`${LABELS[state]}: copy ${snippet}`}
-      className="group relative flex w-full flex-col p-4 text-left transition-[background-color,transform] duration-150 hover:bg-[var(--pas-hover)] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white/70 active:scale-[0.985] @xl:p-5"
+      className={look.tile}
     >
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-6 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: `linear-gradient(90deg, transparent, ${STATE_COLORS[state]}, transparent)`, color: PALETTE.muted }}
+        style={{ background: `linear-gradient(90deg, transparent, ${tint}, transparent)`, color: palette.muted }}
       />
-      <span className="flex aspect-[5/4] items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" style={{ color: PALETTE.ink }}>
-        <PixelStatus state={state} size={size} grid={grid} color={STATE_COLORS[state] === "currentColor" ? color : undefined} replay={replay} active={on} />
+      <span className="flex aspect-[5/4] items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" style={{ color: palette.ink }}>
+        <PixelStatus state={state} theme={theme} size={size} grid={grid} color={tint === "currentColor" ? color : undefined} replay={replay} active={on} />
       </span>
       <span className="mt-3 flex items-baseline justify-between gap-2">
         <span className="text-[14px] font-medium tracking-[-0.01em]">{LABELS[state]}</span>
-        <span className="size-1.5 shrink-0 rounded-full" style={{ background: STATE_COLORS[state], color: PALETTE.muted }} aria-hidden="true" />
+        <span className="size-1.5 shrink-0 rounded-full" style={{ background: tint, color: palette.muted }} aria-hidden="true" />
       </span>
-      <span className="mt-1 text-[12.5px] leading-snug" style={{ color: PALETTE.faint }}>
+      <span className="mt-1 text-[12.5px] leading-snug" style={{ color: palette.faint }}>
         {note}
       </span>
       <span className="relative mt-3 block h-4 overflow-hidden font-mono text-[10.5px]" aria-live="polite">
@@ -552,7 +611,7 @@ function Tile({
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: EASE_OUT }}
-            className={`block ${copied ? "text-white" : "text-white/65 transition-colors group-hover:text-white/60"}`}
+            className={`block ${copied ? look.copied : look.code}`}
           >
             {copied ? "Copied snippet" : `state="${state}"`}
           </motion.span>
@@ -562,12 +621,12 @@ function Tile({
   );
 }
 
-/** Demo: the set on a dark stage. */
-export default function PixelAgentStatusDemo(overrides: Partial<PixelAgentStatusProps> = {}) {
+/** Demo: the set on its stage. By day the first swatch stands for the card's own ink. */
+export default function PixelAgentStatusDemo({ theme = "dark", color, ...overrides }: Partial<PixelAgentStatusProps> = {}) {
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center bg-black px-4 py-10 sm:px-10">
+    <div className={THEMES[theme].stage}>
       <div className="w-full max-w-5xl">
-        <PixelAgentStatus {...overrides} />
+        <PixelAgentStatus {...overrides} theme={theme} color={theme === "light" && color === PALETTES.dark.ink ? undefined : color} />
       </div>
     </div>
   );

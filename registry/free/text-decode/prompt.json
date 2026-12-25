@@ -24,7 +24,16 @@
     "scramble": "currentColor at 50% opacity",
     "flash": "#ffffff with text-shadow 0 0 12px at 30% via color-mix (flashColor prop)",
     "accent": "#7dd3a8 on the live dot only (semantic: live); nav index goes white/25 → white/60 on hover",
-    "rule": "white/9%"
+    "rule": "white/9%",
+    "light": {
+      "stage": "#fafafa",
+      "text": "#171719; muted ink/70, links ink/75",
+      "flash": "#000000 with text-shadow 0 0 9px at 26%: wet ink that dries (a pale flashColor is deepened to 3:1)",
+      "accent": "#0f8f5b on the live dot",
+      "rule": "ink/10",
+      "replay": "white pill, hairline ring, soft shadow"
+    },
+    "theme": "theme prop: \"dark\" (default, the values above) or \"light\""
   },
   "motion": {
     "stagger": "min(1000 / speed, 1100 / characters) ms, speed default 32 chars/s",

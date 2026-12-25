@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type Variants } from "motion/react";
 
 type Link = { label: string; href: string; /** Small mono note after the label, e.g. "2 open". */ note?: string; external?: boolean };
@@ -25,6 +25,8 @@ export type FooterWordmarkProps = {
   legalLinks?: Link[];
   /** Share of the cap height cut off by the bottom edge, 0–0.3. */
   clip?: number;
+  /** The surface: a near-black floor, or daylight paper with an ink wordmark. */
+  theme?: "dark" | "light";
 };
 
 /* ------------------------------------------------------------------ */
@@ -32,19 +34,85 @@ export type FooterWordmarkProps = {
 /* ------------------------------------------------------------------ */
 
 const COLORS = {
-  bg: "#050506",
-  ink: "#ffffff",
-  /** Text on the solid white pills. */
-  onInk: "#000000",
-  error: "#f87171",
-  errorText: "#fca5a5",
-  /** The wordmark's metal: white at the cap line fading into the floor. */
-  metal: [
-    { at: 0, color: "#ffffff", opacity: 0.9 },
-    { at: 0.55, color: "#a1a1aa", opacity: 0.5 },
-    { at: 1, color: "#3f3f46", opacity: 0.05 },
-  ],
+  dark: {
+    bg: "#050506",
+    ink: "#ffffff",
+    /** Text on the solid ink pills. */
+    onInk: "#000000",
+    error: "#f87171",
+    errorText: "#fca5a5",
+    /** The wordmark's metal: white at the cap line fading into the floor. */
+    metal: [
+      { at: 0, color: "#ffffff", opacity: 0.9 },
+      { at: 0.55, color: "#a1a1aa", opacity: 0.5 },
+      { at: 1, color: "#3f3f46", opacity: 0.05 },
+    ],
+  },
+  light: {
+    bg: "#f5f5f6",
+    ink: "#171719",
+    onInk: "#ffffff",
+    error: "#dc2626",
+    errorText: "#b91c1c",
+    /** By day the word is ink, thinning to a pale wash where it meets the floor. */
+    metal: [
+      { at: 0.3, color: "#171719", opacity: 1 },
+      { at: 0.62, color: "#2a2a2e", opacity: 0.74 },
+      { at: 1, color: "#3f3f46", opacity: 0 },
+    ],
+  },
 } as const;
+
+/** Every class that carries a neutral, once per surface. The rest of the markup is shared. */
+const THEMES = {
+  dark: {
+    stage: "flex min-h-dvh flex-col justify-end bg-black",
+    label: "font-mono text-[11px] uppercase tracking-[0.16em] text-white/65",
+    ring: "outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-(--fw-bg)",
+    hairline: "absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,rgb(255_255_255/0.2),transparent)]",
+    gridRule: "absolute inset-x-0 top-0 h-0.5 origin-left bg-white/15",
+    legal:
+      "relative mt-14 flex flex-col gap-3 py-5 font-mono text-[11px] uppercase tracking-[0.12em] text-white/65 @5xl:flex-row @5xl:items-center @5xl:justify-between",
+    legalRule: "absolute inset-x-0 top-0 h-px origin-left bg-white/[0.08]",
+    legalLink:
+      "inline-flex min-h-8 items-center outline-none transition-[color,transform] duration-150 hover:text-white focus-visible:underline active:scale-[0.97]",
+    note: "rounded-full bg-white/[0.08] px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white/80",
+    ping: "absolute inline-flex size-full animate-ping rounded-full bg-white opacity-40",
+    dot: "relative inline-flex size-2 rounded-full bg-white",
+    letter: "mt-2 max-w-[40ch] text-[15px] leading-relaxed text-white/60",
+    field: "flex h-14 items-center rounded-full border-2 bg-white/[0.04] p-1 pl-5 transition-colors duration-150 focus-within:bg-white/[0.07]",
+    fieldEdge: "border-white/15",
+    input: "min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-white/65",
+    submit:
+      "h-full shrink-0 rounded-full bg-(--fw-ink) px-5 text-[14px] font-semibold text-(--fw-on-ink) outline-none transition-transform duration-150 hover:-translate-y-px active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--fw-bg)",
+  },
+  light: {
+    stage: "flex min-h-dvh flex-col justify-end bg-white",
+    label: "font-mono text-[11px] uppercase tracking-[0.16em] text-[#171719]/70",
+    ring: "outline-none focus-visible:ring-2 focus-visible:ring-[#171719]/70 focus-visible:ring-offset-4 focus-visible:ring-offset-(--fw-bg)",
+    hairline: "absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,rgb(23_23_25/0.16),transparent)]",
+    gridRule: "absolute inset-x-0 top-0 h-0.5 origin-left bg-[#171719]",
+    legal:
+      "relative mt-14 flex flex-col gap-3 py-5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#171719]/70 @5xl:flex-row @5xl:items-center @5xl:justify-between",
+    legalRule: "absolute inset-x-0 top-0 h-px origin-left bg-[#171719]/10",
+    legalLink:
+      "inline-flex min-h-8 items-center outline-none transition-[color,transform] duration-150 hover:text-[#171719] focus-visible:underline active:scale-[0.97]",
+    note: "rounded-full bg-white px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#171719]/80 shadow-[0_0_0_1px_rgb(23_23_25/0.08),0_1px_2px_rgb(23_23_25/0.08)]",
+    ping: "absolute inline-flex size-full animate-ping rounded-full bg-[#171719] opacity-30",
+    dot: "relative inline-flex size-2 rounded-full bg-[#171719]",
+    letter: "mt-2 max-w-[40ch] text-[15px] leading-relaxed text-[#171719]/70",
+    field:
+      "flex h-14 items-center rounded-full border bg-white p-[5px] pl-[21px] shadow-[0_1px_2px_rgb(23_23_25/0.05),0_12px_28px_-16px_rgb(23_23_25/0.22)] transition-[border-color,box-shadow] duration-150 has-[input:focus]:shadow-[0_0_0_3px_rgb(23_23_25/0.08),0_12px_28px_-16px_rgb(23_23_25/0.28)]",
+    fieldEdge: "border-[#171719]/12 has-[input:focus]:border-[#171719]/45",
+    input: "min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-[#171719]/65",
+    submit:
+      "h-full shrink-0 rounded-full bg-(--fw-ink) px-5 text-[14px] font-semibold text-(--fw-on-ink) outline-none transition-[background-color,transform] duration-150 hover:-translate-y-px hover:bg-black active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#171719]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+  },
+} as const;
+
+type Theme = keyof typeof THEMES;
+/** The parts read their classes from here, so only the footer takes the prop. */
+const Look = createContext<(typeof THEMES)[Theme]>(THEMES.dark);
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 /**
@@ -114,9 +182,6 @@ const fade: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { duration: 0.15 } },
 };
-
-const MONO_LABEL = "font-mono text-[11px] uppercase tracking-[0.16em] text-white/65";
-const RING = "outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-(--fw-bg)";
 
 /* ------------------------------------------------------------------ */
 /* Hooks                                                               */
@@ -215,9 +280,19 @@ export function FooterWordmark({
     { label: "Accessibility", href: "#accessibility" },
   ],
   clip = 0.14,
+  theme = "dark",
 }: FooterWordmarkProps) {
   const reduce = !!useReducedMotion();
-  const vars = { "--fw-bg": COLORS.bg, "--fw-ink": COLORS.ink, "--fw-on-ink": COLORS.onInk, "--fw-error": COLORS.error, "--fw-error-text": COLORS.errorText } as CSSProperties;
+  const look = THEMES[theme];
+  const colors = COLORS[theme];
+  const vars = {
+    "--fw-bg": colors.bg,
+    "--fw-ink": colors.ink,
+    "--fw-on-ink": colors.onInk,
+    "--fw-error": colors.error,
+    "--fw-error-text": colors.errorText,
+    colorScheme: theme === "light" ? "light" : undefined,
+  } as CSSProperties;
 
   const clock = useRef<number | null>(null);
   const leadRef = useRef<HTMLDivElement>(null);
@@ -236,80 +311,82 @@ export function FooterWordmark({
 
   return (
     <footer style={vars} className="@container relative isolate overflow-hidden bg-(--fw-bg) text-(--fw-ink)">
-      {/* The top hairline fades out at both ends and draws from the centre. */}
-      <motion.div
-        aria-hidden="true"
-        initial="hidden"
-        animate={state(leadAt)}
-        variants={draw}
-        custom={at(leadAt, 0)}
-        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,rgb(255_255_255/0.2),transparent)]"
-      />
-      <div className="mx-auto max-w-[1440px] px-5 pt-16 @2xl:px-8 @2xl:pt-20 @5xl:px-12 @5xl:pt-24">
-        {/* Closing line + email */}
-        <motion.div ref={leadRef} initial="hidden" animate={state(leadAt)} className="flex flex-col gap-10 @3xl:flex-row @3xl:items-end @3xl:justify-between">
-          <div>
-            <h2 className="max-w-[17ch] font-display text-[clamp(2.4rem,1.3rem+4.4cqi,5.5rem)] font-bold leading-[0.95] tracking-[-0.05em]">
-              <span className="sr-only">{headline}</span>
-              <span aria-hidden="true">
-                {headline.split(" ").map((w, i, all) => (
-                  <span key={`${w}-${i}`}>
-                    <motion.span variants={v} custom={at(leadAt, i * T.word)} className="inline-block">
-                      {w}
-                    </motion.span>
-                    {i < all.length - 1 ? " " : null}
-                  </span>
-                ))}
-              </span>
-            </h2>
-            <EmailLink email={email} start={leadAt} reduce={reduce} />
-          </div>
-          <BackToTop start={leadAt} reduce={reduce} />
-        </motion.div>
-
-        {/* Columns */}
+      <Look value={look}>
+        {/* The top hairline fades out at both ends and draws from the centre. */}
         <motion.div
-          ref={gridRef}
+          aria-hidden="true"
           initial="hidden"
-          animate={state(gridAt)}
-          className="relative mt-16 grid grid-cols-2 gap-x-6 gap-y-12 pt-10 @2xl:grid-cols-4 @5xl:mt-24 @6xl:grid-cols-12 @6xl:gap-x-8"
-        >
-          <motion.span aria-hidden="true" variants={draw} custom={at(gridAt, 0)} className="absolute inset-x-0 top-0 h-0.5 origin-left bg-white/15" />
-          {columns.map((col, ci) => (
-            <LinkColumn key={col.title} column={col} delay={at(gridAt, ci * T.column)} reduce={reduce} />
-          ))}
-          <Visit address={address} city={city ?? cityOfZone(timeZone)} timeZone={timeZone} start={gridAt === null ? null : at(gridAt, columns.length * T.column)} reduce={reduce} />
-          <motion.div variants={v} custom={at(gridAt, (columns.length + 1) * T.column)} className="col-span-2 @2xl:col-span-4 @6xl:col-span-4 @6xl:col-start-9">
-            <Newsletter {...newsletter} onSubscribe={onSubscribe} reduce={reduce} />
+          animate={state(leadAt)}
+          variants={draw}
+          custom={at(leadAt, 0)}
+          className={look.hairline}
+        />
+        <div className="mx-auto max-w-[1440px] px-5 pt-16 @2xl:px-8 @2xl:pt-20 @5xl:px-12 @5xl:pt-24">
+          {/* Closing line + email */}
+          <motion.div ref={leadRef} initial="hidden" animate={state(leadAt)} className="flex flex-col gap-10 @3xl:flex-row @3xl:items-end @3xl:justify-between">
+            <div>
+              <h2 className="max-w-[17ch] font-display text-[clamp(2.4rem,1.3rem+4.4cqi,5.5rem)] font-bold leading-[0.95] tracking-[-0.05em]">
+                <span className="sr-only">{headline}</span>
+                <span aria-hidden="true">
+                  {headline.split(" ").map((w, i, all) => (
+                    <span key={`${w}-${i}`}>
+                      <motion.span variants={v} custom={at(leadAt, i * T.word)} className="inline-block">
+                        {w}
+                      </motion.span>
+                      {i < all.length - 1 ? " " : null}
+                    </span>
+                  ))}
+                </span>
+              </h2>
+              <EmailLink email={email} start={leadAt} reduce={reduce} />
+            </div>
+            <BackToTop start={leadAt} reduce={reduce} />
           </motion.div>
-        </motion.div>
 
-        {/* Legal */}
-        <motion.div
-          ref={legalRef}
-          initial="hidden"
-          animate={state(legalAt)}
-          className="relative mt-14 flex flex-col gap-3 py-5 font-mono text-[11px] uppercase tracking-[0.12em] text-white/65 @5xl:flex-row @5xl:items-center @5xl:justify-between"
-        >
-          <motion.span aria-hidden="true" variants={draw} custom={at(legalAt, 0)} className="absolute inset-x-0 top-0 h-px origin-left bg-white/[0.08]" />
-          <motion.p variants={v} custom={at(legalAt, 0.06)}>
-            {legal}
-          </motion.p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1">
-            {legalLinks.map((l, i) => (
-              <motion.li key={l.label} variants={v} custom={at(legalAt, 0.1 + i * T.link)}>
-                <a href={l.href} className="inline-flex min-h-8 items-center outline-none transition-[color,transform] duration-150 hover:text-white focus-visible:underline active:scale-[0.97]">
-                  {l.label}
-                </a>
-              </motion.li>
+          {/* Columns */}
+          <motion.div
+            ref={gridRef}
+            initial="hidden"
+            animate={state(gridAt)}
+            className="relative mt-16 grid grid-cols-2 gap-x-6 gap-y-12 pt-10 @2xl:grid-cols-4 @5xl:mt-24 @6xl:grid-cols-12 @6xl:gap-x-8"
+          >
+            <motion.span aria-hidden="true" variants={draw} custom={at(gridAt, 0)} className={look.gridRule} />
+            {columns.map((col, ci) => (
+              <LinkColumn key={col.title} column={col} delay={at(gridAt, ci * T.column)} reduce={reduce} />
             ))}
-          </ul>
-        </motion.div>
+            <Visit address={address} city={city ?? cityOfZone(timeZone)} timeZone={timeZone} start={gridAt === null ? null : at(gridAt, columns.length * T.column)} reduce={reduce} />
+            <motion.div variants={v} custom={at(gridAt, (columns.length + 1) * T.column)} className="col-span-2 @2xl:col-span-4 @6xl:col-span-4 @6xl:col-start-9">
+              <Newsletter {...newsletter} onSubscribe={onSubscribe} reduce={reduce} />
+            </motion.div>
+          </motion.div>
 
-        <div ref={markRef}>
-          <Wordmark text={wordmark} clip={clip} start={markAt} reduce={reduce} />
+          {/* Legal */}
+          <motion.div
+            ref={legalRef}
+            initial="hidden"
+            animate={state(legalAt)}
+            className={look.legal}
+          >
+            <motion.span aria-hidden="true" variants={draw} custom={at(legalAt, 0)} className={look.legalRule} />
+            <motion.p variants={v} custom={at(legalAt, 0.06)}>
+              {legal}
+            </motion.p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1">
+              {legalLinks.map((l, i) => (
+                <motion.li key={l.label} variants={v} custom={at(legalAt, 0.1 + i * T.link)}>
+                  <a href={l.href} className={look.legalLink}>
+                    {l.label}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <div ref={markRef}>
+            <Wordmark text={wordmark} metal={colors.metal} clip={clip} start={markAt} reduce={reduce} />
+          </div>
         </div>
-      </div>
+      </Look>
     </footer>
   );
 }
@@ -320,12 +397,13 @@ export function FooterWordmark({
 
 function EmailLink({ email, start, reduce }: { email: string; start: number | null; reduce: boolean }) {
   const at = (o: number) => (start ?? 0) + o;
+  const look = useContext(Look);
   return (
     <motion.a
       href={`mailto:${email}`}
       variants={reduce ? fade : reveal}
       custom={at(T.email)}
-      className={`group mt-8 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.25rem,0.9rem+1.6cqi,2.25rem)] font-semibold tracking-[-0.035em] transition-transform duration-150 active:scale-[0.99] ${RING}`}
+      className={`group mt-8 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.25rem,0.9rem+1.6cqi,2.25rem)] font-semibold tracking-[-0.035em] transition-transform duration-150 active:scale-[0.99] ${look.ring}`}
     >
       <span className="relative truncate pb-1">
         {email}
@@ -350,11 +428,12 @@ function EmailLink({ email, start, reduce }: { email: string; start: number | nu
 
 function BackToTop({ start, reduce }: { start: number | null; reduce: boolean }) {
   const at = (o: number) => (start ?? 0) + o;
+  const look = useContext(Look);
   return (
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}
-      className={`group flex shrink-0 items-center gap-3 self-start text-[15px] font-semibold transition-transform duration-150 active:scale-[0.97] @3xl:flex-col @3xl:items-end @3xl:self-end ${RING}`}
+      className={`group flex shrink-0 items-center gap-3 self-start text-[15px] font-semibold transition-transform duration-150 active:scale-[0.97] @3xl:flex-col @3xl:items-end @3xl:self-end ${look.ring}`}
     >
       <span className="relative flex size-14 items-center justify-center @5xl:size-20">
         {/* The ring draws along its path; non-scaling stroke keeps it 2px at both sizes. */}
@@ -388,9 +467,10 @@ function BackToTop({ start, reduce }: { start: number | null; reduce: boolean })
 
 function LinkColumn({ column, delay, reduce }: { column: Column; delay: number; reduce: boolean }) {
   const v = reduce ? fade : reveal;
+  const look = useContext(Look);
   return (
     <nav aria-label={column.title} className="@6xl:col-span-2">
-      <motion.h3 variants={v} custom={delay} className={MONO_LABEL}>
+      <motion.h3 variants={v} custom={delay} className={look.label}>
         {column.title}
       </motion.h3>
       <ul className="mt-4 space-y-1">
@@ -419,7 +499,7 @@ function LinkColumn({ column, delay, reduce }: { column: Column; delay: number; 
                   <path d="M3 9l6-6M4.5 3H9v4.5" />
                 </svg>
               ) : null}
-              {l.note ? <span className="rounded-full bg-white/[0.08] px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white/80">{l.note}</span> : null}
+              {l.note ? <span className={look.note}>{l.note}</span> : null}
               {l.external ? <span className="sr-only">(opens in a new tab)</span> : null}
             </a>
           </motion.li>
@@ -434,6 +514,7 @@ function Visit({ address, city, timeZone, start, reduce }: { address: string[]; 
   const v = reduce ? fade : reveal;
   const at = (o: number) => (start ?? 0) + o;
   const time = useMinuteOfDay(timeZone);
+  const look = useContext(Look);
   const minutes = useMotionValue(0);
   const text = useTransform(minutes, (m) => {
     const t = Math.round(m) % MINUTES_PER_DAY;
@@ -458,7 +539,7 @@ function Visit({ address, city, timeZone, start, reduce }: { address: string[]; 
 
   return (
     <div className="@6xl:col-span-2">
-      <motion.h3 variants={v} custom={at(0)} className={MONO_LABEL}>
+      <motion.h3 variants={v} custom={at(0)} className={look.label}>
         Visit
       </motion.h3>
       <motion.address variants={v} custom={at(0.05)} className="mt-4 text-balance text-[17px] not-italic leading-[1.45] tracking-[-0.015em]">
@@ -469,10 +550,10 @@ function Visit({ address, city, timeZone, start, reduce }: { address: string[]; 
         ))}
       </motion.address>
       <div className="mt-6">
-        <motion.p variants={v} custom={at(0.12)} className={`flex items-center gap-2 ${MONO_LABEL}`}>
+        <motion.p variants={v} custom={at(0.12)} className={`flex items-center gap-2 ${look.label}`}>
           <motion.span ref={dotRef} variants={reduce ? fade : pop} custom={at(0.3)} className="relative flex size-2">
-            {live && !reduce ? <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-40" /> : null}
-            <span className="relative inline-flex size-2 rounded-full bg-white" />
+            {live && !reduce ? <span className={look.ping} /> : null}
+            <span className={look.dot} />
           </motion.span>
           Local time{time?.zone ? ` · ${time.zone}` : ""}
         </motion.p>
@@ -489,6 +570,7 @@ function Visit({ address, city, timeZone, start, reduce }: { address: string[]; 
 
 function Newsletter({ title, body, placeholder, button, success, onSubscribe, reduce }: NewsletterCopy & { onSubscribe?: (email: string) => void; reduce: boolean }) {
   const id = useId();
+  const look = useContext(Look);
   const [value, setValue] = useState("");
   const [state, setState] = useState<"idle" | "error" | "done">("idle");
 
@@ -502,9 +584,9 @@ function Newsletter({ title, body, placeholder, button, success, onSubscribe, re
   return (
     <div className="@2xl:grid @2xl:grid-cols-2 @2xl:gap-x-8 @6xl:block">
       <div>
-        <h3 className={MONO_LABEL}>Newsletter</h3>
+        <h3 className={look.label}>Newsletter</h3>
         <p className="mt-4 font-sans text-[26px] font-semibold leading-none tracking-[-0.035em]">{title}</p>
-        <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-white/60">{body}</p>
+        <p className={look.letter}>{body}</p>
       </div>
       <div className="mt-5 min-h-[56px] @2xl:mt-9 @6xl:mt-5">
         <AnimatePresence mode="wait" initial={false}>
@@ -536,11 +618,7 @@ function Newsletter({ title, body, placeholder, button, success, onSubscribe, re
               <label htmlFor={id} className="sr-only">
                 Email address
               </label>
-              <div
-                className={`flex h-14 items-center rounded-full border-2 bg-white/[0.04] p-1 pl-5 transition-colors duration-150 focus-within:bg-white/[0.07] ${
-                  state === "error" ? "border-(--fw-error)" : "border-white/15"
-                }`}
-              >
+              <div className={`${look.field} ${state === "error" ? "border-(--fw-error)" : look.fieldEdge}`}>
                 <input
                   id={id}
                   data-demo="newsletter-email"
@@ -555,12 +633,12 @@ function Newsletter({ title, body, placeholder, button, success, onSubscribe, re
                     setValue(e.target.value);
                     if (state === "error") setState("idle");
                   }}
-                  className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-white/65"
+                  className={look.input}
                 />
                 <button
                   type="submit"
                   data-demo="newsletter-submit"
-                  className="h-full shrink-0 rounded-full bg-(--fw-ink) px-5 text-[14px] font-semibold text-(--fw-on-ink) outline-none transition-transform duration-150 hover:-translate-y-px active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--fw-bg)"
+                  className={look.submit}
                 >
                   {button}
                 </button>
@@ -576,6 +654,7 @@ function Newsletter({ title, body, placeholder, button, success, onSubscribe, re
   );
 }
 
+type Metal = (typeof COLORS)[Theme]["metal"];
 type Box = { x: number; w: number; asc: number };
 
 /**
@@ -585,7 +664,7 @@ type Box = { x: number; w: number; asc: number };
  * viewBox stops above the baseline so the letters sink into the floor. On
  * reveal the word rises out of that floor and sharpens.
  */
-function Wordmark({ text, clip, start, reduce }: { text: string; clip: number; start: number | null; reduce: boolean }) {
+function Wordmark({ text, metal, clip, start, reduce }: { text: string; metal: Metal; clip: number; start: number | null; reduce: boolean }) {
   const gradientId = `${useId()}-metal`;
   const ref = useRef<SVGTextElement>(null);
   const [box, setBox] = useState<Box>({ x: 0, w: text.length * ESTIMATE.advance, asc: ESTIMATE.ascent });
@@ -641,7 +720,7 @@ function Wordmark({ text, clip, start, reduce }: { text: string; clip: number; s
       >
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-            {COLORS.metal.map((s) => (
+            {metal.map((s) => (
               <stop key={s.at} offset={s.at} stopColor={s.color} stopOpacity={s.opacity} />
             ))}
           </linearGradient>
@@ -659,12 +738,12 @@ function Wordmark({ text, clip, start, reduce }: { text: string; clip: number; s
 /* ------------------------------------------------------------------ */
 
 /** Demo: the footer at the foot of a quiet page, with a short run-up so its reveal plays as it arrives. */
-export default function FooterWordmarkDemo(overrides: Partial<FooterWordmarkProps> = {}) {
+export default function FooterWordmarkDemo({ theme = "dark", ...overrides }: Partial<FooterWordmarkProps> = {}) {
   return (
-    <div className="flex min-h-dvh flex-col justify-end bg-black">
+    <div className={THEMES[theme].stage}>
       {/* A short run-up of empty page, so the reveal plays as the footer arrives. */}
       <div aria-hidden className="h-28" />
-      <FooterWordmark {...overrides} />
+      <FooterWordmark {...overrides} theme={theme} />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-Build a developer-tool hero in React + Tailwind CSS v4 with `motion/react`. On the left, a confident headline; on the right, a terminal in which an AI agent ships a real change on a loop. Dark, exact, quietly alive, and monochrome: the only colour is the confirmation when you copy the install command. It's the hero section alone: no brand bar, nav or release announcement inside it.
+Build a developer-tool hero in React + Tailwind CSS v4 with `motion/react`. On the left, a confident headline; on the right, a terminal in which an AI agent ships a real change on a loop. Exact, quietly alive, dark by default with a light version, and monochrome: the only colour is the confirmation when you copy the install command. It's the hero section alone: no brand bar, nav or release announcement inside it.
 
 **Tokens** (one `COLORS` object at the top, written to CSS variables on the root; no inline hex in class names)
 - Page `#09090b`, terminal and chip surface `#0f0f11`, ink `#f4f4f5`, text on light surfaces `#09090b`.
@@ -39,6 +39,11 @@ Build a developer-tool hero in React + Tailwind CSS v4 with `motion/react`. On t
 **Accessibility**
 - A real `h1` labels the section. The terminal body is a `role="log"` with `aria-live="off"`; the pause button has `aria-pressed` and a label; the copy chip has a descriptive label and a polite live region for "Copied".
 - Focus rings 2px in ink, offset 3px, instant.
+
+**Light theme** (`theme="light"`, default `"dark"`)
+- Page `#f7f7f8`, terminal and chip `#ffffff`, ink `#171719`, text on the ink button white. The dimmed phrase is a solid `#77777e`, so overlapping letters don't darken.
+- The terminal is lit from above: ink/10 border and three soft drops, no inset highlight. Its tab bar and status bar are tinted ink/3.5; the open tab is pure white and covers the bar's hairline, so tab and body read as one sheet of paper.
+- Grid lines ink/5. The button lightens to `#303034` on hover. The install chip gets a small shadow, and its "Copied" chip picks black or white text by the accent's luminance. The scrollbar thumb is ink/20.
 
 **Don't**
 - No lime, amber or green terminal colours, no glow blobs, no gradient edges or button glows.

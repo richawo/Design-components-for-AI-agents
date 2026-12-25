@@ -1,4 +1,4 @@
-Build a closing call-to-action section in React + Tailwind CSS v4 with `motion/react` and a plain 2D canvas. It's a dark panel where light rises over a horizon drawn in ordered dither: one colour reduced to five levels and a Bayer pattern, like a print or an early display. Monochrome silver by default; a single `accent` prop recolours the whole light. Calm, graphic and premium; nothing like the usual glowing blob or a stock orange sunset.
+Build a closing call-to-action section in React + Tailwind CSS v4 with `motion/react` and a plain 2D canvas. It's a panel, dark by default, where light rises over a horizon drawn in ordered dither: one colour reduced to five levels and a Bayer pattern, like a print or an early display. Monochrome silver by default; a single `accent` prop recolours the whole light. By day the same idea is a printed dawn on white. Calm, graphic and premium; nothing like the usual glowing blob or a stock orange sunset.
 
 **Panel**
 - `@container` on the section (black), with 12 / 20 / 24px padding on an inner box (`@xl`, `@5xl`): a container can't query itself.
@@ -40,6 +40,13 @@ Build a closing call-to-action section in React + Tailwind CSS v4 with `motion/r
 
 **Accessibility**
 - The canvas is decorative and `aria-hidden`. Focus rings are white, 2px, with a 4px offset. The copy meets AA on the panel.
+
+**Light theme** (`theme="light"`, default `"dark"`): a dawn, not the night inverted
+- Page white, panel `#f7f7f8` with an ink/7 ring. Here the dither is ink on paper and the sun is the one thing never printed: a pure white disc, the brightest thing on the panel, with colour gathered around it.
+- A separate pure `shadeDawn()`: disc radius `min(13% height, 17% width)`, its centre rising from 1.2 radii below the line to 0.06, so a clean half-disc sits on the horizon. Around it, a round dome of colour `1.04 · exp(−3.4 · d²) − 0.04`, times 0.84, over `rx = 50% width`, `ry = min(30% height, 40% width)`, plus a thin band of haze lying on the line.
+- Below the line, a faint mirrored sky in scanlines (every third row almost clean), parted by the sun's path: a white column as wide as the disc at the line, narrowing and breaking into ripples toward the viewer.
+- Default accent `#8b8b93` (graphite). Levels: panel, 22%, 50%, accent, then accent mixed 22% toward ink. The hairline is ink at up to 60%. The shimmer runs at about a third of its night strength.
+- Copy is ink on the clean sky: body ink/70, eyebrow ink/70, notes ink/80, closing phrase `#7c7c83`. Primary is an ink pill (hover `#303034`), secondary is white glass with an ink/12 ring, focus outlines are ink.
 
 **Don't**
 - No multi-colour sunset ramp, glowing planet arc, purple-blue blob, concentric rings, sparkles, coloured button glow or magnetic buttons.

@@ -9,8 +9,8 @@ Build a theme toggle in React 19 + Tailwind CSS v4 + motion/react: a 36px sun/mo
 - Segment labels Geist 13px / 500. Readouts mono 11px uppercase, tracking 0.08em. Stage headline display 22px / 600 / −0.03em / 1.15; body 15px / 1.6, measure 52ch.
 
 **Colour**
-- Monochrome. Dark: ink #ededef, secondary #a0a0a8, hover wash rgba(255,255,255,0.06), well rgba(255,255,255,0.04), hairline rgba(255,255,255,0.09), selected pill rgba(255,255,255,0.1) with an inset top highlight. Light: ink #111113, secondary #6b6b73, wash rgba(0,0,0,0.05), well rgba(0,0,0,0.035), pill #ffffff with a 1px shadow ring.
-- Stage: #08080a / card #0f0f11 in dark, #f6f6f4 / #ffffff in light. No accent colour; the theme is the content.
+- Monochrome. Dark: ink #ededef, secondary #a0a0a8, hover wash rgba(255,255,255,0.06), well rgba(255,255,255,0.04), hairline rgba(255,255,255,0.09), selected pill rgba(255,255,255,0.1) with an inset top highlight. Light: ink #111113, secondary #5f5f67, wash rgba(0,0,0,0.05), well rgba(0,0,0,0.035), pill #ffffff with a 1px shadow ring.
+- Stage: #08080a / card #0f0f11 in dark, #f5f5f6 / #ffffff in light, where the card sits on a small layered shadow. No accent colour; the theme is the content.
 
 **Motion**
 - Glyphs cross-rotate in one box over 450ms on cubic-bezier(0.2,0,0,1): the leaver turns ±90° and shrinks to 0.5 while fading; the arriver turns in from the opposite side. As the sun arrives its rays extend from the disc one after another (scale 0 → 1, 260ms, 120ms + 28ms per ray). All transitions, so a double-tap reverses mid-turn.
@@ -23,6 +23,9 @@ Build a theme toggle in React 19 + Tailwind CSS v4 + motion/react: a 36px sun/mo
 - Icon button: `aria-label` names the action ("Switch to light theme"), `aria-pressed` reflects dark, plus a matching `title`.
 - Segmented: `role="radiogroup"` labelled "Theme"; segments are `role="radio"` with `aria-checked` and roving tabindex; arrow keys, Home and End move and select. Icon-only segments keep accessible names and tooltips.
 - Focus-visible: a 2px ring in the ink colour, offset 2px, no transition. System mode listens to `prefers-color-scheme` changes live.
+
+**Starting theme**
+- `theme` (`"dark"` by default) is where an uncontrolled toggle starts. When the prop changes, the toggle and the stage follow it; a press still wins after that. Put `data-theme` on each root so the resolved theme is readable from outside.
 
 **Don't**
 - Don't animate the whole page with a CSS transition on every colour property, and don't leave global view-transition overrides active outside your own reveal.

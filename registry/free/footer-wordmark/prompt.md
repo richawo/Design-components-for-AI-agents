@@ -1,7 +1,7 @@
-Build a big studio footer in React + Tailwind CSS (v4, container queries) with `motion/react`. It's a dark slab that ends the page with a closing line, link columns, a newsletter, a live local clock and a giant wordmark fitted exactly to the container and sliced off at the floor. It reveals once as it scrolls into view, choreographed block by block.
+Build a big studio footer in React + Tailwind CSS (v4, container queries) with `motion/react`. It's a slab, near-black by default with a daylight version, that ends the page with a closing line, link columns, a newsletter, a live local clock and a giant wordmark fitted exactly to the container and sliced off at the floor. It reveals once as it scrolls into view, choreographed block by block.
 
 **Layout**
-- `footer` is the `@container`, in `#050506` with white text. A 1px hairline across the top fades out at both ends. No glow or radial light. The inner container is `max-w-[1440px]` with 20/32/48px side padding and 64/80/96px top padding (`@2xl`, `@5xl`). Everything aligns to the same left and right edges, the wordmark included.
+- `footer` is the `@container`, in `#050506` with white text (values here describe the dark theme; the light one is below). A 1px hairline across the top fades out at both ends. No glow or radial light. The inner container is `max-w-[1440px]` with 20/32/48px side padding and 64/80/96px top padding (`@2xl`, `@5xl`). Everything aligns to the same left and right edges, the wordmark included.
 - Row 1: the closing line ("Got a brief, a hunch or a half-built thing?") at max 17ch, then a large mailto link with a 40–48px white circle holding a black arrow. On the right from `@3xl`, a "Back to top" button: a 56px (80px at `@5xl`) circle drawn as an SVG ring (2px white/15%, non-scaling stroke) with an up arrow and a mono label under it. On mobile it sits in a row, circle first.
 - Row 2: a 2px `white/15%` rule, 40px of padding, then a grid: 2 columns on mobile, 4 at `@2xl`, 12 at `@6xl` (1152px; at 1024 the 12-column split cramps the clock). Three link columns (Studio, Work, Elsewhere) and a Visit column each take 2 of the 12; the newsletter takes columns 9–12. Below `@6xl` the newsletter spans the full row and splits in two: copy left, form right.
 - Row 3: a 1px `white/8%` rule, then the legal line and legal links in mono 11px uppercase, splitting left/right from `@5xl`.
@@ -39,6 +39,13 @@ Build a big studio footer in React + Tailwind CSS (v4, container queries) with `
 - The email input has an sr-only label, `aria-invalid`, and an `aria-describedby` pointing at a polite live error. The success message is `role="status"`.
 - External links open in a new tab and carry sr-only "(opens in a new tab)". The wordmark SVG is `aria-hidden` (the brand is named elsewhere).
 - Visible focus: white/60 rings offset on black.
+
+**Light theme** (`theme="light"`, default `"dark"`)
+- Floor `#f5f5f6`, ink `#171719`, on a white page. Buttons and the subscribe pill become solid ink with white text (hover `#000`). Muted text is ink at 70%, the placeholder 65%.
+- The rule under the closing line is full ink, 2px: by day it's the strongest line on the page. Other hairlines are ink at 10%.
+- The input is a white pill with a 1px ink/12 edge and a soft layered shadow; on focus the edge goes to ink/45 with a 3px ink/8 halo. Error border `#dc2626`, error text `#b91c1c`. Tags are white pills with a hairline ring.
+- The wordmark is solid ink down to 30% of its height, then thins to nothing at the floor, like a word standing in mist.
+- Focus rings are ink/70. Set `color-scheme: light`. Keep both sets of classes in one THEMES map and the raw colours in COLORS.
 
 **Don't**
 - Don't size the wordmark with a guessed `vw` value. It must be measured, or it will overflow or fall short.

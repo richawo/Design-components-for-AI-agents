@@ -45,7 +45,7 @@
     },
     "light": {
       "ink": "#111113",
-      "soft": "#6b6b73",
+      "soft": "#5f5f67",
       "wash": "rgba(0,0,0,0.05)",
       "well": "rgba(0,0,0,0.035)",
       "hair": "rgba(0,0,0,0.08)",
@@ -53,8 +53,9 @@
     },
     "stage": {
       "dark": "#08080a / #0f0f11",
-      "light": "#f6f6f4 / #ffffff"
-    }
+      "light": "#f5f5f6 / #ffffff, small layered shadow under the card"
+    },
+    "startingTheme": "theme prop: \"dark\" (default) or \"light\"; changing it moves the toggle and the stage, a press still wins after that"
   },
   "motion": {
     "glyphs": "cross-rotate ±90°, scale 0.5, fade, 450ms cubic-bezier(0.2,0,0,1); rays extend 0→1 over 260ms from 120ms, 28ms apart",

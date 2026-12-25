@@ -1,6 +1,6 @@
 {
   "component": "CtaHorizon",
-  "intent": "A closing call to action on a dark panel where light rises over a horizon drawn in ordered (Bayer) dither: one colour quantised into five levels, a crisp horizon hairline and a scanline reflection. Monochrome silver by default; one accent prop recolours the whole light.",
+  "intent": "A closing call to action on a panel, dark or light, where light rises over a horizon drawn in ordered (Bayer) dither: one colour quantised into five levels, a crisp horizon hairline and a scanline reflection. Monochrome silver by default; one accent prop recolours the whole light.",
   "platform": "web",
   "stack": [
     "React 19",
@@ -46,7 +46,18 @@
     "levels": "panel -> mix(panel, accent, 0.22) -> mix(panel, accent, 0.5) -> accent -> mix(accent, white, 0.65), chosen per cell with an 8x8 Bayer threshold",
     "hairline": "white up to 70% under the sun, fading to 0 within 38% of the width either side",
     "copyFade": "panel -> 92% at 42% -> transparent at 72%",
-    "buttons": "white primary, dark-glass secondary; no coloured glow anywhere"
+    "buttons": "white primary, dark-glass secondary; no coloured glow anywhere",
+    "light": {
+      "page": "#ffffff",
+      "panel": "#f7f7f8, ink/7 ring",
+      "idea": "a printed dawn: dither is ink on paper and the sun is bare white, half risen, with a rippling path of light in the water",
+      "accent": "default graphite #8b8b93",
+      "levels": "panel -> 22% -> 50% -> accent -> mix(accent, ink, 0.22)",
+      "hairline": "ink up to 60%",
+      "copy": "headline #171719, closing phrase #7c7c83, body ink/70, notes ink/80",
+      "buttons": "ink primary (hover #303034), white-glass secondary with an ink/12 ring"
+    },
+    "theme": "theme prop: \"dark\" (default, the values above) or \"light\""
   },
   "motion": {
     "timeline": "one T object from the moment 35% of the panel is in view: panel fade 0, eyebrow 0.08 (its rules draw outward at 0.18), headline words 0.14 + 15ms each with the muted clause a 70ms beat later, body 0.30, primary 0.38, secondary 0.43, light rises 0.36 -> 1.31, notes 0.62 + 60ms each",

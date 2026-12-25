@@ -32,7 +32,15 @@
     "error": "#f87171",
     "grid": "unlit dots currentColor at 7%",
     "gallery": "card #0b0b0c, line white/8%, dividers white/6% drawn as each tile's own 1px ring, ink #f4f4f5, muted #a1a1aa, faint #8a8a93, tile hover #111113; tokens in one PALETTE object",
-    "never": "a hue per state (no orange, peach or blue)"
+    "never": "a hue per state (no orange, peach or blue)",
+    "light": {
+      "done": "#0a8f62",
+      "error": "#dc2626",
+      "idle": "#74747d",
+      "glow": "none: the blurred copy drops 3.4 units at 20% as a small shadow",
+      "gallery": "card #ffffff on #f4f4f5 with a layered shadow, line ink/8%, dividers ink/5.5%, ink #171719, muted #55555d, faint #6b6b74, tile hover #f7f7f8"
+    },
+    "theme": "theme prop: \"dark\" (default, the values above) or \"light\""
   },
   "motion": {
     "thinking": "a comet with a 5-step tail circles a 16-cell square around a dim core",

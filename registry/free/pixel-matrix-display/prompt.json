@@ -31,7 +31,17 @@
     "dotOn": "#f5f5f0 (prop)",
     "bloom": "shadowBlur in dot colour, grows with brightness level",
     "tokens": "PALETTE: panel #070707, line white/8%, off dots white/5.5%, caption white/45%, controls white/60% (hover white, bg white/6%), progress track white/10% fill the dot colour at 70%, mic blocked #f87171; exposed as --pmd-* CSS variables",
-    "accent": "color prop (default #f5f5f0) is the one accent: lit dots, bloom, the progress line and the live mic dot"
+    "accent": "color prop (default #f5f5f0) is the one accent: lit dots, bloom, the progress line and the live mic dot",
+    "light": {
+      "panel": "#ffffff on a #f4f4f5 stage, ink/9 border, layered soft shadow, faint shade inside the lip",
+      "dotOff": "ink/7.5%",
+      "dotOn": "#171719 (a pale color prop is deepened to 3:1)",
+      "bloom": "none: lit dots cast a short shadow, 0.14 pitch down, 0.3 pitch blur",
+      "caption": "ink/70",
+      "controls": "ink/70, hover ink on ink/6",
+      "micBlocked": "#b91c1c"
+    },
+    "theme": "theme prop: \"dark\" (default, the values above) or \"light\""
   },
   "motion": {
     "sceneInterval": 4800,

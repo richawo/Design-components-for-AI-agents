@@ -63,8 +63,13 @@ export type TextDecodeProps = {
   speed?: number;
   /** "auto" (case-aware letters and digits), a preset ("symbols", "blocks", "binary", "hex") or your own string of glyphs. */
   glyphs?: TextDecodeGlyphs;
-  /** Colour of the brief flash as each character lands. */
+  /**
+   * Colour of the brief flash as each character lands. Leave it out for the theme's own: a white
+   * spark by night, wet black ink by day. On a light surface a pale colour is deepened to read.
+   */
   flashColor?: string;
+  /** The surface the text sits on. The text itself takes its colour from `className` or its parent. */
+  theme?: "dark" | "light";
   /** Milliseconds to wait before the on-view decode. Stagger several lines with this. */
   delay?: number;
   /** Change this value to replay the decode. */
@@ -82,12 +87,45 @@ type Phase = 0 | 1 | 2; // waiting, scrambling, resolved
 const MAX_SWEEP = 1100;
 const GLYPH_MS = 56;
 
+/** The landing: a spark of light on a dark surface; on a light one, ink that is wet for a moment and then dries. */
+const FLASH = {
+  dark: { color: "#ffffff", halo: "0 0 12px", strength: 30 },
+  light: { color: "#000000", halo: "0 0 9px", strength: 26 },
+} as const;
+
+/**
+ * Daylight only: lowers a colour's lightness, keeping its hue, until it stands
+ * 3:1 against white. A pale screen colour would vanish on paper. Colours that
+ * already print, and anything that isn't a hex value, pass through untouched.
+ */
+function printable(color: string) {
+  const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(color.trim())?.[1];
+  if (!hex) return color;
+  const rgb = (hex.length === 3 ? hex.replace(/./g, "$&$&") : hex).match(/../g)!.map((c) => parseInt(c, 16) / 255);
+  const top = Math.max(...rgb);
+  const low = Math.min(...rgb);
+  const light = (top + low) / 2;
+  const sat = top === low ? 0 : (top - low) / (1 - Math.abs(2 * light - 1));
+  const at = (l: number) => {
+    const chroma = (1 - Math.abs(2 * l - 1)) * sat;
+    return rgb.map((c) => (top === low ? l : l + chroma * ((c - low) / (top - low) - 0.5)));
+  };
+  const contrast = (c: number[]) => {
+    const [r, g, b] = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+  };
+  let l = light;
+  while (l > 0 && contrast(at(l)) < 3) l -= 0.01;
+  return l === light ? color : `rgb(${at(l).map((c) => Math.round(c * 255)).join(" ")})`;
+}
+
 export function TextDecode({
   text = "Signal found at 1420 MHz.",
   trigger = "both",
   speed = 32,
   glyphs = "auto",
-  flashColor = "#ffffff",
+  flashColor: flashProp,
+  theme = "dark",
   delay = 0,
   replayKey,
   as = "span",
@@ -96,6 +134,8 @@ export function TextDecode({
   onDone,
 }: TextDecodeProps) {
   const reduce = useReducedMotion() ?? false;
+  const flash = FLASH[theme];
+  const flashColor = !flashProp ? flash.color : theme === "light" ? printable(flashProp) : flashProp;
   const rootRef = useRef<HTMLElement | null>(null);
   const cellRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const raf = useRef(0);
@@ -146,7 +186,7 @@ export function TextDecode({
       base.style.opacity = "1";
       over.textContent = (cells[i] as { ch: string }).ch;
       over.style.color = flashColor;
-      over.style.textShadow = `0 0 12px color-mix(in srgb, ${flashColor} 30%, transparent)`;
+      over.style.textShadow = `${flash.halo} color-mix(in srgb, ${flashColor} ${flash.strength}%, transparent)`;
       over.style.opacity = "1";
       over
         .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 560, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" })
@@ -368,8 +408,34 @@ const DEFAULT_HEADLINE_LINES = "Signal found\nat 1420 MHz.";
 
 const links = ["Archive", "Observations", "Instruments", "Contact"];
 
-/** Semantic only: the status line is live. Everything else is white at stepped opacities. */
-const LIVE = "#7dd3a8";
+/** Semantic only: the status line is live. Everything else is one ink at stepped opacities. */
+const LIVE = { dark: "#7dd3a8", light: "#0f8f5b" } as const;
+
+/** The stage's classes, once per surface. */
+const THEMES = {
+  dark: {
+    stage: "flex min-h-dvh w-full items-center justify-center bg-black px-5 py-16 text-white sm:px-10",
+    eyebrow: "font-mono text-[11px] uppercase tracking-[0.18em] text-white/65",
+    headline: "font-display text-[clamp(2.75rem,1.1rem+6.2cqi,6.5rem)] font-medium leading-[0.95] tracking-[-0.045em] text-white",
+    status: "mt-9 flex items-start gap-3 font-mono text-[12.5px] leading-[1.6] text-white/65 @xl:text-[13px]",
+    rule: "absolute inset-x-0 top-0 h-px origin-left bg-white/[0.09]",
+    link: "group inline-flex h-11 items-center gap-2.5 rounded-[6px] px-2 font-mono text-[12px] uppercase tracking-[0.14em] text-white/65 outline-none transition-colors duration-150 hover:text-white focus-visible:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:translate-y-px",
+    number: "tabular-nums text-white/65 transition-colors duration-150 group-hover:text-white/65",
+    replay:
+      "group inline-flex h-11 items-center gap-2 self-start rounded-full px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/65 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] outline-none transition-[color,background-color,scale] duration-150 hover:bg-white/[0.04] hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-[0.97] @xl:self-auto",
+  },
+  light: {
+    stage: "flex min-h-dvh w-full items-center justify-center bg-[#fafafa] px-5 py-16 text-[#171719] [color-scheme:light] sm:px-10",
+    eyebrow: "font-mono text-[11px] uppercase tracking-[0.18em] text-[#171719]/70",
+    headline: "font-display text-[clamp(2.75rem,1.1rem+6.2cqi,6.5rem)] font-medium leading-[0.95] tracking-[-0.045em] text-[#171719]",
+    status: "mt-9 flex items-start gap-3 font-mono text-[12.5px] leading-[1.6] text-[#171719]/70 @xl:text-[13px]",
+    rule: "absolute inset-x-0 top-0 h-px origin-left bg-[#171719]/10",
+    link: "group inline-flex h-11 items-center gap-2.5 rounded-[6px] px-2 font-mono text-[12px] uppercase tracking-[0.14em] text-[#171719]/75 outline-none transition-colors duration-150 hover:text-[#171719] focus-visible:text-[#171719] focus-visible:ring-2 focus-visible:ring-[#171719]/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafafa] active:translate-y-px",
+    number: "tabular-nums text-[#171719]/65 transition-colors duration-150 group-hover:text-[#171719]/65",
+    replay:
+      "group inline-flex h-11 items-center gap-2 self-start rounded-full bg-white px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#171719]/75 shadow-[0_0_0_1px_rgba(23,23,25,0.09),0_1px_2px_rgba(23,23,25,0.06),0_8px_18px_-12px_rgba(23,23,25,0.24)] outline-none transition-[color,box-shadow,scale] duration-150 hover:text-[#171719] hover:shadow-[0_0_0_1px_rgba(23,23,25,0.16),0_1px_2px_rgba(23,23,25,0.08),0_12px_22px_-12px_rgba(23,23,25,0.32)] focus-visible:ring-2 focus-visible:ring-[#171719]/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafafa] active:scale-[0.97] @xl:self-auto",
+  },
+} as const;
 const EASE = [0.22, 1, 0.36, 1] as const;
 const READING_MS = 4200;
 
@@ -418,8 +484,10 @@ function useReadings(ref: RefObject<HTMLElement | null>) {
   return readings[reading];
 }
 
-/** The decode on its stage. Overrides (the page's Customize panel) go to the headline; any change to the effect replays the whole frame so it can be seen. */
-function TextDecodeDemo(overrides: Partial<TextDecodeProps> = {}) {
+/** The decode on its stage. Overrides (the page's Customize panel) go to the headline; any change to the effect replays the whole frame so it can be seen. The first flash swatch stands for the theme's own. */
+function TextDecodeDemo({ theme = "dark", flashColor: flash, ...overrides }: Partial<TextDecodeProps> = {}) {
+  const look = THEMES[theme];
+  const flashColor = flash === FLASH.dark.color ? undefined : flash;
   const [replay, setReplay] = useState(0);
   const reduce = useReducedMotion() ?? false;
   const stageRef = useRef<HTMLDivElement>(null);
@@ -429,7 +497,7 @@ function TextDecodeDemo(overrides: Partial<TextDecodeProps> = {}) {
   const v = reduce ? fade : rise;
 
   // Tuning the effect (glyphs, speed, flash) replays the frame; typing new text is handled by the component itself.
-  const { glyphs, speed, flashColor } = overrides;
+  const { glyphs, speed } = overrides;
   // Compared against the previous values (not a first-run flag) so React StrictMode's double-invoked effects never replay on mount.
   const prevTune = useRef({ glyphs, speed, flashColor });
   useEffect(() => {
@@ -445,7 +513,7 @@ function TextDecodeDemo(overrides: Partial<TextDecodeProps> = {}) {
   const { text: _text, ...headlineOverrides } = overrides;
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center bg-black px-5 py-16 text-white sm:px-10">
+    <div className={look.stage}>
       <motion.div ref={stageRef} initial="hidden" animate={inView ? "show" : "hidden"} className="@container w-full max-w-[960px]">
         <TextDecode
           as="p"
@@ -454,7 +522,8 @@ function TextDecodeDemo(overrides: Partial<TextDecodeProps> = {}) {
           glyphs={glyphs}
           flashColor={flashColor}
           replayKey={replay}
-          className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/65"
+          theme={theme}
+          className={look.eyebrow}
         />
 
         <TextDecode
@@ -463,21 +532,23 @@ function TextDecodeDemo(overrides: Partial<TextDecodeProps> = {}) {
           delay={DEMO_T.heading * 1000}
           speed={26}
           replayKey={replay}
-          className={`mt-6 ${customText ? "max-w-[14em] text-balance" : ""} font-display text-[clamp(2.75rem,1.1rem+6.2cqi,6.5rem)] font-medium leading-[0.95] tracking-[-0.045em] text-white`}
+          theme={theme}
+          flashColor={flashColor}
+          className={`mt-6 ${customText ? "max-w-[14em] text-balance" : ""} ${look.headline}`}
           {...headlineOverrides}
           text={customText ? overrides.text : DEFAULT_HEADLINE_LINES}
         />
 
-        <p className="mt-9 flex items-start gap-3 font-mono text-[12.5px] leading-[1.6] text-white/65 @xl:text-[13px]">
+        <p className={look.status}>
           <motion.span aria-hidden="true" variants={reduce ? fade : pop} custom={DEMO_T.dot} className="relative mt-[7px] flex size-1.5 shrink-0">
-            {!reduce && <span className="absolute inset-0 animate-ping rounded-full opacity-60" style={{ background: LIVE }} />}
-            <span className="relative size-1.5 rounded-full" style={{ background: LIVE }} />
+            {!reduce && <span className="absolute inset-0 animate-ping rounded-full opacity-60" style={{ background: LIVE[theme] }} />}
+            <span className="relative size-1.5 rounded-full" style={{ background: LIVE[theme] }} />
           </motion.span>
-          <TextDecode text={reading} trigger="view" glyphs={picked ?? "binary"} flashColor={flashColor} delay={DEMO_T.status * 1000} speed={60} replayKey={replay} />
+          <TextDecode theme={theme} text={reading} trigger="view" glyphs={picked ?? "binary"} flashColor={flashColor} delay={DEMO_T.status * 1000} speed={60} replayKey={replay} />
         </p>
 
         <div className="relative mt-14 flex flex-col gap-6 pt-5 @xl:flex-row @xl:items-center @xl:justify-between">
-          <motion.span aria-hidden="true" variants={reduce ? fade : drawX} custom={DEMO_T.rule} className="absolute inset-x-0 top-0 h-px origin-left bg-white/[0.09]" />
+          <motion.span aria-hidden="true" variants={reduce ? fade : drawX} custom={DEMO_T.rule} className={look.rule} />
           <nav aria-label="Observatory">
             <ul className="-mx-2 grid grid-cols-2 gap-x-2 gap-y-1 @md:flex @md:flex-wrap @md:gap-x-4">
               {links.map((l, i) => (
@@ -485,12 +556,12 @@ function TextDecodeDemo(overrides: Partial<TextDecodeProps> = {}) {
                   <a
                     href={`#${l.toLowerCase()}`}
                     data-demo={`link-${l.toLowerCase()}`}
-                    className="group inline-flex h-11 items-center gap-2.5 rounded-[6px] px-2 font-mono text-[12px] uppercase tracking-[0.14em] text-white/65 outline-none transition-colors duration-150 hover:text-white focus-visible:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:translate-y-px"
+                    className={look.link}
                   >
-                    <span aria-hidden="true" className="tabular-nums text-white/65 transition-colors duration-150 group-hover:text-white/65">
+                    <span aria-hidden="true" className={look.number}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <TextDecode text={l} trigger="hover" glyphs={picked ?? "symbols"} flashColor={flashColor} speed={40} />
+                    <TextDecode theme={theme} text={l} trigger="hover" glyphs={picked ?? "symbols"} flashColor={flashColor} speed={40} />
                   </a>
                 </motion.li>
               ))}
@@ -502,7 +573,7 @@ function TextDecodeDemo(overrides: Partial<TextDecodeProps> = {}) {
             variants={v}
             custom={DEMO_T.replay}
             onClick={() => setReplay((r) => r + 1)}
-            className="group inline-flex h-11 items-center gap-2 self-start rounded-full px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/65 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] outline-none transition-[color,background-color,scale] duration-150 hover:bg-white/[0.04] hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-[0.97] @xl:self-auto"
+            className={look.replay}
           >
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45">
               <path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

@@ -51,6 +51,11 @@ Build a pixel status set for AI agents in React + Tailwind CSS v4: eight animate
 - Each glyph is `role="img"` with a label: Thinking, Searching, … Needs attention.
 - Shape and text always accompany colour.
 
+**Light theme** (`theme="light"` on both exports, default `"dark"`)
+- Work in progress still draws in `currentColor`. Outcomes deepen so they read on white: done `#0a8f62`, error `#dc2626`, idle `#74747d`, exported as `STATE_COLORS_LIGHT`.
+- Nothing glows by day. The blurred copy of the lit cells drops 3.4 units and falls to 20% opacity, so each dot casts a small shadow like a raised key.
+- Card `#ffffff` on a `#f4f4f5` stage with a layered soft shadow, ink `#171719`, muted `#55555d`, faint `#6b6b74`, hairlines ink at 8%, tile dividers 5.5%, tile hover `#f7f7f8`. Focus outlines are ink/70.
+
 **Avoid**
 - GIFs or sprite sheets.
 - Emoji.

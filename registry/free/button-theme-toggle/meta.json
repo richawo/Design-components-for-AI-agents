@@ -25,7 +25,7 @@
     {
       "name": "mode",
       "type": "\"light\" | \"dark\" | \"system\"",
-      "description": "The chosen mode; System follows prefers-color-scheme live. Uncontrolled when omitted (starts dark)."
+      "description": "The chosen mode; System follows prefers-color-scheme live. Uncontrolled when omitted (starts at theme)."
     },
     {
       "name": "onModeChange",
@@ -66,6 +66,12 @@
       "type": "boolean",
       "default": "true",
       "description": "Segmented only: show words beside the glyphs. Icon-only segments keep accessible names and tooltips."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "Where an uncontrolled toggle starts. Change it later and the toggle follows; a press still wins after that."
     },
     {
       "name": "className",
@@ -132,6 +138,22 @@
       "label": "Segment labels",
       "kind": "toggle",
       "default": true
+    },
+    {
+      "prop": "theme",
+      "label": "Starting theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark"
     },
     {
       "prop": "$replay",

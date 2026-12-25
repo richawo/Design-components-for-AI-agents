@@ -4,11 +4,12 @@
   "tier": "free",
   "platform": "web",
   "category": "cta",
-  "description": "A closing call to action where light rises over a horizon in ordered Bayer dither: silver by default, one accent prop recolours it, copy staggers in above.",
+  "description": "A closing call to action where a sun rises over a horizon in ordered Bayer dither, by night or as a printed dawn on white. One accent prop recolours the whole sky.",
   "tags": [
     "cta",
     "call to action",
     "dark",
+    "light",
     "dither",
     "bayer",
     "pixel",
@@ -33,7 +34,7 @@
       "name": "muted",
       "type": "string",
       "default": "\"proud to demo.\"",
-      "description": "Substring of the headline set at 45% white; it lands a beat after the rest."
+      "description": "Substring of the headline set in a dimmer ink (45% white, 55% ink on light); it lands a beat after the rest."
     },
     {
       "name": "eyebrow",
@@ -48,12 +49,12 @@
     {
       "name": "primary",
       "type": "{ label: string; href: string }",
-      "description": "White primary button. Hover is calm: the surface dims a touch and the arrow nudges 2px; nothing glows, lifts or grows."
+      "description": "Solid primary button: white at night, ink by day. Hover is calm: the surface shifts a touch and the arrow nudges 2px; nothing glows, lifts or grows."
     },
     {
       "name": "secondary",
       "type": "{ label: string; href: string }",
-      "description": "Dark glass secondary button that stays legible over the light."
+      "description": "Glass secondary button in the panel's own tone that stays legible over the light."
     },
     {
       "name": "notes",
@@ -63,8 +64,8 @@
     {
       "name": "accent",
       "type": "string",
-      "default": "\"#d9d9d6\"",
-      "description": "The one colour of the light. The dither ramps panel → accent → a pale core; pass a brand hue to recolour the whole horizon."
+      "default": "the theme's own: \"#d9d9d6\" dark, \"#8b8b93\" light",
+      "description": "The one colour of the light. At night the dither ramps panel → accent → a pale core; by day the same colour is printed on paper around the sun. Pass a brand hue to recolour the whole horizon."
     },
     {
       "name": "cell",
@@ -77,6 +78,12 @@
       "type": "number",
       "default": "0.12",
       "description": "How far the light leans toward a mouse pointer, as a fraction of the panel width. 0 keeps the sun centred."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "Night, with light rising out of a near-black panel, or a dawn printed in dots on white paper, with the sun left bare."
     }
   ],
   "added": "2026-10-07",
@@ -116,6 +123,23 @@
       "kind": "text",
       "default": "proud to demo.",
       "group": "Content"
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark",
+      "group": "Look"
     },
     {
       "prop": "accent",

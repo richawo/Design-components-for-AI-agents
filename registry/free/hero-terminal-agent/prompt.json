@@ -1,6 +1,6 @@
 {
   "component": "HeroTerminalAgent",
-  "intent": "Dark, monochrome developer-tool hero: headline lines blur in, then a terminal assembles and an AI agent plans, writes files, passes tests and opens a PR on a loop.",
+  "intent": "Monochrome developer-tool hero, dark or light: headline lines blur in, then a terminal assembles and an AI agent plans, writes files, passes tests and opens a PR on a loop.",
   "platform": "web",
   "stack": {
     "framework": "React 19",
@@ -39,7 +39,18 @@
     "ink": "#f4f4f5",
     "accent": "#d4ff3a via the accent prop, only on the install chip's Copied state",
     "terminal": "ticks, summary and PR marker in ink; spinners ink/50; +n ink/80; −n ink/40; tree glyphs ink/25",
-    "focus": "2px ink rings"
+    "focus": "2px ink rings",
+    "light": {
+      "page": "#f7f7f8",
+      "surface": "#ffffff",
+      "ink": "#171719",
+      "dimmedPhrase": "#77777e, solid",
+      "onInk": "#ffffff",
+      "terminal": "ink/10 border, three soft drops; tab bar and status bar ink/3.5, the open tab pure white and joined to the body",
+      "grid": "ink/5",
+      "copied": "accent fill, black or white text by luminance"
+    },
+    "theme": "theme prop: \"dark\" (default, the values above) or \"light\""
   },
   "motion": {
     "copy": "once at 20% in view: headline lines rise 12px from blur(8px), 550ms, 65ms apart; body 0.26s, actions 0.32s, facts from 0.38s 40ms apart",
