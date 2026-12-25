@@ -49632,6 +49632,277 @@
     ]
   },
   {
+    "slug": "screen-agent-operations",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Agent Operations Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "Run AI agents safely: live runs you can step into, exact approvals, replayable traces, spend limits, version comparison and a careful stop for everything.",
+    "tags": [
+      "ai agents",
+      "agent operations",
+      "observability",
+      "trace",
+      "approvals",
+      "human in the loop",
+      "cost control",
+      "evaluation",
+      "enterprise",
+      "keyboard"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { AgentOperations } from \"@/components/design-for-ai/screen-agent-operations\";\n\n<AgentOperations\n  className=\"h-dvh\"\n  people={people}\n  agents={agents}\n  runs={runs}\n  trials={trials}\n  dayLimit={80}\n  currency=\"GBP\"\n  currentUserId={user.id}\n  now={now}\n  feed={socket.connected ? \"live\" : \"lost\"}\n  onAction={(runId, action) => api.act(runId, action)}\n  onHold={(holding) => api.holdNewWork(holding)}\n  onLimit={(agentId, change) => api.setLimit(agentId, change)}\n  onShare={(agentId, version, share) => api.rollOut(agentId, version, share)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Harrowfell Outdoor\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "people",
+        "type": "OpsPerson[]",
+        "description": "{ id, name, src? }. Everyone who can step into a run."
+      },
+      {
+        "name": "agents",
+        "type": "OpsAgent[]",
+        "description": "{ id, name, icon?, job, version, earlier, limit, cap, atLimit, queued }. earlier is spend by the hour from dayStart, limit is for a day, cap is for one run, and queued counts tasks waiting to start."
+      },
+      {
+        "name": "runs",
+        "type": "AgentRun[]",
+        "description": "Live. Each has a task, goal, status, steps, plan, cap, and an ask when it needs a person or a fault when it went wrong. Pass a new object for a run whenever it moves."
+      },
+      {
+        "name": "trials",
+        "type": "Trial[]",
+        "description": "{ agent, from, to, changed, share, perDay, tasks }. Each task holds the result, words, path, cost and time of both versions."
+      },
+      {
+        "name": "dayLimit",
+        "type": "number",
+        "default": "80",
+        "description": "What every agent together may spend in a day."
+      },
+      {
+        "name": "dayStart",
+        "type": "number",
+        "default": "7",
+        "description": "The hour that the first earlier figure belongs to."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO code for every amount."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant. Keep it ticking: open steps, waits and the day’s forecast count from it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time on the page."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"imogen\"",
+        "description": "Who is stepping in. Their actions read as “You”."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "default": "\"live\"",
+        "description": "live, needs, finished, compare, limits or agent:<id>."
+      },
+      {
+        "name": "defaultRun",
+        "type": "string",
+        "description": "Opens this run on arrival, for links from an email or a chat."
+      },
+      {
+        "name": "feed",
+        "type": "\"live\" | \"lost\"",
+        "default": "\"live\"",
+        "description": "Say lost when updates stop arriving, so nobody trusts an old picture."
+      },
+      {
+        "name": "holding",
+        "type": "boolean",
+        "default": "false",
+        "description": "True while no new work may start."
+      },
+      {
+        "name": "undoSeconds",
+        "type": "number",
+        "default": "6",
+        "description": "How long an approval, answer or undo can be taken back before it is sent."
+      },
+      {
+        "name": "onAction",
+        "type": "(runId: string, action: RunAction) => void | Promise<void>",
+        "description": "approve, refuse, answer, say, pause, resume, stop, take, handback, undo, retry or cap. action.id is unique, so a repeat is safe to ignore. Reject to put the run back as it was."
+      },
+      {
+        "name": "onHold",
+        "type": "(holding: boolean) => void | Promise<void>",
+        "description": "Stop or start new work across the company."
+      },
+      {
+        "name": "onLimit",
+        "type": "(agentId: string | null, change: { limit?: number; atLimit?: AtLimit }) => void | Promise<void>",
+        "description": "Save a limit. null is the limit for everyone. Reject to restore the old one."
+      },
+      {
+        "name": "onShare",
+        "type": "(agentId: string, version: string, share: number) => void | Promise<void>",
+        "description": "Send a percentage of new runs to a version. Undo calls it again with the old share."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-25",
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@open-recall",
+        "wait:900",
+        "click:@leave-out",
+        "wait:900",
+        "click:@approve",
+        "wait:1100",
+        "click:@back",
+        "wait:900"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "live",
+        "remount": true,
+        "options": [
+          {
+            "value": "live",
+            "label": "Live runs"
+          },
+          {
+            "value": "needs",
+            "label": "Needs you"
+          },
+          {
+            "value": "compare",
+            "label": "Compare versions"
+          },
+          {
+            "value": "limits",
+            "label": "Limits"
+          }
+        ]
+      },
+      {
+        "prop": "feed",
+        "label": "Updates",
+        "kind": "segmented",
+        "default": "live",
+        "options": [
+          {
+            "value": "live",
+            "label": "Arriving"
+          },
+          {
+            "value": "lost",
+            "label": "Lost"
+          }
+        ],
+        "remount": true
+      }
+    ]
+  },
+  {
     "slug": "screen-approvals",
     "kind": "block",
     "blockType": "screen",
