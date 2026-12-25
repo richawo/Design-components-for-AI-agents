@@ -1,5 +1,14 @@
 <div align="center">
 
+<p>
+<a href="https://design.yaps.ai/categories/glass">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/showcase-still.png">
+    <img src=".github/assets/showcase.webp" alt="Four free glass components in motion, side by side: an action menu, a room control panel, a music player and a tab bar, each bending the coloured light behind it" width="100%">
+  </picture>
+</a>
+</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wordmark-dark.png">
   <img src=".github/assets/wordmark-light.png" alt="Design for AI" width="360">
@@ -13,20 +22,13 @@ Animated React, Tailwind CSS and React Native components for Claude Code, Cursor
 
 [Explore components](https://design.yaps.ai/components) · [Documentation](https://design.yaps.ai/docs) · [Connect your agent](https://design.yaps.ai/docs/agents) · [Design principles](https://design.yaps.ai/docs/principles) · [Pricing](https://design.yaps.ai/pricing)
 
-<a href="https://design.yaps.ai/categories/glass">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/showcase-still.png">
-    <img src=".github/assets/showcase.webp" alt="Four free glass components in motion: a room control panel, a music player, a tab bar and an action menu, each bending the coloured light behind it" width="100%">
-  </picture>
-</a>
-
 </div>
 
 ## Glass that bends light, free
 
-The four components above refract the scene behind them, with dispersion at the edges and droplets that join and split. They draw with WebGL2 in Chrome, Safari and Firefox, and fall back to `backdrop-filter` elsewhere. Each one is a single file, and all four are MIT.
+The four components at the top of this page refract the scene behind them, with dispersion at the edges and droplets that join and split. They draw with WebGL2 in Chrome, Safari and Firefox, and fall back to `backdrop-filter` elsewhere. Each one is a single file, and all four are MIT.
 
-[Control panel](https://design.yaps.ai/components/glass-control-panel) · [Music player](https://design.yaps.ai/components/glass-now-playing) · [Tab bar](https://design.yaps.ai/components/glass-tab-bar) · [Action menu](https://design.yaps.ai/components/glass-action-menu)
+[Action menu](https://design.yaps.ai/components/glass-action-menu) · [Control panel](https://design.yaps.ai/components/glass-control-panel) · [Music player](https://design.yaps.ai/components/glass-now-playing) · [Tab bar](https://design.yaps.ai/components/glass-tab-bar)
 
 ```bash
 npx shadcn@latest add https://design.yaps.ai/r/glass-control-panel.json
