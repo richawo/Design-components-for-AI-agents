@@ -15,6 +15,9 @@ const reports = [];
 fs.mkdirSync(path.dirname(out), { recursive: true });
 try {
   for (const slug of slugs) {
+    // Blocks and whole screens have a gallery and addresses of their own.
+    const entry = catalogue.find((item) => item.slug === slug), block = entry?.kind === "block";
+    const place = `${prefix}/${block ? "blocks" : "components"}/${slug}`;
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
     page.setDefaultTimeout(60000);
@@ -41,11 +44,11 @@ try {
       const request = requests.get(event.requestId);
       if (request) Object.assign(request, { end: event.timestamp, bytes: event.encodedDataLength });
     });
-    await page.addInitScript(({ slug, negative, prefix }) => {
+    await page.addInitScript(({ slug, negative, place }) => {
       window.__componentPerf = { tasks: [], samples: [] };
       new PerformanceObserver(list => window.__componentPerf.tasks.push(...list.getEntries().map(entry => ({ start: entry.startTime, duration: entry.duration })))).observe({ type: "longtask", buffered: true });
       document.addEventListener("click", event => {
-        if (!event.target.closest(`a[href="${prefix}/components/${slug}"]`)) return;
+        if (!event.target.closest(`a[href="${place}"]`)) return;
         const sample = { start: performance.now() };
         window.__componentPerf.samples.push(sample);
         if (negative) { const end = performance.now() + 300; while (performance.now() < end) {} }
@@ -56,7 +59,7 @@ try {
         const check = () => {
           const frame = document.querySelector("#preview iframe");
           const at = performance.now() - sample.start;
-          if (frame && location.pathname === `${prefix}/components/${slug}`) {
+          if (frame && location.pathname === place) {
             sample.shell ??= at;
             const mounted = frame.contentDocument?.querySelector(`[data-preview-slug="${slug}"][data-preview-ready="true"]`);
             if (mounted && Number(getComputedStyle(frame).opacity) > 0 && !frame.parentElement.matches('[aria-busy="true"]')) {
@@ -70,20 +73,20 @@ try {
         };
         requestAnimationFrame(check);
       }, true);
-    }, { slug, negative, prefix });
+    }, { slug, negative, place });
     try {
       // Use the real search and catalogue card. Never inject a substitute link.
-      const name = catalogue.find(entry => entry.slug === slug)?.name;
+      const name = entry?.name;
       if (!name) throw new Error(`Cannot find catalogue name for ${slug}`);
-      const origin = `${base}${prefix}/components?q=${encodeURIComponent(name)}`;
+      const origin = block ? `${base}${prefix}/blocks` : `${base}${prefix}/components?q=${encodeURIComponent(name)}`;
       await page.goto(origin, { waitUntil: "load" });
-      await page.locator('[data-gallery-ready="true"]').waitFor();
-      const link = page.locator(`main a[href="${prefix}/components/${slug}"]`).first();
+      if (!block) await page.locator('[data-gallery-ready="true"]').waitFor();
+      const link = page.locator(`main a[href="${place}"]`).first();
       // A second document visit preserves HTTP caches but starts a fresh router.
       // Back/forward behaviour has its own gallery navigation regression replay.
       for (const visit of ["first", "warm"]) {
         if (visit === "warm") await page.goto(origin, { waitUntil: "load" });
-        await page.locator('[data-gallery-ready="true"]').waitFor();
+        if (!block) await page.locator('[data-gallery-ready="true"]').waitFor();
         await link.waitFor({ state: "visible" });
         await link.scrollIntoViewIfNeeded();
         await page.waitForTimeout(1000);
