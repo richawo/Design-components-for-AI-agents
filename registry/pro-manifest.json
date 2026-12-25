@@ -50414,6 +50414,297 @@
     ]
   },
   {
+    "slug": "screen-hiring",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Hiring Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "Hire together and fairly: a board and list, scorecards sealed until you write yours, interview times, offers with approval and letters that say why.",
+    "tags": [
+      "hiring",
+      "recruiting",
+      "applicant tracking",
+      "kanban",
+      "scorecard",
+      "interview scheduling",
+      "offer approval",
+      "rejection letter",
+      "hr",
+      "enterprise"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { HiringPipeline } from \"@/components/design-for-ai/screen-hiring\";\n\n<HiringPipeline\n  className=\"h-dvh\"\n  people={people}\n  jobs={jobs}\n  candidates={candidates}\n  drafts={myDrafts}\n  currentUserId={user.id}\n  promiseDays={5}\n  currency=\"GBP\"\n  now={now}\n  timeZone=\"Europe/London\"\n  onMove={(ids, stage) => api.move(ids, stage)}\n  onScorecard={(candidateId, interviewId, card) => api.scorecard(candidateId, interviewId, card)}\n  onDraft={(interviewId, draft) => api.saveDraft(interviewId, draft)}\n  onSchedule={(candidateId, interview) => api.invite(candidateId, interview)}\n  onCancel={(candidateId, interviewId) => api.cancel(candidateId, interviewId)}\n  onOffer={(candidateId, offer) => api.offer(candidateId, offer)}\n  onClose={(letters) => api.sayNo(letters)}\n  onReopen={(ids) => api.reopen(ids)}\n  onNote={(candidateId, text) => api.note(candidateId, text)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Skerrow Ferries\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "people",
+        "type": "HiringPerson[]",
+        "description": "{ id, name, role, src?, busy? }. busy is what their calendar already holds. Leave it out and they can’t be asked to interviews."
+      },
+      {
+        "name": "jobs",
+        "type": "Job[]",
+        "description": "{ id, title, team, place, openings, owner, criteria, pay }. Each criterion says what good looks like. pay holds the band, the budget, what people in the job earn and who signs above the band."
+      },
+      {
+        "name": "candidates",
+        "type": "Candidate[]",
+        "description": "Read on mount. Everyone, with their answers, history, interviews, scorecards, notes, offer and closing letter. Leave marks out of any scorecard this person may not read yet."
+      },
+      {
+        "name": "drafts",
+        "type": "Record<string, CardDraft>",
+        "description": "Your own unfinished scorecards by interview id, read on mount."
+      },
+      {
+        "name": "promiseDays",
+        "type": "number",
+        "default": "5",
+        "description": "Nobody should wait longer than this to hear from you. People past it turn amber."
+      },
+      {
+        "name": "hideNames",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hides names, places, dates and files while applications are first read."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO code for pay."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that waits and dates count from."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time. Each candidate has their own beside it."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"maren\"",
+        "description": "Who is signed in. Decides whose turn it is and what stays sealed."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "default": "\"job:planner\"",
+        "description": "job:<id>, todo, interviews or closed."
+      },
+      {
+        "name": "defaultLayout",
+        "type": "\"board\" | \"list\"",
+        "default": "\"board\"",
+        "description": "Narrow screens always show the list."
+      },
+      {
+        "name": "defaultCandidate",
+        "type": "string",
+        "description": "Opens this person on arrival, for links from an email."
+      },
+      {
+        "name": "onMove",
+        "type": "(ids: string[], stage: Stage) => void | Promise<void>",
+        "description": "Move people. Reject to put them back. Undo calls it again with the old stage."
+      },
+      {
+        "name": "onScorecard",
+        "type": "(candidateId: string, interviewId: string, card: Scorecard) => Promise<Interview[] | void>",
+        "description": "Save a scorecard and return the interviews with every scorecard opened. Reject to keep the words on the page."
+      },
+      {
+        "name": "onDraft",
+        "type": "(interviewId: string, draft: CardDraft | undefined) => void",
+        "description": "Called while a scorecard is written, and with undefined once it is sent."
+      },
+      {
+        "name": "onSchedule",
+        "type": "(candidateId: string, interview: Interview) => void | Promise<void>",
+        "description": "Send an invitation."
+      },
+      {
+        "name": "onCancel",
+        "type": "(candidateId: string, interviewId: string) => void | Promise<void>",
+        "description": "Cancel an interview."
+      },
+      {
+        "name": "onOffer",
+        "type": "(candidateId: string, offer: Offer) => void | Promise<void>",
+        "description": "Save an offer: its salary, start, approvals, or that it was sent back, sent or accepted."
+      },
+      {
+        "name": "onClose",
+        "type": "(letters: Record<string, Letter>) => void | Promise<void>",
+        "description": "Close these people and send each their letter at its sendAt."
+      },
+      {
+        "name": "onReopen",
+        "type": "(ids: string[]) => void | Promise<void>",
+        "description": "Bring people back and stop any letter that hasn’t gone."
+      },
+      {
+        "name": "onNote",
+        "type": "(candidateId: string, text: string) => void | Promise<void>",
+        "description": "Add a note. Reject to return the words to the box."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-25",
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@card-idris",
+        "wait:900",
+        "click:@forward-yes",
+        "wait:400",
+        "click:@send-card",
+        "wait:3000"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "job:planner",
+        "remount": true,
+        "options": [
+          {
+            "value": "job:planner",
+            "label": "A job"
+          },
+          {
+            "value": "todo",
+            "label": "Waiting on you"
+          },
+          {
+            "value": "interviews",
+            "label": "Interviews"
+          },
+          {
+            "value": "closed",
+            "label": "Closed"
+          }
+        ]
+      },
+      {
+        "prop": "defaultLayout",
+        "label": "Layout",
+        "kind": "segmented",
+        "default": "board",
+        "options": [
+          {
+            "value": "board",
+            "label": "Board"
+          },
+          {
+            "value": "list",
+            "label": "List"
+          }
+        ],
+        "remount": true
+      },
+      {
+        "prop": "promiseDays",
+        "label": "Days promised",
+        "kind": "slider",
+        "default": 5,
+        "min": 3,
+        "max": 8,
+        "step": 1
+      }
+    ]
+  },
+  {
     "slug": "screen-project-tracker",
     "kind": "block",
     "blockType": "screen",
