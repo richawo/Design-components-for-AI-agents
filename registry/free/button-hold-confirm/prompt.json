@@ -29,7 +29,12 @@
     "fill": "danger #e5484d (light theme #dc2626) or neutral = theme ink (#ececee dark, #18181b light); inverse label black or white by luminance",
     "edge": "color-mix(fill 45%, white) hairline plus a 24px gradient trail at 35%",
     "ink": "dark #f4f4f5, light #18181b; tooltip ink background with the opposite text",
-    "demo": "#000 stage, #0b0b0c card, white/8% ring, #8a8a93 meta, grey #18181b monogram tiles with #a1a1aa initials (no tinted tiles)"
+    "demo": "#000 stage, #0b0b0c card, white/8% ring, #8a8a93 meta, grey #18181b monogram tiles with #a1a1aa initials (no tinted tiles)",
+    "light": {
+      "surface": "tint 5% over white, ring label colour 24% (15% for neutral), 1px contact shadow; hover 9% / 36%",
+      "label": "tint mixed into the ink, 68% for a deep fill, 44% for a mid one, 28% for a pale one",
+      "demo": "#f4f4f5 stage, white card with a 1px ink 7% ring and soft layered shadow, #66666e meta, #f4f4f5 monogram tiles with #5c5c64 initials"
+    }
   },
   "motion": {
     "hold": "pointer down or Space/Enter down: scale 0.98 (100ms); p animates linearly to 1 over (1-p)*duration, default 1200ms",
@@ -51,7 +56,7 @@
     "aria-describedby: 'Press and hold for N seconds to confirm.'",
     "role=status live region announces success (announcement prop) or the error",
     "Space and Enter hold from the keyboard; implicit click prevented; key repeat ignored",
-    "aria-busy while pending; disabled is 40% opacity with cursor-not-allowed",
+    "aria-busy while pending; disabled is 40% opacity on dark, or grey with a #62626b label on light, with cursor-not-allowed",
     "touch-action manipulation, no selection, no iOS callout, context menu suppressed"
   ],
   "content": {

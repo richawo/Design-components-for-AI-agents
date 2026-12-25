@@ -47,6 +47,7 @@
       "error": "#ff8a8a (text #ffb4b4)"
     },
     "light": {
+      "stage": "#f4f4f5",
       "card": "#ffffff",
       "ink": "#18181b",
       "muted": "#5f5f68",

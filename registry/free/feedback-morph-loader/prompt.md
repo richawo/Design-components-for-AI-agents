@@ -11,8 +11,8 @@ Build a tiny loader in React 19 + Tailwind CSS v4 + `motion/react` whose two str
 
 **Colour**
 - Loading and idle ink is `currentColor` (the demo uses #f4f4f5 on #111113). Idle drops the whole glyph to 45% opacity.
-- Semantic only: success #6fd08c, error #ff7a6b. The stroke colour transitions over 200ms as the fold starts. Nothing else is coloured.
-- Demo: stage #050506, card #111113 with an inset 1px rgba(255,255,255,0.08) ring, a 1px top highlight at 4% and a deep soft shadow; specimen tile white 2.5% with a 6% ring; muted text #a1a1aa, faint #8a8a93, hairlines white 6%.
+- Semantic only: success #6fd08c, error #ff7a6b on dark; #15803d and #cf3a26 with `theme="light"`, because the pale pair can't be read on white. The stroke colour transitions over 200ms as the fold starts. Nothing else is coloured.
+- Demo: stage #050506, card #111113 with an inset 1px rgba(255,255,255,0.08) ring, a 1px top highlight at 4% and a deep soft shadow; specimen tile white 2.5% with a 6% ring; muted text #a1a1aa, faint #8a8a93, hairlines white 6%. Light: stage #f4f4f5, white card with a 1px ink 7% ring, a contact shadow and a soft `0 32px 64px -32px` lift, tile #f7f7f8, ink #171719, muted #5c5c64, faint #6b6b74, Retry as an ink button and Publish as a white one.
 
 **Motion**
 - One rAF loop writes the two `d` attributes straight to the DOM (never through React state), and only runs while loading or mid-fold; it stops offscreen (IntersectionObserver) and in hidden tabs.
@@ -22,7 +22,7 @@ Build a tiny loader in React 19 + Tailwind CSS v4 + `motion/react` whose two str
 
 **Accessibility**
 - The SVG is `aria-hidden`. A visually hidden `role="status"` `aria-live="polite"` span carries `label` / `successLabel` / `errorLabel`; set `announce={false}` when a parent (a button, a row) already speaks the state.
-- The demo's Retry and Publish are real buttons with 2px focus rings offset on the card colour, press scale 0.97, and Publish is disabled (40%, not-allowed) while the run is going.
+- The demo's Retry and Publish are real buttons with 2px focus rings offset on the card colour, press scale 0.97, and Publish is disabled (not-allowed; 40% on dark, a grey label at 65% ink on light) while the run is going.
 
 **Demo**
 - A publish run on one card: a 52px specimen (the featured instance, which takes the Customize overrides) in an 88–104px tile beside a cross-fading title, four step rows with 16px loaders, and a footer with a count and one button.

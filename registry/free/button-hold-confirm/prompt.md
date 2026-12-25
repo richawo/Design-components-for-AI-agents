@@ -27,11 +27,11 @@ Build a hold-to-confirm button for destructive actions in React + Tailwind CSS v
 
 **Accessibility**
 - `aria-describedby` reads "Press and hold for 1.2 seconds to confirm."; a `role="status"` live region announces the result ("halcyon-web deleted" or the error).
-- Space and Enter hold from the keyboard; the implicit click is prevented. `aria-busy` while pending. Disabled is 40% opacity and `cursor-not-allowed`.
+- Space and Enter hold from the keyboard; the implicit click is prevented. `aria-busy` while pending. Disabled is `cursor-not-allowed` at 40% opacity on dark; on light it turns grey with a `#62626b` label instead of fading.
 - `touch-action: manipulation`, no text selection, no iOS callout, context menu suppressed so a long press doesn't open it.
 
-**Demo (true black stage, greyscale: the red belongs to the buttons alone)**
-- A 600px card (`#0b0b0c`, 18px radius, hairline inset ring) titled "Projects" with a mono "3 of 3" that counts up from zero on first view (tabular, blur clearing) and ticks down as rows go. Three rows: a grey two-letter monogram tile (`#18181b`, `#a1a1aa` initials, hairline), mono name, a `#8a8a93` meta line, and a `sm` button (two "Delete", one neutral "Archive"). On confirm the row collapses (height + opacity, 320ms in-out) after the "Deleted" check lands. When none are left: "Nothing left to delete." and a "Restore projects" button; restored rows stagger back in.
+**Demo (true black stage, or `#f4f4f5` in light; greyscale: the red belongs to the buttons alone)**
+- A 600px card (`#0b0b0c`, 18px radius, hairline inset ring) titled "Projects" with a mono "3 of 3" that counts up from zero on first view (tabular, blur clearing) and ticks down as rows go. Three rows: a grey two-letter monogram tile (`#18181b`, `#a1a1aa` initials, hairline), mono name, a `#8a8a93` meta line, and a `sm` button (two "Delete", one neutral "Archive"). On confirm the row collapses (height + opacity, 320ms in-out) after the "Deleted" check lands. When none are left: "Nothing left to delete." and a "Restore projects" button; restored rows stagger back in. In light the card is white with a 1px ink 7% ring, a contact shadow and a soft lift, monograms are `#f4f4f5` with `#5c5c64` initials, meta lines are `#66666e`, and the button sits on a 5% tint over white with a label mixed further into the ink until it reads.
 - Footer "Delete workspace" with a `md` "Hold to delete workspace" (1500ms) whose promise rejects to show "Detach 2 domains first". A mono keyboard hint sits under the card.
 - Entrance (once at 30% in view, ease-out `[0.22, 1, 0.36, 1]`): card rises 12px out of an 8px blur (0.5s), header at 60ms, rows from 0.16s 60ms apart, footer at 0.4s, hint at 0.52s. Reduced motion: 150ms fades.
 - All demo timers go through a `useTimers` hook that clears them on unmount; ids come from `useId`.

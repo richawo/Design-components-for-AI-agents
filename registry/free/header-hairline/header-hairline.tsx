@@ -30,6 +30,8 @@ function useLiveReducedMotion() {
 /* Types                                                                */
 /* ------------------------------------------------------------------ */
 
+export type HeaderHairlineTheme = "dark" | "light";
+
 type HeaderLink = { label: string; href: string };
 
 export type HeaderHairlineProps = {
@@ -53,6 +55,8 @@ export type HeaderHairlineProps = {
   showSearch?: boolean;
   /** `"auto"` follows the page scroll. `"top"` and `"scrolled"` pin the resting or condensed look, e.g. to preview it. */
   scrollState?: "auto" | "top" | "scrolled";
+  /** The page the header sits on. */
+  theme?: HeaderHairlineTheme;
   className?: string;
 };
 
@@ -61,11 +65,100 @@ export type HeaderHairlineProps = {
 /* ------------------------------------------------------------------ */
 
 const COLOR = {
-  page: "#000000",
-  /** The scrolled surface: black at 72% under a backdrop blur. */
-  surface: "rgba(0,0,0,0.72)",
-  menu: "#000000",
+  dark: {
+    page: "#000000",
+    /** The scrolled surface: black at 72% under a backdrop blur. */
+    surface: "rgba(0,0,0,0.72)",
+    menu: "#000000",
+  },
+  light: {
+    page: "#fafafa",
+    surface: "rgba(250,250,250,0.78)",
+    menu: "#fafafa",
+  },
 } as const;
+
+/** Every painted surface as one whole class string per theme. Dark is the default. */
+const THEMES = {
+  dark: {
+    header: "sticky top-0 z-40 w-full text-white",
+    surface: "pointer-events-none absolute inset-0 border-b border-white/[0.09] backdrop-blur-xl backdrop-saturate-150",
+    brand: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 group -ml-1.5 flex h-10 w-max min-w-0 max-w-[calc(100%_+_6px)] items-center gap-2 rounded-md px-1.5 outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black [&>svg]:shrink-0",
+    signIn: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex h-8 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] text-white/65 outline-none transition-[color,background-color,transform] duration-150 hover:bg-white/[0.04] hover:text-white active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black",
+    cta: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3.5 text-[13.5px] font-medium tracking-[-0.01em] text-black shadow-[inset_0_-1px_0_rgba(0,0,0,0.12)] outline-none transition-[background-color,transform,opacity] duration-150 hover:bg-[#e8e8ea] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black",
+    highlight: "pointer-events-none absolute left-0 top-1/2 h-8 -translate-y-1/2 rounded-lg bg-white/[0.075]",
+    link: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 relative flex h-10 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] tracking-[-0.005em] outline-none transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black",
+    linkOn: "text-white",
+    linkOff: "text-white/65",
+    dot: "absolute bottom-[3px] left-1/2 -ml-[2px] size-1 rounded-full bg-white",
+    search: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 group/s flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 text-[13px] text-white/65 outline-none transition-[background-color,color,transform,box-shadow] duration-150 hover:text-white active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black @4xl:h-8 @4xl:min-w-0 @4xl:justify-start @4xl:pl-2.5 @4xl:pr-1 @4xl:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] @4xl:hover:bg-white/[0.04] @4xl:hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)]",
+    searchHeld: "text-white @4xl:bg-white/[0.05]",
+    key: "hidden h-6 min-w-[2.25rem] items-center justify-center gap-0.5 rounded-[5px] bg-white/[0.06] px-1.5 font-mono text-[11px] font-medium text-white/60 transition-[transform,box-shadow,background-color] duration-100 group-hover/s:text-white/80 @4xl:inline-flex",
+    keyDown: "translate-y-px bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(0,0,0,0.5),inset_0_0_0_1px_rgba(255,255,255,0.12)]",
+    keyUp: "shadow-[inset_0_-1px_0_rgba(255,255,255,0.06),inset_0_0_0_1px_rgba(255,255,255,0.1),0_1px_0_rgba(0,0,0,0.6)]",
+    burger: "-mr-2 flex size-11 items-center justify-center rounded-lg text-white/80 outline-none transition-[background-color,color,transform] duration-150 hover:bg-white/[0.05] hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-white/70",
+    menuRow: "border-b border-white/[0.08]",
+    menuLink: "group flex h-14 items-center justify-between rounded-md text-[20px] font-medium tracking-[-0.025em] text-white/75 outline-none transition-colors duration-150 hover:text-white active:text-white/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 aria-[current=page]:text-white",
+    menuDot: "size-[5px] rounded-full bg-white",
+    menuChevron: "size-4 text-white/65 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-white/70",
+    menuSignIn: "flex h-12 items-center justify-center rounded-xl text-[15px] font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] outline-none transition-[background-color,transform] duration-150 hover:bg-white/[0.04] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-white/70",
+    menuCta: "flex h-12 items-center justify-center rounded-xl bg-white text-[15px] font-medium text-black outline-none transition-[background-color,transform] duration-150 hover:bg-[#e8e8ea] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black",
+    page: "min-h-[1500px] text-white",
+    crumbs: "font-mono text-[11px] uppercase tracking-[0.14em] text-white/65",
+    crumbHere: "text-white/70",
+    faint: "text-white/65",
+    lead: "mt-6 text-[17px] leading-[1.65] text-white/60",
+    meta: "mt-6 font-mono text-[12px] tabular-nums text-white/65",
+    rule: "mt-14 border-t border-white/[0.09] pt-10",
+    body: "mt-4 text-[16px] leading-[1.7] text-white/60",
+    code: "overflow-x-auto rounded-xl bg-white/[0.035] p-5 font-mono text-[13px] leading-[1.8] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]",
+    codePrompt: "text-white",
+    codeOutput: "text-white/65",
+    codeSign: "select-none text-white/65",
+    facts: "mt-5 grid gap-3 text-[16px] leading-[1.6] text-white/60",
+    factName: "w-20 shrink-0 font-mono text-[12px] uppercase leading-[1.6rem] tracking-[0.1em] text-white/65",
+  },
+  light: {
+    header: "sticky top-0 z-40 w-full text-[#171719]",
+    surface: "pointer-events-none absolute inset-0 border-b border-[#171719]/[0.09] backdrop-blur-xl backdrop-saturate-150",
+    brand: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 group -ml-1.5 flex h-10 w-max min-w-0 max-w-[calc(100%_+_6px)] items-center gap-2 rounded-md px-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#171719]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white [&>svg]:shrink-0",
+    signIn: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex h-8 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] text-[#171719]/70 outline-none transition-[color,background-color,transform] duration-150 hover:bg-[#171719]/[0.05] hover:text-[#171719] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#171719]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+    cta: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#171719] px-3.5 text-[13.5px] font-medium tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(23,23,25,0.2)] outline-none transition-[background-color,transform,opacity] duration-150 hover:bg-[#2f2f33] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#171719] focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+    highlight: "pointer-events-none absolute left-0 top-1/2 h-8 -translate-y-1/2 rounded-lg bg-[#171719]/[0.06]",
+    link: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 relative flex h-10 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] tracking-[-0.005em] outline-none transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#171719]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+    linkOn: "text-[#171719]",
+    linkOff: "text-[#171719]/70",
+    dot: "absolute bottom-[3px] left-1/2 -ml-[2px] size-1 rounded-full bg-[#171719]",
+    search: "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 group/s flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 text-[13px] text-[#171719]/70 outline-none transition-[background-color,color,transform,box-shadow] duration-150 hover:text-[#171719] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#171719]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white @4xl:h-8 @4xl:min-w-0 @4xl:justify-start @4xl:pl-2.5 @4xl:pr-1 @4xl:bg-white @4xl:shadow-[0_0_0_1px_rgba(23,23,25,0.1),0_1px_2px_rgba(23,23,25,0.05)] @4xl:hover:bg-white @4xl:hover:shadow-[0_0_0_1px_rgba(23,23,25,0.17),0_2px_5px_rgba(23,23,25,0.08)]",
+    searchHeld: "text-[#171719] @4xl:bg-white",
+    key: "hidden h-6 min-w-[2.25rem] items-center justify-center gap-0.5 rounded-[5px] bg-[#f7f7f8] px-1.5 font-mono text-[11px] font-medium text-[#171719]/65 transition-[transform,box-shadow,background-color] duration-100 group-hover/s:text-[#171719]/85 @4xl:inline-flex",
+    keyDown: "translate-y-px bg-[#e9e9eb]! text-[#171719]! shadow-[inset_0_1px_2px_rgba(23,23,25,0.16),inset_0_0_0_1px_rgba(23,23,25,0.12)]",
+    keyUp: "shadow-[inset_0_-1px_0_rgba(23,23,25,0.08),inset_0_0_0_1px_rgba(23,23,25,0.1),0_1px_1px_rgba(23,23,25,0.05)]",
+    burger: "-mr-2 flex size-11 items-center justify-center rounded-lg text-[#171719]/80 outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#171719]/[0.05] hover:text-[#171719] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#171719]/70",
+    menuRow: "border-b border-[#171719]/[0.09]",
+    menuLink: "group flex h-14 items-center justify-between rounded-md text-[20px] font-medium tracking-[-0.025em] text-[#171719]/75 outline-none transition-colors duration-150 hover:text-[#171719] active:text-[#171719]/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#171719]/70 aria-[current=page]:text-[#171719]",
+    menuDot: "size-[5px] rounded-full bg-[#171719]",
+    menuChevron: "size-4 text-[#171719]/55 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-[#171719]/80",
+    menuSignIn: "flex h-12 items-center justify-center rounded-xl text-[15px] font-medium text-[#171719] bg-white shadow-[0_0_0_1px_rgba(23,23,25,0.1),0_1px_2px_rgba(23,23,25,0.05)] outline-none transition-[background-color,transform] duration-150 hover:bg-[#f3f3f4] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#171719]/70",
+    menuCta: "flex h-12 items-center justify-center rounded-xl bg-[#171719] text-[15px] font-medium text-white outline-none transition-[background-color,transform] duration-150 hover:bg-[#2f2f33] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#171719] focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+    page: "min-h-[1500px] text-[#171719] [color-scheme:light]",
+    crumbs: "font-mono text-[11px] uppercase tracking-[0.14em] text-[#171719]/65",
+    crumbHere: "text-[#171719]/85",
+    faint: "text-[#171719]/65",
+    lead: "mt-6 text-[17px] leading-[1.65] text-[#171719]/70",
+    meta: "mt-6 font-mono text-[12px] tabular-nums text-[#171719]/65",
+    rule: "mt-14 border-t border-[#171719]/[0.09] pt-10",
+    body: "mt-4 text-[16px] leading-[1.7] text-[#171719]/70",
+    code: "overflow-x-auto rounded-xl bg-white p-5 font-mono text-[13px] leading-[1.8] shadow-[inset_0_0_0_1px_rgba(23,23,25,0.08),0_1px_2px_rgba(23,23,25,0.04),0_16px_32px_-24px_rgba(23,23,25,0.2)]",
+    codePrompt: "text-[#171719]",
+    codeOutput: "text-[#171719]/65",
+    codeSign: "select-none text-[#171719]/60",
+    facts: "mt-5 grid gap-3 text-[16px] leading-[1.6] text-[#171719]/70",
+    factName: "w-20 shrink-0 font-mono text-[12px] uppercase leading-[1.6rem] tracking-[0.1em] text-[#171719]/65",
+  },
+} as const;
+
+type Paint = (typeof THEMES)[HeaderHairlineTheme];
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const EASE_IN = [0.4, 0, 1, 1] as const;
@@ -201,8 +294,10 @@ export function HeaderHairline({
   condenseAt = 8,
   showSearch = true,
   scrollState = "auto",
+  theme = "dark",
   className = "",
 }: HeaderHairlineProps) {
+  const t = THEMES[theme];
   const reduce = useLiveReducedMotion();
   const uid = useId();
   const menuId = `${uid}-menu`;
@@ -236,15 +331,15 @@ export function HeaderHairline({
   const at = (k: number) => INTRO.actionsAt + k * INTRO.stagger;
 
   return (
-    <header ref={headerRef} data-demo="header" className={`sticky top-0 z-40 w-full text-white ${className}`}>
+    <header ref={headerRef} data-demo="header" className={`${t.header} ${className}`}>
       {/* Surface: transparent at rest; hairline + blur fade in once the page moves. Never transition backdrop-filter itself. */}
       <motion.div
         aria-hidden="true"
         initial={false}
         animate={{ opacity: solid ? 1 : 0 }}
         transition={{ duration: reduce ? INTRO.fade : solid ? 0.24 : 0.16, ease: solid ? EASE_OUT : EASE_IN }}
-        style={{ backgroundColor: open ? COLOR.menu : COLOR.surface }}
-        className="pointer-events-none absolute inset-0 border-b border-white/[0.09] backdrop-blur-xl backdrop-saturate-150"
+        style={{ backgroundColor: open ? COLOR[theme].menu : COLOR[theme].surface }}
+        className={t.surface}
       />
 
       <motion.div
@@ -262,25 +357,25 @@ export function HeaderHairline({
             initial="hidden"
             animate="shown"
             custom={INTRO.brandAt}
-            className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 group -ml-1.5 flex h-10 w-max min-w-0 max-w-[calc(100%_+_6px)] items-center gap-2 rounded-md px-1.5 outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black [&>svg]:shrink-0"
+            className={t.brand}
           >
             <Mark />
             <span className="-mr-px min-w-0 truncate pr-px font-display text-[17px] font-semibold leading-none tracking-[-0.04em]">{brand.name}</span>
           </motion.a>
 
-          <HoverLinks links={links} active={active} onChoose={choose} reduce={reduce} groupId={uid} />
+          <HoverLinks t={t} links={links} active={active} onChoose={choose} reduce={reduce} groupId={uid} />
 
           <div className="flex items-center justify-end gap-1.5 @4xl:gap-2">
             {showSearch ? (
               <Landing variants={rise} delay={at(0)}>
-                <SearchChip label={searchLabel} mac={mac} held={held} onSearch={onSearch} />
+                <SearchChip t={t} label={searchLabel} mac={mac} held={held} onSearch={onSearch} />
               </Landing>
             ) : null}
             <Landing variants={rise} delay={at(1)} className="hidden @4xl:block">
               <a
                 href={signIn.href}
                 data-demo="signin"
-                className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex h-8 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] text-white/65 outline-none transition-[color,background-color,transform] duration-150 hover:bg-white/[0.04] hover:text-white active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                className={t.signIn}
               >
                 {signIn.label}
               </a>
@@ -291,7 +386,7 @@ export function HeaderHairline({
                 data-demo="cta"
                 tabIndex={open ? -1 : undefined}
                 aria-hidden={open || undefined}
-                className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3.5 text-[13.5px] font-medium tracking-[-0.01em] text-black shadow-[inset_0_-1px_0_rgba(0,0,0,0.12)] outline-none transition-[background-color,transform,opacity] duration-150 hover:bg-[#e8e8ea] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+                className={`${t.cta} ${
                   open ? "pointer-events-none opacity-0" : ""
                 }`}
               >
@@ -299,7 +394,7 @@ export function HeaderHairline({
               </a>
             </Landing>
             <Landing variants={rise} delay={at(1)} className="@4xl:hidden">
-              <Burger ref={burgerRef} open={open} controls={menuId} reduce={reduce} onToggle={() => setOpen((o) => !o)} />
+              <Burger t={t} ref={burgerRef} open={open} controls={menuId} reduce={reduce} onToggle={() => setOpen((o) => !o)} />
             </Landing>
           </div>
         </div>
@@ -308,6 +403,7 @@ export function HeaderHairline({
       <AnimatePresence>
         {open ? (
           <MobileMenu
+            theme={theme}
             id={menuId}
             top={height}
             links={links}
@@ -344,12 +440,14 @@ function Landing({ variants, delay, className, children }: { variants: Variants;
 /* ------------------------------------------------------------------ */
 
 function HoverLinks({
+  t,
   links,
   active,
   onChoose,
   reduce,
   groupId,
 }: {
+  t: Paint;
   links: HeaderLink[];
   active: number;
   onChoose: (i: number, e: ReactMouseEvent) => void;
@@ -422,7 +520,7 @@ function HoverLinks({
         <ul ref={listRef} className="relative flex items-center" onPointerLeave={() => setHovered(null)}>
           <motion.span
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-1/2 h-8 -translate-y-1/2 rounded-lg bg-white/[0.075]"
+            className={t.highlight}
             style={{ x: left, width, opacity }}
           />
           {links.map((l, i) => {
@@ -446,8 +544,8 @@ function HoverLinks({
                   onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(i)}
                   onBlur={() => setHovered(null)}
                   onClick={(e) => onChoose(i, e)}
-                  className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 relative flex h-10 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] tracking-[-0.005em] outline-none transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
-                    hovered === i || i === active ? "text-white" : "text-white/65"
+                  className={`${t.link} ${
+                    hovered === i || i === active ? t.linkOn : t.linkOff
                   }`}
                 >
                   {l.label}
@@ -463,7 +561,7 @@ function HoverLinks({
                           ? { duration: 0 }
                           : { ...SPRING_UI, scale: { duration: 0.3, ease: EASE_OUT, delay: delay + INTRO.item * 0.6 }, opacity: { duration: 0.2, delay: delay + INTRO.item * 0.6 } }
                       }
-                      className="absolute bottom-[3px] left-1/2 -ml-[2px] size-1 rounded-full bg-white"
+                      className={t.dot}
                     />
                   ) : null}
                 </a>
@@ -481,7 +579,7 @@ function HoverLinks({
 /* a ⌘K key that physically presses in on wide ones.                    */
 /* ------------------------------------------------------------------ */
 
-function SearchChip({ label, mac, held, onSearch }: { label: string; mac: boolean; held: boolean; onSearch?: () => void }) {
+function SearchChip({ t, label, mac, held, onSearch }: { t: Paint; label: string; mac: boolean; held: boolean; onSearch?: () => void }) {
   return (
     <button
       type="button"
@@ -489,8 +587,8 @@ function SearchChip({ label, mac, held, onSearch }: { label: string; mac: boolea
       data-demo="search"
       aria-label={`${label} (${mac ? "Command" : "Control"} K)`}
       aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
-      className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 group/s flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 text-[13px] text-white/65 outline-none transition-[background-color,color,transform,box-shadow] duration-150 hover:text-white active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black @4xl:h-8 @4xl:min-w-0 @4xl:justify-start @4xl:pl-2.5 @4xl:pr-1 @4xl:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] @4xl:hover:bg-white/[0.04] @4xl:hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)] ${
-        held ? "text-white @4xl:bg-white/[0.05]" : ""
+      className={`${t.search} ${
+        held ? t.searchHeld : ""
       }`}
     >
       <svg viewBox="0 0 16 16" className="size-[18px] @4xl:size-[14px]" fill="none" aria-hidden="true">
@@ -499,10 +597,10 @@ function SearchChip({ label, mac, held, onSearch }: { label: string; mac: boolea
       </svg>
       <span className="hidden whitespace-nowrap pr-6 @min-[1200px]:inline">{label}</span>
       <kbd
-        className={`hidden h-6 min-w-[2.25rem] items-center justify-center gap-0.5 rounded-[5px] bg-white/[0.06] px-1.5 font-mono text-[11px] font-medium text-white/60 transition-[transform,box-shadow,background-color] duration-100 group-hover/s:text-white/80 @4xl:inline-flex ${
+        className={`${t.key} ${
           held
-            ? "translate-y-px bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(0,0,0,0.5),inset_0_0_0_1px_rgba(255,255,255,0.12)]"
-            : "shadow-[inset_0_-1px_0_rgba(255,255,255,0.06),inset_0_0_0_1px_rgba(255,255,255,0.1),0_1px_0_rgba(0,0,0,0.6)]"
+            ? t.keyDown
+            : t.keyUp
         }`}
       >
         <span className={mac ? "text-[12px]" : "mr-[3px]"}>{mac ? "⌘" : "Ctrl"}</span>K
@@ -515,7 +613,7 @@ function SearchChip({ label, mac, held, onSearch }: { label: string; mac: boolea
 /* Burger: two lines that cross.                                        */
 /* ------------------------------------------------------------------ */
 
-function Burger({ ref, open, controls, reduce, onToggle }: { ref: RefObject<HTMLButtonElement | null>; open: boolean; controls: string; reduce: boolean; onToggle: () => void }) {
+function Burger({ t, ref, open, controls, reduce, onToggle }: { t: Paint; ref: RefObject<HTMLButtonElement | null>; open: boolean; controls: string; reduce: boolean; onToggle: () => void }) {
   const line = reduce ? { duration: 0 } : ({ type: "spring", stiffness: 500, damping: 34 } as const);
   return (
     <button
@@ -525,7 +623,7 @@ function Burger({ ref, open, controls, reduce, onToggle }: { ref: RefObject<HTML
       aria-controls={controls}
       aria-label={open ? "Close menu" : "Open menu"}
       onClick={onToggle}
-      className="-mr-2 flex size-11 items-center justify-center rounded-lg text-white/80 outline-none transition-[background-color,color,transform] duration-150 hover:bg-white/[0.05] hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-white/70"
+      className={t.burger}
     >
       <span className="relative block h-4 w-[18px]" aria-hidden="true">
         <motion.span
@@ -552,6 +650,7 @@ function Burger({ ref, open, controls, reduce, onToggle }: { ref: RefObject<HTML
 const MENU = { at: 0.04, stagger: 0.045 } as const;
 
 function MobileMenu({
+  theme,
   id,
   top,
   links,
@@ -562,6 +661,7 @@ function MobileMenu({
   onChoose,
   onAction,
 }: {
+  theme: HeaderHairlineTheme;
   id: string;
   top: number;
   links: HeaderLink[];
@@ -572,6 +672,7 @@ function MobileMenu({
   onChoose: (i: number, e: ReactMouseEvent) => void;
   onAction: (e: ReactMouseEvent<HTMLAnchorElement>) => void;
 }) {
+  const t = THEMES[theme];
   const present = useIsPresent();
   const rise = riseVariants(reduce);
   const exit = { opacity: 0, transition: { duration: 0.1 } };
@@ -586,24 +687,24 @@ function MobileMenu({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.2, ease: EASE_OUT } }}
       exit={{ opacity: 0, transition: { duration: 0.16, ease: EASE_IN } }}
-      style={{ top, backgroundColor: COLOR.menu }}
+      style={{ top, backgroundColor: COLOR[theme].menu }}
       className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain px-4 pb-[max(24px,env(safe-area-inset-bottom))] sm:px-6"
     >
       <nav aria-label="Main">
         <ul className="flex flex-col pt-2">
           {links.map((l, i) => (
-            <motion.li key={l.href} variants={rise} initial="hidden" animate="shown" exit={exit} custom={MENU.at + i * MENU.stagger} className="border-b border-white/[0.08]">
+            <motion.li key={l.href} variants={rise} initial="hidden" animate="shown" exit={exit} custom={MENU.at + i * MENU.stagger} className={t.menuRow}>
               <a
                 href={l.href}
                 aria-current={i === active ? "page" : undefined}
                 onClick={(e) => onChoose(i, e)}
-                className="group flex h-14 items-center justify-between rounded-md text-[20px] font-medium tracking-[-0.025em] text-white/75 outline-none transition-colors duration-150 hover:text-white active:text-white/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 aria-[current=page]:text-white"
+                className={t.menuLink}
               >
                 <span className="flex items-center gap-3">
                   {l.label}
-                  {i === active ? <span aria-hidden="true" className="size-[5px] rounded-full bg-white" /> : null}
+                  {i === active ? <span aria-hidden="true" className={t.menuDot} /> : null}
                 </span>
-                <svg viewBox="0 0 16 16" className="size-4 text-white/65 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-white/70" fill="none" aria-hidden="true">
+                <svg viewBox="0 0 16 16" className={t.menuChevron} fill="none" aria-hidden="true">
                   <path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
@@ -615,14 +716,14 @@ function MobileMenu({
         <a
           href={signIn.href}
           onClick={onAction}
-          className="flex h-12 items-center justify-center rounded-xl text-[15px] font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] outline-none transition-[background-color,transform] duration-150 hover:bg-white/[0.04] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-white/70"
+          className={t.menuSignIn}
         >
           {signIn.label}
         </a>
         <a
           href={cta.href}
           onClick={onAction}
-          className="flex h-12 items-center justify-center rounded-xl bg-white text-[15px] font-medium text-black outline-none transition-[background-color,transform] duration-150 hover:bg-[#e8e8ea] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className={t.menuCta}
         >
           {cta.label}
         </a>
@@ -680,17 +781,19 @@ const CLI = [
 ];
 
 function Stage(props: HeaderHairlineProps) {
+  const theme = props.theme ?? "dark";
+  const t = THEMES[theme];
   const reduce = useLiveReducedMotion();
   const rise = riseVariants(reduce);
   const [startedAt] = useState(() => (typeof performance === "undefined" ? 0 : performance.now()));
   const intro = (k: number) => PAGE.at + k * PAGE.stagger;
   return (
-    <div className="min-h-[1500px] text-white" style={{ backgroundColor: COLOR.page }}>
+    <div className={t.page} style={{ backgroundColor: COLOR[theme].page }}>
       <HeaderHairline {...props} />
       <article className="mx-auto max-w-[1280px] px-4 pb-40 pt-14 sm:px-6 sm:pt-20">
         <div className="max-w-[680px]">
-          <motion.p variants={rise} initial="hidden" animate="shown" custom={intro(0)} className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/65">
-            Docs <span className="text-white/65">/</span> Deployments <span className="text-white/65">/</span> <span className="text-white/70">Rollbacks</span>
+          <motion.p variants={rise} initial="hidden" animate="shown" custom={intro(0)} className={t.crumbs}>
+            Docs <span className={t.faint}>/</span> Deployments <span className={t.faint}>/</span> <span className={t.crumbHere}>Rollbacks</span>
           </motion.p>
           <motion.h1
             variants={rise}
@@ -701,26 +804,26 @@ function Stage(props: HeaderHairlineProps) {
           >
             Roll back a deploy in one command
           </motion.h1>
-          <motion.p variants={rise} initial="hidden" animate="shown" custom={intro(2)} className="mt-6 text-[17px] leading-[1.65] text-white/60">
+          <motion.p variants={rise} initial="hidden" animate="shown" custom={intro(2)} className={t.lead}>
             Every deploy on Kestrel is immutable, so a rollback is a pointer move rather than a rebuild. Production switches back in under two seconds and keeps its domains, secrets and
             cache.
           </motion.p>
-          <motion.p variants={rise} initial="hidden" animate="shown" custom={intro(3)} className="mt-6 font-mono text-[12px] tabular-nums text-white/65">
+          <motion.p variants={rise} initial="hidden" animate="shown" custom={intro(3)} className={t.meta}>
             6 min read · Updated 3 Oct 2026
           </motion.p>
 
-          <Reveal startedAt={startedAt} reduce={reduce} className="mt-14 border-t border-white/[0.09] pt-10">
+          <Reveal startedAt={startedAt} reduce={reduce} className={t.rule}>
             <h2 className="font-display text-[24px] font-semibold tracking-[-0.03em]">From the command line</h2>
-            <p className="mt-4 text-[16px] leading-[1.7] text-white/60">
+            <p className={t.body}>
               Pass the deploy you want back. Kestrel checks that its build still exists, promotes it, and leaves the broken one in place so you can read its logs afterwards.
             </p>
           </Reveal>
           <Reveal startedAt={startedAt} reduce={reduce} className="mt-6">
-            <pre className="overflow-x-auto rounded-xl bg-white/[0.035] p-5 font-mono text-[13px] leading-[1.8] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+            <pre className={t.code}>
               <code>
                 {CLI.map((l) => (
-                  <span key={l.text} className={`block whitespace-pre ${l.prompt ? "text-white" : "text-white/65"}`}>
-                    {l.prompt ? <span className="select-none text-white/65">$ </span> : null}
+                  <span key={l.text} className={`block whitespace-pre ${l.prompt ? t.codePrompt : t.codeOutput}`}>
+                    {l.prompt ? <span className={t.codeSign}>$ </span> : null}
                     {l.text}
                   </span>
                 ))}
@@ -729,14 +832,14 @@ function Stage(props: HeaderHairlineProps) {
           </Reveal>
           <Reveal startedAt={startedAt} reduce={reduce} className="mt-14">
             <h2 className="font-display text-[24px] font-semibold tracking-[-0.03em]">What stays the same</h2>
-            <ul className="mt-5 grid gap-3 text-[16px] leading-[1.6] text-white/60">
+            <ul className={t.facts}>
               {[
                 ["Domains", "every alias points at the restored deploy within one request."],
                 ["Secrets", "environment variables are read from the project, not the build."],
                 ["Cache", "edge caches are keyed by deploy, so nothing stale is served."],
               ].map(([k, v]) => (
                 <li key={k} className="flex gap-4">
-                  <span className="w-20 shrink-0 font-mono text-[12px] uppercase leading-[1.6rem] tracking-[0.1em] text-white/65">{k}</span>
+                  <span className={t.factName}>{k}</span>
                   <span>{v}</span>
                 </li>
               ))}
@@ -744,7 +847,7 @@ function Stage(props: HeaderHairlineProps) {
           </Reveal>
           <Reveal startedAt={startedAt} reduce={reduce} className="mt-14">
             <h2 className="font-display text-[24px] font-semibold tracking-[-0.03em]">When a rollback isn’t enough</h2>
-            <p className="mt-4 text-[16px] leading-[1.7] text-white/60">
+            <p className={t.body}>
               Database migrations don’t roll back with the code. If the bad deploy changed a schema, restore from the snapshot Kestrel took before it ran, then roll back the deploy.
             </p>
           </Reveal>

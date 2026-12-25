@@ -583,6 +583,8 @@ export function SelectListbox({
     "--sl-highlight": palette.highlight,
     "--sl-shadow": palette.shadow,
     "--sl-accent": accent ?? palette.accent,
+    // Disabled on light: the field sinks into the page and its text turns grey, so it reads as off and can still be read.
+    ...(disabled && theme === "light" ? { "--sl-field": "#ececee", "--sl-ink": "#5f5f67", "--sl-hint": "#62626b" } : null),
   } as CSSProperties;
 
   const highlightId = `${uid}-highlight-${openCount}`;
@@ -622,7 +624,7 @@ export function SelectListbox({
           onKeyDown={(e) => onKey(e, false)}
           className={`group flex w-full items-center rounded-[10px] bg-(--sl-field) text-left ring-1 ring-inset transition-[background-color,box-shadow,scale] duration-150 ease-out hover:bg-(--sl-field-hover) active:scale-[0.985] active:duration-[90ms] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-(--sl-field) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sl-ink)/60 ${
             SIZE[size].field
-          } ${open ? "ring-(--sl-ink)/20" : "ring-(--sl-line)"}`}
+          } ${open ? "ring-(--sl-ink)/20" : "ring-(--sl-line)"}${theme === "light" ? " shadow-[0_1px_2px_rgba(24,24,27,0.05)] disabled:shadow-none disabled:opacity-100!" : ""}`}
         >
           <span id={valueId} className="relative min-w-0 flex-1 overflow-hidden">
             <AnimatePresence initial={false} mode="popLayout">

@@ -25,10 +25,10 @@
   },
   "color": {
     "approach": "monochrome first; only the dot carries hue, and only needs-you and failed tint the pill itself because they ask the user to act",
-    "states": "idle #71717a hollow ring; running = ink with a ping; waiting #f5a524 with a slower ping; error #f2555a; done #3fcf8e",
-    "tint": "label color-mix(tone 74%, ink) on dark, 52% on light; surface tone 9% over the base surface; ring tone 34%",
+    "states": "idle #71717a hollow ring; running = ink with a ping; waiting #f5a524 with a slower ping; error #f2555a; done #3fcf8e. On light: waiting #c96f06, error #dc2f35, done #16935c",
+    "tint": "label color-mix(tone 74%, ink) on dark, 72% on light; surface tone 9% over the base surface; ring tone 34%",
     "dark": "ink #f4f4f5, muted #a1a1aa, faint #8a8a93, surface white 4.5%, ring white 10%, highlight white 6%, hover white 8%, panel #111113, panel ring white 9%, well #09090b",
-    "light": "ink #18181b, muted #52525b, surface ink 4%, ring ink 12%, panel #ffffff, well #f4f4f5",
+    "light": "ink #18181b, muted #52525b, faint #6b6b74, surface ink 4%, ring ink 12%, panel #ffffff, well #f4f4f5",
     "tokens": "exposed as --asp-* custom properties on the wrapper; `tones` overrides a state colour",
     "demo": "The complete demo follows theme: dark #000 stage, #0b0b0c card, #8a8a93 muted text; light #f4f4f5 stage, white card, #62626b muted text and a soft shadow. All status instances inherit theme."
   },

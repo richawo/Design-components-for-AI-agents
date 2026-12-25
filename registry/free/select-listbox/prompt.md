@@ -32,7 +32,7 @@ Build a custom single-value select in React 19 + Tailwind CSS v4 + `motion/react
 - Placement: `auto` measures the viewport on open and picks the side with room (below first). It re-measures on resize. `top` and `bottom` are fixed. The panel's height comes from its rows, including the 9px divider above each group after the first.
 - Pointer: moving over a row highlights it. Pointer down on a row keeps focus where it was. An outside pointer down closes the panel without restoring focus.
 - The highlighted row scrolls into view with the list's own scroll, not the page's.
-- Disabled: 40% opacity, `not-allowed` cursor, no hover response, and an open panel closes.
+- Disabled: 40% opacity on dark; on light the field sinks to `#ececee` and its text turns grey (`#5f5f67`), so it still reads; `not-allowed` cursor, no hover response, and an open panel closes.
 
 **Accessibility**
 - Focus rings: 2px ink at 60% opacity, offset 2px, shown by `focus-visible` only.

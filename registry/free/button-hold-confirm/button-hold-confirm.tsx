@@ -86,22 +86,45 @@ const SPRING_BACK = { type: "spring", stiffness: 420, damping: 40 } as const;
  * Every colour derives from two variables: the tint (the fill for danger, the ink for neutral)
  * and the ink. Mixing with `transparent` keeps the surface honest on whatever it sits on.
  */
-const SURFACE =
-  "bg-[color-mix(in_srgb,var(--hc-tint)_8%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--hc-tint)_24%,transparent),inset_0_1px_0_rgba(255,255,255,0.04)] text-[color-mix(in_srgb,var(--hc-tint)_62%,var(--hc-ink))] focus-visible:outline-[color-mix(in_srgb,var(--hc-tint)_62%,var(--hc-ink))]";
-const SURFACE_HOVER =
-  "hover:bg-[color-mix(in_srgb,var(--hc-tint)_12%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--hc-tint)_36%,transparent),inset_0_1px_0_rgba(255,255,255,0.05)]";
+const SURFACE = {
+  dark:
+    "bg-[color-mix(in_srgb,var(--hc-tint)_8%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--hc-tint)_24%,transparent),inset_0_1px_0_rgba(255,255,255,0.04)] text-[color-mix(in_srgb,var(--hc-tint)_62%,var(--hc-ink))] focus-visible:outline-[color-mix(in_srgb,var(--hc-tint)_62%,var(--hc-ink))]",
+  // White under the tint, a lifted edge, and a label deepened until any fill colour reads on it.
+  light:
+    "bg-[color-mix(in_srgb,var(--hc-tint)_5%,white)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--hc-label)_var(--hc-line),transparent),0_1px_2px_rgba(23,23,25,0.06)] text-[var(--hc-label)] focus-visible:outline-[var(--hc-label)] disabled:opacity-100! disabled:shadow-[inset_0_0_0_1px_rgba(23,23,25,0.1)]",
+} as const;
+const SURFACE_HOVER = {
+  dark:
+    "hover:bg-[color-mix(in_srgb,var(--hc-tint)_12%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--hc-tint)_36%,transparent),inset_0_1px_0_rgba(255,255,255,0.05)]",
+  light:
+    "hover:bg-[color-mix(in_srgb,var(--hc-tint)_9%,white)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--hc-label)_calc(var(--hc-line)*1.5),transparent),0_2px_5px_rgba(23,23,25,0.08)]",
+} as const;
+
+/** The hint after a quick tap. */
+const TIP = {
+  dark: "pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-[7px] bg-[var(--hc-tip)] px-2 py-1 font-sans text-[12px] font-medium text-[var(--hc-on-tip)] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]",
+  light: "pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-[7px] bg-[var(--hc-tip)] px-2 py-1 font-sans text-[12px] font-medium text-[var(--hc-on-tip)] shadow-[0_8px_20px_-8px_rgba(23,23,25,0.45)]",
+} as const;
 
 const SIZES = {
   sm: { box: "h-9 rounded-[9px] px-3 text-[13px]", pad: "px-3", gap: "gap-1.5", icon: 14 },
   md: { box: "h-11 rounded-[11px] px-[18px] text-[14px]", pad: "px-[18px]", gap: "gap-2", icon: 16 },
 } as const;
 
-function inkOn(hex: string) {
+function luminance(hex: string) {
   const v = hex.replace("#", "");
   const full = v.length === 3 ? [...v].map((c) => c + c).join("") : v.slice(0, 6);
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? "#000000" : "#ffffff";
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
+
+const inkOn = (hex: string) => (luminance(hex) > 0.179 ? "#000000" : "#ffffff");
+
+/** How much of the tint stays in the label on white, in %. The paler the fill, the more ink it needs to be read. */
+const labelShare = (hex: string) => {
+  const l = luminance(hex);
+  return l > 0.6 ? 28 : l > 0.25 ? 44 : 68;
+};
 
 /* ------------------------------------------------------------------ */
 /* Hooks                                                                */
@@ -155,6 +178,9 @@ export function HoldConfirmButton({
     "--hc-on-fill": inkOn(fill),
     "--hc-tip": palette.tip,
     "--hc-on-tip": palette.onTip,
+    ...(theme === "light" ? { "--hc-label": `color-mix(in srgb, var(--hc-tint) ${variant === "danger" ? labelShare(fill) : 100}%, var(--hc-ink))`, "--hc-line": variant === "danger" ? "24%" : "15%" } : null),
+    // Disabled on light turns grey instead of fading, so the label can still be read.
+    ...(theme === "light" && disabled ? { "--hc-tint": "#85858e", "--hc-label": "#62626b" } : null),
   } as CSSProperties;
 
   const [phase, setPhaseState] = useState<Phase>("idle");
@@ -339,8 +365,8 @@ export function HoldConfirmButton({
         }}
         onBlur={release}
         onContextMenu={(e) => e.preventDefault()}
-        className={`group relative isolate grid touch-manipulation select-none place-items-center font-sans font-medium tracking-[-0.01em] [-webkit-touch-callout:none] [-webkit-tap-highlight-color:transparent] transition-[background-color,box-shadow,scale,opacity] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] disabled:cursor-not-allowed disabled:opacity-40 ${dim.box} ${SURFACE} ${
-          busy || disabled ? "" : SURFACE_HOVER
+        className={`group relative isolate grid touch-manipulation select-none place-items-center font-sans font-medium tracking-[-0.01em] [-webkit-touch-callout:none] [-webkit-tap-highlight-color:transparent] transition-[background-color,box-shadow,scale,opacity] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] disabled:cursor-not-allowed disabled:opacity-40 ${dim.box} ${SURFACE[theme]} ${
+          busy || disabled ? "" : SURFACE_HOVER[theme]
         } ${phase === "holding" ? "scale-[0.98] duration-100" : "scale-100 duration-150"} ${busy ? "cursor-default" : "cursor-pointer"}`}
       >
         {layer}
@@ -366,7 +392,7 @@ export function HoldConfirmButton({
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, transition: { duration: 0.12 } }}
             transition={{ duration: 0.18, ease: EASE_OUT }}
-            className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-[7px] bg-[var(--hc-tip)] px-2 py-1 font-sans text-[12px] font-medium text-[var(--hc-on-tip)] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]"
+            className={TIP[theme]}
           >
             {hint}
             <span aria-hidden="true" className="absolute left-1/2 top-full -mt-[3px] size-1.5 -translate-x-1/2 rotate-45 bg-[var(--hc-tip)]" />
@@ -445,7 +471,42 @@ function Spinner({ size }: { size: number }) {
 /* ------------------------------------------------------------------ */
 
 /** The demo’s card; not part of the component. Greyscale: the red belongs to the buttons alone. */
-const STAGE = { backdrop: "#000000", card: "#0b0b0c", line: "rgba(255,255,255,0.08)", rule: "rgba(255,255,255,0.07)", ink: "#f4f4f5", muted: "#8a8a93", monoBg: "#18181b", monoInk: "#a1a1aa" } as const;
+const STAGE = {
+  dark: {
+    backdrop: "#000000",
+    card: "#0b0b0c",
+    cardShadow: "inset 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.05), 0 40px 80px -40px rgba(0,0,0,0.9)",
+    rule: "rgba(255,255,255,0.07)",
+    ink: "#f4f4f5",
+    muted: "#8a8a93",
+    monoBg: "#18181b",
+    monoInk: "#a1a1aa",
+  },
+  light: {
+    backdrop: "#f4f4f5",
+    card: "#ffffff",
+    cardShadow: "0 0 0 1px rgba(23,23,25,0.07), 0 1px 2px rgba(23,23,25,0.05), 0 32px 64px -32px rgba(23,23,25,0.24)",
+    rule: "rgba(23,23,25,0.08)",
+    ink: "#171719",
+    muted: "#66666e",
+    monoBg: "#f4f4f5",
+    monoInk: "#5c5c64",
+  },
+} as const;
+
+/** The demo’s painted surfaces as whole class strings per theme. */
+const THEMES = {
+  dark: {
+    restore: "mt-5 inline-flex h-9 items-center rounded-[9px] px-3.5 text-[13px] font-medium text-white/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] transition-[background-color,color,scale] duration-150 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.97]",
+    row: "flex items-center gap-3 rounded-[12px] px-3 py-3 transition-colors duration-150 hover:bg-white/[0.025] @md:px-4",
+    mono: "grid size-9 shrink-0 place-items-center rounded-[9px] font-mono text-[11px] font-medium shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]",
+  },
+  light: {
+    restore: "mt-5 inline-flex h-9 items-center rounded-[9px] px-3.5 text-[13px] font-medium text-[#171719]/80 shadow-[0_0_0_1px_rgba(23,23,25,0.12),0_1px_2px_rgba(23,23,25,0.06)] transition-[background-color,color,scale] duration-150 hover:bg-[#f3f3f4] hover:text-[#171719] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171719] active:scale-[0.97]",
+    row: "flex items-center gap-3 rounded-[12px] px-3 py-3 transition-colors duration-150 hover:bg-[#171719]/[0.03] @md:px-4",
+    mono: "grid size-9 shrink-0 place-items-center rounded-[9px] font-mono text-[11px] font-medium shadow-[inset_0_0_0_1px_rgba(23,23,25,0.06)]",
+  },
+} as const;
 
 const DEMO_MOTION = {
   rise: 12,
@@ -514,7 +575,9 @@ function Count({ value, total, play, reduce }: { value: number; total: number; p
  * the workspace itself is the featured button. Overrides (the page's Customize
  * panel) apply to that featured button.
  */
-export default function HoldConfirmButtonDemo(overrides: Partial<HoldConfirmButtonProps> = {}) {
+export default function HoldConfirmButtonDemo({ theme = "dark", accent, ...overrides }: Partial<HoldConfirmButtonProps> = {}) {
+  const t = THEMES[theme];
+  const stage = STAGE[theme];
   const reduce = useReducedMotion() ?? false;
   const uid = useId();
   const cardRef = useRef<HTMLElement>(null);
@@ -540,20 +603,20 @@ export default function HoldConfirmButtonDemo(overrides: Partial<HoldConfirmButt
   };
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center px-4 py-16 font-sans antialiased sm:px-8" style={{ background: STAGE.backdrop, color: STAGE.ink }}>
+    <div className="flex min-h-dvh w-full items-center justify-center px-4 py-16 font-sans antialiased sm:px-8" style={{ background: stage.backdrop, color: stage.ink, colorScheme: theme === "light" ? "light" : undefined }}>
       <div className="@container w-full max-w-[600px]">
         <motion.section
           ref={cardRef}
           aria-labelledby={`${uid}-title`}
           {...enter(play, 0, reduce)}
           className="rounded-[18px]"
-          style={{ background: STAGE.card, boxShadow: `inset 0 0 0 1px ${STAGE.line}, inset 0 1px 0 rgba(255,255,255,0.05), 0 40px 80px -40px rgba(0,0,0,0.9)` }}
+          style={{ background: stage.card, boxShadow: stage.cardShadow }}
         >
           <motion.header {...enter(play, DEMO_MOTION.step, reduce)} className="flex items-center justify-between px-5 pb-3 pt-5 @md:px-6">
             <h2 id={`${uid}-title`} className="text-[14px] font-medium tracking-[-0.01em]">
               Projects
             </h2>
-            <span className="font-mono text-[11px]" style={{ color: STAGE.muted }}>
+            <span className="font-mono text-[11px]" style={{ color: stage.muted }}>
               <Count value={projects.length} total={DEMO_PROJECTS.length} play={play} reduce={reduce} />
             </span>
           </motion.header>
@@ -567,7 +630,7 @@ export default function HoldConfirmButtonDemo(overrides: Partial<HoldConfirmButt
                   exit={reduce ? { opacity: 0, transition: { duration: MOTION.fade } } : { opacity: 0, height: 0, transition: { duration: DEMO_MOTION.collapse, ease: EASE_IN_OUT } }}
                   className={leaving.includes(p.id) ? "overflow-hidden" : ""}
                 >
-                  <ProjectRow project={p} onRemove={() => remove(p.id)} />
+                  <ProjectRow theme={theme} project={p} onRemove={() => remove(p.id)} />
                 </motion.li>
               ))}
             </AnimatePresence>
@@ -583,14 +646,14 @@ export default function HoldConfirmButtonDemo(overrides: Partial<HoldConfirmButt
                 className="flex flex-col items-center px-6 pb-9 pt-4 text-center"
               >
                 <p className="text-[14px]">Nothing left to delete.</p>
-                <p className="mt-1 text-[13px]" style={{ color: STAGE.muted }}>
+                <p className="mt-1 text-[13px]" style={{ color: stage.muted }}>
                   Thorough. The demo can put them back.
                 </p>
                 <button
                   type="button"
                   data-restore
                   onClick={restore}
-                  className="mt-5 inline-flex h-9 items-center rounded-[9px] px-3.5 text-[13px] font-medium text-white/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] transition-[background-color,color,scale] duration-150 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.97]"
+                  className={t.restore}
                 >
                   Restore projects
                 </button>
@@ -601,11 +664,11 @@ export default function HoldConfirmButtonDemo(overrides: Partial<HoldConfirmButt
           <motion.div
             {...enter(play, DEMO_MOTION.footerAt, reduce)}
             className="flex flex-col gap-4 border-t px-5 py-5 @md:flex-row @md:items-center @md:justify-between @md:px-6"
-            style={{ borderColor: STAGE.rule }}
+            style={{ borderColor: stage.rule }}
           >
             <div className="min-w-0">
               <p className="text-[14px] font-medium">Delete workspace</p>
-              <p className="mt-1 max-w-[38ch] text-[13px] leading-[1.5]" style={{ color: STAGE.muted }}>
+              <p className="mt-1 max-w-[38ch] text-[13px] leading-[1.5]" style={{ color: stage.muted }}>
                 Removes every project, preview and domain in Northwind. There’s no undo.
               </p>
             </div>
@@ -616,12 +679,15 @@ export default function HoldConfirmButtonDemo(overrides: Partial<HoldConfirmButt
                 errorLabel="Detach 2 domains first"
                 duration={1500}
                 onConfirm={() => new Promise((_, reject) => window.setTimeout(() => reject(new Error("domains")), 1100))}
+                theme={theme}
+                // The red and near-white swatches mean "the theme's own fill", so on a white card they become its red and its ink.
+                accent={theme === "light" ? (accent === PALETTE.dark.danger ? PALETTE.light.danger : accent === PALETTE.dark.neutral ? PALETTE.light.neutral : accent) : accent}
                 {...overrides}
               />
             </span>
           </motion.div>
         </motion.section>
-        <motion.p {...enter(play, DEMO_MOTION.hintAt, reduce)} className="mt-4 text-center font-mono text-[11px]" style={{ color: STAGE.muted }}>
+        <motion.p {...enter(play, DEMO_MOTION.hintAt, reduce)} className="mt-4 text-center font-mono text-[11px]" style={{ color: stage.muted }}>
           Hold Space or Enter to confirm from the keyboard.
         </motion.p>
       </div>
@@ -629,29 +695,32 @@ export default function HoldConfirmButtonDemo(overrides: Partial<HoldConfirmButt
   );
 }
 
-function ProjectRow({ project: p, onRemove }: { project: DemoProject; onRemove: () => void }) {
+function ProjectRow({ theme, project: p, onRemove }: { theme: "dark" | "light"; project: DemoProject; onRemove: () => void }) {
+  const t = THEMES[theme];
+  const stage = STAGE[theme];
   return (
-    <div className="flex items-center gap-3 rounded-[12px] px-3 py-3 transition-colors duration-150 hover:bg-white/[0.025] @md:px-4">
+    <div className={t.row}>
       <span
         aria-hidden="true"
-        className="grid size-9 shrink-0 place-items-center rounded-[9px] font-mono text-[11px] font-medium shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
-        style={{ background: STAGE.monoBg, color: STAGE.monoInk }}
+        className={t.mono}
+        style={{ background: stage.monoBg, color: stage.monoInk }}
       >
         {p.mono}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-mono text-[13px]">{p.name}</span>
-        <span className="mt-0.5 block truncate text-[12.5px]" style={{ color: STAGE.muted }}>
+        <span className="mt-0.5 block truncate text-[12.5px]" style={{ color: stage.muted }}>
           {p.meta}
         </span>
       </span>
       {p.action === "delete" ? (
         // The first row is where the scripted demo shows a tap, then a hold.
         <span data-demo={p.id === DEMO_PROJECTS[0].id ? "row-delete" : undefined} className="inline-flex">
-          <HoldConfirmButton size="sm" label="Delete" doneLabel="Deleted" errorLabel="Failed" announcement={`${p.name} deleted`} duration={1000} resetAfter={null} onConfirm={onRemove} />
+          <HoldConfirmButton theme={theme} size="sm" label="Delete" doneLabel="Deleted" errorLabel="Failed" announcement={`${p.name} deleted`} duration={1000} resetAfter={null} onConfirm={onRemove} />
         </span>
       ) : (
         <HoldConfirmButton
+          theme={theme}
           size="sm"
           variant="neutral"
           label="Archive"

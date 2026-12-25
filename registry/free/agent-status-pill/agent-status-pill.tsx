@@ -94,7 +94,7 @@ const PALETTE = {
   light: {
     ink: "#18181b",
     muted: "#52525b",
-    faint: "#71717a",
+    faint: "#6b6b74",
     surface: "rgba(24,24,27,0.04)",
     surfaceHover: "rgba(24,24,27,0.07)",
     ring: "rgba(24,24,27,0.12)",
@@ -104,17 +104,26 @@ const PALETTE = {
     panelShadow: "0 24px 48px -18px rgba(24,24,27,0.28), 0 2px 6px rgba(24,24,27,0.08)",
     well: "#f4f4f5",
     onInk: "#ffffff",
-    tintMix: 52,
+    tintMix: 72,
   },
 } as const;
 
-/** null means "the theme's ink": running stays monochrome, only its dot breathes. */
-const STATE_TONE: Record<AgentStatus, string | null> = {
-  idle: "#71717a",
-  running: null,
-  waiting: "#f5a524",
-  error: "#f2555a",
-  done: "#3fcf8e",
+/** null means "the theme's ink": running stays monochrome, only its dot breathes. On light, each hue is deepened until its dot clears 3:1. */
+const STATE_TONE: Record<"dark" | "light", Record<AgentStatus, string | null>> = {
+  dark: {
+    idle: "#71717a",
+    running: null,
+    waiting: "#f5a524",
+    error: "#f2555a",
+    done: "#3fcf8e",
+  },
+  light: {
+    idle: "#71717a",
+    running: null,
+    waiting: "#c96f06",
+    error: "#dc2f35",
+    done: "#16935c",
+  },
 };
 
 const STATE_META: Record<AgentStatus, { label: string; heading: string; live: boolean; tinted: boolean }> = {
@@ -402,7 +411,7 @@ export function AgentStatusPill({
   const p = PALETTE[theme];
   const s = SIZES[size];
   const meta = STATE_META[state];
-  const tone = tones?.[state] ?? STATE_TONE[state] ?? p.ink;
+  const tone = tones?.[state] ?? STATE_TONE[theme][state] ?? p.ink;
   const text = label?.trim() || meta.label;
 
   // The clock only ticks while a state is open-ended and the pill is on screen.
@@ -481,7 +490,8 @@ export function AgentStatusPill({
   // Only the states that ask something of the user tint the pill itself.
   const tinted = meta.tinted;
   const labelColor = tinted ? `color-mix(in oklab, ${tone} ${p.tintMix}%, ${p.ink})` : p.ink;
-  const surface = tinted ? `color-mix(in oklab, ${tone} 9%, ${p.surface})` : "var(--asp-surface)";
+  // On light the tone tints clear paper: mixed over the grey surface, amber turns to mud.
+  const surface = tinted ? `color-mix(in oklab, ${tone} 9%, ${theme === "light" ? "transparent" : p.surface})` : "var(--asp-surface)";
   const ring = tinted ? `color-mix(in oklab, ${tone} 34%, transparent)` : "var(--asp-ring)";
 
   const vars = {
@@ -536,7 +546,7 @@ export function AgentStatusPill({
           className="pointer-events-none absolute inset-0 rounded-full transition-[background-color,box-shadow] duration-200"
           style={{ background: surface, boxShadow: `inset 0 0 0 1px ${ring}, inset 0 1px 0 var(--asp-highlight)` }}
         />
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-150 group-hover/asp:opacity-100" style={{ background: "var(--asp-surface-hover)" }} />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-150 group-hover/asp:opacity-100" style={{ background: tinted && theme === "light" ? `color-mix(in oklab, ${tone} 9%, transparent)` : "var(--asp-surface-hover)" }} />
 
         {/* Clip box: the pill's width animates while the content inside keeps its natural width. */}
         <span className="relative block h-full w-full overflow-hidden rounded-full">
@@ -622,7 +632,7 @@ const DARK_STAGE = {
 } as const;
 
 type Stage = { [K in keyof typeof DARK_STAGE]: string };
-const LIGHT_STAGE: Stage = { backdrop: "#f4f4f5", card: "#ffffff", line: "rgba(24,24,27,0.10)", ink: "#18181b", muted: "#62626b", tile: "#ededf0" };
+const LIGHT_STAGE: Stage = { backdrop: "#f4f4f5", card: "#ffffff", line: "rgba(24,24,27,0.08)", ink: "#18181b", muted: "#62626b", tile: "#f4f4f5" };
 
 const FEATURED: DemoAgent = {
   id: "fixer",
@@ -854,14 +864,14 @@ export default function AgentStatusPillDemo({ state: forced, ...overrides }: Par
   }, [target, go]);
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center px-4 py-16 font-sans antialiased sm:px-8" style={{ background: stage.backdrop, color: stage.ink }}>
+    <div className="flex min-h-dvh w-full items-center justify-center px-4 py-16 font-sans antialiased sm:px-8" style={{ background: stage.backdrop, color: stage.ink, colorScheme: theme === "light" ? "light" : undefined }}>
       <div className="@container w-full max-w-[640px]">
         <motion.section
           ref={cardRef}
           aria-labelledby={`${uid}-title`}
           {...enter(play, 0, reduce)}
           className="rounded-[18px]"
-          style={{ background: stage.card, boxShadow: theme === "light" ? `inset 0 0 0 1px ${stage.line}, 0 20px 50px -30px rgba(24,24,27,0.2)` : `inset 0 0 0 1px ${stage.line}, inset 0 1px 0 rgba(255,255,255,0.05), 0 40px 80px -40px rgba(0,0,0,0.9)` }}
+          style={{ background: stage.card, boxShadow: theme === "light" ? `0 0 0 1px ${stage.line}, 0 1px 2px rgba(24,24,27,0.05), 0 32px 64px -32px rgba(24,24,27,0.24)` : `inset 0 0 0 1px ${stage.line}, inset 0 1px 0 rgba(255,255,255,0.05), 0 40px 80px -40px rgba(0,0,0,0.9)` }}
         >
           <motion.header {...enter(play, 0.08, reduce)} className="relative flex items-center gap-3 px-5 pb-5 pt-5 has-[[aria-expanded=true]]:z-20 @md:gap-3.5 @md:px-6">
             <Monogram text="Fx" stage={stage} />

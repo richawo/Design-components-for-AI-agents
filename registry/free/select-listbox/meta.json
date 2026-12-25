@@ -188,6 +188,22 @@
       "label": "Disabled",
       "kind": "toggle",
       "default": false
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark"
     }
   ]
 }

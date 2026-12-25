@@ -99,7 +99,7 @@ type Palette = Record<keyof (typeof PALETTE)["dark"], string>;
 
 /** The demo’s quiet backdrop; not part of the component. */
 const STAGE = "#000000";
-const STAGE_LIGHT = "#f1f1f3";
+const STAGE_LIGHT = "#f4f4f5";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const EASE_IN = [0.4, 0, 1, 1] as const;
@@ -832,7 +832,7 @@ export default function AuthPasskeyDemo({ supported: forcedSupported, ...overrid
   };
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-8 px-4 py-14 font-sans" style={{ background: light ? STAGE_LIGHT : STAGE }}>
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-8 px-4 py-14 font-sans" style={{ background: light ? STAGE_LIGHT : STAGE, colorScheme: light ? "light" : undefined }}>
       <AuthPasskey
         key={run}
         supported={outcome === "unsupported" ? false : undefined}
@@ -846,7 +846,7 @@ export default function AuthPasskeyDemo({ supported: forcedSupported, ...overrid
         <div
           role="radiogroup"
           aria-label="Demo outcome"
-          className={`flex max-w-full justify-center overflow-x-auto rounded-full border p-1 [scrollbar-width:none] ${light ? "border-black/[0.09]" : "border-white/[0.07]"}`}
+          className={`flex max-w-full justify-center overflow-x-auto rounded-full border p-1 [scrollbar-width:none] ${light ? "border-black/[0.09] bg-black/[0.03]" : "border-white/[0.07]"}`}
         >
           {OUTCOMES.map((o) => {
             const on = o.id === outcome;
@@ -863,7 +863,7 @@ export default function AuthPasskeyDemo({ supported: forcedSupported, ...overrid
                     : `focus-visible:outline-white ${on ? "text-white" : "text-white/50 hover:text-white/80"}`
                 }`}
               >
-                {on && <motion.span layoutId={`${uid}-pill`} className={`absolute inset-0 rounded-full ${light ? "bg-black/[0.07]" : "bg-white/[0.09]"}`} transition={reduce ? { duration: 0 } : SPRING_UI} />}
+                {on && <motion.span layoutId={`${uid}-pill`} className={`absolute inset-0 rounded-full ${light ? "bg-white shadow-[0_0_0_1px_rgba(24,24,27,0.06),0_1px_3px_rgba(24,24,27,0.12)]" : "bg-white/[0.09]"}`} transition={reduce ? { duration: 0 } : SPRING_UI} />}
                 <span className="relative">{o.label}</span>
               </button>
             );

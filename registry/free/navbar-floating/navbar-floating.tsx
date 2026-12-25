@@ -11,6 +11,8 @@ type NavLink = { label: string; href: string; /** Optional small count set in su
 type Social = { label: string; href: string };
 type Contact = { email: string; phone: string; address: string[] };
 
+export type NavbarFloatingTheme = "dark" | "light";
+
 export type NavbarFloatingProps = {
   brand?: { name: string; href: string };
   links?: NavLink[];
@@ -28,6 +30,8 @@ export type NavbarFloatingProps = {
   barOpacity?: number;
   /** Maximum width of the resting bar in px. It tucks to 720 (or this, if smaller). */
   width?: number;
+  /** The page the bar floats over: smoked glass on dark, frosted white on light. */
+  theme?: NavbarFloatingTheme;
 };
 
 /* ------------------------------------------------------------------ */
@@ -35,16 +39,109 @@ export type NavbarFloatingProps = {
 /* ------------------------------------------------------------------ */
 
 const COLOR = {
-  /** The pill: near-black, 72% opaque by default so the page reads through the blur. */
-  bar: (opacity: number) => `rgba(12,12,14,${opacity})`,
-  sheet: "#050506",
-  page: "#050506",
+  dark: {
+    /** The pill: near-black, 72% opaque by default so the page reads through the blur. */
+    bar: (opacity: number) => `rgba(12,12,14,${opacity})`,
+    sheet: "#050506",
+    page: "#050506",
+  },
+  light: {
+    /** Frosted white, so the page still reads through it. */
+    bar: (opacity: number) => `rgba(255,255,255,${opacity})`,
+    sheet: "#f7f7f8",
+    page: "#f7f7f8",
+  },
 } as const;
 
 const SHADOW = {
-  rest: "inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(255,255,255,0.08)",
-  tucked: "inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(255,255,255,0.1), 0 24px 60px -20px rgba(0,0,0,0.9)",
+  dark: {
+    rest: "inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(255,255,255,0.08)",
+    tucked: "inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(255,255,255,0.1), 0 24px 60px -20px rgba(0,0,0,0.9)",
+  },
+  // Three layers in place of dark's inset light: a hairline, a contact shadow and a soft lift that deepens when the bar tucks in.
+  light: {
+    rest: "inset 0 1px 0 rgba(255,255,255,1), 0 0 0 1px rgba(23,23,25,0.07), 0 1px 2px rgba(23,23,25,0.05), 0 12px 32px -16px rgba(23,23,25,0.16)",
+    tucked: "inset 0 1px 0 rgba(255,255,255,1), 0 0 0 1px rgba(23,23,25,0.08), 0 2px 4px rgba(23,23,25,0.05), 0 20px 44px -16px rgba(23,23,25,0.28)",
+  },
 } as const;
+
+/** Every painted surface as one whole class string per theme. Dark is the default. */
+const THEMES = {
+  dark: {
+    brand: "group flex h-11 shrink-0 items-center gap-2.5 rounded-full pr-2 outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black",
+    nav: "pointer-events-auto relative z-10 flex w-full items-center justify-between gap-4 rounded-full pl-3 pr-2 text-white backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-500 sm:pl-4",
+    cta: "group hidden h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[14px] font-medium text-black shadow-[inset_0_-1px_0_rgba(0,0,0,0.14)] outline-none transition-[background-color,transform] duration-150 hover:bg-[#ececee] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black md:inline-flex",
+    link: "relative flex h-10 items-center rounded-full px-4 text-[14px] text-white/70 outline-none transition-[color,transform] duration-150 hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-white/60 aria-[current=page]:text-white",
+    hoverPill: "absolute inset-0 rounded-full bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]",
+    linkCount: "ml-1 font-mono text-[9.5px] font-normal tabular-nums text-white/65",
+    currentRule: "absolute bottom-[3px] left-1/2 -ml-1.5 h-px w-3 rounded-full bg-white/70",
+    menuButton: "flex h-10 items-center gap-3 rounded-full bg-white/[0.07] pl-4 pr-3 text-[14px] font-medium outline-none ring-1 ring-inset ring-white/10 transition-[background-color,transform] duration-150 hover:bg-white/[0.12] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-white/60 md:hidden",
+    sheet: "pointer-events-auto fixed inset-0 z-0 flex flex-col overflow-y-auto bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(255,255,255,0.06),transparent)] px-5 pb-8 pt-28 text-white md:hidden",
+    sheetRow: "overflow-hidden border-b border-white/[0.08]",
+    sheetLink: "group flex items-baseline justify-between gap-4 py-4 outline-none focus-visible:bg-white/[0.05]",
+    sheetCount: "ml-1.5 align-super font-mono text-xs font-normal tracking-normal text-white/65",
+    sheetIndex: "flex items-center gap-2 font-mono text-xs tabular-nums text-white/65",
+    sheetDot: "size-1.5 rounded-full bg-white",
+    sheetCta: "flex h-12 items-center justify-center gap-2 rounded-full bg-white text-[15px] font-medium text-black outline-none transition-transform duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black",
+    sheetContact: "mt-10 grid grid-cols-2 gap-x-6 gap-y-6 text-[14px] leading-snug text-white/75",
+    sheetTerm: "mb-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/65",
+    sheetMail: "underline decoration-white/30 underline-offset-4 outline-none focus-visible:bg-white/10",
+    sheetPhone: "tabular-nums outline-none focus-visible:bg-white/10",
+    sheetSocials: "mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/[0.08] pt-5 text-[14px] text-white/75",
+    sheetSocial: "inline-flex min-h-11 items-center outline-none transition-colors duration-150 hover:text-white focus-visible:text-white",
+    logo: "relative flex size-8 items-center justify-center overflow-hidden rounded-[9px] bg-[linear-gradient(145deg,#ffffff,#a1a1aa)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-1px_0_rgba(0,0,0,0.18)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[-8deg] motion-reduce:transition-none",
+    logoGlyph: "size-[18px] text-black",
+    page: "min-h-[1700px] text-white",
+    pageEyebrow: "font-mono text-[11px] uppercase tracking-[0.16em] text-white/65",
+    pageSoft: "text-white/65",
+    pageLead: "mt-6 max-w-[52ch] text-[16px] leading-[1.65] text-white/60 sm:text-[17px]",
+    pageList: "mt-16 border-t border-white/[0.08] sm:mt-24",
+    entry: "grid gap-4 border-b border-white/[0.08] py-10 sm:grid-cols-[200px_1fr] sm:gap-10 sm:py-14",
+    entryMeta: "flex items-baseline gap-3 font-mono text-[12px] tabular-nums text-white/65 sm:flex-col sm:gap-1.5",
+    entryVersion: "text-white/85",
+    entryBody: "mt-4 text-[16px] leading-[1.65] text-white/60",
+    entryChanges: "mt-6 grid gap-2 text-[14px] text-white/75",
+    entryDash: "h-px w-3 shrink-0 translate-y-[-4px] bg-white/35",
+  },
+  light: {
+    brand: "group flex h-11 shrink-0 items-center gap-2.5 rounded-full pr-2 outline-none focus-visible:ring-2 focus-visible:ring-[#171719]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+    nav: "pointer-events-auto relative z-10 flex w-full items-center justify-between gap-4 rounded-full pl-3 pr-2 text-[#171719] backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-500 sm:pl-4",
+    cta: "group hidden h-9 items-center gap-1.5 rounded-full bg-[#171719] px-4 text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(23,23,25,0.2)] outline-none transition-[background-color,transform] duration-150 hover:bg-[#2f2f33] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#171719] focus-visible:ring-offset-2 focus-visible:ring-offset-white md:inline-flex",
+    link: "relative flex h-10 items-center rounded-full px-4 text-[14px] text-[#171719]/70 outline-none transition-[color,transform] duration-150 hover:text-[#171719] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#171719]/70 aria-[current=page]:text-[#171719]",
+    hoverPill: "absolute inset-0 rounded-full bg-[#171719]/[0.06]",
+    linkCount: "ml-1 font-mono text-[9.5px] font-normal tabular-nums text-[#171719]/65",
+    currentRule: "absolute bottom-[3px] left-1/2 -ml-1.5 h-px w-3 rounded-full bg-[#171719]/70",
+    menuButton: "flex h-10 items-center gap-3 rounded-full bg-[#171719]/[0.05] pl-4 pr-3 text-[14px] font-medium outline-none ring-1 ring-inset ring-[#171719]/[0.08] transition-[background-color,transform] duration-150 hover:bg-[#171719]/[0.09] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#171719]/70 md:hidden",
+    sheet: "pointer-events-auto fixed inset-0 z-0 flex flex-col overflow-y-auto bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,#ffffff,transparent)] px-5 pb-8 pt-28 text-[#171719] md:hidden",
+    sheetRow: "overflow-hidden border-b border-[#171719]/[0.09]",
+    sheetLink: "group flex items-baseline justify-between gap-4 py-4 outline-none focus-visible:bg-[#171719]/[0.05]",
+    sheetCount: "ml-1.5 align-super font-mono text-xs font-normal tracking-normal text-[#171719]/65",
+    sheetIndex: "flex items-center gap-2 font-mono text-xs tabular-nums text-[#171719]/65",
+    sheetDot: "size-1.5 rounded-full bg-[#171719]",
+    sheetCta: "flex h-12 items-center justify-center gap-2 rounded-full bg-[#171719] text-[15px] font-medium text-white outline-none transition-transform duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#171719] focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+    sheetContact: "mt-10 grid grid-cols-2 gap-x-6 gap-y-6 text-[14px] leading-snug text-[#171719]/75",
+    sheetTerm: "mb-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#171719]/65",
+    sheetMail: "underline decoration-[#171719]/30 underline-offset-4 outline-none focus-visible:bg-[#171719]/[0.08]",
+    sheetPhone: "tabular-nums outline-none focus-visible:bg-[#171719]/[0.08]",
+    sheetSocials: "mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#171719]/[0.09] pt-5 text-[14px] text-[#171719]/75",
+    sheetSocial: "inline-flex min-h-11 items-center outline-none transition-colors duration-150 hover:text-[#171719] focus-visible:text-[#171719]",
+    logo: "relative flex size-8 items-center justify-center overflow-hidden rounded-[9px] bg-[linear-gradient(145deg,#4a4a51,#171719)] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(23,23,25,0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[-8deg] motion-reduce:transition-none",
+    logoGlyph: "size-[18px] text-white",
+    page: "min-h-[1700px] text-[#171719] [color-scheme:light]",
+    pageEyebrow: "font-mono text-[11px] uppercase tracking-[0.16em] text-[#171719]/65",
+    pageSoft: "text-[#171719]/60",
+    pageLead: "mt-6 max-w-[52ch] text-[16px] leading-[1.65] text-[#171719]/70 sm:text-[17px]",
+    pageList: "mt-16 border-t border-[#171719]/[0.09] sm:mt-24",
+    entry: "grid gap-4 border-b border-[#171719]/[0.09] py-10 sm:grid-cols-[200px_1fr] sm:gap-10 sm:py-14",
+    entryMeta: "flex items-baseline gap-3 font-mono text-[12px] tabular-nums text-[#171719]/65 sm:flex-col sm:gap-1.5",
+    entryVersion: "text-[#171719]/90",
+    entryBody: "mt-4 text-[16px] leading-[1.65] text-[#171719]/70",
+    entryChanges: "mt-6 grid gap-2 text-[14px] text-[#171719]/80",
+    entryDash: "h-px w-3 shrink-0 translate-y-[-4px] bg-[#171719]/35",
+  },
+} as const;
+
+type Paint = (typeof THEMES)[NavbarFloatingTheme];
 
 const WIDTH = { full: 1200, tucked: 720, intro: 640 } as const;
 
@@ -150,7 +247,9 @@ export function NavbarFloating({
   tucked: tuckedProp,
   barOpacity = 0.72,
   width = WIDTH.full,
+  theme = "dark",
 }: NavbarFloatingProps) {
+  const t = THEMES[theme];
   const reduce = useReducedMotion() ?? false;
   const forcedTucked = tuckedProp === "auto" ? undefined : tuckedProp;
   const uid = useId();
@@ -187,8 +286,8 @@ export function NavbarFloating({
           y: { duration: INTRO.bar, ease: EASE_OUT },
         }}
         onAnimationComplete={() => setLanded(true)}
-        style={{ backgroundColor: COLOR.bar(barOpacity), boxShadow: tucked ? SHADOW.tucked : SHADOW.rest }}
-        className="pointer-events-auto relative z-10 flex w-full items-center justify-between gap-4 rounded-full pl-3 pr-2 text-white backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-500 sm:pl-4"
+        style={{ backgroundColor: COLOR[theme].bar(barOpacity), boxShadow: tucked ? SHADOW[theme].tucked : SHADOW[theme].rest }}
+        className={t.nav}
       >
         <motion.a
           href={brand.href}
@@ -197,9 +296,9 @@ export function NavbarFloating({
           initial="hidden"
           animate="shown"
           custom={INTRO.brandAt}
-          className="group flex h-11 shrink-0 items-center gap-2.5 rounded-full pr-2 outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className={t.brand}
         >
-          <LogoMark />
+          <LogoMark t={t} />
           {/* The wordmark folds away when the bar tucks in, leaving the mark. */}
           <motion.span
             initial={false}
@@ -212,26 +311,27 @@ export function NavbarFloating({
           {tucked ? <span className="sr-only">{brand.name}</span> : null}
         </motion.a>
 
-        <DesktopLinks links={links} activeIndex={activeIndex} reduce={reduce} groupId={uid} />
+        <DesktopLinks t={t} links={links} activeIndex={activeIndex} reduce={reduce} groupId={uid} />
 
         <motion.div variants={rise} initial="hidden" animate="shown" custom={INTRO.actionAt} className="flex items-center gap-2">
           <a
             href={cta.href}
             data-demo="cta"
-            className="group hidden h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[14px] font-medium text-black shadow-[inset_0_-1px_0_rgba(0,0,0,0.14)] outline-none transition-[background-color,transform] duration-150 hover:bg-[#ececee] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black md:inline-flex"
+            className={t.cta}
           >
             {cta.label}
             <span className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]">
               <Arrow />
             </span>
           </a>
-          <MenuButton ref={buttonRef} open={open} controls={sheetId} reduce={reduce} onToggle={() => setOpen((o) => !o)} />
+          <MenuButton t={t} ref={buttonRef} open={open} controls={sheetId} reduce={reduce} onToggle={() => setOpen((o) => !o)} />
         </motion.div>
       </motion.nav>
 
       <AnimatePresence>
         {open ? (
           <MobileSheet
+            theme={theme}
             id={sheetId}
             links={links}
             activeIndex={activeIndex}
@@ -251,7 +351,7 @@ export function NavbarFloating({
 /* Desktop links: a hover pill slides between them on spring.ui.        */
 /* ------------------------------------------------------------------ */
 
-function DesktopLinks({ links, activeIndex, reduce, groupId }: { links: NavLink[]; activeIndex: number; reduce: boolean; groupId: string }) {
+function DesktopLinks({ t, links, activeIndex, reduce, groupId }: { t: Paint; links: NavLink[]; activeIndex: number; reduce: boolean; groupId: string }) {
   const [hovered, setHovered] = useState<number | null>(null);
   const rise = riseVariants(reduce);
   return (
@@ -268,13 +368,13 @@ function DesktopLinks({ links, activeIndex, reduce, groupId }: { links: NavLink[
                 onMouseEnter={() => setHovered(n)}
                 onFocus={() => setHovered(n)}
                 onBlur={() => setHovered(null)}
-                className="relative flex h-10 items-center rounded-full px-4 text-[14px] text-white/70 outline-none transition-[color,transform] duration-150 hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-white/60 aria-[current=page]:text-white"
+                className={t.link}
               >
                 <AnimatePresence>
                   {hovered === n ? (
                     <motion.span
                       layoutId="nf-hover-pill"
-                      className="absolute inset-0 rounded-full bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                      className={t.hoverPill}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_IN } }}
@@ -284,7 +384,7 @@ function DesktopLinks({ links, activeIndex, reduce, groupId }: { links: NavLink[
                 </AnimatePresence>
                 <span className="relative">
                   {l.label}
-                  {l.count ? <sup className="ml-1 font-mono text-[9.5px] font-normal tabular-nums text-white/65">{l.count}</sup> : null}
+                  {l.count ? <sup className={t.linkCount}>{l.count}</sup> : null}
                 </span>
                 {n === activeIndex ? (
                   // The current-page rule draws from its centre once its link has landed.
@@ -294,7 +394,7 @@ function DesktopLinks({ links, activeIndex, reduce, groupId }: { links: NavLink[
                     initial={reduce ? false : { scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ duration: 0.4, ease: EASE_OUT, delay: delay + INTRO.item * 0.6 }}
-                    className="absolute bottom-[3px] left-1/2 -ml-1.5 h-px w-3 rounded-full bg-white/70"
+                    className={t.currentRule}
                   />
                 ) : null}
               </a>
@@ -311,12 +411,14 @@ function DesktopLinks({ links, activeIndex, reduce, groupId }: { links: NavLink[
 /* ------------------------------------------------------------------ */
 
 function MenuButton({
+  t,
   ref,
   open,
   controls,
   reduce,
   onToggle,
 }: {
+  t: Paint;
   ref: RefObject<HTMLButtonElement | null>;
   open: boolean;
   controls: string;
@@ -334,7 +436,7 @@ function MenuButton({
       aria-expanded={open}
       aria-controls={controls}
       onClick={onToggle}
-      className="flex h-10 items-center gap-3 rounded-full bg-white/[0.07] pl-4 pr-3 text-[14px] font-medium outline-none ring-1 ring-inset ring-white/10 transition-[background-color,transform] duration-150 hover:bg-white/[0.12] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-white/60 md:hidden"
+      className={t.menuButton}
     >
       <span className="relative inline-grid overflow-hidden">
         <span className={`${roll} ${open ? "-translate-y-full" : ""}`}>Menu</span>
@@ -365,6 +467,7 @@ function MenuButton({
 /* ------------------------------------------------------------------ */
 
 function MobileSheet({
+  theme,
   id,
   links,
   activeIndex,
@@ -374,6 +477,7 @@ function MobileSheet({
   reduce,
   onNavigate,
 }: {
+  theme: NavbarFloatingTheme;
   id: string;
   links: NavLink[];
   activeIndex: number;
@@ -383,6 +487,7 @@ function MobileSheet({
   reduce: boolean;
   onNavigate: () => void;
 }) {
+  const t = THEMES[theme];
   const rise = riseVariants(reduce);
   const restAt = (k: number) => SHEET.restAt + k * SHEET.restStagger;
   return (
@@ -395,12 +500,12 @@ function MobileSheet({
       animate={reduce ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
       exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)", transition: { duration: SHEET.wipeOut, ease: EASE_IN, delay: 0.08 } }}
       transition={{ duration: reduce ? INTRO.fade : SHEET.wipe, ease: EASE_OUT }}
-      style={{ backgroundColor: COLOR.sheet }}
-      className="pointer-events-auto fixed inset-0 z-0 flex flex-col overflow-y-auto bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(255,255,255,0.06),transparent)] px-5 pb-8 pt-28 text-white md:hidden"
+      style={{ backgroundColor: COLOR[theme].sheet }}
+      className={t.sheet}
     >
       <ul className="flex flex-col">
         {links.map((l, n) => (
-          <li key={l.label} className="overflow-hidden border-b border-white/[0.08]">
+          <li key={l.label} className={t.sheetRow}>
             {/* Each link rises out of its own mask, 60ms after the one above. */}
             <motion.a
               href={l.href}
@@ -412,16 +517,16 @@ function MobileSheet({
               animate={reduce ? { opacity: 1 } : { y: "0%" }}
               exit={reduce ? { opacity: 0 } : { y: "100%", transition: { duration: 0.3, ease: EASE_IN } }}
               transition={{ duration: reduce ? INTRO.fade : SHEET.link, ease: EASE_OUT, delay: reduce ? 0 : SHEET.linksAt + n * SHEET.linkStagger }}
-              className="group flex items-baseline justify-between gap-4 py-4 outline-none focus-visible:bg-white/[0.05]"
+              className={t.sheetLink}
             >
               <span className="flex items-baseline gap-3 font-display text-[clamp(2.25rem,11vw,3.5rem)] font-semibold leading-[1] tracking-[-0.05em]">
                 <span>
                   {l.label}
-                  {l.count ? <sup className="ml-1.5 align-super font-mono text-xs font-normal tracking-normal text-white/65">{l.count}</sup> : null}
+                  {l.count ? <sup className={t.sheetCount}>{l.count}</sup> : null}
                 </span>
               </span>
-              <span className="flex items-center gap-2 font-mono text-xs tabular-nums text-white/65">
-                {n === activeIndex ? <span aria-hidden="true" className="size-1.5 rounded-full bg-white" /> : null}
+              <span className={t.sheetIndex}>
+                {n === activeIndex ? <span aria-hidden="true" className={t.sheetDot} /> : null}
                 {String(n + 1).padStart(2, "0")}
               </span>
             </motion.a>
@@ -435,38 +540,38 @@ function MobileSheet({
             href={cta.href}
             data-nf-focus
             onClick={onNavigate}
-            className="flex h-12 items-center justify-center gap-2 rounded-full bg-white text-[15px] font-medium text-black outline-none transition-transform duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className={t.sheetCta}
           >
             {cta.label}
             <Arrow />
           </a>
         </SheetBlock>
-        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 text-[14px] leading-snug text-white/75">
+        <dl className={t.sheetContact}>
           <SheetBlock variants={rise} delay={restAt(1)}>
-            <dt className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/65">Say hello</dt>
+            <dt className={t.sheetTerm}>Say hello</dt>
             <dd>
-              <a href={`mailto:${contact.email}`} data-nf-focus className="underline decoration-white/30 underline-offset-4 outline-none focus-visible:bg-white/10">
+              <a href={`mailto:${contact.email}`} data-nf-focus className={t.sheetMail}>
                 {contact.email}
               </a>
             </dd>
             <dd className="mt-1">
-              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} data-nf-focus className="tabular-nums outline-none focus-visible:bg-white/10">
+              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} data-nf-focus className={t.sheetPhone}>
                 {contact.phone}
               </a>
             </dd>
           </SheetBlock>
           <SheetBlock variants={rise} delay={restAt(2)}>
-            <dt className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/65">Visit</dt>
+            <dt className={t.sheetTerm}>Visit</dt>
             {contact.address.map((line) => (
               <dd key={line}>{line}</dd>
             ))}
           </SheetBlock>
         </dl>
         <SheetBlock variants={rise} delay={restAt(3)}>
-          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/[0.08] pt-5 text-[14px] text-white/75">
+          <ul className={t.sheetSocials}>
             {socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} data-nf-focus className="inline-flex min-h-11 items-center outline-none transition-colors duration-150 hover:text-white focus-visible:text-white">
+                <a href={s.href} data-nf-focus className={t.sheetSocial}>
                   {s.label}
                   <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" className="ml-1 size-3 shrink-0 opacity-70"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </a>
@@ -491,10 +596,10 @@ function SheetBlock({ variants, delay, children }: { variants: Variants; delay: 
 /* Glyphs                                                               */
 /* ------------------------------------------------------------------ */
 
-function LogoMark() {
+function LogoMark({ t }: { t: Paint }) {
   return (
-    <span className="relative flex size-8 items-center justify-center overflow-hidden rounded-[9px] bg-[linear-gradient(145deg,#ffffff,#a1a1aa)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-1px_0_rgba(0,0,0,0.18)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[-8deg] motion-reduce:transition-none">
-      <svg viewBox="0 0 24 24" className="size-[18px] text-black" aria-hidden="true">
+    <span className={t.logo}>
+      <svg viewBox="0 0 24 24" className={t.logoGlyph} aria-hidden="true">
         <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" />
         <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" fill="none" />
       </svg>
@@ -569,14 +674,16 @@ function useRevealOnce(ref: RefObject<HTMLElement | null>, startedAt: number) {
 
 // Demo hooks: data-demo="link-n" (desktop links), "cta" and "menu" (mobile) are the script's targets; "current-n" marks the current-page rule.
 export default function NavbarFloatingDemo(overrides: Partial<NavbarFloatingProps> = {}) {
+  const theme = overrides.theme ?? "dark";
+  const t = THEMES[theme];
   const reduce = useReducedMotion() ?? false;
   const rise = riseVariants(reduce);
   const [startedAt] = useState(() => (typeof performance === "undefined" ? 0 : performance.now()));
   return (
-    <div className="min-h-[1700px] text-white" style={{ backgroundColor: COLOR.page }}>
+    <div className={t.page} style={{ backgroundColor: COLOR[theme].page }}>
       <NavbarFloating activeIndex={3} {...overrides} />
       <main className="mx-auto max-w-[1240px] px-6 pb-32 pt-36 sm:px-9 sm:pt-44">
-        <motion.p variants={rise} initial="hidden" animate="shown" custom={PAGE.at} className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/65">
+        <motion.p variants={rise} initial="hidden" animate="shown" custom={PAGE.at} className={t.pageEyebrow}>
           Changelog · Updated 8 Oct 2026
         </motion.p>
         <motion.h1
@@ -586,14 +693,14 @@ export default function NavbarFloatingDemo(overrides: Partial<NavbarFloatingProp
           custom={PAGE.at + PAGE.stagger}
           className="mt-6 max-w-[14ch] text-balance font-display text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]"
         >
-          Small releases, <span className="text-white/65">every week.</span>
+          Small releases, <span className={t.pageSoft}>every week.</span>
         </motion.h1>
-        <motion.p variants={rise} initial="hidden" animate="shown" custom={PAGE.at + PAGE.stagger * 2} className="mt-6 max-w-[52ch] text-[16px] leading-[1.65] text-white/60 sm:text-[17px]">
+        <motion.p variants={rise} initial="hidden" animate="shown" custom={PAGE.at + PAGE.stagger * 2} className={t.pageLead}>
           Everything we shipped to Meridian this autumn, newest first. Each entry links to the docs that changed with it.
         </motion.p>
-        <ol className="mt-16 border-t border-white/[0.08] sm:mt-24">
+        <ol className={t.pageList}>
           {RELEASES.map((r) => (
-            <ReleaseEntry key={r.version} release={r} reduce={reduce} startedAt={startedAt} />
+            <ReleaseEntry key={r.version} t={t} release={r} reduce={reduce} startedAt={startedAt} />
           ))}
         </ol>
       </main>
@@ -602,7 +709,7 @@ export default function NavbarFloatingDemo(overrides: Partial<NavbarFloatingProp
 }
 
 /** Meta, then title, then body, then the list. */
-function ReleaseEntry({ release, reduce, startedAt }: { release: Release; reduce: boolean; startedAt: number }) {
+function ReleaseEntry({ t, release, reduce, startedAt }: { t: Paint; release: Release; reduce: boolean; startedAt: number }) {
   const ref = useRef<HTMLLIElement>(null);
   const delay = useRevealOnce(ref, startedAt);
   const rise = riseVariants(reduce);
@@ -612,23 +719,23 @@ function ReleaseEntry({ release, reduce, startedAt }: { release: Release; reduce
       ref={ref}
       initial="hidden"
       animate={delay === null ? "hidden" : "shown"}
-      className="grid gap-4 border-b border-white/[0.08] py-10 sm:grid-cols-[200px_1fr] sm:gap-10 sm:py-14"
+      className={t.entry}
     >
-      <motion.p variants={rise} custom={step(0)} className="flex items-baseline gap-3 font-mono text-[12px] tabular-nums text-white/65 sm:flex-col sm:gap-1.5">
-        <span className="text-white/85">v{release.version}</span>
+      <motion.p variants={rise} custom={step(0)} className={t.entryMeta}>
+        <span className={t.entryVersion}>v{release.version}</span>
         <span>{release.date}</span>
       </motion.p>
       <div className="max-w-[60ch]">
         <motion.h2 variants={rise} custom={step(1)} className="font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.125rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
           {release.title}
         </motion.h2>
-        <motion.p variants={rise} custom={step(2)} className="mt-4 text-[16px] leading-[1.65] text-white/60">
+        <motion.p variants={rise} custom={step(2)} className={t.entryBody}>
           {release.body}
         </motion.p>
-        <motion.ul variants={rise} custom={step(3)} className="mt-6 grid gap-2 text-[14px] text-white/75">
+        <motion.ul variants={rise} custom={step(3)} className={t.entryChanges}>
           {release.changes.map((c) => (
             <li key={c} className="flex items-baseline gap-3">
-              <span aria-hidden="true" className="h-px w-3 shrink-0 translate-y-[-4px] bg-white/35" />
+              <span aria-hidden="true" className={t.entryDash} />
               {c}
             </li>
           ))}

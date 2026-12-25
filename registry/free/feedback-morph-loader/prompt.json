@@ -30,7 +30,15 @@
     "error": "#ff7a6b",
     "demoStage": "#050506",
     "demoCard": "#111113, inset 1px rgba(255,255,255,0.08), top highlight 4%, shadow 0 40px 80px -30px rgba(0,0,0,0.9)",
-    "hairlines": "rgba(255,255,255,0.06)"
+    "hairlines": "rgba(255,255,255,0.06)",
+    "light": {
+      "loading": "currentColor (demo #171719)",
+      "success": "#15803d",
+      "error": "#cf3a26",
+      "demoStage": "#f4f4f5",
+      "demoCard": "#ffffff, 1px ink 7% ring, contact shadow, 0 32px 64px -32px ink 24%",
+      "hairlines": "ink 7%"
+    }
   },
   "motion": {
     "loop": "0.9s per shape: hold 32%, then cubic ease-in-out morph into the next; the drawing turns once every 2.6s; speed multiplies the clock",

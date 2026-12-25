@@ -76,6 +76,12 @@
       "type": "number",
       "default": "1200",
       "description": "Maximum width of the resting bar in px. It tucks to 720, or to this when smaller."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "Smoked glass over a dark page, or frosted white over a light one. The mobile sheet follows."
     }
   ],
   "added": "2026-10-07",
@@ -149,6 +155,22 @@
       "unit": "px",
       "default": 1200,
       "group": "Shape"
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark"
     }
   ]
 }

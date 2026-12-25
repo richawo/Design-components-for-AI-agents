@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } f
 /* ------------------------------------------------------------------ types */
 
 export type MorphLoaderStatus = "idle" | "loading" | "success" | "error";
+export type MorphLoaderTheme = "dark" | "light";
 export type MorphLoaderShape = "circle" | "square" | "triangle" | "diamond" | "hexagon";
 
 export type MorphLoaderProps = {
@@ -21,10 +22,12 @@ export type MorphLoaderProps = {
   shapes?: MorphLoaderShape[];
   /** Ink while idle or loading. Defaults to the text colour. */
   color?: string;
-  /** Ink of the check. */
+  /** Ink of the check. Defaults to the theme's green. */
   successColor?: string;
-  /** Ink of the cross. */
+  /** Ink of the cross. Defaults to the theme's red. */
   errorColor?: string;
+  /** The surface the loader sits on. It picks the default check and cross inks, so both stay legible. */
+  theme?: MorphLoaderTheme;
   /** Announced while loading, e.g. "Uploading brand-kit.zip". */
   label?: string;
   /** Announced on success. */
@@ -41,8 +44,8 @@ export type MorphLoaderProps = {
 /* ------------------------------------------------------------------ tokens */
 
 const DEFAULT_SHAPES: MorphLoaderShape[] = ["circle", "square", "triangle"];
-const SUCCESS = "#6fd08c";
-const ERROR = "#ff7a6b";
+const SUCCESS = { dark: "#6fd08c", light: "#15803d" } as const;
+const ERROR = { dark: "#ff7a6b", light: "#cf3a26" } as const;
 /** Points per half-stroke. Every shape and glyph is resampled to exactly this, so any two can be interpolated. */
 const N = 36;
 /** The drawing lives in a 24-unit box, like an icon. */
@@ -303,8 +306,9 @@ export function MorphLoader({
   speed = 1,
   shapes = DEFAULT_SHAPES,
   color = "currentColor",
-  successColor = SUCCESS,
-  errorColor = ERROR,
+  theme = "dark",
+  successColor = SUCCESS[theme],
+  errorColor = ERROR[theme],
   label = "Loading",
   successLabel = "Done",
   errorLabel = "Failed",
@@ -371,12 +375,56 @@ const START_MS = 260;
 const RETRY_GAP_MS = 120;
 
 const STAGE = {
-  bg: "#050506",
-  card: "#111113",
-  ink: "#f4f4f5",
-  muted: "#a1a1aa",
-  faint: "#8a8a93",
+  dark: {
+    bg: "#050506",
+    card: "#111113",
+    ink: "#f4f4f5",
+    muted: "#a1a1aa",
+    faint: "#8a8a93",
+  },
+  light: {
+    bg: "#f4f4f5",
+    card: "#ffffff",
+    ink: "#171719",
+    muted: "#5c5c64",
+    faint: "#6b6b74",
+  },
 } as const;
+
+/** The stage's painted surfaces as whole class strings per theme. */
+const THEMES = {
+  dark: {
+    row: "flex min-h-11 items-center gap-3 border-t border-white/[0.06] py-2.5 first:border-t-0",
+    card: "rounded-[18px] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),inset_0_1px_0_rgba(255,255,255,0.04),0_40px_80px_-30px_rgba(0,0,0,0.9)] @md:p-7",
+    tile: "grid size-[88px] shrink-0 place-items-center rounded-[14px] bg-white/[0.025] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] @md:size-[104px]",
+    footer: "mt-4 flex items-center justify-between gap-4 border-t border-white/[0.06] pt-4",
+    button: "inline-flex h-10 items-center gap-2 rounded-full px-4 text-[13px] font-medium tracking-[-0.01em] outline-none transition-[background-color,scale,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113] active:scale-[0.97]",
+    retry: "bg-[#f4f4f5] text-[#0b0b0c] hover:bg-white",
+    publish: "text-[#f4f4f5] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] hover:bg-white/[0.05] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent",
+  },
+  light: {
+    row: "flex min-h-11 items-center gap-3 border-t border-[#171719]/[0.07] py-2.5 first:border-t-0",
+    card: "rounded-[18px] p-5 shadow-[0_0_0_1px_rgba(23,23,25,0.07),0_1px_2px_rgba(23,23,25,0.05),0_32px_64px_-32px_rgba(23,23,25,0.24)] @md:p-7",
+    tile: "grid size-[88px] shrink-0 place-items-center rounded-[14px] bg-[#f7f7f8] shadow-[inset_0_0_0_1px_rgba(23,23,25,0.07)] @md:size-[104px]",
+    footer: "mt-4 flex items-center justify-between gap-4 border-t border-[#171719]/[0.07] pt-4",
+    button: "inline-flex h-10 items-center gap-2 rounded-full px-4 text-[13px] font-medium tracking-[-0.01em] outline-none transition-[background-color,scale,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-[#171719] focus-visible:ring-offset-2 focus-visible:ring-offset-white active:scale-[0.97]",
+    retry: "bg-[#171719] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(23,23,25,0.2)] hover:bg-[#2f2f33]",
+    publish: "bg-white text-[#171719] shadow-[0_0_0_1px_rgba(23,23,25,0.12),0_1px_2px_rgba(23,23,25,0.06)] hover:bg-[#f3f3f4] disabled:cursor-not-allowed disabled:bg-[#f7f7f8] disabled:text-[#171719]/65 disabled:shadow-[0_0_0_1px_rgba(23,23,25,0.08)] disabled:hover:bg-[#f7f7f8]",
+  },
+} as const;
+
+/**
+ * The Check and Cross swatches are picked for a dark card. On the white one each keeps its hue
+ * at a depth that reads, and the pale neutral becomes the ink.
+ */
+const ON_WHITE: Record<string, string> = {
+  "#6fd08c": SUCCESS.light,
+  "#ff7a6b": ERROR.light,
+  "#f4f4f5": STAGE.light.ink,
+  "#8ab4ff": "#2563eb",
+  "#ffb454": "#b45309",
+};
+const inkFor = (theme: MorphLoaderTheme, colour: string | undefined) => (theme === "light" && colour ? (ON_WHITE[colour.toLowerCase()] ?? colour) : colour);
 
 const rise: Variants = {
   hidden: { opacity: 0, y: 12, filter: "blur(6px)" },
@@ -451,28 +499,32 @@ const COPY: Record<Phase, { eyebrow: string; title: string; sub: string }> = {
 const PHASE_OF: Record<MorphLoaderStatus, Phase> = { idle: "live", loading: "running", success: "done", error: "failed" };
 
 /** The tunables every loader on the stage shares, so the Customize panel reads across the whole card. */
-type Palette = Pick<MorphLoaderProps, "speed" | "successColor" | "errorColor" | "shapes">;
+type Palette = Pick<MorphLoaderProps, "speed" | "successColor" | "errorColor" | "shapes" | "theme">;
 
 function StepRow({ step, status, index, palette }: { step: Step; status: MorphLoaderStatus; index: number; palette: Palette }) {
+  const theme = palette.theme ?? "dark";
+  const t = THEMES[theme];
+  const stage = STAGE[theme];
   return (
-    <motion.li variants={rise} custom={4 + index} className="flex min-h-11 items-center gap-3 border-t border-white/[0.06] py-2.5 first:border-t-0">
-      <span className="grid size-6 place-items-center" style={{ color: STAGE.muted }}>
+    <motion.li variants={rise} custom={4 + index} className={t.row}>
+      <span className="grid size-6 place-items-center" style={{ color: stage.muted }}>
         <MorphLoader {...palette} status={status} size={16} strokeWidth={1.6} announce={false} />
       </span>
-      <span className="min-w-0 flex-1 truncate text-[14px] leading-5 tracking-[-0.01em] transition-colors duration-200" style={{ color: status === "idle" ? STAGE.faint : STAGE.ink }}>
+      <span className="min-w-0 flex-1 truncate text-[14px] leading-5 tracking-[-0.01em] transition-colors duration-200" style={{ color: status === "idle" ? stage.faint : stage.ink }}>
         {step.label}
       </span>
-      <span className="shrink-0 font-mono text-[11px] tabular-nums" style={{ color: status === "error" ? (palette.errorColor ?? ERROR) : STAGE.faint }}>
+      <span className="shrink-0 font-mono text-[11px] tabular-nums" style={{ color: status === "error" ? (palette.errorColor ?? ERROR[theme]) : stage.faint }}>
         {status === "error" ? "timed out" : status === "loading" ? "running" : status === "success" ? step.meta : "queued"}
       </span>
     </motion.li>
   );
 }
 
-const BUTTON = "inline-flex h-10 items-center gap-2 rounded-full px-4 text-[13px] font-medium tracking-[-0.01em] outline-none transition-[background-color,scale,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113] active:scale-[0.97]";
-
 /** Demo: a publish run on a quiet card. The featured loader (the specimen) takes the Customize overrides. */
 export default function MorphLoaderDemo({ status: forced, ...overrides }: Partial<MorphLoaderProps> = {}) {
+  const theme = overrides.theme ?? "dark";
+  const t = THEMES[theme];
+  const stage = STAGE[theme];
   const reduce = useReducedMotion() ?? false;
   const stageRef = useRef<HTMLElement>(null);
   const inView = useInView(stageRef, { once: true, amount: 0.3 });
@@ -483,30 +535,30 @@ export default function MorphLoaderDemo({ status: forced, ...overrides }: Partia
   const overall: MorphLoaderStatus = forced ?? (run.phase === "running" ? "loading" : run.phase === "failed" ? "error" : "success");
   const copy = COPY[phase];
   const done = STEPS.filter((s) => run.steps[s.id] === "success").length;
-  const palette: Palette = { speed: overrides.speed, successColor: overrides.successColor, errorColor: overrides.errorColor, shapes: overrides.shapes };
+  const palette: Palette = { speed: overrides.speed, successColor: inkFor(theme, overrides.successColor), errorColor: inkFor(theme, overrides.errorColor), shapes: overrides.shapes, theme };
   const running = run.phase === "running";
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center px-4 py-14 sm:px-8" style={{ background: STAGE.bg }}>
+    <div className="flex min-h-dvh w-full items-center justify-center px-4 py-14 sm:px-8" style={{ background: stage.bg, colorScheme: theme === "light" ? "light" : undefined }}>
       <motion.section ref={stageRef} aria-label="Publish run" initial="hidden" animate={inView ? "show" : "hidden"} className="@container w-full max-w-[600px]">
         <motion.div
           variants={v}
           custom={0}
-          className="rounded-[18px] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),inset_0_1px_0_rgba(255,255,255,0.04),0_40px_80px_-30px_rgba(0,0,0,0.9)] @md:p-7"
-          style={{ background: STAGE.card }}
+          className={t.card}
+          style={{ background: stage.card }}
         >
           <div className="flex items-center gap-5 @md:gap-6">
             <motion.div
               variants={v}
               custom={1}
               data-demo="specimen"
-              className="grid size-[88px] shrink-0 place-items-center rounded-[14px] bg-white/[0.025] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] @md:size-[104px]"
-              style={{ color: STAGE.ink }}
+              className={t.tile}
+              style={{ color: stage.ink }}
             >
-              <MorphLoader size={52} strokeWidth={2.4} label={copy.title} successLabel={copy.title} errorLabel={copy.title} {...overrides} status={overall} />
+              <MorphLoader size={52} strokeWidth={2.4} label={copy.title} successLabel={copy.title} errorLabel={copy.title} {...overrides} successColor={palette.successColor} errorColor={palette.errorColor} status={overall} />
             </motion.div>
             <div className="min-w-0">
-              <motion.p variants={v} custom={2} className="font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: STAGE.faint }}>
+              <motion.p variants={v} custom={2} className="font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: stage.faint }}>
                 {copy.eyebrow}
               </motion.p>
               <motion.div variants={v} custom={3} className="relative mt-2 min-h-[56px]">
@@ -517,10 +569,10 @@ export default function MorphLoaderDemo({ status: forced, ...overrides }: Partia
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.26, ease: EASE_OUT } }}
                     exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(3px)", transition: { duration: 0.16, ease: [0.4, 0, 1, 1] } }}
                   >
-                    <h2 className="text-balance font-display text-[clamp(1.25rem,0.9rem+2.2cqi,1.75rem)] font-medium leading-[1.1] tracking-[-0.03em]" style={{ color: STAGE.ink }}>
+                    <h2 className="text-balance font-display text-[clamp(1.25rem,0.9rem+2.2cqi,1.75rem)] font-medium leading-[1.1] tracking-[-0.03em]" style={{ color: stage.ink }}>
                       {copy.title}
                     </h2>
-                    <p className="mt-1.5 text-[13px] tabular-nums leading-5" style={{ color: STAGE.muted }}>
+                    <p className="mt-1.5 text-[13px] tabular-nums leading-5" style={{ color: stage.muted }}>
                       {copy.sub}
                     </p>
                   </motion.div>
@@ -535,12 +587,12 @@ export default function MorphLoaderDemo({ status: forced, ...overrides }: Partia
             ))}
           </ul>
 
-          <motion.div variants={v} custom={9} className="mt-4 flex items-center justify-between gap-4 border-t border-white/[0.06] pt-4">
-            <p className="font-mono text-[11px] tabular-nums" style={{ color: STAGE.faint }}>
+          <motion.div variants={v} custom={9} className={t.footer}>
+            <p className="font-mono text-[11px] tabular-nums" style={{ color: stage.faint }}>
               {done} / {STEPS.length} done
             </p>
             {run.phase === "failed" ? (
-              <button type="button" data-demo="retry" onClick={retry} className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 ${BUTTON} bg-[#f4f4f5] text-[#0b0b0c] hover:bg-white`}>
+              <button type="button" data-demo="retry" onClick={retry} className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 ${t.button} ${t.retry}`}>
                 Retry step 3
               </button>
             ) : (
@@ -549,7 +601,7 @@ export default function MorphLoaderDemo({ status: forced, ...overrides }: Partia
                 data-demo="publish"
                 disabled={running}
                 onClick={publish}
-                className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 ${BUTTON} text-[#f4f4f5] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] hover:bg-white/[0.05] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent`}
+                className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 ${t.button} ${t.publish}`}
               >
                 {running ? (
                   <>

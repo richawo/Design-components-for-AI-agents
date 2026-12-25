@@ -19,7 +19,7 @@ Build a passkey sign-in card in React + Tailwind CSS v4 + `motion/react`. One fo
 - Code: a `usePasskeyCeremony` hook owns the AbortController, timeout and Cancel; `useTimeouts` clears the timeout and the success hold on unmount, and unmounting aborts the ceremony.
 
 **Colour** (one `PALETTE` for dark and light → `--pk-*` CSS variables)
-- Monochrome first. Dark: stage `#000`, card `#0b0b0c`, ink `#f4f4f5`, muted `#8b8b93`, hint `#7a7a83`, hairline white 8%, ridges white 26% (20% settled, 12% unsupported), scan in ink. Light: card `#ffffff`, ink `#18181b`, muted `#5f5f68`, ridges ink at 28%.
+- Monochrome first. Dark: stage `#000`, card `#0b0b0c`, ink `#f4f4f5`, muted `#8b8b93`, hint `#7a7a83`, hairline white 8%, ridges white 26% (20% settled, 12% unsupported), scan in ink. Light: stage `#f4f4f5`, card `#ffffff`, ink `#18181b`, muted `#5f5f68`, ridges ink at 28%.
 - One accent (`accent` prop, default = ink) fills the primary button; its label is whichever of black or white has the higher WCAG contrast ratio on it (so a mid-tone such as `#ff7a45` gets a black label) and hover lays a 7% wash of the label colour. Mint `#8ff0c4` (light `#16a34a`) means success and nothing else; rose `#ff8a8a` (light `#dc2626`) means error.
 
 **Typography**

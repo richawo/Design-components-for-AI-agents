@@ -92,7 +92,7 @@ type Tone = {
   muted: string;
   icon: string;
   error: string;
-  /** The error colour at 80%, for the label while the errored field is not focused. */
+  /** The error colour at 80% (96% on white, where it has less to spare), for the label while the errored field is not focused. */
   errorMuted: string;
   success: string;
 };
@@ -119,10 +119,13 @@ const TONES: Record<FloatingLabelFieldTheme, Tone> = {
     muted: "rgba(17,17,19,0.6)",
     icon: "rgba(17,17,19,0.45)",
     error: "#b3432a",
-    errorMuted: "rgba(179,67,42,0.8)",
+    errorMuted: "rgba(179,67,42,0.96)",
     success: "#2c7a45",
   },
 };
+
+/** Disabled on light: the field sinks into the page and its text turns grey, so it reads as off and can still be read. Dark dims instead. */
+const LIGHT_OFF: Tone = { ...TONES.light, surface: "#ececee", ink: "#5f5f67", muted: "#62626b", icon: "#85858e", line: "rgba(17,17,19,0.08)" };
 
 const SIZES: Record<FloatingLabelFieldSize, { height: number; pad: number; text: number; label: number }> = {
   md: { height: 56, pad: 16, text: 16, label: 15 },
@@ -204,7 +207,7 @@ const FIELD_CSS = `
 .ifl-root[data-state="success"] .ifl-field:focus-within .ifl-border { box-shadow: inset 0 0 0 2px var(--ifl-success); }
 .ifl-root[data-state="disabled"] .ifl-field { cursor: not-allowed; }
 .ifl-root[data-state="disabled"] .ifl-border { box-shadow: inset 0 0 0 1px var(--ifl-line); }
-.ifl-root[data-state="disabled"] .ifl-body { opacity: 0.42; }
+.ifl-root[data-state="disabled"] .ifl-body { opacity: var(--ifl-dim, 0.42); }
 .ifl-input:-webkit-autofill,
 .ifl-input:-webkit-autofill:hover,
 .ifl-input:-webkit-autofill:focus {
@@ -340,7 +343,6 @@ export function FloatingLabelField({
   const messageId = `${id}-message`;
   const suffixId = `${id}-suffix`;
   const reduce = useLiveReducedMotion() ?? false;
-  const tone = TONES[theme];
   const dims = SIZES[size];
 
   const fieldRef = useRef<HTMLDivElement | null>(null);
@@ -373,6 +375,7 @@ export function FloatingLabelField({
   const auto: FloatingLabelFieldState = valid ? "success" : invalid && touched ? "error" : "default";
   const resolved: FloatingLabelFieldState = disabledProp || state === "disabled" ? "disabled" : (state ?? auto);
   const disabled = resolved === "disabled";
+  const tone = disabled && theme === "light" ? LIGHT_OFF : TONES[theme];
   const floated = focused || hasValue || autofilled;
   const hasSuffix = suffix !== undefined && suffix !== null && suffix !== false;
 
@@ -529,6 +532,7 @@ export function FloatingLabelField({
     "--ifl-line-focus": tone.lineFocus,
     "--ifl-error": tone.error,
     "--ifl-success": tone.success,
+    ...(theme === "light" ? { "--ifl-dim": 1 } : null),
   } as CSSProperties;
 
   // An errored label is full strength while focused and eases to 80% at rest, so focus still reads on it.
@@ -761,6 +765,7 @@ export default function FloatingLabelFieldDemo({
   return (
     <div
       className={`flex min-h-dvh w-full items-center justify-center px-5 py-16 sm:px-8 ${light ? "bg-[#f4f4f5]" : "bg-black"}`}
+      style={light ? { colorScheme: "light" } : undefined}
     >
       <motion.div
         className="w-full max-w-[420px]"

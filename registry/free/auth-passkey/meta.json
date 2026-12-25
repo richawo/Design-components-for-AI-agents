@@ -4,7 +4,7 @@
   "tier": "free",
   "platform": "web",
   "category": "auth",
-  "description": "A dark passkey card that staggers in from blur while a hand-drawn fingerprint strokes itself in; a scan line reads it, and success lights it from the core.",
+  "description": "A passkey card that staggers in from blur while a hand-drawn fingerprint strokes itself in; a scan line reads it, and success lights it from the core.",
   "tags": [
     "auth",
     "passkey",
@@ -101,5 +101,23 @@
       "description": "Extra classes on the root."
     }
   ],
-  "added": "2026-10-09"
+  "added": "2026-10-09",
+  "controls": [
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark"
+    }
+  ]
 }

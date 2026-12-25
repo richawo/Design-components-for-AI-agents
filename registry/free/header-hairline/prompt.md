@@ -16,10 +16,11 @@ Build a full-width site header in React + Tailwind CSS v4 + `motion/react`, at t
 
 **Colour**
 - Monochrome: black, white and greys only. Keep page, surface and menu colours in one `COLOR` token object.
-- Page `#000`. Surface layer: `bg-black/72` + `backdrop-blur-xl backdrop-saturate-150` + `border-b white/9%`; solid `#000` while the mobile menu is open.
+- Dark, the default `theme`: page `#000`. Surface layer: `bg-black/72` + `backdrop-blur-xl backdrop-saturate-150` + `border-b white/9%`; solid `#000` while the mobile menu is open.
 - Hover highlight `white/7.5%`, radius 8px, 32px tall. Current-route dot: 4px white circle 3px above the link's bottom edge.
 - Search chip: inset 1px `white/10%` ring (16% on hover), kbd `white/6%` with an inset lower lip `0 -1px 0 white/6%` and a 1px black drop.
 - Primary: `#fff` on black text, hover `#e8e8ea`, inset bottom shade `0 -1px 0 rgba(0,0,0,.12)`.
+- Light: page and open menu `#fafafa`, ink `#171719`. Surface layer `rgba(250,250,250,0.78)` with the same blur and an ink 9% hairline. Links ink at 70%, full ink when hovered or current; highlight ink 6%. The search chip is a white field with an ink 10% ring and a 1px contact shadow, its kbd a `#f7f7f8` keycap that sinks to `#e9e9eb` with an inner shadow while held. Primary `#171719` with white text, hover `#2f2f33`. Focus rings ink at 70% with a white offset.
 
 **Motion**
 - First view (≤ 800ms, ease `cubic-bezier(0.22,1,0.36,1)`): the wordmark lands at 40ms, the links from 120ms 45ms apart, then the right cluster last (search chip, Sign in, primary button, or the burger on narrow bars) from 360ms, 45ms apart. Each block: opacity 0 → 1, y 8px → 0, blur 6px → 0, 450ms. The current-route dot pops in (scale 0 → 1, 300ms) once its link has landed; after that it only glides.

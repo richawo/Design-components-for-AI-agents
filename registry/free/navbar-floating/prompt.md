@@ -1,4 +1,4 @@
-Build a floating glass navigation bar in React + Tailwind CSS v4 with `motion/react`. It's a monochrome pill that floats over a dark page, unfolds into place on first view, tucks itself in as you scroll, and opens a full-screen sheet on mobile. Restrained, precise and premium.
+Build a floating glass navigation bar in React + Tailwind CSS v4 with `motion/react`. It's a monochrome pill that floats over a dark or a light page (`theme`, dark by default), unfolds into place on first view, tucks itself in as you scroll, and opens a full-screen sheet on mobile. Restrained, precise and premium.
 
 **Bar**
 - Fixed to the top with 12px (20px from `sm`) inset, centred, max width 1200px.
@@ -11,7 +11,8 @@ Build a floating glass navigation bar in React + Tailwind CSS v4 with `motion/re
 - Right: a white 36px CTA pill with black text, an inset bottom shade, hover `#ececee`, and an arrow that nudges 3px on hover.
 
 **Colour**
-- Black, white and greys only. Page `#050506`. No coloured glows, no gradient text, no tinted tiles. Put the few surface values (bar, sheet, page) and both shadows in one token object.
+- The values above are the dark theme. Black, white and greys only. Page `#050506`. No coloured glows, no gradient text, no tinted tiles. Put the few surface values (bar, sheet, page) and both shadows in one token object per theme, and the painted class strings in one `THEMES` map.
+- Light is drawn for daylight, not inverted. Page and sheet `#f7f7f8`, ink `#171719`. The bar is frosted white, `rgba(255,255,255,0.72)` with the same blur, held by a 1px ink 7% ring, a contact shadow and a soft `0 12px 32px -16px` lift that deepens when the bar tucks in. Links ink at 70%, full ink on hover and on the current page; hover pill ink 6%; counts and mono labels ink 65%. The CTA is `#171719` with white text (hover `#2f2f33`), the logo tile a `#4a4a51 → #171719` gradient with a white glyph, hairlines ink 9%, focus rings ink at 70% with a white offset.
 
 **First view (≤ 900ms, ease `cubic-bezier(0.22,1,0.36,1)`)**
 1. The pill settles: opacity 0 → 1 (300ms), y −10px → 0 (500ms), and its max width tweens 640 → 1200px over 650ms, so the logo and CTA travel outward as it unfolds. After this first move, width changes run on spring.ui.

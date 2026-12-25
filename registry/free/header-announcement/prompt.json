@@ -26,7 +26,15 @@
     "badge": "ink #ffffff (or accent); fill = ink at 10% via color-mix; inset ring = ink at 22%",
     "shimmer": "100° gradient to rgba(255,255,255,0.5), mix-blend plus-lighter",
     "pager": "16×3px segments, track white/16%, fill white/90 (white/55 paused)",
-    "dismiss": "white/45 → white, hover surface white/6%"
+    "dismiss": "white/45 → white, hover surface white/6%",
+    "light": {
+      "strip": "#ffffff on #f7f7f8, hairline ink 9%",
+      "text": "#171719 at 80%, link full ink",
+      "badge": "ink #171719 with fill 6% and ring 13%; or accent text mixed 52% with the ink, with fill 10% and ring 22% in the accent's hue",
+      "shimmer": "100° gradient to rgba(255,255,255,0.9), normal blending",
+      "pager": "track ink 14%, fill ink 90% (50% paused)",
+      "dismiss": "ink 65% → ink, hover surface ink 6%"
+    }
   },
   "motion": {
     "roll": "keyed AnimatePresence; enter y ±100% + blur 4px → 0, exit the other way; 500ms cubic-bezier(0.22,1,0.36,1); direction-aware when jumping back",

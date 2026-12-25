@@ -9,12 +9,13 @@ Build a compact status pill for AI agents in React + Tailwind CSS v4 + `motion/r
 **States (the dot carries the meaning)**
 - Idle: hollow 1.5px ring, `#71717a`, no clock. Running: solid ink dot with a ping ring (scale 1 → 2.9, opacity 0.55 → 0, 1.6s). Needs you: `#f5a524` dot with a slower 2.4s ping. Failed: solid `#f2555a`. Done: solid `#3fcf8e`.
 - The ping is the only ambient motion. It pauses offscreen (IntersectionObserver via `useInView`) and is removed under reduced motion.
-- Only the two states that ask something of the user tint the pill: label `color-mix(in oklab, tone 74%, ink)` (52% on light), surface the tone at 9% over the base surface, ring the tone at 34%. Every other state is monochrome.
+- Only the two states that ask something of the user tint the pill: label `color-mix(in oklab, tone 74%, ink)` (72% on light, where the tones are already deeper), surface the tone at 9% over the base surface, ring the tone at 34%. Every other state is monochrome.
 - Clock: `since` and `until` epoch props. Running counts run time, Needs you counts time spent waiting, Failed and Done freeze at `until`. Format `m:ss`, then `h:mm:ss`; wrapped in `<time dateTime="PT…">`. It ticks once a second only while open-ended and on screen, and renders nothing until mount so server and client markup match.
 
 **Colour (monochrome first)**
 - Dark: ink `#f4f4f5`, muted `#a1a1aa`, faint `#8a8a93`, pill surface white 4.5% with a white 10% inset ring and a white 6% top highlight; hover adds white 8%. Panel `#111113`, ring white 9%, command well `#09090b`.
-- Light: ink `#18181b`, muted `#52525b`, surface ink 4%, ring ink 12%, panel `#ffffff`, well `#f4f4f5`.
+- Light: ink `#18181b`, muted `#52525b`, faint `#6b6b74`, surface ink 4%, ring ink 12%, panel `#ffffff`, well `#f4f4f5`.
+- On light the state colours deepen so a dot still clears 3:1: needs you `#c96f06`, failed `#dc2f35`, done `#16935c`.
 - Everything is exposed as `--asp-*` custom properties on the wrapper; `tones` overrides a state's colour.
 
 **Activity panel**

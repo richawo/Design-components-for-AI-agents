@@ -28,7 +28,14 @@
     "currentDot": "4px white circle under the current link",
     "searchChip": "inset ring white/10% (16% hover); kbd white/6% with an inset lower lip",
     "primary": "#ffffff with black text, hover #e8e8ea",
-    "approach": "monochrome: black, white and greys only; surface/page/menu colours in one COLOR token object"
+    "approach": "monochrome: black, white and greys only; surface/page/menu colours in one COLOR token object",
+    "light": {
+      "page": "#fafafa, ink #171719",
+      "surface": "rgba(250,250,250,0.78) + the same blur, border-b ink 9%; solid #fafafa while the menu is open",
+      "highlight": "ink 6%",
+      "searchChip": "white, ink 10% ring, 1px contact shadow; kbd #f7f7f8, #e9e9eb with an inner shadow while held",
+      "primary": "#171719 with white text, hover #2f2f33"
+    }
   },
   "motion": {
     "surface": "separate layer, opacity 0→1 240ms ease-out, out 160ms ease-in",

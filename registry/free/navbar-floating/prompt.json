@@ -1,6 +1,6 @@
 {
   "component": "NavbarFloating",
-  "intent": "Monochrome floating glass pill nav for dark sites: unfolds on first view, sliding hover pill, tucks in on scroll, full-screen mobile sheet with focus trap.",
+  "intent": "Monochrome floating glass pill nav for dark or light sites: unfolds on first view, sliding hover pill, tucks in on scroll, full-screen mobile sheet with focus trap.",
   "platform": "web",
   "stack": {
     "framework": "React 19",
@@ -28,7 +28,16 @@
     "hoverPill": "white/8%",
     "cta": "white with black text, hover #ececee, no glow",
     "sheet": "#050506 + radial white 6% at top",
-    "logoTile": "linear #ffffff → #a1a1aa, inset light/shade, no glow"
+    "logoTile": "linear #ffffff → #a1a1aa, inset light/shade, no glow",
+    "light": {
+      "page": "#f7f7f8, ink #171719",
+      "bar": "rgba(255,255,255,0.72) + the same backdrop blur",
+      "shadow": "1px ink 7% ring, 0 1px 2px ink 5%, 0 12px 32px -16px ink 16%; tucked 0 20px 44px -16px ink 28%",
+      "links": "ink 70% → ink; hover pill ink 6%; counts and mono labels ink 65%",
+      "cta": "#171719 with white text, hover #2f2f33",
+      "sheet": "#f7f7f8 + radial white at top, hairlines ink 9%",
+      "logoTile": "linear #4a4a51 → #171719 with a white glyph"
+    }
   },
   "motion": {
     "tokens": "ease-out cubic-bezier(0.22,1,0.36,1); spring.ui 500/40",

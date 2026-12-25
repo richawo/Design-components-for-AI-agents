@@ -57,7 +57,7 @@
     {
       "name": "accent",
       "type": "string",
-      "description": "Optional brand colour for the badge text and ring. Defaults to white, keeping the strip monochrome."
+      "description": "Optional brand colour for the badge text and ring. Without one, or with plain white, the badge takes the theme’s own ink. On light, the text is deepened so it stays readable."
     },
     {
       "name": "dismissible",
@@ -70,6 +70,12 @@
       "type": "boolean",
       "default": "true",
       "description": "Show the pager segments on wide containers. Hidden automatically when there is a single message."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "A near-black strip, or a white one with ink text for a light page. Set it to match the header below."
     },
     {
       "name": "className",
@@ -127,6 +133,23 @@
       "label": "Pager",
       "kind": "toggle",
       "default": true,
+      "group": "Look"
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark",
       "group": "Look"
     },
     {

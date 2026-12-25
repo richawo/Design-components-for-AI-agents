@@ -1,6 +1,6 @@
 {
   "component": "FloatingLabelField",
-  "intent": "One dark, monochrome, native text field. The label rests inside the field and, once focused or filled, rises onto the top hairline while the border opens a notch around it. Validation is a prop: when a validate function is supplied, invalid values show error copy after they rest, and valid values show success copy and a drawn tick. Built with React 19, Tailwind CSS v4 and motion/react, with lucide-react for the mail glyph in the demo.",
+  "intent": "One monochrome, native text field for dark or light surfaces. The label rests inside the field and, once focused or filled, rises onto the top hairline while the border opens a notch around it. Validation is a prop: when a validate function is supplied, invalid values show error copy after they rest, and valid values show success copy and a drawn tick. Built with React 19, Tailwind CSS v4 and motion/react, with lucide-react for the mail glyph in the demo.",
   "platform": "web",
   "stack": {
     "framework": "React 19",
@@ -46,7 +46,7 @@
       "error": "#b3432a",
       "success": "#2c7a45"
     },
-    "usage": "error colours only on the border, the message, the label (full strength while focused, 80% at rest) and the count at the limit; success colours only on the border, the message and the tick; the count is muted from 80% of the limit, full ink for the last three characters; everything else monochrome"
+    "usage": "error colours only on the border, the message, the label (full strength while focused, 80% at rest, 96% on light) and the count at the limit; success colours only on the border, the message and the tick; the count is muted from 80% of the limit, full ink for the last three characters; everything else monochrome"
   },
   "border": {
     "rest": "1px inset box-shadow at the hairline colour",
@@ -89,7 +89,7 @@
     "onFocus, onBlur and onChange composed with the internal handlers; value and onValueChange work as a controlled pair",
     "aria-invalid true in the error state; aria-describedby lists the suffix (when there is one), then the message container, then any host ids, so 'Optional' or a unit is heard with the field",
     "message container aria-live polite, so the error and success copy is announced once per change",
-    "disabled uses the native disabled attribute and dims the body to 42% opacity with cursor not-allowed; the wrapper carries aria-disabled",
+    "disabled uses the native disabled attribute and dims the body to 42% opacity on dark, or sinks the field to #ececee with grey text on light, with cursor not-allowed; the wrapper carries aria-disabled",
     "decorative layers, the prefix glyph, the label twin and the trailing slot (suffix and tick) are aria-hidden; the suffix still reaches assistive technology through aria-describedby",
     "focus is shown on the border as a 1.5px line at 0.90 ink (2px in the state colour for error and success); the field is keyboard operable with no extra ring, and an errored label stays full strength while focused"
   ],

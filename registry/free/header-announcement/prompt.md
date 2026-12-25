@@ -14,11 +14,12 @@ Build a slim, monochrome announcement strip that sits above a site header, in Re
 - Badge: `font-mono` 10px, uppercase, tracking 0.08em, 20px tall pill.
 
 **Colour**
-- Monochrome: black, white and greys. Keep the strip, page and default badge ink in one `COLOR` token object. The only colour hook is an optional `accent` prop for the badge (brand colour); without it the badge is white.
-- Strip `#0b0b0c` on a `#000` page. Text `white/80`, link white, arrow `white/60` → white on hover.
+- Monochrome: black, white and greys. Keep the strip, page and default badge ink in one `COLOR` token object. The only colour hook is an optional `accent` prop for the badge (brand colour); without it (or with plain white) the badge takes the theme's ink.
+- Dark, the default `theme`: strip `#0b0b0c` on a `#000` page. Text `white/80`, link white, arrow `white/60` → white on hover.
 - Badge: text = ink (`#ffffff` or `accent`), fill = ink at 10% (`color-mix(in srgb, ink 10%, transparent)`), inset 1px ring = ink at 22%. Shimmer: a 100° linear gradient (`transparent 25% → rgba(255,255,255,.5) 50% → transparent 75%`) with `mix-blend-mode: plus-lighter`.
 - Pager segments: 16×3px, track `white/16%` (30% on hover), fill `white/90` (`white/55` while paused).
 - Dismiss: `white/45` → white with a `white/6%` surface on hover.
+- Light: a white strip on a `#f7f7f8` page with an ink 9% hairline, ink `#171719`. Text ink at 80%, link full ink, arrow and dismiss ink 60 to 65%. Pager track ink 14%, fill ink 90% (50% while paused). The plain badge is ink at 6% with a 13% ring. An accent keeps the 10% fill and 22% ring in its own hue, but its text is `color-mix(in oklab, accent 52%, #171719)`, because a bright brand colour can't be read at 10px on white. The shimmer is a white sweep at 90% with normal blending.
 
 **Motion**
 - First view (ease `cubic-bezier(0.22,1,0.36,1)`): the strip's height unfolds 0 → auto (360ms) and clips its contents as they arrive. The pager's segment tracks draw from the left (`scaleX` 0 → 1, 400ms) 40ms apart from 140ms; the first message rolls up from y 100% with a 4px blur at 180ms; the badge shimmer runs 350ms after that; the dismiss button lands last at 360ms (opacity, y 8px → 0, blur 6px → 0, 450ms). The rotation timer starts at 700ms, so the first segment only fills once everything has landed. The strip is its own component mounted per showing, so bringing it back replays the entrance.

@@ -63,13 +63,13 @@
     {
       "name": "successColor",
       "type": "string",
-      "default": "\"#6fd08c\"",
+      "default": "\"#6fd08c\" (dark) or \"#15803d\" (light)",
       "description": "Ink of the check."
     },
     {
       "name": "errorColor",
       "type": "string",
-      "default": "\"#ff7a6b\"",
+      "default": "\"#ff7a6b\" (dark) or \"#cf3a26\" (light)",
       "description": "Ink of the cross."
     },
     {
@@ -100,6 +100,12 @@
       "name": "onSettled",
       "type": "(status: \"success\" | \"error\") => void",
       "description": "Called once the fold into a check or a cross has landed."
+    },
+    {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "The surface the loader sits on. It picks the default check and cross inks, so both stay legible."
     },
     {
       "name": "className",
@@ -170,6 +176,22 @@
         "#f4f4f5",
         "#ffb454"
       ]
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark"
     },
     {
       "prop": "$replay",

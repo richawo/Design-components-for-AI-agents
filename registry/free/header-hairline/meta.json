@@ -92,6 +92,12 @@
       "description": "\"auto\" follows the page scroll. \"top\" and \"scrolled\" pin the resting or condensed look, handy for previews."
     },
     {
+      "name": "theme",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "The page the header sits on: black with white ink, or off-white with near-black ink. The scrolled blur, the highlight and the mobile menu follow."
+    },
+    {
       "name": "className",
       "type": "string",
       "default": "\"\"",
@@ -182,6 +188,22 @@
       "kind": "text",
       "default": "Search docs",
       "group": "Search"
+    },
+    {
+      "prop": "theme",
+      "label": "Theme",
+      "kind": "segmented",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark"
     },
     {
       "prop": "$replay",
