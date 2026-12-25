@@ -184,7 +184,8 @@ describe("no Pro source in the public repository", () => {
         expect(BLOCK_TYPES).toContain(entry.blockType);
         // A whole screen carries its own parts. Every other block is built from the catalogue.
         if (entry.blockType === "screen") expect(entry.components).toBeUndefined();
-        else expect(entry.components?.length).toBeGreaterThanOrEqual(2);
+        // So may a whole landing page.
+        else if (entry.blockType !== "landing-page" || entry.components) expect(entry.components?.length).toBeGreaterThanOrEqual(2);
         for (const slug of entry.components ?? [])
           expect(slug).toMatch(/^[a-z][a-z0-9-]*$/);
       }

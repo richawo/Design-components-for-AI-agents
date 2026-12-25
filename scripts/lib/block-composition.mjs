@@ -51,6 +51,12 @@ export function validateComposition(meta, code, catalogue) {
       errors.push("screens are self-contained and declare no components");
     return errors;
   }
+  // A landing page may be put together from the catalogue, or stand alone in one file like a screen.
+  if (meta.blockType === "landing-page" && meta.components === undefined) {
+    if (local.length)
+      errors.push("a landing page that declares no components cannot import local files");
+    return errors;
+  }
   if (
     !Array.isArray(meta.components) ||
     meta.components.length < 2 ||

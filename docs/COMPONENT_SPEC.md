@@ -629,6 +629,10 @@ for installation. It rejects unknown imports, unpublished or mobile dependencies
 cycles and free blocks that depend on Pro source. Individual components remain
 self-contained.
 
+A landing page may instead be one self-contained file, like a screen. It then declares
+no `components` and imports nothing from the catalogue. Every section is driven by a typed
+prop, `null` removes that section, and placeholder proof says it is a placeholder on the page.
+
 The shadcn registry resolves public dependencies by URL and Pro dependencies
 through `@design-for-ai-pro`, preserving its configured authorization header.
 The Design for AI CLI resolves and fetches the entire composition before writing
