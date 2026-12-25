@@ -35887,6 +35887,234 @@
     ]
   },
   {
+    "slug": "landing-glass-ai",
+    "kind": "block",
+    "blockType": "landing-page",
+    "name": "Reading Glass AI Landing Page",
+    "tier": "pro",
+    "platform": "web",
+    "category": "hero",
+    "description": "A complete landing page for an AI product that reads documents. A refracting lens moves over a real lease and turns its small print into plain words.",
+    "tags": [
+      "landing page",
+      "ai",
+      "glass",
+      "refraction",
+      "webgl",
+      "marketing",
+      "startup",
+      "lens",
+      "documents",
+      "pricing",
+      "hero"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 900,
+    "usage": "import { LandingGlassAi } from \"@/components/design-for-ai/landing-glass-ai\";\n\n<LandingGlassAi\n  brand=\"Yourname\"\n  nav={{ links: [{ label: \"Pricing\", href: \"#pricing\" }], cta: { label: \"Read mine\", href: \"#start\" } }}\n  proof={null}\n  marker=\"#ffe259\"\n  onAsk={(question) => askYourModel(question)}\n  onDocument={(file) => upload(file)}\n/>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "default": "\"Plainglass\"",
+        "description": "Product name in the bar and the footer."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn at 28px beside the name."
+      },
+      {
+        "name": "nav",
+        "type": "{ links: Link[]; cta: Link }",
+        "description": "Bar links and the one button. In-page links glide: #compare, #dates, #privacy, #reply, #pricing, #questions, #start."
+      },
+      {
+        "name": "hero",
+        "type": "HeroContent",
+        "description": "The two-line title, the ask field, suggested questions, and the document: its name and up to six clauses, each with original words and a plain version. [Square brackets] in the plain version draw the marker."
+      },
+      {
+        "name": "proof",
+        "type": "ProofContent | null",
+        "description": "One quote and a row of names. Anything with placeholder: true is labelled as a placeholder on the page, so nothing invented can ship by accident. null removes the section."
+      },
+      {
+        "name": "compare",
+        "type": "CompareContent | null",
+        "description": "Two versions of one document. Text that changed is written as { id, was, now } inside a paragraph; changes lists them in plain words."
+      },
+      {
+        "name": "dates",
+        "type": "DatesContent | null",
+        "description": "A stretch of ISO days with the events that matter, on a ruler you can drag through."
+      },
+      {
+        "name": "privacy",
+        "type": "PrivacyContent | null",
+        "description": "A letter with the private parts written as { kind, text, token }. kinds names the switches that cover them."
+      },
+      {
+        "name": "reply",
+        "type": "ReplyContent | null",
+        "description": "A drafted reply in two or more tones."
+      },
+      {
+        "name": "pricing",
+        "type": "PricingContent | null",
+        "description": "Plans with monthly and yearly prices per month. The suggested one gets the filled button."
+      },
+      {
+        "name": "questions",
+        "type": "{ title: string; items: Question[] } | null",
+        "description": "Questions and answers. The first starts open."
+      },
+      {
+        "name": "closing",
+        "type": "ClosingContent | null",
+        "description": "The last headline and the words in the drop area."
+      },
+      {
+        "name": "footer",
+        "type": "FooterContent",
+        "description": "Link columns, and the small print in both its legal and plain wording."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Morning light on white paper, or the same page at night."
+      },
+      {
+        "name": "marker",
+        "type": "string",
+        "default": "\"#ffe259\"",
+        "description": "Hex colour of the highlighter, the one colour on the page."
+      },
+      {
+        "name": "fringe",
+        "type": "number",
+        "default": "1",
+        "description": "How far the edge of the glass splits white light, 0 to 2."
+      },
+      {
+        "name": "magnify",
+        "type": "number",
+        "default": "1.08",
+        "description": "How much the glass enlarges, 1 to 1.4."
+      },
+      {
+        "name": "lens",
+        "type": "\"pebble\" | \"slab\"",
+        "default": "\"pebble\"",
+        "description": "A round-ended pebble of glass, or a slab with tighter corners."
+      },
+      {
+        "name": "onAsk",
+        "type": "(question: string) => Promise<Answer>",
+        "description": "Answer a typed question. Return a clauseId and the glass goes to that clause. Without it the page matches keywords in the clauses."
+      },
+      {
+        "name": "onChoosePlan",
+        "type": "(planId: string, billing: \"monthly\" | \"yearly\") => void",
+        "description": "Called when a plan button is pressed."
+      },
+      {
+        "name": "onDocument",
+        "type": "(file: File) => Promise<void>",
+        "description": "Take the dropped file. Reject with an Error to show its message and keep the file name. Without it the drop area becomes a plain button."
+      }
+    ],
+    "added": "2026-12-25",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "lens",
+        "label": "Glass",
+        "kind": "segmented",
+        "default": "pebble",
+        "options": [
+          {
+            "value": "pebble",
+            "label": "Pebble"
+          },
+          {
+            "value": "slab",
+            "label": "Slab"
+          }
+        ]
+      },
+      {
+        "prop": "fringe",
+        "label": "Rainbow edge",
+        "kind": "slider",
+        "min": 0,
+        "max": 2,
+        "step": 0.1,
+        "default": 1
+      },
+      {
+        "prop": "magnify",
+        "label": "Magnify",
+        "kind": "slider",
+        "min": 1,
+        "max": 1.4,
+        "step": 0.02,
+        "default": 1.08
+      },
+      {
+        "prop": "marker",
+        "label": "Marker",
+        "kind": "color",
+        "default": "#ffe259",
+        "options": [
+          "#ffe259",
+          "#9cf0c1",
+          "#ffb3c7",
+          "#9fd4ff",
+          "#ffc58a"
+        ]
+      },
+      {
+        "prop": "brand",
+        "label": "Name",
+        "kind": "text",
+        "default": "Plainglass"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@clause-rent:0.55,0.5",
+        "wait:500",
+        "hover:@clause-deposit:0.5,0.55",
+        "wait:500",
+        "click:@suggestion-1",
+        "wait:1700"
+      ],
+      "loop": false
+    }
+  },
+  {
     "slug": "layout-split-resizer",
     "name": "Split Resizer",
     "tier": "pro",

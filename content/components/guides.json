@@ -6077,5 +6077,19 @@
       "screen-approvals"
     ],
     "updated": "2026-12-24"
+  },
+  "landing-glass-ai": {
+    "useWhen": "An AI product needs a whole launch page whose hero lets visitors try the idea: a lens over a real document that shows its plain meaning.",
+    "avoidWhen": "A product with no before and after to show under the glass, or a page that has to work as an email or a static image.",
+    "integration": [
+      "Write `hero.document.clauses` from one real document. The plain versions are the demonstration, so keep each under 20 words and mark one or two facts with [square brackets].",
+      "Return a `clauseId` from `onAsk` and the glass goes to the clause that answers. Without `onAsk`, the page matches each clause's `keywords`.",
+      "Replace `proof` or pass `null`. Quotes and names with `placeholder: true` are labelled as placeholders on the page."
+    ],
+    "related": [
+      "block-saas-landing",
+      "glass-voice-session"
+    ],
+    "updated": "2026-12-25"
   }
 }
