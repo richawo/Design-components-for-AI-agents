@@ -1864,7 +1864,7 @@
         "name": "theme",
         "type": "\"dark\" | \"light\"",
         "default": "\"dark\"",
-        "description": "Greyscale surfaces and ink. On light a near-white accent becomes a graphite highlighter."
+        "description": "Greyscale surfaces and ink. The accent stays the same in both themes."
       },
       {
         "name": "className",
@@ -1938,22 +1938,6 @@
           "#a3e635",
           "#ededef"
         ]
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark"
       }
     ]
   },
@@ -2360,12 +2344,6 @@
         "description": "Render as a polite role=\"status\" live region. Turn it off for decorative repeats of an indicator announced elsewhere."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "The surface the indicator is drawn on. On light a near-white accent turns to ink and a bright one deepens until it holds 3:1."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -2495,23 +2473,6 @@
         "unit": "%",
         "default": 70,
         "group": "Voice"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -3964,12 +3925,6 @@
         "description": "Accessible name of the whole control."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "A near-black pill, or a white one with a hairline and a soft shadow. Match it to the page it floats over."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -4068,23 +4023,6 @@
         ],
         "default": "hover",
         "group": "Pill"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -9462,12 +9400,6 @@
         "description": "Swap the clipboard (Tauri, Electron, tests). A rejection shows the blocked state."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Match the header the mark sits in. The menu, the hint and the ink of the copied wordmark all follow it."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -9581,23 +9513,6 @@
         "kind": "text",
         "default": "Hum",
         "group": "Brand"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -10294,12 +10209,6 @@
         "description": "Try again in the unavailable state."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Smoked glass on graphite, or frosted acrylic on a white desk."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -10347,22 +10256,6 @@
           "loading",
           "unavailable"
         ]
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark"
       }
     ],
     "demo": {
@@ -14953,22 +14846,6 @@
         "label": "Offline source",
         "kind": "toggle",
         "default": false
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark"
       }
     ]
   },
@@ -16848,7 +16725,7 @@
     "tier": "pro",
     "platform": "web",
     "category": "cta",
-    "description": "A trial card where a pen writes “nothing to pay today” in the margin, draws an arrow to the button, and one sheen sweeps it: reassurance at the moment of hesitation.",
+    "description": "A dark trial card where a pen writes “nothing to pay today” in the margin, draws an arrow to the button, and one sheen sweeps it: reassurance at the moment of hesitation.",
     "tags": [
       "call to action",
       "free trial",
@@ -16985,12 +16862,6 @@
         "description": "Change it to erase and write the note again, e.g. after the plan changes."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "A graphite card with a chalk note, or a white card with a pen note and an ink button."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -17069,23 +16940,6 @@
         "kind": "toggle",
         "default": true,
         "group": "Button"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -23966,12 +23820,6 @@
         "description": "Total height in px; the document scrolls inside it."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Near-black page with lit highlights, or white paper with real highlighter. Set it to match the app around it."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -24053,23 +23901,6 @@
           "#5fd38d",
           "#f28fb0"
         ],
-        "group": "Look"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
         "group": "Look"
       },
       {
@@ -25561,12 +25392,6 @@
         "description": "Overall opacity of the moving light (0–1)."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "The surface underneath. On `light` the comet is drawn in ink and pale accents deepen until they read on white."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -25660,22 +25485,6 @@
         "step": 2,
         "unit": "px",
         "default": 20
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark"
       }
     ],
     "demo": {
@@ -27942,7 +27751,7 @@
     "tier": "pro",
     "platform": "web",
     "category": "features",
-    "description": "A feature grid where each card holds a live, looping micro-scene of the product instead of an icon. One plays at a time; hover takes over; touch gets a snap rail.",
+    "description": "A dark feature grid where each card holds a live, looping micro-scene of the product instead of an icon. One plays at a time; hover takes over; touch gets a snap rail.",
     "tags": [
       "features",
       "feature grid",
@@ -28002,12 +27811,6 @@
         "type": "string | null",
         "default": "\"From the briefing room to filed copy.\"",
         "description": "Section heading. null hides the header row (the section is then labelled \"Features\")."
-      },
-      {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Near-black cards, or white cards with their scenes redrawn for daylight."
       },
       {
         "name": "className",
@@ -28096,22 +27899,6 @@
         "label": "Coming soon card",
         "kind": "toggle",
         "default": false
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark"
       },
       {
         "prop": "$replay",
@@ -28255,12 +28042,6 @@
         "description": "Shows “Clear done” in the Done tab's footer."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "A near-black pill and panel, or white ones on a pale page. On light a near-white accent turns to ink."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -28345,23 +28126,6 @@
           "#f5c542",
           "#e5484d"
         ],
-        "group": "Look"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
         "group": "Look"
       },
       {
@@ -31992,7 +31756,7 @@
     "tier": "pro",
     "platform": "web",
     "category": "headers",
-    "description": "A pill header that morphs like a dynamic island into search, a live deploy notification and an account menu: one blob spring, staggered contents, dark or light.",
+    "description": "A dark pill header that morphs like a dynamic island into search, a live deploy notification and an account menu: one blob spring, staggered contents.",
     "tags": [
       "dynamic island",
       "header",
@@ -32063,12 +31827,6 @@
         "type": "number",
         "default": "3200",
         "description": "Milliseconds a success stays before folding away. Hovering holds it."
-      },
-      {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Near-black island on a black page, or a white one lifted by a hairline and a soft shadow. Match it to the page underneath."
       },
       {
         "name": "className",
@@ -32161,23 +31919,6 @@
         ],
         "default": 0,
         "group": "Pill"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -35090,22 +34831,6 @@
           "#a3e635",
           "#ededef"
         ]
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark"
       }
     ]
   },
@@ -35430,12 +35155,6 @@
         "description": "Fires once a change settles: pointer release, a key, Enter, a released stepper or Reset. Return a promise to show Saving, Saved and a Retry on rejection; the value stays where the user put it."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "A gunmetal knob in a graphite housing, or brushed aluminium in a white one. The LED deepens on light so the arc stays legible."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -35489,22 +35208,6 @@
         "label": "Disabled",
         "kind": "toggle",
         "default": false
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark"
       }
     ],
     "demo": {
@@ -39154,12 +38857,6 @@
         "description": "Transcript window height in whole lines (26px each), so no line is ever sliced."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Graphite card with a lit waveform, or a white card with an inked one."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -39257,23 +38954,6 @@
           "#f5d547"
         ],
         "group": "Playback"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -39599,12 +39279,6 @@
         "description": "Seconds an arrow key moves; Page Up/Down move six steps."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Graphite card or white card. Speaker colours deepen on light so the ribbon stays legible."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -39691,23 +39365,6 @@
         "kind": "toggle",
         "default": false,
         "group": "Layout"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -45250,12 +44907,6 @@
         "description": "The primary button and the send pill, as #rrggbb. The label turns black or white to suit."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Graphite tray on black, or white paper on a pale page. On light, the default white button becomes ink."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -45331,22 +44982,6 @@
           }
         ],
         "default": "en-GB"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark"
       },
       {
         "prop": "$replay",
@@ -46074,12 +45709,6 @@
         "type": "boolean",
         "default": "true",
         "description": "Stage only, not a NavigationSidebarRail prop. Shows or hides the demo's background jobs; used by the Customize panel."
-      },
-      {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Near-black rail, or a pale grey one whose active pill is white paper. On light a near-grey accent becomes ink and a bright one deepens until it reads."
       }
     ],
     "added": "2026-11-03",
@@ -46164,23 +45793,6 @@
         "label": "Background jobs",
         "kind": "toggle",
         "default": true,
-        "group": "Look"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
         "group": "Look"
       },
       {
@@ -46448,12 +46060,6 @@
         "description": "Spotlight scrim strength. Use ~0.25 on light surfaces; dark ones need more for the hole to read."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "The guide’s ink, cursor and note for a dark or a light product. The light marker is a real highlighter pen on white."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -46546,23 +46152,6 @@
         "kind": "toggle",
         "default": true,
         "group": "Guide"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -47777,12 +47366,6 @@
         "name": "run",
         "type": "\"wave\" | \"together\"",
         "description": "Stage only, not an icon prop. Plays every glyph on the specimen sheet, staggered 40 ms or at once."
-      },
-      {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Stage only, not an icon prop. The icons draw in the text colour they inherit, so they need no theme of their own; this turns the specimen sheet light."
       }
     ],
     "added": "2026-11-03",
@@ -47872,23 +47455,6 @@
           "#f5d547"
         ],
         "group": "Drawing"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -50066,25 +49632,25 @@
     ]
   },
   {
-    "slug": "screen-analytics",
+    "slug": "screen-agent-operations",
     "kind": "block",
     "blockType": "screen",
-    "name": "Analytics Screen",
+    "name": "Agent Operations Screen",
     "tier": "pro",
     "platform": "web",
-    "category": "charts",
-    "description": "Why did the number move? Sales as an equation you can open, a period you drag across the chart, and an explanation whose lines add up to the penny.",
+    "category": "app",
+    "description": "Run AI agents safely: live runs you can step into, exact approvals, replayable traces, spend limits, version comparison and a careful stop for everything.",
     "tags": [
-      "analytics",
-      "revenue dashboard",
-      "metric tree",
-      "explain a change",
-      "waterfall chart",
-      "period comparison",
-      "segments",
-      "annotations",
-      "saved views",
-      "line chart"
+      "ai agents",
+      "agent operations",
+      "observability",
+      "trace",
+      "approvals",
+      "human in the loop",
+      "cost control",
+      "evaluation",
+      "enterprise",
+      "keyboard"
     ],
     "dependencies": [
       "motion",
@@ -50093,82 +49659,122 @@
     "theme": "light",
     "originalOnly": true,
     "previewHeight": 860,
-    "usage": "import { AnalyticsScreen } from \"@/components/design-for-ai/screen-analytics\";\n\n<AnalyticsScreen\n  className=\"h-dvh\"\n  workspace=\"Fennel Post\"\n  // One row per combination of segments, with a number a day for each measure.\n  data={{ start: \"2026-01-01\", days: 400, cells }}\n  metrics={[\n    { id: \"sales\", label: \"Sales\", unit: \"money\", from: { sum: \"sales\" }, more: \"more was sold\", less: \"less was sold\",\n      is: { how: \"times\", of: [{ metric: \"orders\" }, { metric: \"basket\" }] } },\n    { id: \"orders\", label: \"Orders\", unit: \"count\", from: { sum: \"orders\" }, more: \"there were more orders\", less: \"there were fewer orders\" },\n    { id: \"basket\", label: \"Basket\", unit: \"price\", from: { sum: \"sales\", per: \"orders\" }, more: \"baskets were bigger\", less: \"baskets were smaller\" },\n  ]}\n  dimensions={dimensions}\n  views={views}\n  notes={notes}\n  me={user.name}\n  currency=\"GBP\"\n  // Reject and the list goes back, with your message shown.\n  onViewsChange={(views) => api.views.save(views)}\n  onNotesChange={(notes) => api.notes.save(notes)}\n/>",
+    "usage": "import { AgentOperations } from \"@/components/design-for-ai/screen-agent-operations\";\n\n<AgentOperations\n  className=\"h-dvh\"\n  people={people}\n  agents={agents}\n  runs={runs}\n  trials={trials}\n  dayLimit={80}\n  currency=\"GBP\"\n  currentUserId={user.id}\n  now={now}\n  feed={socket.connected ? \"live\" : \"lost\"}\n  onAction={(runId, action) => api.act(runId, action)}\n  onHold={(holding) => api.holdNewWork(holding)}\n  onLimit={(agentId, change) => api.setLimit(agentId, change)}\n  onShare={(agentId, version, share) => api.rollOut(agentId, version, share)}\n/>",
     "props": [
       {
-        "name": "data",
-        "type": "AnalyticsData",
-        "description": "The first day, how many days, and cells: one for each combination of segments, holding a number a day for each measure. Measures must be things that add up, such as visits, orders and sales. Rates are worked out from them."
-      },
-      {
-        "name": "metrics",
-        "type": "AnalyticsMetric[]",
-        "description": "Each is a measure added up, or one over another, with a unit and a clause for up and for down. `is` says what it is made of, times or plus. The first is the headline and its parts make the equation."
-      },
-      {
-        "name": "dimensions",
-        "type": "AnalyticsDimension[]",
-        "description": "The ways to split: an id, a label and its values. Ids match the keys in each cell’s segment."
-      },
-      {
-        "name": "views",
-        "type": "SavedView[]",
-        "description": "Saved views for the sidebar, each a number, a period, what it is compared with, filters and a split. Read once, when the screen mounts."
-      },
-      {
-        "name": "defaultView",
+        "name": "workspace",
         "type": "string",
-        "description": "The view it opens on, by id. The first unless you say otherwise."
+        "default": "\"Harrowfell Outdoor\"",
+        "description": "The name at the top of the sidebar."
       },
       {
-        "name": "notes",
-        "type": "AnalyticsNote[]",
-        "description": "What people know that the numbers don’t: a day, some words and who wrote them. Read once, when the screen mounts."
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
       },
       {
-        "name": "me",
-        "type": "string",
-        "default": "\"Ines Marchetti\"",
-        "description": "Name put on notes written here."
+        "name": "people",
+        "type": "OpsPerson[]",
+        "description": "{ id, name, src? }. Everyone who can step into a run."
+      },
+      {
+        "name": "agents",
+        "type": "OpsAgent[]",
+        "description": "{ id, name, icon?, job, version, earlier, limit, cap, atLimit, queued }. earlier is spend by the hour from dayStart, limit is for a day, cap is for one run, and queued counts tasks waiting to start."
+      },
+      {
+        "name": "runs",
+        "type": "AgentRun[]",
+        "description": "Live. Each has a task, goal, status, steps, plan, cap, and an ask when it needs a person or a fault when it went wrong. Pass a new object for a run whenever it moves."
+      },
+      {
+        "name": "trials",
+        "type": "Trial[]",
+        "description": "{ agent, from, to, changed, share, perDay, tasks }. Each task holds the result, words, path, cost and time of both versions."
+      },
+      {
+        "name": "dayLimit",
+        "type": "number",
+        "default": "80",
+        "description": "What every agent together may spend in a day."
+      },
+      {
+        "name": "dayStart",
+        "type": "number",
+        "default": "7",
+        "description": "The hour that the first earlier figure belongs to."
       },
       {
         "name": "currency",
         "type": "string",
         "default": "\"GBP\"",
-        "description": "ISO 4217 code for money."
+        "description": "ISO code for every amount."
       },
       {
-        "name": "defaultWeeks",
-        "type": "13 | 26 | 52",
-        "default": "13",
-        "description": "How much history the chart opens on."
-      },
-      {
-        "name": "showDays",
-        "type": "boolean",
-        "default": "true",
-        "description": "Draws each day faintly behind the seven-day average."
-      },
-      {
-        "name": "onViewsChange",
-        "type": "(views: SavedView[]) => void | Promise<void>",
-        "description": "The whole list after a view is saved, changed, deleted or undone. Reject to put it back and show your message."
-      },
-      {
-        "name": "onNotesChange",
-        "type": "(notes: AnalyticsNote[]) => void | Promise<void>",
-        "description": "The whole list after a note is added, edited, deleted or undone. Reject to put it back and show your message."
-      },
-      {
-        "name": "workspace",
+        "name": "now",
         "type": "string",
-        "default": "\"Fennel Post\"",
-        "description": "Name at the top of the sidebar."
+        "description": "ISO instant. Keep it ticking: open steps, waits and the day’s forecast count from it."
       },
       {
-        "name": "mark",
-        "type": "ReactNode",
-        "description": "Your logo, shown in the 24px square beside the name."
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for every time on the page."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"imogen\"",
+        "description": "Who is stepping in. Their actions read as “You”."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "default": "\"live\"",
+        "description": "live, needs, finished, compare, limits or agent:<id>."
+      },
+      {
+        "name": "defaultRun",
+        "type": "string",
+        "description": "Opens this run on arrival, for links from an email or a chat."
+      },
+      {
+        "name": "feed",
+        "type": "\"live\" | \"lost\"",
+        "default": "\"live\"",
+        "description": "Say lost when updates stop arriving, so nobody trusts an old picture."
+      },
+      {
+        "name": "holding",
+        "type": "boolean",
+        "default": "false",
+        "description": "True while no new work may start."
+      },
+      {
+        "name": "undoSeconds",
+        "type": "number",
+        "default": "6",
+        "description": "How long an approval, answer or undo can be taken back before it is sent."
+      },
+      {
+        "name": "onAction",
+        "type": "(runId: string, action: RunAction) => void | Promise<void>",
+        "description": "approve, refuse, answer, say, pause, resume, stop, take, handback, undo, retry or cap. action.id is unique, so a repeat is safe to ignore. Reject to put the run back as it was."
+      },
+      {
+        "name": "onHold",
+        "type": "(holding: boolean) => void | Promise<void>",
+        "description": "Stop or start new work across the company."
+      },
+      {
+        "name": "onLimit",
+        "type": "(agentId: string | null, change: { limit?: number; atLimit?: AtLimit }) => void | Promise<void>",
+        "description": "Save a limit. null is the limit for everyone. Reject to restore the old one."
+      },
+      {
+        "name": "onShare",
+        "type": "(agentId: string, version: string, share: number) => void | Promise<void>",
+        "description": "Send a percentage of new runs to a version. Undo calls it again with the old share."
       },
       {
         "name": "theme",
@@ -50185,7 +49791,7 @@
       {
         "name": "accent",
         "type": "string",
-        "description": "Colour for primary buttons, the edges of the chosen period and focus."
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
       },
       {
         "name": "className",
@@ -50196,15 +49802,14 @@
     "added": "2026-12-25",
     "demo": {
       "steps": [
-        "wait:300",
-        "click:@step-conversion",
+        "wait:500",
+        "click:@open-recall",
         "wait:900",
-        "click:@inside-social",
-        "wait:1300",
+        "click:@leave-out",
+        "wait:900",
+        "click:@approve",
+        "wait:1100",
         "click:@back",
-        "wait:600",
-        "hover:@edge-from",
-        "drag:0.42,0.55",
         "wait:900"
       ]
     },
@@ -50242,55 +49847,58 @@
         ]
       },
       {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
         "prop": "defaultView",
         "label": "Opens on",
         "kind": "select",
-        "default": "monday",
+        "default": "live",
         "remount": true,
         "options": [
           {
-            "value": "monday",
-            "label": "Monday numbers"
+            "value": "live",
+            "label": "Live runs"
           },
           {
-            "value": "phones",
-            "label": "Checkout on phones"
+            "value": "needs",
+            "label": "Needs you"
           },
           {
-            "value": "dutch",
-            "label": "Refunds in the Netherlands"
+            "value": "compare",
+            "label": "Compare versions"
           },
           {
-            "value": "year",
-            "label": "Quarter against last year"
+            "value": "limits",
+            "label": "Limits"
           }
         ]
       },
       {
-        "prop": "showDays",
-        "label": "Each day",
-        "kind": "toggle",
-        "default": true
-      },
-      {
-        "prop": "currency",
-        "label": "Currency",
+        "prop": "feed",
+        "label": "Updates",
         "kind": "segmented",
-        "default": "GBP",
+        "default": "live",
         "options": [
           {
-            "value": "GBP",
-            "label": "GBP"
+            "value": "live",
+            "label": "Arriving"
           },
           {
-            "value": "EUR",
-            "label": "EUR"
-          },
-          {
-            "value": "USD",
-            "label": "USD"
+            "value": "lost",
+            "label": "Lost"
           }
-        ]
+        ],
+        "remount": true
       }
     ]
   },
@@ -50806,25 +50414,25 @@
     ]
   },
   {
-    "slug": "screen-calendar",
+    "slug": "screen-hiring",
     "kind": "block",
     "blockType": "screen",
-    "name": "Team Calendar Screen",
+    "name": "Hiring Screen",
     "tier": "pro",
     "platform": "web",
-    "category": "date-time",
-    "description": "Several people’s calendars in one week. See who a move costs before you let go, and find a time across time zones with the reasons in words.",
+    "category": "app",
+    "description": "Hire together and fairly: a board and list, scorecards sealed until you write yours, interview times, offers with approval and letters that say why.",
     "tags": [
-      "team calendar",
-      "scheduling",
-      "week view",
-      "month view",
-      "time zones",
-      "find a time",
-      "meeting planner",
-      "recurring events",
-      "drag and drop",
-      "agenda"
+      "hiring",
+      "recruiting",
+      "applicant tracking",
+      "kanban",
+      "scorecard",
+      "interview scheduling",
+      "offer approval",
+      "rejection letter",
+      "hr",
+      "enterprise"
     ],
     "dependencies": [
       "motion",
@@ -50833,91 +50441,135 @@
     "theme": "light",
     "originalOnly": true,
     "previewHeight": 860,
-    "usage": "import { TeamCalendar } from \"@/components/design-for-ai/screen-calendar\";\n\n<TeamCalendar\n  className=\"h-dvh\"\n  workspace=\"Pellow Marine\"\n  people={people}\n  events={events}\n  currentUserId={me.id}\n  defaultShown={[me.id, \"marcus\"]}\n  now={new Date().toISOString()}\n  timeZone={me.timeZone}\n  canEdit={(event) => event.people.includes(me.id)}\n  // Reject and every change in the list goes back, with your message shown.\n  onChange={(changes) => api.calendar.apply(changes)}\n/>",
+    "usage": "import { HiringPipeline } from \"@/components/design-for-ai/screen-hiring\";\n\n<HiringPipeline\n  className=\"h-dvh\"\n  people={people}\n  jobs={jobs}\n  candidates={candidates}\n  drafts={myDrafts}\n  currentUserId={user.id}\n  promiseDays={5}\n  currency=\"GBP\"\n  now={now}\n  timeZone=\"Europe/London\"\n  onMove={(ids, stage) => api.move(ids, stage)}\n  onScorecard={(candidateId, interviewId, card) => api.scorecard(candidateId, interviewId, card)}\n  onDraft={(interviewId, draft) => api.saveDraft(interviewId, draft)}\n  onSchedule={(candidateId, interview) => api.invite(candidateId, interview)}\n  onCancel={(candidateId, interviewId) => api.cancel(candidateId, interviewId)}\n  onOffer={(candidateId, offer) => api.offer(candidateId, offer)}\n  onClose={(letters) => api.sayNo(letters)}\n  onReopen={(ids) => api.reopen(ids)}\n  onNote={(candidateId, text) => api.note(candidateId, text)}\n/>",
     "props": [
       {
-        "name": "people",
-        "type": "CalendarPerson[]",
-        "description": "People and rooms: name, time zone, working hours and days, optional photo and colour. A room has kind: \"room\" and is booked like a person."
-      },
-      {
-        "name": "events",
-        "type": "CalendarEvent[]",
-        "description": "Read once, when the screen mounts. Each has a title, start, end, owner and people, with optional replies, room, link, notes, repeat, away and secret. Remount with a new key to replace them."
-      },
-      {
-        "name": "currentUserId",
+        "name": "workspace",
         "type": "string",
-        "default": "\"isla\"",
-        "description": "Who is reading. Their replies are asked for, and other people’s secret events show as Busy."
+        "default": "\"Skerrow Ferries\"",
+        "description": "The name at the top of the sidebar."
       },
       {
-        "name": "defaultShown",
-        "type": "string[]",
-        "default": "[\"isla\", \"marcus\", \"juno\"]",
-        "description": "Whose calendars are ticked at first."
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "people",
+        "type": "HiringPerson[]",
+        "description": "{ id, name, role, src?, busy? }. busy is what their calendar already holds. Leave it out and they can’t be asked to interviews."
+      },
+      {
+        "name": "jobs",
+        "type": "Job[]",
+        "description": "{ id, title, team, place, openings, owner, criteria, pay }. Each criterion says what good looks like. pay holds the band, the budget, what people in the job earn and who signs above the band."
+      },
+      {
+        "name": "candidates",
+        "type": "Candidate[]",
+        "description": "Read on mount. Everyone, with their answers, history, interviews, scorecards, notes, offer and closing letter. Leave marks out of any scorecard this person may not read yet."
+      },
+      {
+        "name": "drafts",
+        "type": "Record<string, CardDraft>",
+        "description": "Your own unfinished scorecards by interview id, read on mount."
+      },
+      {
+        "name": "promiseDays",
+        "type": "number",
+        "default": "5",
+        "description": "Nobody should wait longer than this to hear from you. People past it turn amber."
+      },
+      {
+        "name": "hideNames",
+        "type": "boolean",
+        "default": "true",
+        "description": "Hides names, places, dates and files while applications are first read."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO code for pay."
       },
       {
         "name": "now",
         "type": "string",
-        "description": "ISO instant that today, the past and the line across the grid are worked out from."
+        "description": "ISO instant that waits and dates count from."
       },
       {
         "name": "timeZone",
         "type": "string",
         "default": "\"Europe/London\"",
-        "description": "The reader’s zone. Everything is drawn in it, and other people’s hours are shifted into it."
+        "description": "IANA zone for every time. Each candidate has their own beside it."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"maren\"",
+        "description": "Who is signed in. Decides whose turn it is and what stays sealed."
       },
       {
         "name": "defaultView",
-        "type": "\"day\" | \"week\" | \"month\" | \"agenda\"",
-        "default": "\"week\"",
-        "description": "The view it opens on. Phones open on the agenda."
-      },
-      {
-        "name": "weekStartsOn",
-        "type": "\"monday\" | \"sunday\"",
-        "default": "\"monday\"",
-        "description": "First day of the week."
-      },
-      {
-        "name": "defaultWeekends",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether the week shows Saturday and Sunday at first."
-      },
-      {
-        "name": "hour12",
-        "type": "boolean",
-        "default": "false",
-        "description": "1:30 pm in place of 13:30. Either can be typed."
-      },
-      {
-        "name": "hourHeight",
-        "type": "number",
-        "default": "52",
-        "description": "Height of an hour in the grid, in px."
-      },
-      {
-        "name": "canEdit",
-        "type": "(event: CalendarEvent) => boolean",
-        "description": "Who else may move, edit or delete an event. Its owner always can. Everyone in it unless you say otherwise."
-      },
-      {
-        "name": "onChange",
-        "type": "(changes: CalendarChange[]) => void | Promise<void>",
-        "description": "Every change and undo, as one list of add, update and remove to save together. Moving one repeat sends two: the series without that day, and the day by itself. Reject to put them all back and show your message."
-      },
-      {
-        "name": "workspace",
         "type": "string",
-        "default": "\"Pellow Marine\"",
-        "description": "Name at the top of the sidebar."
+        "default": "\"job:planner\"",
+        "description": "job:<id>, todo, interviews or closed."
       },
       {
-        "name": "mark",
-        "type": "ReactNode",
-        "description": "Your logo, shown in the 24px square beside the name."
+        "name": "defaultLayout",
+        "type": "\"board\" | \"list\"",
+        "default": "\"board\"",
+        "description": "Narrow screens always show the list."
+      },
+      {
+        "name": "defaultCandidate",
+        "type": "string",
+        "description": "Opens this person on arrival, for links from an email."
+      },
+      {
+        "name": "onMove",
+        "type": "(ids: string[], stage: Stage) => void | Promise<void>",
+        "description": "Move people. Reject to put them back. Undo calls it again with the old stage."
+      },
+      {
+        "name": "onScorecard",
+        "type": "(candidateId: string, interviewId: string, card: Scorecard) => Promise<Interview[] | void>",
+        "description": "Save a scorecard and return the interviews with every scorecard opened. Reject to keep the words on the page."
+      },
+      {
+        "name": "onDraft",
+        "type": "(interviewId: string, draft: CardDraft | undefined) => void",
+        "description": "Called while a scorecard is written, and with undefined once it is sent."
+      },
+      {
+        "name": "onSchedule",
+        "type": "(candidateId: string, interview: Interview) => void | Promise<void>",
+        "description": "Send an invitation."
+      },
+      {
+        "name": "onCancel",
+        "type": "(candidateId: string, interviewId: string) => void | Promise<void>",
+        "description": "Cancel an interview."
+      },
+      {
+        "name": "onOffer",
+        "type": "(candidateId: string, offer: Offer) => void | Promise<void>",
+        "description": "Save an offer: its salary, start, approvals, or that it was sent back, sent or accepted."
+      },
+      {
+        "name": "onClose",
+        "type": "(letters: Record<string, Letter>) => void | Promise<void>",
+        "description": "Close these people and send each their letter at its sendAt."
+      },
+      {
+        "name": "onReopen",
+        "type": "(ids: string[]) => void | Promise<void>",
+        "description": "Bring people back and stop any letter that hasn’t gone."
+      },
+      {
+        "name": "onNote",
+        "type": "(candidateId: string, text: string) => void | Promise<void>",
+        "description": "Add a note. Reject to return the words to the box."
       },
       {
         "name": "theme",
@@ -50934,7 +50586,7 @@
       {
         "name": "accent",
         "type": "string",
-        "description": "Colour for primary buttons, today, the chosen time and focus."
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
       },
       {
         "name": "className",
@@ -50945,17 +50597,13 @@
     "added": "2026-12-25",
     "demo": {
       "steps": [
-        "wait:300",
-        "hover:@hull",
-        "wait:100",
-        "drag:0.72,0.46",
         "wait:500",
-        "click:@scope-one",
-        "wait:700",
-        "click:@find",
-        "wait:1000",
-        "click:@slot-2",
-        "wait:1300"
+        "click:@card-idris",
+        "wait:900",
+        "click:@forward-yes",
+        "wait:400",
+        "click:@send-card",
+        "wait:3000"
       ]
     },
     "controls": [
@@ -50988,246 +50636,6 @@
           {
             "value": "glass",
             "label": "Glass"
-          }
-        ]
-      },
-      {
-        "prop": "defaultView",
-        "label": "Opens on",
-        "kind": "segmented",
-        "default": "week",
-        "remount": true,
-        "options": [
-          {
-            "value": "day",
-            "label": "Day"
-          },
-          {
-            "value": "week",
-            "label": "Week"
-          },
-          {
-            "value": "month",
-            "label": "Month"
-          }
-        ]
-      },
-      {
-        "prop": "hourHeight",
-        "label": "Hour height",
-        "kind": "slider",
-        "default": 52,
-        "min": 40,
-        "max": 88,
-        "step": 4
-      },
-      {
-        "prop": "hour12",
-        "label": "12-hour clock",
-        "kind": "toggle",
-        "default": false
-      },
-      {
-        "prop": "defaultWeekends",
-        "label": "Weekends",
-        "kind": "toggle",
-        "default": false,
-        "remount": true
-      }
-    ]
-  },
-  {
-    "slug": "screen-knowledge-base",
-    "kind": "block",
-    "blockType": "screen",
-    "name": "Knowledge Base Screen",
-    "tier": "pro",
-    "platform": "web",
-    "category": "app",
-    "description": "Can you trust this page? A company wiki where every page has somebody who answers for it, a date to read it again, and shows what changed since they last did.",
-    "tags": [
-      "knowledge base",
-      "wiki",
-      "company handbook",
-      "rich text editor",
-      "page tree",
-      "version history",
-      "diff",
-      "comments",
-      "content review",
-      "documentation"
-    ],
-    "dependencies": [
-      "motion",
-      "lucide-react"
-    ],
-    "theme": "light",
-    "originalOnly": true,
-    "previewHeight": 860,
-    "usage": "import { KnowledgeBase } from \"@/components/design-for-ai/screen-knowledge-base\";\n\n<KnowledgeBase\n  className=\"h-dvh\"\n  workspace=\"Kestrel Walls\"\n  // Each page: words in blocks, who looks after it, how many days between checks, past versions and comments.\n  pages={pages}\n  people={team.map((one) => one.name)}\n  me={user.name}\n  defaultPage=\"opening\"\n  canEdit={(page) => user.isAdmin || page.owner !== \"Bernadette\"}\n  // Every change, one at a time. Reject and a move or a check goes back, with your message shown. Words are kept and offered again.\n  onChange={(change) => {\n    if (change.type === \"edit\") return api.pages.save(change.page);\n    if (change.type === \"move\") return api.pages.move(change.id, change.parent, change.before);\n    if (change.type === \"remove\") return api.pages.remove(change.ids);\n    return api.pages.put(change.page);\n  }}\n/>",
-    "props": [
-      {
-        "name": "pages",
-        "type": "WikiPage[]",
-        "description": "Every page, in the order the sidebar shows them. A page has its parent, title, blocks, owner, days between checks, who last checked it and when, past versions and comments. Read once, when the screen mounts."
-      },
-      {
-        "name": "people",
-        "type": "string[]",
-        "description": "Everybody who can look after a page."
-      },
-      {
-        "name": "me",
-        "type": "string",
-        "default": "\"Marit Solheim\"",
-        "description": "Whose handbook this is on screen. They become “you”, and their pages come first."
-      },
-      {
-        "name": "now",
-        "type": "string",
-        "default": "\"2027-02-10T10:20:00Z\"",
-        "description": "The moment to count from, as an ISO date. Leave it out in your app and pass the server’s clock if yours can be wrong."
-      },
-      {
-        "name": "defaultPage",
-        "type": "string",
-        "description": "The page it opens on, by id, or \"checks\" for the list of what needs reading again. The first page unless you say otherwise."
-      },
-      {
-        "name": "canEdit",
-        "type": "(page: WikiPage) => boolean",
-        "description": "Who may write on a page. Somebody who can’t may still read, comment and see its history."
-      },
-      {
-        "name": "onChange",
-        "type": "(change: WikiChange) => void | Promise<void>",
-        "description": "Each change as it happens: add, edit, check, owner, comment, move or remove. Typing is gathered up for 700ms first. Reject to undo exactly that change and show your message; a page that can’t be saved keeps its words and offers to try again."
-      },
-      {
-        "name": "workspace",
-        "type": "string",
-        "default": "\"Kestrel Walls\"",
-        "description": "Name at the top of the sidebar."
-      },
-      {
-        "name": "mark",
-        "type": "ReactNode",
-        "description": "Your logo, shown in the 24px square beside the name."
-      },
-      {
-        "name": "theme",
-        "type": "\"light\" | \"dark\"",
-        "default": "\"light\"",
-        "description": "Both palettes are complete."
-      },
-      {
-        "name": "look",
-        "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
-      },
-      {
-        "name": "accent",
-        "type": "string",
-        "description": "Colour for primary buttons and focus."
-      },
-      {
-        "name": "className",
-        "type": "string",
-        "description": "Give it a height, such as h-dvh."
-      }
-    ],
-    "added": "2026-12-25",
-    "demo": {
-      "steps": [
-        "wait:500",
-        "click:@check",
-        "wait:1500",
-        "click:@true",
-        "wait:1200",
-        "click:@next",
-        "wait:900"
-      ]
-    },
-    "controls": [
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "default": "light",
-        "options": [
-          {
-            "value": "light",
-            "label": "Light"
-          },
-          {
-            "value": "dark",
-            "label": "Dark"
-          }
-        ]
-      },
-      {
-        "prop": "look",
-        "label": "Surface",
-        "kind": "segmented",
-        "default": "solid",
-        "options": [
-          {
-            "value": "solid",
-            "label": "Solid"
-          },
-          {
-            "value": "glass",
-            "label": "Glass"
-          }
-        ]
-      },
-      {
-        "prop": "defaultPage",
-        "label": "Opens on",
-        "kind": "select",
-        "default": "opening",
-        "remount": true,
-        "options": [
-          {
-            "value": "opening",
-            "label": "A page that has changed"
-          },
-          {
-            "value": "falls",
-            "label": "A page you can’t edit"
-          },
-          {
-            "value": "parties",
-            "label": "A page nobody owns"
-          },
-          {
-            "value": "belays",
-            "label": "A page in date"
-          },
-          {
-            "value": "checks",
-            "label": "What needs checking"
-          }
-        ]
-      },
-      {
-        "prop": "me",
-        "label": "Signed in as",
-        "kind": "select",
-        "default": "Marit Solheim",
-        "options": [
-          {
-            "value": "Marit Solheim",
-            "label": "Marit Solheim"
-          },
-          {
-            "value": "Dev Anand",
-            "label": "Dev Anand"
-          },
-          {
-            "value": "Yuki Tanabe",
-            "label": "Yuki Tanabe"
           }
         ]
       },
@@ -51235,7 +50643,339 @@
         "prop": "accent",
         "label": "Accent",
         "kind": "color",
-        "default": "#131316"
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "job:planner",
+        "remount": true,
+        "options": [
+          {
+            "value": "job:planner",
+            "label": "A job"
+          },
+          {
+            "value": "todo",
+            "label": "Waiting on you"
+          },
+          {
+            "value": "interviews",
+            "label": "Interviews"
+          },
+          {
+            "value": "closed",
+            "label": "Closed"
+          }
+        ]
+      },
+      {
+        "prop": "defaultLayout",
+        "label": "Layout",
+        "kind": "segmented",
+        "default": "board",
+        "options": [
+          {
+            "value": "board",
+            "label": "Board"
+          },
+          {
+            "value": "list",
+            "label": "List"
+          }
+        ],
+        "remount": true
+      },
+      {
+        "prop": "promiseDays",
+        "label": "Days promised",
+        "kind": "slider",
+        "default": 5,
+        "min": 3,
+        "max": 8,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "slug": "screen-invoicing",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Invoicing Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "Get paid: write an invoice beside the page it becomes, split one bank payment across several, chase on a schedule, credit by the line and see debts by age.",
+    "tags": [
+      "invoicing",
+      "accounts receivable",
+      "payments",
+      "reconciliation",
+      "reminders",
+      "credit note",
+      "aged debt",
+      "vat",
+      "finance",
+      "enterprise"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { Invoicing } from \"@/components/design-for-ai/screen-invoicing\";\n\n<Invoicing\n  className=\"h-dvh\"\n  business={business}\n  customers={customers}\n  invoices={invoices}\n  receipts={receipts}\n  steps={reminderSteps}\n  vatRates={[20, 5, 0]}\n  currency=\"GBP\"\n  now={now}\n  onSaveDraft={(invoice) => api.saveDraft(invoice)}\n  onDeleteDraft={(id) => api.deleteDraft(id)}\n  onSend={(invoice) => api.send(invoice)}\n  onPlace={(receiptId, placement) => api.place(receiptId, placement)}\n  onCredit={(credit) => api.credit(credit)}\n  onRemind={(customerId, message) => api.remind(customerId, message)}\n  onCustomer={(customerId, change) => api.customer(customerId, change)}\n  onSteps={(steps) => api.reminderSteps(steps)}\n/>",
+    "props": [
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Pennyroyal Tiles\"",
+        "description": "The name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn in a 24px tile beside the name."
+      },
+      {
+        "name": "business",
+        "type": "Business",
+        "description": "{ name, address, email, taxNumber?, bank }. Printed on every invoice."
+      },
+      {
+        "name": "user",
+        "type": "{ name, role, src? }",
+        "description": "Who is signed in. Their first name signs the letters."
+      },
+      {
+        "name": "customers",
+        "type": "Customer[]",
+        "description": "Read on mount. { id, name, contact, email, address, terms, promise?, hold?, reminded? }. terms is days to pay."
+      },
+      {
+        "name": "invoices",
+        "type": "Invoice[]",
+        "description": "Read on mount. Drafts and sent ones, with their lines and any plan to pay in parts. Prices are whole pennies before VAT."
+      },
+      {
+        "name": "receipts",
+        "type": "Receipt[]",
+        "description": "Read on mount. Bank payments and credit notes, each with the parts already placed on invoices. Leave customer out when you don’t know who paid."
+      },
+      {
+        "name": "steps",
+        "type": "ReminderStep[]",
+        "description": "{ id, day, label, words }. day counts from the due date and can be negative. words may hold {first}, {total}, {oldest}, {number} and {me}."
+      },
+      {
+        "name": "vatRates",
+        "type": "number[]",
+        "default": "[20, 5, 0]",
+        "description": "The rates a line can have, the usual one first."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO code for every amount."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that lateness counts from."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "default": "\"owed\"",
+        "description": "owed, money, reminders, invoices, or customer:, invoice: or receipt: with an id."
+      },
+      {
+        "name": "undoSeconds",
+        "type": "number",
+        "default": "6",
+        "description": "How long an invoice, a letter or a deleted draft can be taken back before you are told about it."
+      },
+      {
+        "name": "onSaveDraft",
+        "type": "(invoice: Invoice) => void | Promise<void>",
+        "description": "Called shortly after typing stops. Reject and the screen says the draft isn’t saved, keeping the words."
+      },
+      {
+        "name": "onDeleteDraft",
+        "type": "(invoiceId: string) => void | Promise<void>",
+        "description": "Called once Undo has passed."
+      },
+      {
+        "name": "onSend",
+        "type": "(invoice: Invoice) => void | Promise<void>",
+        "description": "Called once Undo has passed. Reject to turn it back into a draft."
+      },
+      {
+        "name": "onPlace",
+        "type": "(receiptId: string, placement: Placement) => void | Promise<void>",
+        "description": "Where a payment went: { customer, parts, rest? }. A part can close a small gap as a bank charge. Undo calls it again with the earlier placement."
+      },
+      {
+        "name": "onCredit",
+        "type": "(credit: Receipt) => void | Promise<void>",
+        "description": "A credit note, with the lines and quantities it takes off."
+      },
+      {
+        "name": "onRemind",
+        "type": "(customerId: string, message: { step, body, sum }) => void | Promise<void>",
+        "description": "One letter that covers everything chosen. Called once Undo has passed."
+      },
+      {
+        "name": "onCustomer",
+        "type": "(customerId: string, change) => void | Promise<void>",
+        "description": "A promise to pay, or reminders held."
+      },
+      {
+        "name": "onSteps",
+        "type": "(steps: ReminderStep[]) => void | Promise<void>",
+        "description": "The whole schedule after a change."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete. The invoice stays white paper in both."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Primary buttons, ticks and focus. Defaults to the theme’s ink."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-25",
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@to-place",
+        "wait:900",
+        "click:@charge",
+        "wait:450",
+        "click:@place",
+        "wait:550",
+        "click:@next",
+        "wait:650",
+        "click:@place",
+        "wait:800"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316",
+        "options": [
+          "#131316",
+          "#2563eb",
+          "#0f766e",
+          "#b4441f"
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "owed",
+        "remount": true,
+        "options": [
+          {
+            "value": "owed",
+            "label": "Owed to you"
+          },
+          {
+            "value": "receipt:r9",
+            "label": "A payment"
+          },
+          {
+            "value": "invoice:1049",
+            "label": "A draft"
+          },
+          {
+            "value": "reminders",
+            "label": "Reminders"
+          },
+          {
+            "value": "customer:castellan",
+            "label": "A customer"
+          }
+        ]
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "kind": "segmented",
+        "default": "GBP",
+        "options": [
+          {
+            "value": "GBP",
+            "label": "£"
+          },
+          {
+            "value": "EUR",
+            "label": "€"
+          },
+          {
+            "value": "USD",
+            "label": "$"
+          }
+        ]
       }
     ]
   },
@@ -53106,12 +52846,6 @@
         "description": "Empty-library body copy."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Graphite panel with lit orbs, or a white one where each orb sits in its own coloured shadow."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -53239,23 +52973,6 @@
           }
         ],
         "group": "State"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -53514,12 +53231,6 @@
         "description": "The element the statement renders as."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Light inside the letters on a dark page, or ink inside them on a white one. Every effect is recoloured, not inverted."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -53608,23 +53319,6 @@
         "kind": "toggle",
         "default": true,
         "group": "Effect"
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark",
-        "group": "Look"
       },
       {
         "prop": "$replay",
@@ -53737,12 +53431,6 @@
         "description": "Enable polite announcements of the target value. Rolling digits are hidden from assistive technology; one text node exposes the target before the animation finishes."
       },
       {
-        "name": "theme",
-        "type": "\"dark\" | \"light\"",
-        "default": "\"dark\"",
-        "description": "Stage only, not a component prop: the figure inherits its colour, so it already works on either. Turns the demo card light or dark; used by the Customize panel."
-      },
-      {
         "name": "className",
         "type": "string",
         "default": "\"\"",
@@ -53800,22 +53488,6 @@
         "label": "Group digits",
         "kind": "toggle",
         "default": true
-      },
-      {
-        "prop": "theme",
-        "label": "Theme",
-        "kind": "segmented",
-        "options": [
-          {
-            "value": "dark",
-            "label": "Dark"
-          },
-          {
-            "value": "light",
-            "label": "Light"
-          }
-        ],
-        "default": "dark"
       }
     ],
     "demo": {
