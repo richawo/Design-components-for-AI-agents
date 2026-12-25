@@ -8,7 +8,7 @@ import { launchChromium } from "../../scripts/lib/browser.mjs";
 import { waitForPreview } from "../../scripts/lib/preview-ready.mjs";
 
 const base = process.env.TEST_BASE || "http://localhost:3000";
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ["landing-glass-ai", "landing-developer-tool"];
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ["landing-glass-ai", "landing-developer-tool", "landing-mobile-app"];
 const axe = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
 const open = async (browser, slug, { width = 1440, light = true, ...options } = {}) => {
@@ -68,6 +68,42 @@ const own = {
     await page.keyboard.press("Home");
     assert.equal(await tries.getAttribute("aria-valuetext"), "1");
     await page.getByText("The only try lands inside the outage").waitFor();
+    await close();
+  },
+  async "landing-mobile-app"(browser) {
+    const { page, close } = await open(browser, "landing-mobile-app");
+    const meal = () => page.locator("[data-meal]").getAttribute("data-meal"), press = (name) => page.locator(`[data-demo=${name}]`).click();
+    // A plate is rolled by hand and stops on the next one, however hard it's thrown.
+    const plate = await page.locator("[data-demo=plate]").boundingBox(), y = plate.y + 150;
+    await page.mouse.move(720, y);
+    await page.mouse.down();
+    await page.mouse.move(260, y, { steps: 6 });
+    await page.mouse.up();
+    await page.waitForTimeout(1500);
+    assert.equal(await meal(), "eggs", "one throw, one plate");
+    await press("skip");
+    await page.waitForFunction(() => document.querySelector("[data-meal]").dataset.meal === "salmon");
+    // The list belongs to that dish, and what's in the cupboard is ticked.
+    const at = (part) => page.evaluate((f) => { const el = document.querySelector("#shop"); scrollTo({ top: el.getBoundingClientRect().top + scrollY + (el.offsetHeight - innerHeight) * f, behavior: "instant" }); }, part);
+    await at(0.5);
+    await page.waitForTimeout(500);
+    await page.getByText("4 to go").waitFor();
+    await press("tick-salmon");
+    await page.getByText("3 to go").waitFor();
+    await at(0.95);
+    await page.waitForTimeout(500);
+    await press("next-step");
+    await page.getByText("Step 2 of 4").waitFor();
+    // Sorting the week puts the fish first.
+    await press("sort-week");
+    await page.waitForTimeout(700);
+    assert.match(await page.locator("#week li").first().innerText(), /Monday\s+Salmon rice bowl/);
+    assert.equal(await page.locator("#week").getByText("keeps 2 days").count(), 0);
+    // One tap completes a supper; people change every amount.
+    await press("have-feta");
+    await page.locator("#fridge ol li").first().getByText("You have everything").waitFor();
+    await press("more");
+    await page.locator("#serve dl").getByText("360 g").waitFor();
     await close();
   },
 };

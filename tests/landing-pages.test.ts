@@ -8,6 +8,7 @@ import index from "@/registry/__generated__/index.json";
 const pages = [
   { slug: "landing-glass-ai", sections: ["proof", "compare", "dates", "privacy", "reply", "pricing", "questions", "closing"] },
   { slug: "landing-developer-tool", sections: ["proof", "retries", "sleep", "fair", "log", "pricing", "questions", "closing"] },
+  { slug: "landing-mobile-app", sections: ["story", "week", "fridge", "serve", "reviews", "pricing", "questions", "closing"] },
 ];
 const folder = (slug: string) => path.join("registry/pro", slug);
 // The private source isn't there in a public checkout.

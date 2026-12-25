@@ -6106,5 +6106,20 @@
       "glass-voice-session"
     ],
     "updated": "2026-12-25"
+  },
+  "landing-mobile-app": {
+    "useWhen": "A consumer phone app needs a whole launch page, and what people choose in it is more interesting to look at than its screens.",
+    "avoidWhen": "A business product sold on a call, or an app whose main object can't be drawn or photographed from above.",
+    "integration": [
+      "Replace `meals` first. Each brings the colour of the page, so choose colours that carry near-black text.",
+      "Connect `stores` to your real listings and count presses with `onStore`.",
+      "Keep `placeholder: true` on `reviews` until you have real ones, then copy them word for word."
+    ],
+    "related": [
+      "landing-glass-ai",
+      "landing-developer-tool",
+      "mobile-onboarding"
+    ],
+    "updated": "2026-12-25"
   }
 }

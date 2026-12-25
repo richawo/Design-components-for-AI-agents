@@ -36301,6 +36301,202 @@
     }
   },
   {
+    "slug": "landing-mobile-app",
+    "kind": "block",
+    "blockType": "landing-page",
+    "name": "Supper Phone App Landing Page",
+    "tier": "pro",
+    "platform": "web",
+    "category": "hero",
+    "description": "A complete landing page for a consumer phone app. Roll plates of food across a phone, then scroll and watch the dish come apart into a shopping list.",
+    "tags": [
+      "landing page",
+      "mobile app",
+      "consumer",
+      "food",
+      "phone",
+      "app store",
+      "scroll story",
+      "drag and drop",
+      "marketing",
+      "pricing",
+      "hero"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 900,
+    "usage": "import { LandingMobileApp } from \"@/components/design-for-ai/landing-mobile-app\";\n\n<LandingMobileApp\n  brand=\"Your app\"\n  stores={[\n    { id: \"phone\", detail: \"Download for\", label: \"iPhone\", href: \"/ios\" },\n    { id: \"android\", detail: \"Download for\", label: \"Android\", href: \"/android\" },\n  ]}\n  reviews={null}\n  onStore={(store) => track(\"store\", store)}\n/>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "default": "\"Pottle\"",
+        "description": "App name in the bar and the footer."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your icon, drawn at 30px beside the name."
+      },
+      {
+        "name": "nav",
+        "type": "{ links: Link[]; cta: Link }",
+        "description": "Bar links and the one button. In-page links glide: #shop, #week, #fridge, #serve, #reviews, #pricing, #questions, #start."
+      },
+      {
+        "name": "meals",
+        "type": "Meal[]",
+        "description": "What's on the phone. Each has a colour the page turns, a drawn dish or a photo from above, ingredients and steps. The first opens the page."
+      },
+      {
+        "name": "hero",
+        "type": "HeroContent",
+        "description": "The headline, one sentence, and the words on the phone's two buttons."
+      },
+      {
+        "name": "stores",
+        "type": "Store[]",
+        "description": "Download buttons, in the hero and at the end. Add your own badges where the stores ask for them."
+      },
+      {
+        "name": "story",
+        "type": "StoryContent | null",
+        "description": "Three chapters beside a phone that stays put: the dish, its shopping list, then cooking it. null removes the section."
+      },
+      {
+        "name": "week",
+        "type": "WeekContent | null",
+        "description": "Nights to drag into order. Food that won't keep until its night is pointed out."
+      },
+      {
+        "name": "fridge",
+        "type": "FridgeContent | null",
+        "description": "Shelves of ingredients to tap, and the meals they make, nearest first."
+      },
+      {
+        "name": "serve",
+        "type": "ServeContent | null",
+        "description": "A table that fills with plates as people are added, with every amount recalculated."
+      },
+      {
+        "name": "reviews",
+        "type": "ReviewsContent | null",
+        "description": "Places for real reviews. placeholder: true labels one as a placeholder. Stars only show when you give a rating."
+      },
+      {
+        "name": "pricing",
+        "type": "PricingContent | null",
+        "description": "Plans printed as receipts. yearly is the monthly price when paid by the year."
+      },
+      {
+        "name": "questions",
+        "type": "QuestionsContent | null",
+        "description": "Questions that open one at a time."
+      },
+      {
+        "name": "closing",
+        "type": "ClosingContent | null",
+        "description": "The last call, beside a plate that empties as the visitor scrolls to it."
+      },
+      {
+        "name": "footer",
+        "type": "FooterContent",
+        "description": "Links and one line."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "The dish's colour as a field, or a dark kitchen with that colour in the type."
+      },
+      {
+        "name": "meal",
+        "type": "string",
+        "description": "Id of the meal on show. Leave it out and the page looks after it."
+      },
+      {
+        "name": "onMealChange",
+        "type": "(id: string) => void",
+        "description": "Called when a visitor rolls to another meal."
+      },
+      {
+        "name": "onStore",
+        "type": "(storeId: string) => void",
+        "description": "Called when a store button is pressed."
+      },
+      {
+        "name": "onChoosePlan",
+        "type": "(planId: string, billing: \"monthly\" | \"yearly\") => void",
+        "description": "Called when a plan is chosen."
+      }
+    ],
+    "added": "2026-12-25",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "meal",
+        "label": "Supper",
+        "kind": "select",
+        "default": "pasta",
+        "options": [
+          {
+            "value": "pasta",
+            "label": "Spaghetti"
+          },
+          {
+            "value": "eggs",
+            "label": "Eggs"
+          },
+          {
+            "value": "salmon",
+            "label": "Rice bowl"
+          },
+          {
+            "value": "pizza",
+            "label": "Pizza"
+          }
+        ]
+      },
+      {
+        "prop": "brand",
+        "label": "Name",
+        "kind": "text",
+        "default": "Pottle"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:900",
+        "click:@skip",
+        "wait:1300",
+        "click:@skip",
+        "wait:1300",
+        "click:@skip",
+        "wait:1500"
+      ],
+      "loop": false
+    }
+  },
+  {
     "slug": "layout-split-resizer",
     "name": "Split Resizer",
     "tier": "pro",
