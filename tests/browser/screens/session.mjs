@@ -1,7 +1,7 @@
 // Opens a whole screen in the preview frame, the way the site shows it, and uses it as a person would.
-//   npm run dev -- -p 3211, then: node tests/browser/screens/<slug>.mjs [--base=http://localhost:3211]
+//   PREVIEW_BASE=http://localhost:3000 node tests/browser/screens/<slug>.mjs [session ...]
 import { launchChromium } from "../../../scripts/lib/browser.mjs";
-const base = process.argv.find((one) => one.startsWith("--base="))?.slice(7) ?? "http://localhost:3211";
+const base = process.argv.find((one) => one.startsWith("--base="))?.slice(7) ?? process.env.PREVIEW_BASE ?? "http://localhost:3000";
 /** A busy machine draws slowly, so waits are for motion to end and frames to come steadily, never for a fixed time. */
 const settle = (frame) => frame.evaluate(() => new Promise((done) => {
   const began = performance.now(); let last = began, calm = 0;

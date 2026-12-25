@@ -1,6 +1,7 @@
 // Uses each whole screen the way its owner would. Run: PREVIEW_BASE=http://localhost:3000 node tests/browser/screens-probe.mjs [slug]
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
 import { launchChromium } from "../../scripts/lib/browser.mjs";
 import { mountFixture } from "../../scripts/lib/component-fixture.mjs";
 const requested = new Set(process.argv.slice(2));
@@ -14,6 +15,12 @@ let failed = 0;
 try {
   for (const slug of cases) {
     if (!fs.existsSync(`registry/pro/${slug}`)) continue;
+    // These open the preview frame themselves, so each one runs on its own.
+    if (fs.readFileSync(`tests/browser/screens/${slug}.mjs`, "utf8").includes('"./session.mjs"')) {
+      const { status, stdout, stderr } = spawnSync(process.execPath, [`tests/browser/screens/${slug}.mjs`], { encoding: "utf8" });
+      if (status) { failed++; console.error(`${slug}: FAILED\n${stdout.split("\n").filter((line) => line.startsWith("FAIL")).join("\n")}\n${stderr}`); } else console.log(`${slug}: ${stdout.trim().split("\n").at(-1)}`);
+      continue;
+    }
     const { check, checkTouch } = await import(`./screens/${slug}.mjs`);
     for (const [kind, run, options] of [
       ["desktop", check, { viewport: { width: 1440, height: 900 } }],
