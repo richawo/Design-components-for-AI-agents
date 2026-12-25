@@ -35887,6 +35887,616 @@
     ]
   },
   {
+    "slug": "landing-developer-tool",
+    "kind": "block",
+    "blockType": "landing-page",
+    "name": "Pull the Plug Developer Landing Page",
+    "tier": "pro",
+    "platform": "web",
+    "category": "hero",
+    "description": "A complete landing page for an API or infrastructure product. Visitors pull a real cord out of a running job and watch it carry on where it stopped.",
+    "tags": [
+      "landing page",
+      "developer tools",
+      "api",
+      "infrastructure",
+      "background jobs",
+      "code",
+      "interactive demo",
+      "rope physics",
+      "marketing",
+      "pricing",
+      "hero"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 900,
+    "usage": "import { LandingDeveloperTool } from \"@/components/design-for-ai/landing-developer-tool\";\n\n<LandingDeveloperTool\n  brand=\"yourname\"\n  signal=\"#ff5a1f\"\n  proof={null}\n  onCopy={(command) => track(\"copied\", command)}\n  onChoosePlan={(plan, billing, steps) => start(plan, billing, steps)}\n/>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "default": "\"pawl\"",
+        "description": "Product name in the bar and the footer."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn at 26px beside the name."
+      },
+      {
+        "name": "nav",
+        "type": "{ links: Link[]; cta: Link }",
+        "description": "Bar links and the one button. In-page links glide: #retries, #sleep, #fair, #log, #pricing, #questions, #start."
+      },
+      {
+        "name": "hero",
+        "type": "HeroContent",
+        "description": "The two-line title, the command to copy, the job's steps and its code in each language. Every step has a name, a length and, if the outside world notices it, an effect. Lines of code name their step, so the running line lights up."
+      },
+      {
+        "name": "proof",
+        "type": "ProofContent | null",
+        "description": "The visitor's own count of what went wrong, then a quote and names. placeholder: true labels a quote or a name as a placeholder on the page. null removes the section."
+      },
+      {
+        "name": "retries",
+        "type": "RetryContent | null",
+        "description": "Starting numbers for the retry policy. Visitors drag them inside the code, set an outage, and see which try gets through."
+      },
+      {
+        "name": "sleep",
+        "type": "SleepContent | null",
+        "description": "How long the job sleeps at first, and how often the team ships."
+      },
+      {
+        "name": "fair",
+        "type": "FairContent | null",
+        "description": "Three customers, how many jobs run at once, and the size of the flood one of them can send."
+      },
+      {
+        "name": "log",
+        "type": "LogContent | null",
+        "description": "A stopped run: each step's input and output, and the one field that has to be mended before it can go on."
+      },
+      {
+        "name": "pricing",
+        "type": "PricingContent | null",
+        "description": "Plans priced from a base, an allowance and a rate. One fader sets the usage and every plan recalculates; the cheapest is marked."
+      },
+      {
+        "name": "questions",
+        "type": "{ title: string; items: { question: string; answer: string }[] } | null",
+        "description": "Questions with their answers in view."
+      },
+      {
+        "name": "closing",
+        "type": "ClosingContent | null",
+        "description": "The other end of the cord. title shows in the dark, lit shows once it's plugged in."
+      },
+      {
+        "name": "footer",
+        "type": "FooterContent",
+        "description": "Link columns and one line about the company."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Pale grey equipment, or the same in graphite."
+      },
+      {
+        "name": "signal",
+        "type": "string",
+        "default": "\"#ff5a1f\"",
+        "description": "Hex colour of the cord and of anything alive. Black text sits on it, so keep it bright."
+      },
+      {
+        "name": "power",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether the page is plugged in. Change it to pull the plug from outside."
+      },
+      {
+        "name": "onPowerChange",
+        "type": "(on: boolean) => void",
+        "description": "Called when a visitor pulls the plug or puts it back."
+      },
+      {
+        "name": "onCopy",
+        "type": "(command: string) => void",
+        "description": "Called when the install command is copied."
+      },
+      {
+        "name": "onChoosePlan",
+        "type": "(planId: string, billing: \"monthly\" | \"yearly\", steps: number) => void",
+        "description": "Called with the plan, the billing period and the usage on the fader."
+      }
+    ],
+    "added": "2026-12-25",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "power",
+        "label": "Plugged in",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "signal",
+        "label": "Cord",
+        "kind": "color",
+        "default": "#ff5a1f",
+        "options": [
+          "#ff5a1f",
+          "#ffc21a",
+          "#3ddc84",
+          "#4fb3ff",
+          "#ff7ab8"
+        ]
+      },
+      {
+        "prop": "brand",
+        "label": "Name",
+        "kind": "text",
+        "default": "pawl"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:1500",
+        "click:@power",
+        "wait:1500",
+        "click:@power",
+        "wait:2300"
+      ],
+      "loop": false
+    }
+  },
+  {
+    "slug": "landing-glass-ai",
+    "kind": "block",
+    "blockType": "landing-page",
+    "name": "Reading Glass AI Landing Page",
+    "tier": "pro",
+    "platform": "web",
+    "category": "hero",
+    "description": "A complete landing page for an AI product that reads documents. A refracting lens moves over a real lease and turns its small print into plain words.",
+    "tags": [
+      "landing page",
+      "ai",
+      "glass",
+      "refraction",
+      "webgl",
+      "marketing",
+      "startup",
+      "lens",
+      "documents",
+      "pricing",
+      "hero"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 900,
+    "usage": "import { LandingGlassAi } from \"@/components/design-for-ai/landing-glass-ai\";\n\n<LandingGlassAi\n  brand=\"Yourname\"\n  nav={{ links: [{ label: \"Pricing\", href: \"#pricing\" }], cta: { label: \"Read mine\", href: \"#start\" } }}\n  proof={null}\n  marker=\"#ffe259\"\n  onAsk={(question) => askYourModel(question)}\n  onDocument={(file) => upload(file)}\n/>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "default": "\"Plainglass\"",
+        "description": "Product name in the bar and the footer."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, drawn at 28px beside the name."
+      },
+      {
+        "name": "nav",
+        "type": "{ links: Link[]; cta: Link }",
+        "description": "Bar links and the one button. In-page links glide: #compare, #dates, #privacy, #reply, #pricing, #questions, #start."
+      },
+      {
+        "name": "hero",
+        "type": "HeroContent",
+        "description": "The two-line title, the ask field, suggested questions, and the document: its name and up to six clauses, each with original words and a plain version. [Square brackets] in the plain version draw the marker."
+      },
+      {
+        "name": "proof",
+        "type": "ProofContent | null",
+        "description": "One quote and a row of names. Anything with placeholder: true is labelled as a placeholder on the page, so nothing invented can ship by accident. null removes the section."
+      },
+      {
+        "name": "compare",
+        "type": "CompareContent | null",
+        "description": "Two versions of one document. Text that changed is written as { id, was, now } inside a paragraph; changes lists them in plain words."
+      },
+      {
+        "name": "dates",
+        "type": "DatesContent | null",
+        "description": "A stretch of ISO days with the events that matter, on a ruler you can drag through."
+      },
+      {
+        "name": "privacy",
+        "type": "PrivacyContent | null",
+        "description": "A letter with the private parts written as { kind, text, token }. kinds names the switches that cover them."
+      },
+      {
+        "name": "reply",
+        "type": "ReplyContent | null",
+        "description": "A drafted reply in two or more tones."
+      },
+      {
+        "name": "pricing",
+        "type": "PricingContent | null",
+        "description": "Plans with monthly and yearly prices per month. The suggested one gets the filled button."
+      },
+      {
+        "name": "questions",
+        "type": "{ title: string; items: Question[] } | null",
+        "description": "Questions and answers. The first starts open."
+      },
+      {
+        "name": "closing",
+        "type": "ClosingContent | null",
+        "description": "The last headline and the words in the drop area."
+      },
+      {
+        "name": "footer",
+        "type": "FooterContent",
+        "description": "Link columns, and the small print in both its legal and plain wording."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Morning light on white paper, or the same page at night."
+      },
+      {
+        "name": "marker",
+        "type": "string",
+        "default": "\"#ffe259\"",
+        "description": "Hex colour of the highlighter, the one colour on the page."
+      },
+      {
+        "name": "fringe",
+        "type": "number",
+        "default": "1",
+        "description": "How far the edge of the glass splits white light, 0 to 2."
+      },
+      {
+        "name": "magnify",
+        "type": "number",
+        "default": "1.08",
+        "description": "How much the glass enlarges, 1 to 1.4."
+      },
+      {
+        "name": "lens",
+        "type": "\"pebble\" | \"slab\"",
+        "default": "\"pebble\"",
+        "description": "A round-ended pebble of glass, or a slab with tighter corners."
+      },
+      {
+        "name": "onAsk",
+        "type": "(question: string) => Promise<Answer>",
+        "description": "Answer a typed question. Return a clauseId and the glass goes to that clause. Without it the page matches keywords in the clauses."
+      },
+      {
+        "name": "onChoosePlan",
+        "type": "(planId: string, billing: \"monthly\" | \"yearly\") => void",
+        "description": "Called when a plan button is pressed."
+      },
+      {
+        "name": "onDocument",
+        "type": "(file: File) => Promise<void>",
+        "description": "Take the dropped file. Reject with an Error to show its message and keep the file name. Without it the drop area becomes a plain button."
+      }
+    ],
+    "added": "2026-12-25",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "lens",
+        "label": "Glass",
+        "kind": "segmented",
+        "default": "pebble",
+        "options": [
+          {
+            "value": "pebble",
+            "label": "Pebble"
+          },
+          {
+            "value": "slab",
+            "label": "Slab"
+          }
+        ]
+      },
+      {
+        "prop": "fringe",
+        "label": "Rainbow edge",
+        "kind": "slider",
+        "min": 0,
+        "max": 2,
+        "step": 0.1,
+        "default": 1
+      },
+      {
+        "prop": "magnify",
+        "label": "Magnify",
+        "kind": "slider",
+        "min": 1,
+        "max": 1.4,
+        "step": 0.02,
+        "default": 1.08
+      },
+      {
+        "prop": "marker",
+        "label": "Marker",
+        "kind": "color",
+        "default": "#ffe259",
+        "options": [
+          "#ffe259",
+          "#9cf0c1",
+          "#ffb3c7",
+          "#9fd4ff",
+          "#ffc58a"
+        ]
+      },
+      {
+        "prop": "brand",
+        "label": "Name",
+        "kind": "text",
+        "default": "Plainglass"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@clause-rent:0.55,0.5",
+        "wait:500",
+        "hover:@clause-deposit:0.5,0.55",
+        "wait:500",
+        "click:@suggestion-1",
+        "wait:1700"
+      ],
+      "loop": false
+    }
+  },
+  {
+    "slug": "landing-mobile-app",
+    "kind": "block",
+    "blockType": "landing-page",
+    "name": "Supper Phone App Landing Page",
+    "tier": "pro",
+    "platform": "web",
+    "category": "hero",
+    "description": "A complete landing page for a consumer phone app. Roll plates of food across a phone, then scroll and watch the dish come apart into a shopping list.",
+    "tags": [
+      "landing page",
+      "mobile app",
+      "consumer",
+      "food",
+      "phone",
+      "app store",
+      "scroll story",
+      "drag and drop",
+      "marketing",
+      "pricing",
+      "hero"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 900,
+    "usage": "import { LandingMobileApp } from \"@/components/design-for-ai/landing-mobile-app\";\n\n<LandingMobileApp\n  brand=\"Your app\"\n  stores={[\n    { id: \"phone\", detail: \"Download for\", label: \"iPhone\", href: \"/ios\" },\n    { id: \"android\", detail: \"Download for\", label: \"Android\", href: \"/android\" },\n  ]}\n  reviews={null}\n  onStore={(store) => track(\"store\", store)}\n/>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "default": "\"Pottle\"",
+        "description": "App name in the bar and the footer."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your icon, drawn at 30px beside the name."
+      },
+      {
+        "name": "nav",
+        "type": "{ links: Link[]; cta: Link }",
+        "description": "Bar links and the one button. In-page links glide: #shop, #week, #fridge, #serve, #reviews, #pricing, #questions, #start."
+      },
+      {
+        "name": "meals",
+        "type": "Meal[]",
+        "description": "What's on the phone. Each has a colour the page turns, a drawn dish or a photo from above, ingredients and steps. The first opens the page."
+      },
+      {
+        "name": "hero",
+        "type": "HeroContent",
+        "description": "The headline, one sentence, and the words on the phone's two buttons."
+      },
+      {
+        "name": "stores",
+        "type": "Store[]",
+        "description": "Download buttons, in the hero and at the end. Add your own badges where the stores ask for them."
+      },
+      {
+        "name": "story",
+        "type": "StoryContent | null",
+        "description": "Three chapters beside a phone that stays put: the dish, its shopping list, then cooking it. null removes the section."
+      },
+      {
+        "name": "week",
+        "type": "WeekContent | null",
+        "description": "Nights to drag into order. Food that won't keep until its night is pointed out."
+      },
+      {
+        "name": "fridge",
+        "type": "FridgeContent | null",
+        "description": "Shelves of ingredients to tap, and the meals they make, nearest first."
+      },
+      {
+        "name": "serve",
+        "type": "ServeContent | null",
+        "description": "A table that fills with plates as people are added, with every amount recalculated."
+      },
+      {
+        "name": "reviews",
+        "type": "ReviewsContent | null",
+        "description": "Places for real reviews. placeholder: true labels one as a placeholder. Stars only show when you give a rating."
+      },
+      {
+        "name": "pricing",
+        "type": "PricingContent | null",
+        "description": "Plans printed as receipts. yearly is the monthly price when paid by the year."
+      },
+      {
+        "name": "questions",
+        "type": "QuestionsContent | null",
+        "description": "Questions that open one at a time."
+      },
+      {
+        "name": "closing",
+        "type": "ClosingContent | null",
+        "description": "The last call, beside a plate that empties as the visitor scrolls to it."
+      },
+      {
+        "name": "footer",
+        "type": "FooterContent",
+        "description": "Links and one line."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "The dish's colour as a field, or a dark kitchen with that colour in the type."
+      },
+      {
+        "name": "meal",
+        "type": "string",
+        "description": "Id of the meal on show. Leave it out and the page looks after it."
+      },
+      {
+        "name": "onMealChange",
+        "type": "(id: string) => void",
+        "description": "Called when a visitor rolls to another meal."
+      },
+      {
+        "name": "onStore",
+        "type": "(storeId: string) => void",
+        "description": "Called when a store button is pressed."
+      },
+      {
+        "name": "onChoosePlan",
+        "type": "(planId: string, billing: \"monthly\" | \"yearly\") => void",
+        "description": "Called when a plan is chosen."
+      }
+    ],
+    "added": "2026-12-25",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "meal",
+        "label": "Supper",
+        "kind": "select",
+        "default": "pasta",
+        "options": [
+          {
+            "value": "pasta",
+            "label": "Spaghetti"
+          },
+          {
+            "value": "eggs",
+            "label": "Eggs"
+          },
+          {
+            "value": "salmon",
+            "label": "Rice bowl"
+          },
+          {
+            "value": "pizza",
+            "label": "Pizza"
+          }
+        ]
+      },
+      {
+        "prop": "brand",
+        "label": "Name",
+        "kind": "text",
+        "default": "Pottle"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:900",
+        "click:@skip",
+        "wait:1300",
+        "click:@skip",
+        "wait:1300",
+        "click:@skip",
+        "wait:1500"
+      ],
+      "loop": false
+    }
+  },
+  {
     "slug": "layout-split-resizer",
     "name": "Split Resizer",
     "tier": "pro",

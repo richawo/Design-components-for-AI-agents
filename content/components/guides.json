@@ -6077,5 +6077,49 @@
       "screen-approvals"
     ],
     "updated": "2026-12-24"
+  },
+  "landing-developer-tool": {
+    "useWhen": "An API, queue or infrastructure product needs a whole launch page that proves reliability by letting visitors cause the failure themselves.",
+    "avoidWhen": "A product whose value isn't about surviving a fault, or a page for buyers who won't touch a demonstration.",
+    "integration": [
+      "Describe one real job in `hero.steps` and mark the step that must never repeat with `costly`. Visitors watch that count go wrong in the second lane.",
+      "Tag each line in `hero.samples` with its step, so the running line lights up in every language.",
+      "Everything runs in the browser. Connect `onCopy`, `onPowerChange` and `onChoosePlan` to your analytics and signup."
+    ],
+    "related": [
+      "landing-glass-ai",
+      "block-saas-landing",
+      "agent-run-trace"
+    ],
+    "updated": "2026-12-25"
+  },
+  "landing-glass-ai": {
+    "useWhen": "An AI product needs a whole launch page whose hero lets visitors try the idea: a lens over a real document that shows its plain meaning.",
+    "avoidWhen": "A product with no before and after to show under the glass, or a page that has to work as an email or a static image.",
+    "integration": [
+      "Write `hero.document.clauses` from one real document. The plain versions are the demonstration, so keep each under 20 words and mark one or two facts with [square brackets].",
+      "Return a `clauseId` from `onAsk` and the glass goes to the clause that answers. Without `onAsk`, the page matches each clause's `keywords`.",
+      "Replace `proof` or pass `null`. Quotes and names with `placeholder: true` are labelled as placeholders on the page."
+    ],
+    "related": [
+      "block-saas-landing",
+      "glass-voice-session"
+    ],
+    "updated": "2026-12-25"
+  },
+  "landing-mobile-app": {
+    "useWhen": "A consumer phone app needs a whole launch page, and what people choose in it is more interesting to look at than its screens.",
+    "avoidWhen": "A business product sold on a call, or an app whose main object can't be drawn or photographed from above.",
+    "integration": [
+      "Replace `meals` first. Each brings the colour of the page, so choose colours that carry near-black text.",
+      "Connect `stores` to your real listings and count presses with `onStore`.",
+      "Keep `placeholder: true` on `reviews` until you have real ones, then copy them word for word."
+    ],
+    "related": [
+      "landing-glass-ai",
+      "landing-developer-tool",
+      "mobile-onboarding"
+    ],
+    "updated": "2026-12-25"
   }
 }

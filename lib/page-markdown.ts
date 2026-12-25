@@ -272,8 +272,7 @@ export async function markdownForPage(path: string): Promise<string | null> {
         "",
         `Page type: ${entry.blockType ? BLOCK_LABELS[entry.blockType] : "Product page"}.`,
         "",
-        "Built from: " + (entry.components ?? []).join(", "),
-        "",
+        ...(entry.components?.length ? ["Built from: " + entry.components.join(", "), ""] : ["One self-contained file.", ""]),
       ]),
     ].join("\n");
   if (p === "pricing") return pricing();

@@ -93,3 +93,11 @@ it("installs nested and shared dependencies once before their parent and rejects
     ),
   ).toThrow("Circular block dependency");
 });
+
+it("lets a landing page stand alone in one file, but not reach for files it never declared", () => {
+  const page = { slug: "landing-page", tier: "pro", kind: "block", blockType: "landing-page", platform: "web" };
+  expect(validateComposition(page, "export const Page = () => null;", [page])).toEqual([]);
+  expect(validateComposition(page, code, [free, pro, page]).join(" ")).toContain("cannot import local files");
+  expect(validateComposition({ ...page, blockType: "dashboard" }, "", [page]).join(" ")).toContain("at least two");
+  expect(validateComposition({ ...page, components: [free.slug] }, code, [free, pro, page]).join(" ")).toContain("at least two");
+});
