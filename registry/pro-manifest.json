@@ -49632,6 +49632,235 @@
     ]
   },
   {
+    "slug": "screen-analytics",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Analytics Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "charts",
+    "description": "Why did the number move? Sales as an equation you can open, a period you drag across the chart, and an explanation whose lines add up to the penny.",
+    "tags": [
+      "analytics",
+      "revenue dashboard",
+      "metric tree",
+      "explain a change",
+      "waterfall chart",
+      "period comparison",
+      "segments",
+      "annotations",
+      "saved views",
+      "line chart"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { AnalyticsScreen } from \"@/components/design-for-ai/screen-analytics\";\n\n<AnalyticsScreen\n  className=\"h-dvh\"\n  workspace=\"Fennel Post\"\n  // One row per combination of segments, with a number a day for each measure.\n  data={{ start: \"2026-01-01\", days: 400, cells }}\n  metrics={[\n    { id: \"sales\", label: \"Sales\", unit: \"money\", from: { sum: \"sales\" }, more: \"more was sold\", less: \"less was sold\",\n      is: { how: \"times\", of: [{ metric: \"orders\" }, { metric: \"basket\" }] } },\n    { id: \"orders\", label: \"Orders\", unit: \"count\", from: { sum: \"orders\" }, more: \"there were more orders\", less: \"there were fewer orders\" },\n    { id: \"basket\", label: \"Basket\", unit: \"price\", from: { sum: \"sales\", per: \"orders\" }, more: \"baskets were bigger\", less: \"baskets were smaller\" },\n  ]}\n  dimensions={dimensions}\n  views={views}\n  notes={notes}\n  me={user.name}\n  currency=\"GBP\"\n  // Reject and the list goes back, with your message shown.\n  onViewsChange={(views) => api.views.save(views)}\n  onNotesChange={(notes) => api.notes.save(notes)}\n/>",
+    "props": [
+      {
+        "name": "data",
+        "type": "AnalyticsData",
+        "description": "The first day, how many days, and cells: one for each combination of segments, holding a number a day for each measure. Measures must be things that add up, such as visits, orders and sales. Rates are worked out from them."
+      },
+      {
+        "name": "metrics",
+        "type": "AnalyticsMetric[]",
+        "description": "Each is a measure added up, or one over another, with a unit and a clause for up and for down. `is` says what it is made of, times or plus. The first is the headline and its parts make the equation."
+      },
+      {
+        "name": "dimensions",
+        "type": "AnalyticsDimension[]",
+        "description": "The ways to split: an id, a label and its values. Ids match the keys in each cell’s segment."
+      },
+      {
+        "name": "views",
+        "type": "SavedView[]",
+        "description": "Saved views for the sidebar, each a number, a period, what it is compared with, filters and a split. Read once, when the screen mounts."
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "description": "The view it opens on, by id. The first unless you say otherwise."
+      },
+      {
+        "name": "notes",
+        "type": "AnalyticsNote[]",
+        "description": "What people know that the numbers don’t: a day, some words and who wrote them. Read once, when the screen mounts."
+      },
+      {
+        "name": "me",
+        "type": "string",
+        "default": "\"Ines Marchetti\"",
+        "description": "Name put on notes written here."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO 4217 code for money."
+      },
+      {
+        "name": "defaultWeeks",
+        "type": "13 | 26 | 52",
+        "default": "13",
+        "description": "How much history the chart opens on."
+      },
+      {
+        "name": "showDays",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws each day faintly behind the seven-day average."
+      },
+      {
+        "name": "onViewsChange",
+        "type": "(views: SavedView[]) => void | Promise<void>",
+        "description": "The whole list after a view is saved, changed, deleted or undone. Reject to put it back and show your message."
+      },
+      {
+        "name": "onNotesChange",
+        "type": "(notes: AnalyticsNote[]) => void | Promise<void>",
+        "description": "The whole list after a note is added, edited, deleted or undone. Reject to put it back and show your message."
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Fennel Post\"",
+        "description": "Name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, shown in the 24px square beside the name."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Colour for primary buttons, the edges of the chosen period and focus."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-25",
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@step-conversion",
+        "wait:900",
+        "click:@inside-social",
+        "wait:1300",
+        "click:@back",
+        "wait:600",
+        "hover:@edge-from",
+        "drag:0.42,0.55",
+        "wait:900"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "monday",
+        "remount": true,
+        "options": [
+          {
+            "value": "monday",
+            "label": "Monday numbers"
+          },
+          {
+            "value": "phones",
+            "label": "Checkout on phones"
+          },
+          {
+            "value": "dutch",
+            "label": "Refunds in the Netherlands"
+          },
+          {
+            "value": "year",
+            "label": "Quarter against last year"
+          }
+        ]
+      },
+      {
+        "prop": "showDays",
+        "label": "Each day",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "kind": "segmented",
+        "default": "GBP",
+        "options": [
+          {
+            "value": "GBP",
+            "label": "GBP"
+          },
+          {
+            "value": "EUR",
+            "label": "EUR"
+          },
+          {
+            "value": "USD",
+            "label": "USD"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "screen-approvals",
     "kind": "block",
     "blockType": "screen",
@@ -50150,15 +50379,15 @@
     "tier": "pro",
     "platform": "web",
     "category": "date-time",
-    "description": "A team’s calendars laid over each other. Drag to plan, see who it costs before you let go, and find a time across time zones with the reasons.",
+    "description": "Several people’s calendars in one week. See who a move costs before you let go, and find a time across time zones with the reasons in words.",
     "tags": [
-      "calendar",
       "team calendar",
       "scheduling",
       "week view",
       "month view",
       "time zones",
       "find a time",
+      "meeting planner",
       "recurring events",
       "drag and drop",
       "agenda"
@@ -50170,8 +50399,92 @@
     "theme": "light",
     "originalOnly": true,
     "previewHeight": 860,
-    "usage": "import { TeamCalendar } from \"@/components/design-for-ai/screen-calendar\";\n\n<TeamCalendar className=\"h-dvh\" />",
+    "usage": "import { TeamCalendar } from \"@/components/design-for-ai/screen-calendar\";\n\n<TeamCalendar\n  className=\"h-dvh\"\n  workspace=\"Pellow Marine\"\n  people={people}\n  events={events}\n  currentUserId={me.id}\n  defaultShown={[me.id, \"marcus\"]}\n  now={new Date().toISOString()}\n  timeZone={me.timeZone}\n  canEdit={(event) => event.people.includes(me.id)}\n  // Reject and every change in the list goes back, with your message shown.\n  onChange={(changes) => api.calendar.apply(changes)}\n/>",
     "props": [
+      {
+        "name": "people",
+        "type": "CalendarPerson[]",
+        "description": "People and rooms: name, time zone, working hours and days, optional photo and colour. A room has kind: \"room\" and is booked like a person."
+      },
+      {
+        "name": "events",
+        "type": "CalendarEvent[]",
+        "description": "Read once, when the screen mounts. Each has a title, start, end, owner and people, with optional replies, room, link, notes, repeat, away and secret. Remount with a new key to replace them."
+      },
+      {
+        "name": "currentUserId",
+        "type": "string",
+        "default": "\"isla\"",
+        "description": "Who is reading. Their replies are asked for, and other people’s secret events show as Busy."
+      },
+      {
+        "name": "defaultShown",
+        "type": "string[]",
+        "default": "[\"isla\", \"marcus\", \"juno\"]",
+        "description": "Whose calendars are ticked at first."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "description": "ISO instant that today, the past and the line across the grid are worked out from."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "The reader’s zone. Everything is drawn in it, and other people’s hours are shifted into it."
+      },
+      {
+        "name": "defaultView",
+        "type": "\"day\" | \"week\" | \"month\" | \"agenda\"",
+        "default": "\"week\"",
+        "description": "The view it opens on. Phones open on the agenda."
+      },
+      {
+        "name": "weekStartsOn",
+        "type": "\"monday\" | \"sunday\"",
+        "default": "\"monday\"",
+        "description": "First day of the week."
+      },
+      {
+        "name": "defaultWeekends",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the week shows Saturday and Sunday at first."
+      },
+      {
+        "name": "hour12",
+        "type": "boolean",
+        "default": "false",
+        "description": "1:30 pm in place of 13:30. Either can be typed."
+      },
+      {
+        "name": "hourHeight",
+        "type": "number",
+        "default": "52",
+        "description": "Height of an hour in the grid, in px."
+      },
+      {
+        "name": "canEdit",
+        "type": "(event: CalendarEvent) => boolean",
+        "description": "Who else may move, edit or delete an event. Its owner always can. Everyone in it unless you say otherwise."
+      },
+      {
+        "name": "onChange",
+        "type": "(changes: CalendarChange[]) => void | Promise<void>",
+        "description": "Every change and undo, as one list of add, update and remove to save together. Moving one repeat sends two: the series without that day, and the day by itself. Reject to put them all back and show your message."
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Pellow Marine\"",
+        "description": "Name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, shown in the 24px square beside the name."
+      },
       {
         "name": "theme",
         "type": "\"light\" | \"dark\"",
@@ -50183,16 +50496,32 @@
         "type": "\"solid\" | \"glass\"",
         "default": "\"solid\"",
         "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Colour for primary buttons, today, the chosen time and focus."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
       }
     ],
     "added": "2026-12-25",
     "demo": {
       "steps": [
+        "wait:300",
+        "hover:@hull",
+        "wait:100",
+        "drag:0.72,0.46",
         "wait:500",
+        "click:@scope-one",
+        "wait:700",
         "click:@find",
-        "wait:1500",
+        "wait:1000",
         "click:@slot-2",
-        "wait:1500"
+        "wait:1300"
       ]
     },
     "controls": [
@@ -50227,6 +50556,252 @@
             "label": "Glass"
           }
         ]
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "segmented",
+        "default": "week",
+        "remount": true,
+        "options": [
+          {
+            "value": "day",
+            "label": "Day"
+          },
+          {
+            "value": "week",
+            "label": "Week"
+          },
+          {
+            "value": "month",
+            "label": "Month"
+          }
+        ]
+      },
+      {
+        "prop": "hourHeight",
+        "label": "Hour height",
+        "kind": "slider",
+        "default": 52,
+        "min": 40,
+        "max": 88,
+        "step": 4
+      },
+      {
+        "prop": "hour12",
+        "label": "12-hour clock",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "defaultWeekends",
+        "label": "Weekends",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      }
+    ]
+  },
+  {
+    "slug": "screen-knowledge-base",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Knowledge Base Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "app",
+    "description": "Can you trust this page? A company wiki where every page has somebody who answers for it, a date to read it again, and shows what changed since they last did.",
+    "tags": [
+      "knowledge base",
+      "wiki",
+      "company handbook",
+      "rich text editor",
+      "page tree",
+      "version history",
+      "diff",
+      "comments",
+      "content review",
+      "documentation"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { KnowledgeBase } from \"@/components/design-for-ai/screen-knowledge-base\";\n\n<KnowledgeBase\n  className=\"h-dvh\"\n  workspace=\"Kestrel Walls\"\n  // Each page: words in blocks, who looks after it, how many days between checks, past versions and comments.\n  pages={pages}\n  people={team.map((one) => one.name)}\n  me={user.name}\n  defaultPage=\"opening\"\n  canEdit={(page) => user.isAdmin || page.owner !== \"Bernadette\"}\n  // Every change, one at a time. Reject and a move or a check goes back, with your message shown. Words are kept and offered again.\n  onChange={(change) => {\n    if (change.type === \"edit\") return api.pages.save(change.page);\n    if (change.type === \"move\") return api.pages.move(change.id, change.parent, change.before);\n    if (change.type === \"remove\") return api.pages.remove(change.ids);\n    return api.pages.put(change.page);\n  }}\n/>",
+    "props": [
+      {
+        "name": "pages",
+        "type": "WikiPage[]",
+        "description": "Every page, in the order the sidebar shows them. A page has its parent, title, blocks, owner, days between checks, who last checked it and when, past versions and comments. Read once, when the screen mounts."
+      },
+      {
+        "name": "people",
+        "type": "string[]",
+        "description": "Everybody who can look after a page."
+      },
+      {
+        "name": "me",
+        "type": "string",
+        "default": "\"Marit Solheim\"",
+        "description": "Whose handbook this is on screen. They become “you”, and their pages come first."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2027-02-10T10:20:00Z\"",
+        "description": "The moment to count from, as an ISO date. Leave it out in your app and pass the server’s clock if yours can be wrong."
+      },
+      {
+        "name": "defaultPage",
+        "type": "string",
+        "description": "The page it opens on, by id, or \"checks\" for the list of what needs reading again. The first page unless you say otherwise."
+      },
+      {
+        "name": "canEdit",
+        "type": "(page: WikiPage) => boolean",
+        "description": "Who may write on a page. Somebody who can’t may still read, comment and see its history."
+      },
+      {
+        "name": "onChange",
+        "type": "(change: WikiChange) => void | Promise<void>",
+        "description": "Each change as it happens: add, edit, check, owner, comment, move or remove. Typing is gathered up for 700ms first. Reject to undo exactly that change and show your message; a page that can’t be saved keeps its words and offers to try again."
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "default": "\"Kestrel Walls\"",
+        "description": "Name at the top of the sidebar."
+      },
+      {
+        "name": "mark",
+        "type": "ReactNode",
+        "description": "Your logo, shown in the 24px square beside the name."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Colour for primary buttons and focus."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Give it a height, such as h-dvh."
+      }
+    ],
+    "added": "2026-12-25",
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@check",
+        "wait:1500",
+        "click:@true",
+        "wait:1200",
+        "click:@next",
+        "wait:900"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      },
+      {
+        "prop": "defaultPage",
+        "label": "Opens on",
+        "kind": "select",
+        "default": "opening",
+        "remount": true,
+        "options": [
+          {
+            "value": "opening",
+            "label": "A page that has changed"
+          },
+          {
+            "value": "falls",
+            "label": "A page you can’t edit"
+          },
+          {
+            "value": "parties",
+            "label": "A page nobody owns"
+          },
+          {
+            "value": "belays",
+            "label": "A page in date"
+          },
+          {
+            "value": "checks",
+            "label": "What needs checking"
+          }
+        ]
+      },
+      {
+        "prop": "me",
+        "label": "Signed in as",
+        "kind": "select",
+        "default": "Marit Solheim",
+        "options": [
+          {
+            "value": "Marit Solheim",
+            "label": "Marit Solheim"
+          },
+          {
+            "value": "Dev Anand",
+            "label": "Dev Anand"
+          },
+          {
+            "value": "Yuki Tanabe",
+            "label": "Yuki Tanabe"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#131316"
       }
     ]
   },
