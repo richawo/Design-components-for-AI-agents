@@ -50143,6 +50143,94 @@
     ]
   },
   {
+    "slug": "screen-calendar",
+    "kind": "block",
+    "blockType": "screen",
+    "name": "Team Calendar Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "date-time",
+    "description": "A team’s calendars laid over each other. Drag to plan, see who it costs before you let go, and find a time across time zones with the reasons.",
+    "tags": [
+      "calendar",
+      "team calendar",
+      "scheduling",
+      "week view",
+      "month view",
+      "time zones",
+      "find a time",
+      "recurring events",
+      "drag and drop",
+      "agenda"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { TeamCalendar } from \"@/components/design-for-ai/screen-calendar\";\n\n<TeamCalendar className=\"h-dvh\" />",
+    "props": [
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Both palettes are complete."
+      },
+      {
+        "name": "look",
+        "type": "\"solid\" | \"glass\"",
+        "default": "\"solid\"",
+        "description": "Glass puts the same screen in clear panes over soft light."
+      }
+    ],
+    "added": "2026-12-25",
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@find",
+        "wait:1500",
+        "click:@slot-2",
+        "wait:1500"
+      ]
+    },
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "look",
+        "label": "Surface",
+        "kind": "segmented",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "screen-project-tracker",
     "kind": "block",
     "blockType": "screen",
