@@ -52,6 +52,10 @@ const config: NextConfig = {
     "expo-linear-gradient",
     "expo-modules-core",
   ],
+  // The addresses people type, and the ones forms ask for.
+  async redirects() {
+    return ["terms", "privacy"].map((page) => ({ source: `/${page}`, destination: `/docs/${page}`, permanent: true }));
+  },
   async rewrites() {
     return {
       beforeFiles: [

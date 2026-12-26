@@ -50,6 +50,7 @@ describe("launch prices", () => {
     const f = shop();
     expect(await startCheckout(f.env, f.user, "pro-lifetime", f.stripe, 49)).toContain("price_pro-lifetime_49");
     expect(f.create.mock.calls[0][0].branding_settings?.display_name).toBe("Design for AI");
+    expect(String(f.create.mock.calls[0][0].custom_text?.submit && f.create.mock.calls[0][0].custom_text.submit.message)).toContain("/docs/terms");
     f.sql.prepare("DELETE FROM checkout_requests").run();
     f.sell(50);
     await expect(startCheckout(f.env, f.user, "pro-lifetime", f.stripe, 49)).rejects.toBeInstanceOf(PriceMoved);

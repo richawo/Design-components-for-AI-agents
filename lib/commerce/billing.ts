@@ -109,7 +109,7 @@ export async function startCheckout(env: CommerceEnv, user: AccountUser, planId:
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${appUrl(env)}/api/license/claim?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl(env)}/pricing?cancelled=1`, allow_promotion_codes: true,
-      branding_settings: CHECKOUT_LOOK, billing_address_collection: "auto", customer_update: { address: "auto" },
+      branding_settings: CHECKOUT_LOOK, custom_text: { submit: { message: `By paying you agree to our [terms](${appUrl(env)}/docs/terms). Full refund within 14 days.` } }, billing_address_collection: "auto", customer_update: { address: "auto" },
       metadata: { app: APP, user_id: user.id, plan: plan.id },
       integration_identifier: pending.integration_label, expires_at: pending.expires_at,
       ...(env.STRIPE_AUTOMATIC_TAX === "true" ? { automatic_tax: { enabled: true } } : {}),

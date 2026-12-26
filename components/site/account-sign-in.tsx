@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Check, Mail } from "lucide-react";
 import { accountPost, AccountRequestError, codeDigits, pasteCode } from "@/lib/account-client";
 import { MeasuredHeight } from "./measured-height";
+import { SiteLink as Link } from "./site-link";
 import { identify, track } from "@/lib/analytics/client";
 
 /**
@@ -159,6 +160,10 @@ export function AccountSignIn({ buying = false, onSignedIn, onBusyChange }: { bu
         {busy === "send" ? "Sending code…" : busy === "verify" ? "Signing in…" : verified ? "Open your account" : sent ? "Verify and sign in" : "Continue with email"}
         {!busy && <ArrowRight aria-hidden="true" className="size-4" />}
       </button>
+      {!sent && <p className="mt-4 flex justify-center gap-5 text-[13px] text-site-fg-3">
+        <Link href="/docs/terms" className="inline-flex min-h-11 items-center transition-colors hover:text-site-fg">Terms</Link>
+        <Link href="/docs/privacy" className="inline-flex min-h-11 items-center transition-colors hover:text-site-fg">Privacy</Link>
+      </p>}
       {sent && !verified && <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 border-t border-site-ink/10 pt-3 text-[13px]">
         <button type="button" disabled={!!busy} onClick={() => { returned.current = true; setSent(false); setCode(""); setError(null); setNotice(""); }} className="min-h-11 text-site-fg-2 transition-colors hover:text-site-fg disabled:opacity-40">Change email</button>
         <button type="button" disabled={!!busy || seconds > 0} onClick={() => void send()} className="min-h-11 text-site-fg transition-colors disabled:opacity-40"><span className="tabular-nums">{seconds > 0 ? `Resend in ${seconds}s` : "Resend code"}</span></button>

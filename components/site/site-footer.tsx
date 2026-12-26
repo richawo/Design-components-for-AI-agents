@@ -26,6 +26,8 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/pricing", label: "Pricing" },
       { href: "/blog", label: "Blog" },
       { href: "/docs/license", label: "Licence" },
+      { href: "/docs/terms", label: "Terms" },
+      { href: "/docs/privacy", label: "Privacy" },
       { href: site.github, label: "GitHub" },
       { href: `mailto:${site.email}`, label: "Contact" },
     ],

@@ -1,3 +1,4 @@
+import { SiteLink as Link } from "@/components/site/site-link";
 import { SiteI18n } from "@/components/site/site-i18n";
 import { siteAlternates } from "@/lib/i18n/metadata";
 import { serverI18n, siteCopy } from "@/lib/i18n/server";
@@ -60,7 +61,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
 
       <PricingPlans counts={s} prices={prices} />
 
-      <p className="site-in mt-10 text-center text-[13px] text-site-fg-3 [--i:8]">Prices in USD · VAT where applicable · 14-day refunds</p>
+      <p className="site-in mt-10 text-center text-[13px] text-site-fg-3 [--i:8]">Prices in USD · VAT where applicable · 14-day refunds · <Link href="/docs/terms" className="underline decoration-site-ink/20 underline-offset-4 transition-colors hover:text-site-fg">Terms</Link></p>
 
       <section className="mx-auto mt-28 grid max-w-6xl gap-12 lg:grid-cols-12">
         <div className="site-reveal lg:col-span-4">
