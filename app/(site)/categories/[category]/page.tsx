@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           url: absoluteUrl(`/categories/${category}`),
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: items.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/components/${e.slug}`), name: e.name })),
+            itemListElement: [...apps, ...items].map((e, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/${e.blockType ? "blocks" : "components"}/${e.slug}`), name: e.name })),
           },
         }}
       />
@@ -75,7 +75,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       <section className="grid gap-6 pb-12 pt-6 lg:grid-cols-12 lg:items-end lg:pb-14">
         <h1 className="site-in text-[clamp(2.25rem,1.4rem+3.4vw,4rem)] font-semibold leading-[1] tracking-[-0.05em] [--i:1] lg:col-span-7">
           <span className="site-silver-text">{c.label}</span>
-          <CountUp value={items.length} pad={2} delay={0.3} className="ml-3 align-top font-mono text-sm font-normal tracking-normal text-site-fg-3" />
+          <CountUp value={apps.length + items.length} pad={2} delay={0.3} className="ml-3 align-top font-mono text-sm font-normal tracking-normal text-site-fg-3" />
         </h1>
         <p className="site-in max-w-[48ch] text-[16px] leading-relaxed text-site-fg-2 [--i:2] lg:col-span-5">
           {c.blurb} Every {c.noun} comes with its code, a prompt and a JSON prompt.

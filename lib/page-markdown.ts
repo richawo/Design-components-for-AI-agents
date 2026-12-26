@@ -119,12 +119,14 @@ async function componentsIndex() {
 async function category(key: Category) {
   const c = CATEGORIES[key];
   const list = componentsIn(key);
+  const apps = key === "mobile" ? allBlocks().filter((entry) => entry.blockType === "app") : [];
   return [
     front(c.label, `/categories/${key}`, c.blurb),
     `# ${c.label}`,
     "",
     c.blurb,
     "",
+    ...(apps.length ? [`${apps.length} whole apps, each laid out for a phone and a tablet:`, "", ...apps.map(row), ""] : []),
     `${list.length} ${list.length === 1 ? c.noun : `${c.noun}s`}:`,
     "",
     ...list.map(row),
