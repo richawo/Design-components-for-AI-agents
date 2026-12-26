@@ -64,7 +64,9 @@ without `backdrop-filter` get near-opaque panes.
 Web components, unless one of these applies:
 
 - the `glass` category, which is already glass
-- `"originalOnly": true` in `meta.json`
+- `"originalOnly": true` in `meta.json`. The whole company screens set it because
+  they carry their own glass: `look` opens on `"glass"` and `"solid"` keeps the flat
+  screen. Their light is drawn by `scripts/build-screen-lights.mjs`
 - `exclude` in the private `hand.json`, with a reason: usually a full-bleed scene
   with no pane for glass to be
 

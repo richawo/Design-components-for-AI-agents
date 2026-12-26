@@ -50258,8 +50258,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -50311,7 +50311,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -50545,8 +50545,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -50600,7 +50600,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -50829,8 +50829,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -50878,7 +50878,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -51060,8 +51060,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -51110,7 +51110,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -51327,8 +51327,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -51374,7 +51374,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -51565,8 +51565,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -51619,7 +51619,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -51809,8 +51809,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -51860,7 +51860,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -52084,8 +52084,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -52131,7 +52131,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -52357,8 +52357,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -52408,7 +52408,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -52570,8 +52570,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -52617,7 +52617,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -52816,8 +52816,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -52865,7 +52865,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -53074,8 +53074,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -53123,7 +53123,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -53294,8 +53294,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -53347,7 +53347,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
@@ -53550,8 +53550,8 @@
       {
         "name": "look",
         "type": "\"solid\" | \"glass\"",
-        "default": "\"solid\"",
-        "description": "Glass puts the same screen in clear panes over soft light."
+        "default": "\"glass\"",
+        "description": "Glass floats the sidebar and the page in light. Solid keeps the same screen on flat, neutral surfaces."
       },
       {
         "name": "accent",
@@ -53601,7 +53601,7 @@
         "prop": "look",
         "label": "Surface",
         "kind": "segmented",
-        "default": "solid",
+        "default": "glass",
         "options": [
           {
             "value": "solid",
