@@ -3,6 +3,7 @@
   "name": "Onboarding Carousel",
   "tier": "free",
   "platform": "mobile",
+  "tablet": true,
   "category": "mobile",
   "description": "A dark React Native onboarding where each swipe moves a moonlit greyscale day forward, a grove grows in one accent, and every step's copy and figures stagger in.",
   "tags": [

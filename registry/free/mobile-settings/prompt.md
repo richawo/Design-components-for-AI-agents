@@ -45,5 +45,9 @@ Build a settings screen for a fictional journaling app, Folio, in React Native w
 **Accessibility**
 - Switches use `role="switch"` with `checked`, and the whole row toggles too. The segmented control is a tablist of tabs with `selected`. The slider is `adjustable` with min/max/now, a spoken value and increment/decrement actions. Chips are radios in a radiogroup. The expanding row reports `expanded`, and the confirm button reports `busy` while deleting. The large title is a header. Icons are SVG and hidden from screen readers.
 
+**Tablets**
+- From 600pt wide the groups are a centred column of up to 680pt. From 960pt they split into two 28pt-spaced columns, up to 1080pt: profile and Reading on the left, Writing, Privacy and Delete on the right, so the text preview stays in sight while you change anything.
+- The delete sheet becomes a 420pt dialog in the middle of the screen with no grabber; it still springs up from below and can be dragged down to dismiss. The nav bar's glass runs the full width. Measure the component's own box, not the window.
+
 **Don't**
 - No rainbow icon tiles, no peach or sage washes, no second accent, no flat grey nav bar, no default switch, no lorem, no emoji icons, no row that cuts open, no section that pops in unanimated, no bounce beyond one small landing.

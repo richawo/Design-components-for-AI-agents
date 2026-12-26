@@ -227,6 +227,7 @@ const ringRadius = (i: number) => RING_BOX / 2 - RING_PAD - RING_STROKE / 2 - i 
 const CARD_RADIUS = 24;
 const CARD_PAD = 16;
 const CHART_H = 34;
+const CHART_TABLET = 120;
 const AVATAR = 42;
 
 /**
@@ -939,7 +940,7 @@ function tipColour(progress: Animated.Value, colors: [string, string], lap: numb
 const TIP_SHADOW = { first: "2px 0 6px rgba(0,0,0,0.3)", second: "3px 0 7px rgba(0,0,0,0.6)" };
 
 /** The end cap: a dot riding the tip in the arc's own colour, casting a soft shadow forward onto lap one. */
-function RingTip({ index, ring, progress }: { index: number; ring: HealthRing; progress: Animated.Value }) {
+function RingTip({ index, ring, progress, scale }: { index: number; ring: HealthRing; progress: Animated.Value; scale: number }) {
   const r = ringRadius(index);
   const anim = useMemo(
     () => ({
@@ -953,11 +954,11 @@ function RingTip({ index, ring, progress }: { index: number; ring: HealthRing; p
   );
   const dot: ViewStyle = {
     position: "absolute",
-    left: RING_BOX / 2 - RING_STROKE / 2,
-    top: RING_BOX / 2 - r - RING_STROKE / 2,
-    width: RING_STROKE,
-    height: RING_STROKE,
-    borderRadius: RING_STROKE / 2,
+    left: (RING_BOX / 2 - RING_STROKE / 2) * scale,
+    top: (RING_BOX / 2 - r - RING_STROKE / 2) * scale,
+    width: RING_STROKE * scale,
+    height: RING_STROKE * scale,
+    borderRadius: (RING_STROKE * scale) / 2,
   };
   return (
     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { transform: [{ rotate: anim.rotate }] }]}>
@@ -977,13 +978,16 @@ const RingLayer = memo(function RingLayer({
   ring,
   progress,
   dim,
+  scale,
 }: {
   uid: string;
   index: number;
   ring: HealthRing;
   progress: Animated.Value;
   dim: Animated.Value;
+  scale: number;
 }) {
+  const size = RING_BOX * scale;
   const c = RING_BOX / 2;
   const anim = useMemo(
     () => ({
@@ -998,15 +1002,15 @@ const RingLayer = memo(function RingLayer({
   );
   return (
     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, anim.layer]}>
-      <Svg width={RING_BOX} height={RING_BOX} style={StyleSheet.absoluteFill}>
+      <Svg width={size} height={size} viewBox={`0 0 ${RING_BOX} ${RING_BOX}`} style={StyleSheet.absoluteFill}>
         <Circle cx={c} cy={c} r={ringRadius(index)} stroke={ring.colors[0]} strokeOpacity={0.16} strokeWidth={RING_STROKE} fill="none" />
       </Svg>
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: anim.visible }]}>
-        <Svg width={RING_BOX} height={RING_BOX} style={StyleSheet.absoluteFill}>
+        <Svg width={size} height={size} viewBox={`0 0 ${RING_BOX} ${RING_BOX}`} style={StyleSheet.absoluteFill}>
           <RingLap uid={uid} index={index} colors={ring.colors} progress={progress} lap={0} />
           <RingLap uid={uid} index={index} colors={ring.lapColors} progress={progress} lap={1} />
         </Svg>
-        <RingTip index={index} ring={ring} progress={progress} />
+        <RingTip index={index} ring={ring} progress={progress} scale={scale} />
       </Animated.View>
     </Animated.View>
   );
@@ -1018,10 +1022,10 @@ const HALO = RING_BOX + 120;
  * A neutral ring of light that brightens around the rings while one is
  * isolated: focus reads through luminance, never a coloured glow on the page.
  */
-function FocusHalo({ uid, opacity }: { uid: string; opacity: Animated.Value }) {
+function FocusHalo({ uid, opacity, size }: { uid: string; opacity: Animated.Value; size: number }) {
   return (
-    <Animated.View pointerEvents="none" style={[styles.halo, { opacity }]}>
-      <Svg width={HALO} height={HALO}>
+    <Animated.View pointerEvents="none" style={[styles.halo, { width: size, height: size, opacity }]}>
+      <Svg width={size} height={size}>
         <Defs>
           <RadialGradient id={`${uid}-halo`} cx="50%" cy="50%" r="50%">
             <Stop offset="0.5" stopColor="#FFFFFF" stopOpacity={0} />
@@ -1036,10 +1040,10 @@ function FocusHalo({ uid, opacity }: { uid: string; opacity: Animated.Value }) {
 }
 
 /** A neutral pool of light under the rings, so they sit on something rather than float. */
-function RingLight({ uid }: { uid: string }) {
+function RingLight({ uid, size }: { uid: string; size: number }) {
   return (
-    <View pointerEvents="none" style={styles.halo}>
-      <Svg width={HALO} height={HALO}>
+    <View pointerEvents="none" style={[styles.halo, { width: size, height: size }]}>
+      <Svg width={size} height={size}>
         <Defs>
           <RadialGradient id={`${uid}-pool`} cx="50%" cy="50%" r="50%">
             <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.06} />
@@ -1063,9 +1067,11 @@ type RingStageProps = {
   /** True until the first day switch: the rings draw in from zero rather than easing between days. */
   intro: boolean;
   reduce: boolean;
+  /** 1 on a phone; a tablet draws the same dial larger. */
+  scale: number;
 };
 
-function RingStage({ uid, rings, values, dayName, focus, onFocus, intro, reduce }: RingStageProps) {
+function RingStage({ uid, rings, values, dayName, focus, onFocus, intro, reduce, scale }: RingStageProps) {
   const progress = useRef(rings.map(() => new Animated.Value(0))).current;
   const dims = useRef(rings.map(() => new Animated.Value(0))).current;
   const halo = useRef(new Animated.Value(0)).current;
@@ -1122,7 +1128,7 @@ function RingStage({ uid, rings, values, dayName, focus, onFocus, intro, reduce 
       onFocus(focus === null ? 0 : focus + 1 < rings.length ? focus + 1 : null);
       return;
     }
-    const dist = Math.hypot(pt.x - RING_BOX / 2, pt.y - RING_BOX / 2);
+    const dist = Math.hypot(pt.x / scale - RING_BOX / 2, pt.y / scale - RING_BOX / 2);
     const hit = rings.findIndex((_, i) => Math.abs(dist - ringRadius(i)) <= (RING_STROKE + RING_GAP) / 2);
     onFocus(hit === -1 ? null : hit);
   };
@@ -1137,9 +1143,9 @@ function RingStage({ uid, rings, values, dayName, focus, onFocus, intro, reduce 
   })();
 
   return (
-    <View style={styles.ringStage}>
-      <RingLight uid={uid} />
-      <FocusHalo uid={uid} opacity={halo} />
+    <View style={[styles.ringStage, { height: RING_BOX * scale }]}>
+      <RingLight uid={uid} size={HALO * scale} />
+      <FocusHalo uid={uid} opacity={halo} size={HALO * scale} />
       <Pressable
         onPressIn={onPressIn}
         onPress={onPress}
@@ -1147,10 +1153,10 @@ function RingStage({ uid, rings, values, dayName, focus, onFocus, intro, reduce 
         accessibilityRole="button"
         accessibilityLabel={`Activity rings. ${rings.map((r, i) => `${r.label} ${values[i]} of ${r.goal} ${r.unit}`).join(". ")}`}
         accessibilityHint="Tap a ring to focus it"
-        style={[styles.ringBox, noSelect]}
+        style={[{ width: RING_BOX * scale, height: RING_BOX * scale }, noSelect]}
       >
         {rings.map((ring, i) => (
-          <RingLayer key={ring.key} uid={uid} index={i} ring={ring} progress={progress[i]} dim={dims[i]} />
+          <RingLayer key={ring.key} scale={scale} uid={uid} index={i} ring={ring} progress={progress[i]} dim={dims[i]} />
         ))}
         <View pointerEvents="none" style={styles.centre}>
           <Swap id={focused ? focused.key : dayName} reduce={reduce} style={styles.centreSwap}>
@@ -1161,7 +1167,7 @@ function RingStage({ uid, rings, values, dayName, focus, onFocus, intro, reduce 
             format={whole}
             delay={CUE.ringDraw + 160}
             reduce={reduce}
-            style={styles.centreValue}
+            style={[styles.centreValue, scale > 1 && styles.centreValueLarge]}
             suffix={<Text style={styles.centreSuffix}>{focused ? "%" : `/${rings.length}`}</Text>}
           />
           <Swap id={`${focused?.key ?? "all"}-${sub}`} reduce={reduce}>
@@ -1227,6 +1233,16 @@ function CardLabel({ icon, label }: { icon: ReactNode; label: string }) {
   );
 }
 
+/** The component's own size. An iPad app can have a third of the screen, so the window is never asked. */
+function useRoom() {
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const onLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    setSize((was) => (Math.abs(was.width - width) < 1 && Math.abs(was.height - height) < 1 ? was : { width, height }));
+  };
+  return { ...size, tablet: size.width >= 600, wide: size.width >= 960, onLayout };
+}
+
 /** Measures a card's inner width so its chart can fill it. */
 function useInnerWidth() {
   const [width, setWidth] = useState(0);
@@ -1242,15 +1258,16 @@ const Sparkline = memo(function Sparkline({
   accent,
   delay,
   reduce,
+  height: h = CHART_H,
 }: {
   uid: string;
   hourly: number[];
   width: number;
+  height?: number;
   accent: string;
   delay: number;
   reduce: boolean;
 }) {
-  const h = CHART_H;
   const draw = useRef(new Animated.Value(0)).current;
   const { d, area, length, last } = useMemo(() => {
     const max = Math.max(1200, ...hourly);
@@ -1361,8 +1378,10 @@ const BeatLine = memo(function BeatLine({
   delay,
   drawKey,
   reduce,
+  height = CHART_H,
 }: {
   width: number;
+  height?: number;
   bpm: number;
   accent: string;
   delay: number;
@@ -1370,7 +1389,7 @@ const BeatLine = memo(function BeatLine({
   drawKey: string;
   reduce: boolean;
 }) {
-  const h = CHART_H - 4;
+  const h = height - 4;
   const draw = useRef(new Animated.Value(0)).current;
   const run = useRef(new Animated.Value(0)).current;
   const { d, length } = useMemo(() => ecgPath(width, h, BEATS), [width, h]);
@@ -1474,9 +1493,9 @@ function SleepBar({ sleep, delay, reduce }: { sleep: SleepStages; delay: number;
   );
 }
 
-type CardProps = { uid: string; day: HealthDay; accent: string; intro: boolean; reduce: boolean };
+type CardProps = { uid: string; day: HealthDay; accent: string; intro: boolean; reduce: boolean; /** Chart height; a tablet has room for a taller one. */ chart?: number };
 
-function StepsCard({ uid, day, accent, intro, reduce }: CardProps) {
+function StepsCard({ uid, day, accent, intro, reduce, chart = CHART_H }: CardProps) {
   const [width, onLayout] = useInnerWidth();
   return (
     <Reveal delay={CUE.steps} reduce={reduce} style={styles.stepsCell} veil={{ radius: CARD_RADIUS }}>
@@ -1489,9 +1508,9 @@ function StepsCard({ uid, day, accent, intro, reduce }: CardProps) {
             <Text style={styles.cardSub}> km · goal 10,000</Text>
           </View>
           {/* On a day switch the old chart fades out before the new one draws, rather than vanishing. */}
-          <Swap id={day.dateLabel} reduce={reduce} style={styles.chartSpace}>
+          <Swap id={day.dateLabel} reduce={reduce} style={[styles.chartSpace, { height: chart }]}>
             {width > 0 ? (
-              <Sparkline uid={uid} hourly={day.hourly} width={width} accent={accent} delay={intro ? CUE.steps + CUE.charts : SWITCH_DELAY} reduce={reduce} />
+              <Sparkline height={chart} uid={uid} hourly={day.hourly} width={width} accent={accent} delay={intro ? CUE.steps + CUE.charts : SWITCH_DELAY} reduce={reduce} />
             ) : null}
           </Swap>
         </View>
@@ -1500,7 +1519,7 @@ function StepsCard({ uid, day, accent, intro, reduce }: CardProps) {
   );
 }
 
-function HeartCard({ day, accent, intro, reduce }: Omit<CardProps, "uid">) {
+function HeartCard({ day, accent, intro, reduce, chart = CHART_H }: Omit<CardProps, "uid">) {
   const [width, onLayout] = useInnerWidth();
   const figures = CUE.heart + CUE.figures;
   return (
@@ -1515,9 +1534,9 @@ function HeartCard({ day, accent, intro, reduce }: Omit<CardProps, "uid">) {
             <Text style={styles.cardSub}>–</Text>
             <CountUp value={day.hrRange[1]} delay={figures + 60} reduce={reduce} style={styles.cardSub} />
           </View>
-          <Swap id={day.dateLabel} reduce={reduce} style={styles.chartSpace}>
+          <Swap id={day.dateLabel} reduce={reduce} style={[styles.chartSpace, { height: chart }]}>
             {width > 0 ? (
-              <BeatLine width={width} bpm={day.restingHr} accent={accent} delay={intro ? CUE.heart + CUE.charts : SWITCH_DELAY} drawKey={day.dateLabel} reduce={reduce} />
+              <BeatLine height={chart} width={width} bpm={day.restingHr} accent={accent} delay={intro ? CUE.heart + CUE.charts : SWITCH_DELAY} drawKey={day.dateLabel} reduce={reduce} />
             ) : null}
           </Swap>
         </View>
@@ -1586,6 +1605,7 @@ function HealthSummaryContent({
   onRingSelect,
 }: MobileHealthSummaryProps) {
   const reduce = useReducedMotion();
+  const room = useRoom();
   // SVG ids must be unique per instance; useId's colons aren't valid inside url(#…).
   const uid = `mhs${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const [dayIndex, setDayIndex] = useState(() => initialDay ?? latestPastDay(days));
@@ -1626,9 +1646,9 @@ function HealthSummaryContent({
   const onScroll = useMemo(() => Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true }), [scrollY]);
 
   return (
-    <View style={styles.root}>
+    <View style={styles.root} onLayout={room.onLayout}>
       <Backdrop uid={uid} />
-      <Animated.ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={16}>
+      <Animated.ScrollView contentContainerStyle={[styles.scroll, room.tablet && styles.scrollTablet, room.wide && styles.scrollWide]} showsVerticalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={16}>
         <View style={styles.header}>
           <View style={styles.headerText}>
             <Reveal delay={CUE.date} reduce={reduce} rise={8} veil={{ bleed: 6 }}>
@@ -1649,17 +1669,24 @@ function HealthSummaryContent({
           <WeekSelector days={days} rings={rings} selected={dayIndex} onPick={pickDay} reduce={reduce} />
         </Reveal>
 
-        <Reveal delay={CUE.rings} reduce={reduce} rise={16} veil={false}>
-          <RingStage uid={uid} rings={rings} values={day.values} dayName={dayName} focus={focus} onFocus={focusRing} intro={intro} reduce={reduce} />
-        </Reveal>
+        {/* A tablet on its side puts the rings beside the cards; otherwise they stack. */}
+        <View style={room.wide && styles.sides}>
+          <View style={room.wide && styles.side}>
+            <Reveal delay={CUE.rings} reduce={reduce} rise={16} veil={false}>
+              <RingStage uid={uid} rings={rings} values={day.values} dayName={dayName} focus={focus} onFocus={focusRing} intro={intro} reduce={reduce} scale={room.tablet ? 1.5 : 1} />
+            </Reveal>
 
-        <Legend rings={rings} values={day.values} focus={focus} onFocus={focusRing} reduce={reduce} />
+            <Legend rings={rings} values={day.values} focus={focus} onFocus={focusRing} reduce={reduce} />
+          </View>
 
-        <View style={styles.row}>
-          <StepsCard uid={uid} day={day} accent={accent} intro={intro} reduce={reduce} />
-          <HeartCard day={day} accent={accent} intro={intro} reduce={reduce} />
+          <View style={room.wide && styles.side}>
+            <View style={styles.row}>
+              <StepsCard uid={uid} day={day} accent={accent} intro={intro} reduce={reduce} chart={room.tablet ? CHART_TABLET : CHART_H} />
+              <HeartCard day={day} accent={accent} intro={intro} reduce={reduce} chart={room.tablet ? CHART_TABLET : CHART_H} />
+            </View>
+            <SleepCard day={day} intro={intro} reduce={reduce} />
+          </View>
         </View>
-        <SleepCard day={day} intro={intro} reduce={reduce} />
       </Animated.ScrollView>
       <StatusGlass scrollY={scrollY} />
       <LinearGradient pointerEvents="none" colors={[alpha(COLOR.bg[2], 0), alpha(COLOR.bg[2], 0.9)]} style={styles.scrimBottom} />
@@ -1674,6 +1701,10 @@ function HealthSummaryContent({
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLOR.bg[1], overflow: "hidden" },
   scroll: { paddingTop: 56, paddingHorizontal: 16, paddingBottom: 40 },
+  scrollTablet: { width: "100%", maxWidth: 720, alignSelf: "center", paddingHorizontal: 28, paddingBottom: 56 },
+  scrollWide: { maxWidth: 1120, paddingHorizontal: 40 },
+  sides: { flexDirection: "row", alignItems: "center", gap: 44, marginTop: 20 },
+  side: { flex: 1 },
   fill: { flex: 1 },
   veil: { position: "absolute" },
   figure: { flexDirection: "row", alignItems: "baseline" },
@@ -1722,13 +1753,13 @@ const styles = StyleSheet.create({
   dayLetter: { fontSize: 12, fontWeight: "700", letterSpacing: 0.4 },
 
   /* rings */
-  ringStage: { alignItems: "center", justifyContent: "center", marginTop: 14, height: RING_BOX },
-  halo: { position: "absolute", width: HALO, height: HALO },
-  ringBox: { width: RING_BOX, height: RING_BOX },
+  ringStage: { alignItems: "center", justifyContent: "center", marginTop: 14 },
+  halo: { position: "absolute" },
   centre: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, alignItems: "center", justifyContent: "center" },
   centreSwap: { alignItems: "center" },
   centreLabel: { fontSize: 10.5, fontWeight: "700", letterSpacing: 1.4 },
   centreValue: { color: COLOR.ink, fontSize: 34, fontWeight: "700", letterSpacing: -1.2, lineHeight: 38, marginTop: 1 },
+  centreValueLarge: { fontSize: 52, lineHeight: 56, letterSpacing: -2 },
   centreSuffix: { color: COLOR.faint, fontSize: 16, fontWeight: "600", letterSpacing: -0.2 },
   centreSub: { color: COLOR.sub, fontSize: 11, fontWeight: "500", marginTop: 1 },
 

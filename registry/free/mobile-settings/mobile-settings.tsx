@@ -22,7 +22,6 @@ import {
   StyleSheet,
   Text,
   View,
-  useWindowDimensions,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
@@ -44,6 +43,9 @@ import Svg, {
   Stop,
   type PathProps,
 } from "react-native-svg";
+
+/** A gesture reports its speed per millisecond and a spring wants it per second. A hard flick is held to 3000 so nothing flies off. */
+const perSecond = (speed: number) => Math.max(-3000, Math.min(3000, speed * 1000));
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -401,8 +403,18 @@ const SectionClock = createContext<number | null>(0);
 type Viewport = { watch: (top: number, onEnter: (scrolled: boolean) => void) => () => void };
 const ViewportContext = createContext<Viewport | null>(null);
 
+/** The component's own size. An iPad app can have a third of the screen, so the window is never asked. */
+function useRoom() {
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const onLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    setSize((was) => (Math.abs(was.width - width) < 1 && Math.abs(was.height - height) < 1 ? was : { width, height }));
+  };
+  return { ...size, tablet: size.width >= 600, wide: size.width >= 960, onLayout };
+}
+
 function useViewport() {
-  const frame = useRef({ scrollTop: 0, height: 0 });
+  const frame = useRef({ scrollTop: 0, height: 0, origin: 0 });
   const watchers = useRef(new Set<() => void>()).current;
   const notify = useCallback(() => watchers.forEach((check) => check()), [watchers]);
 
@@ -410,8 +422,8 @@ function useViewport() {
     () => ({
       watch(top, onEnter) {
         const check = () => {
-          const { scrollTop, height } = frame.current;
-          if (!height || top + REVEAL_MARGIN > scrollTop + height) return;
+          const { scrollTop, height, origin } = frame.current;
+          if (!height || origin + top + REVEAL_MARGIN > scrollTop + height) return;
           watchers.delete(check);
           onEnter(scrollTop > 0);
         };
@@ -439,7 +451,9 @@ function useViewport() {
     },
     [notify],
   );
-  return { viewport, setScrollTop, setHeight };
+  /** Where the groups' own container starts in the scrolled content: blocks report their place inside it. */
+  const setOrigin = useCallback((y: number) => void (frame.current.origin = y), []);
+  return { viewport, setScrollTop, setHeight, setOrigin };
 }
 
 function useReducedMotionSetting() {
@@ -1487,6 +1501,8 @@ function ProfileCard({ profile, entries, words }: { profile: SettingsProfile; en
 /* ------------------------------------------------------------------ */
 
 const SHEET_HIDDEN = 600;
+/** A dialog starts from the middle, so it has further to go before it is off screen. */
+const DIALOG_HIDDEN = 1000;
 const SHEET_DISMISS_DRAG = 120;
 const SHEET_DISMISS_FLICK = 0.9;
 const DELETE_WORK = 900; // ms of "working" before the entries move
@@ -1512,10 +1528,12 @@ function Spinner({ color }: { color: string }) {
 
 type SheetPhase = "idle" | "working" | "done";
 
-function ConfirmSheet({ open, entries, onCancel, onConfirm }: { open: boolean; entries: number; onCancel: () => void; onConfirm: () => void }) {
+/** A sheet from the bottom edge on a phone, a dialog in the middle of a tablet. */
+function ConfirmSheet({ open, entries, tablet, onCancel, onConfirm }: { open: boolean; entries: number; tablet: boolean; onCancel: () => void; onConfirm: () => void }) {
   const reduce = useReduce();
   const { t, s, accent } = useTheme();
-  const y = useRef(new Animated.Value(SHEET_HIDDEN)).current;
+  const hidden = tablet ? DIALOG_HIDDEN : SHEET_HIDDEN;
+  const y = useRef(new Animated.Value(hidden)).current;
   const scrim = useRef(new Animated.Value(0)).current;
   const success = useRef(new Animated.Value(0)).current;
   const confirmScale = useRef(new Animated.Value(1)).current;
@@ -1526,6 +1544,12 @@ function ConfirmSheet({ open, entries, onCancel, onConfirm }: { open: boolean; e
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   useEffect(() => {
+    if (!open) y.setValue(hidden);
+    // Only a change of layout moves a closed sheet; opening and closing animate below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hidden]);
+
+  useEffect(() => {
     // Nothing to animate on mount while closed.
     if (!mounted.current) {
       mounted.current = true;
@@ -1534,14 +1558,14 @@ function ConfirmSheet({ open, entries, onCancel, onConfirm }: { open: boolean; e
     if (open) {
       setPhase("idle");
       success.setValue(0);
-      y.setValue(reduce ? 0 : SHEET_HIDDEN);
+      y.setValue(reduce ? 0 : hidden);
       Animated.parallel([
         reduce ? Animated.timing(y, { toValue: 0, duration: 0, useNativeDriver: true }) : Animated.spring(y, { toValue: 0, stiffness: 340, damping: 34, useNativeDriver: true }),
         Animated.timing(scrim, { toValue: 1, duration: reduce ? 120 : 300, easing: EASE_OUT, useNativeDriver: true }),
       ]).start();
     } else {
       Animated.parallel([
-        Animated.timing(y, { toValue: SHEET_HIDDEN, duration: reduce ? 0 : 260, easing: EASE_IN, useNativeDriver: true }),
+        Animated.timing(y, { toValue: hidden, duration: reduce ? 0 : 260, easing: EASE_IN, useNativeDriver: true }),
         Animated.timing(scrim, { toValue: 0, duration: reduce ? 120 : 240, easing: EASE_IN, useNativeDriver: true }),
       ]).start();
     }
@@ -1555,7 +1579,7 @@ function ConfirmSheet({ open, entries, onCancel, onConfirm }: { open: boolean; e
       onPanResponderMove: (_, g) => y.setValue(g.dy > 0 ? g.dy : -((-g.dy * 0.3) / (1 + -g.dy / 80))),
       onPanResponderRelease: (_, g) => {
         if (g.dy > SHEET_DISMISS_DRAG || g.vy > SHEET_DISMISS_FLICK) onCancel();
-        else Animated.spring(y, { toValue: 0, velocity: g.vy, stiffness: 320, damping: 30, useNativeDriver: true }).start();
+        else Animated.spring(y, { toValue: 0, velocity: perSecond(g.vy), stiffness: 320, damping: 30, useNativeDriver: true }).start();
       },
     }),
   ).current;
@@ -1592,12 +1616,12 @@ function ConfirmSheet({ open, entries, onCancel, onConfirm }: { open: boolean; e
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: scrim }]}>
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: t.scrim }]} onPress={onCancel} accessibilityRole="button" accessibilityLabel="Dismiss" />
       </Animated.View>
-      <Animated.View style={[s.sheetWrap, motion.sheet]} {...pan.panHandlers} accessibilityViewIsModal>
-        <View style={s.sheet}>
+      <Animated.View style={[s.sheetWrap, tablet && s.dialogWrap, motion.sheet]} {...pan.panHandlers} accessibilityViewIsModal>
+        <View style={[s.sheet, tablet && s.dialog]}>
           <BlurView intensity={100} tint={t.blurTint} style={StyleSheet.absoluteFill} />
           <LinearGradient colors={t.sheetWash} style={StyleSheet.absoluteFill} />
           <View style={s.sheetEdge} />
-          <View style={s.grabber} />
+          {!tablet && <View style={s.grabber} />}
           <View style={s.sheetIcon}>
             <Animated.View style={[s.sheetIconLayer, motion.trash]}>
               <LinearGradient colors={t.redWash} style={s.sheetIconFill} />
@@ -1661,7 +1685,7 @@ function SheetButton({ label, onPress, destructive, phase = "idle", demo }: { la
 /* Nav bar: glass that fades in as the large title scrolls under it    */
 /* ------------------------------------------------------------------ */
 
-function NavBar({ glass, small, onDone }: { glass: Animated.Value; small: Animated.Value; onDone?: () => void }) {
+function NavBar({ glass, small, onDone, tablet }: { glass: Animated.Value; small: Animated.Value; onDone?: () => void; tablet: boolean }) {
   const { t, s, accent, onAccent } = useTheme();
   const press = usePressScale(0.92);
   const title = useMemo(() => ({ opacity: small, transform: [{ translateY: small.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) }] }), [small]);
@@ -1677,7 +1701,7 @@ function NavBar({ glass, small, onDone }: { glass: Animated.Value; small: Animat
         <Animated.Text style={[s.navTitle, title]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           Settings
         </Animated.Text>
-        <Reveal delay={at(1)} style={s.doneSlot}>
+        <Reveal delay={at(1)} style={[s.doneSlot, tablet && s.doneSlotTablet]}>
           <Pressable onPress={onDone} onPressIn={press.onPressIn} onPressOut={press.onPressOut} accessibilityRole="button" accessibilityLabel="Done" hitSlop={10}>
             <Animated.View style={[s.done, { backgroundColor: accent, boxShadow: `0 4px 12px ${withAlpha(accent, 0.28)}` }, { transform: [{ scale: press.scale }] }]}>
               <Text style={[s.doneText, { color: onAccent }]}>Done</Text>
@@ -1719,10 +1743,10 @@ export function MobileSettings({
   onDone,
 }: MobileSettingsProps) {
   const reduce = useReducedMotionSetting();
-  const { width } = useWindowDimensions();
+  const { width, tablet, wide, onLayout: onRoom } = useRoom();
   const themeValue = useMemo<ThemeValue>(() => ({ t: THEMES[theme], s: STYLES[theme], accent, onAccent: inkOn(accent) }), [theme, accent]);
   const { t, s } = themeValue;
-  const { viewport, setScrollTop, setHeight } = useViewport();
+  const { viewport, setScrollTop, setHeight, setOrigin } = useViewport();
 
   const [st, setSt] = useState<SettingsState>({ ...DEFAULT_STATE, ...initial });
   const [timeOpen, setTimeOpen] = useState(false);
@@ -1782,140 +1806,157 @@ export function MobileSettings({
     <ReducedMotion.Provider value={reduce}>
       <Theme.Provider value={themeValue}>
         <ViewportContext.Provider value={viewport}>
-          <View style={s.root} onLayout={(e: LayoutChangeEvent) => setHeight(e.nativeEvent.layout.height)}>
+          <View
+            style={s.root}
+            onLayout={(e: LayoutChangeEvent) => {
+              setHeight(e.nativeEvent.layout.height);
+              onRoom(e);
+            }}
+          >
             <Animated.View style={[s.stage, parallax.stage]}>
               <StageLight />
             </Animated.View>
 
-            <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+            <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={[s.scroll, tablet && s.scrollTablet, wide && s.scrollWide]} showsVerticalScrollIndicator={false}>
               <Reveal delay={0}>
                 <Animated.Text accessibilityRole="header" style={[s.largeTitle, parallax.title]}>
                   Settings
                 </Animated.Text>
               </Reveal>
 
-              <Reveal delay={at(1)}>
-                <ProfileCard profile={profile} entries={deleted ? 0 : profile.entries} words={deleted ? 0 : profile.words} />
-              </Reveal>
+              {/* On its side a tablet shows reading and writing next to each other; otherwise the groups stack. */}
+              <View onLayout={(e: LayoutChangeEvent) => setOrigin(e.nativeEvent.layout.y)}>
+                <View style={wide && s.columns}>
+                  <View style={wide && s.column}>
+                    <Reveal delay={at(1)}>
+                      <ProfileCard profile={profile} entries={deleted ? 0 : profile.entries} words={deleted ? 0 : profile.words} />
+                    </Reveal>
 
-              <Group title="Reading" delay={at(2)}>
-                <View style={s.segPad}>
-                  <Segmented value={st.paper} onChange={(p) => set("paper", p)} />
-                </View>
-                <View style={s.sliderRow}>
-                  <View style={s.sliderHead}>
-                    <Tile name="text" />
-                    <Text style={[s.rowTitle, s.sliderTitle]}>Text size</Text>
-                    <Text style={s.rowValue}>{st.textSize} pt</Text>
+                    <Group title="Reading" delay={at(2)}>
+                      <View style={s.segPad}>
+                        <Segmented value={st.paper} onChange={(p) => set("paper", p)} />
+                      </View>
+                      <View style={s.sliderRow}>
+                        <View style={s.sliderHead}>
+                          <Tile name="text" />
+                          <Text style={[s.rowTitle, s.sliderTitle]}>Text size</Text>
+                          <Text style={s.rowValue}>{st.textSize} pt</Text>
+                        </View>
+                        <View style={s.sliderLine}>
+                          <Text style={[s.aa, s.aaSmall]}>A</Text>
+                          <View style={s.sliderBox}>
+                            <SizeSlider value={st.textSize} onChange={(v) => set("textSize", v)} />
+                          </View>
+                          <Text style={[s.aa, s.aaLarge]}>A</Text>
+                        </View>
+                      </View>
+                      <View style={s.previewPad}>
+                        <Preview paper={st.paper} size={st.textSize} sample={sample} />
+                      </View>
+                    </Group>
+
                   </View>
-                  <View style={s.sliderLine}>
-                    <Text style={[s.aa, s.aaSmall]}>A</Text>
-                    <View style={s.sliderBox}>
-                      <SizeSlider value={st.textSize} onChange={(v) => set("textSize", v)} />
-                    </View>
-                    <Text style={[s.aa, s.aaLarge]}>A</Text>
+                  <View style={wide && [s.column, s.columnNext]}>
+                    <Group title="Writing" delay={at(3)} footer="Folio nudges once. If you’ve already written today, it stays quiet.">
+                      <Row
+                        icon="bell"
+                        first
+                        title="Daily reminder"
+                        role="switch"
+                        onPress={() => toggle("reminder")}
+                        state={{ checked: st.reminder }}
+                        right={<Toggle interactive={false} value={st.reminder} onChange={(v) => set("reminder", v)} label="Daily reminder" demo="reminder-toggle" />}
+                      />
+                      <Expand open={st.reminder}>
+                        <Row
+                          icon="clock"
+                          demo="reminder-time"
+                          title="Reminder time"
+                          label={`Reminder time, ${st.reminderTime}${st.weekdaysOnly ? ", weekdays" : ", every day"}`}
+                          state={{ expanded: timeOpen }}
+                          onPress={() => setTimeOpen((o) => !o)}
+                          value={<SwapText style={s.rowValue}>{reminderLabel}</SwapText>}
+                          right={<RotChevron open={timeOpen} />}
+                        />
+                        <Expand open={timeOpen}>
+                          {/* Chips align with the text column; on narrow phones they take the full row. */}
+                          <View style={[s.times, width > 0 && width < NARROW && s.timesNarrow]} accessibilityRole="radiogroup">
+                            {reminderTimes.map((time, i) => (
+                              <TimeChip key={time} label={time} demo={`time-${i}`} selected={st.reminderTime === time} onPress={() => set("reminderTime", time)} />
+                            ))}
+                          </View>
+                          <View style={s.inlineToggle}>
+                            <Text style={[s.rowTitle, s.inlineTitle]}>Weekdays only</Text>
+                            <Toggle value={st.weekdaysOnly} onChange={(v) => set("weekdaysOnly", v)} label="Weekdays only" />
+                          </View>
+                        </Expand>
+                      </Expand>
+                      <Row
+                        icon="quote"
+                        title="Writing prompts"
+                        subtitle="One gentle question a day"
+                        role="switch"
+                        onPress={() => toggle("prompts")}
+                        state={{ checked: st.prompts }}
+                        right={<Toggle interactive={false} value={st.prompts} onChange={(v) => set("prompts", v)} label="Writing prompts" />}
+                      />
+                    </Group>
+
+                    <Group title="Privacy & sync" delay={at(4)}>
+                      <Row
+                        icon="face"
+                        first
+                        title="Lock with Face ID"
+                        role="switch"
+                        onPress={() => toggle("faceId")}
+                        state={{ checked: st.faceId }}
+                        right={<Toggle interactive={false} value={st.faceId} onChange={(v) => set("faceId", v)} label="Lock with Face ID" />}
+                      />
+                      <Row
+                        icon="cloud"
+                        title="iCloud sync"
+                        role="switch"
+                        subtitle={
+                          <View style={s.syncLine}>
+                            <Pop lag={T.dataLag}>
+                              <View style={[s.syncDot, { backgroundColor: st.sync ? accent : t.faint }]} />
+                            </Pop>
+                            <SwapText style={s.rowSub}>{st.sync ? "Synced 2 min ago · 3 devices" : "Paused · this iPhone only"}</SwapText>
+                          </View>
+                        }
+                        onPress={() => toggle("sync")}
+                        state={{ checked: st.sync }}
+                        right={<Toggle interactive={false} value={st.sync} onChange={(v) => set("sync", v)} label="iCloud sync" />}
+                      />
+                      <Row icon="export" title="Export journal" value="Markdown" chevron label="Export journal, Markdown" />
+                    </Group>
+
+                    <Group delay={at(5)} footer={deleted ? `${profile.entries} entries are in Recently Deleted until 8 November.` : "Entries go to Recently Deleted for 30 days first."}>
+                      <Row
+                        icon={deleted ? "restore" : "trash"}
+                        tone={deleted ? "accent" : "destructive"}
+                        first
+                        demo="delete-all"
+                        title={deleted ? `Restore ${profile.entries} entries` : "Delete all entries"}
+                        onPress={() => (deleted ? setDeleted(false) : setSheet(true))}
+                      />
+                    </Group>
+
                   </View>
                 </View>
-                <View style={s.previewPad}>
-                  <Preview paper={st.paper} size={st.textSize} sample={sample} />
-                </View>
-              </Group>
 
-              <Group title="Writing" delay={at(3)} footer="Folio nudges once. If you’ve already written today, it stays quiet.">
-                <Row
-                  icon="bell"
-                  first
-                  title="Daily reminder"
-                  role="switch"
-                  onPress={() => toggle("reminder")}
-                  state={{ checked: st.reminder }}
-                  right={<Toggle interactive={false} value={st.reminder} onChange={(v) => set("reminder", v)} label="Daily reminder" demo="reminder-toggle" />}
-                />
-                <Expand open={st.reminder}>
-                  <Row
-                    icon="clock"
-                    demo="reminder-time"
-                    title="Reminder time"
-                    label={`Reminder time, ${st.reminderTime}${st.weekdaysOnly ? ", weekdays" : ", every day"}`}
-                    state={{ expanded: timeOpen }}
-                    onPress={() => setTimeOpen((o) => !o)}
-                    value={<SwapText style={s.rowValue}>{reminderLabel}</SwapText>}
-                    right={<RotChevron open={timeOpen} />}
-                  />
-                  <Expand open={timeOpen}>
-                    {/* Chips align with the text column; on narrow phones they take the full row. */}
-                    <View style={[s.times, width < NARROW && s.timesNarrow]} accessibilityRole="radiogroup">
-                      {reminderTimes.map((time, i) => (
-                        <TimeChip key={time} label={time} demo={`time-${i}`} selected={st.reminderTime === time} onPress={() => set("reminderTime", time)} />
-                      ))}
-                    </View>
-                    <View style={s.inlineToggle}>
-                      <Text style={[s.rowTitle, s.inlineTitle]}>Weekdays only</Text>
-                      <Toggle value={st.weekdaysOnly} onChange={(v) => set("weekdaysOnly", v)} label="Weekdays only" />
-                    </View>
-                  </Expand>
-                </Expand>
-                <Row
-                  icon="quote"
-                  title="Writing prompts"
-                  subtitle="One gentle question a day"
-                  role="switch"
-                  onPress={() => toggle("prompts")}
-                  state={{ checked: st.prompts }}
-                  right={<Toggle interactive={false} value={st.prompts} onChange={(v) => set("prompts", v)} label="Writing prompts" />}
-                />
-              </Group>
-
-              <Group title="Privacy & sync" delay={at(4)}>
-                <Row
-                  icon="face"
-                  first
-                  title="Lock with Face ID"
-                  role="switch"
-                  onPress={() => toggle("faceId")}
-                  state={{ checked: st.faceId }}
-                  right={<Toggle interactive={false} value={st.faceId} onChange={(v) => set("faceId", v)} label="Lock with Face ID" />}
-                />
-                <Row
-                  icon="cloud"
-                  title="iCloud sync"
-                  role="switch"
-                  subtitle={
-                    <View style={s.syncLine}>
-                      <Pop lag={T.dataLag}>
-                        <View style={[s.syncDot, { backgroundColor: st.sync ? accent : t.faint }]} />
-                      </Pop>
-                      <SwapText style={s.rowSub}>{st.sync ? "Synced 2 min ago · 3 devices" : "Paused · this iPhone only"}</SwapText>
-                    </View>
-                  }
-                  onPress={() => toggle("sync")}
-                  state={{ checked: st.sync }}
-                  right={<Toggle interactive={false} value={st.sync} onChange={(v) => set("sync", v)} label="iCloud sync" />}
-                />
-                <Row icon="export" title="Export journal" value="Markdown" chevron label="Export journal, Markdown" />
-              </Group>
-
-              <Group delay={at(5)} footer={deleted ? `${profile.entries} entries are in Recently Deleted until 8 November.` : "Entries go to Recently Deleted for 30 days first."}>
-                <Row
-                  icon={deleted ? "restore" : "trash"}
-                  tone={deleted ? "accent" : "destructive"}
-                  first
-                  demo="delete-all"
-                  title={deleted ? `Restore ${profile.entries} entries` : "Delete all entries"}
-                  onPress={() => (deleted ? setDeleted(false) : setSheet(true))}
-                />
-              </Group>
-
-              <Reveal delay={at(6)} waitForView>
-                <Text style={s.colophon}>
-                  {appName} {version} · Made slowly in Lisbon
-                </Text>
-              </Reveal>
+                <Reveal delay={at(6)} waitForView>
+                  <Text style={s.colophon}>
+                    {appName} {version} · Made slowly in Lisbon
+                  </Text>
+                </Reveal>
+              </View>
             </Animated.ScrollView>
 
-            <NavBar glass={glass} small={small} onDone={onDone} />
+            <NavBar glass={glass} small={small} onDone={onDone} tablet={tablet} />
 
             <ConfirmSheet
+              tablet={tablet}
               open={sheet}
               entries={profile.entries}
               onCancel={() => setSheet(false)}
@@ -1974,6 +2015,12 @@ const makeStyles = (t: Palette) =>
     root: { flex: 1, backgroundColor: t.bg, overflow: "hidden", userSelect: "none" },
     stage: { position: "absolute", top: 0, left: 0, right: 0, height: 460, pointerEvents: "none" },
     scroll: { paddingTop: STATUS_BAR + NAV, paddingHorizontal: 16, paddingBottom: 48 },
+    scrollTablet: { width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 28 },
+    scrollWide: { maxWidth: 1080, paddingHorizontal: 40 },
+    columns: { flexDirection: "row", gap: 28 },
+    column: { flex: 1 },
+    /** Its first group lines up with the profile card rather than sitting a group's gap lower. */
+    columnNext: { marginTop: -26 },
     /** Decoration and motion layers never take touches. */
     inert: { pointerEvents: "none" },
     overlay: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, pointerEvents: "none" },
@@ -1990,6 +2037,7 @@ const makeStyles = (t: Palette) =>
     navRow: { position: "absolute", left: 0, right: 0, bottom: 0, height: NAV, alignItems: "center", justifyContent: "center", pointerEvents: "box-none" },
     navTitle: { fontSize: 17, fontWeight: "600", color: t.ink, letterSpacing: -0.3 },
     doneSlot: { position: "absolute", right: 14, top: 6, bottom: 6, justifyContent: "center" },
+    doneSlotTablet: { right: 24 },
     done: { paddingHorizontal: 14, height: 32, borderRadius: 16, justifyContent: "center" },
     doneText: { fontSize: 15, fontWeight: "700", letterSpacing: -0.2 },
 
@@ -2108,6 +2156,8 @@ const makeStyles = (t: Palette) =>
 
     /* sheet */
     sheetWrap: { position: "absolute", left: 10, right: 10, bottom: 12 },
+    dialogWrap: { left: "50%", right: undefined, bottom: undefined, top: "50%", width: 420, marginLeft: -210, marginTop: -170 },
+    dialog: { paddingTop: 28 },
     sheet: {
       borderRadius: 34,
       overflow: "hidden",

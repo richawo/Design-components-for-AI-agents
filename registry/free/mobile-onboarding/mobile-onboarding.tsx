@@ -166,6 +166,11 @@ const LAYOUT = {
   /** Below this height the card and type tighten. */
   compactBelow: 760,
   inset: 12,
+  /** From this width the component is on a tablet: the card stops growing and the scene is drawn larger. */
+  tabletFrom: 600,
+  cardMax: 520,
+  tabletInset: 48,
+  tabletZoom: 1.6,
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -614,18 +619,22 @@ function OnboardingContent({
 
   const compact = h > 0 && h < LAYOUT.compactBelow;
   const cardH = compact ? LAYOUT.cardCompact : LAYOUT.card;
-  const cardTop = h - LAYOUT.inset - cardH;
+  const tablet = w >= LAYOUT.tabletFrom;
+  const zoom = tablet ? LAYOUT.tabletZoom : 1;
+  const cardTop = h - (tablet ? LAYOUT.tabletInset : LAYOUT.inset) - cardH;
+  const cardLeft = tablet ? (w - LAYOUT.cardMax) / 2 : LAYOUT.inset;
+  // A tablet's card floats clear of the edges, so the nearest ridge can pass behind it.
   const ground = {
-    horizon: cardTop - (compact ? 118 : 146),
-    mid: cardTop - (compact ? 82 : 100),
-    near: cardTop - (compact ? 46 : 56),
+    horizon: cardTop - (tablet ? 150 : compact ? 118 : 146),
+    mid: cardTop - (tablet ? 60 : compact ? 82 : 100),
+    near: cardTop + (tablet ? 28 : compact ? -46 : -56),
   };
 
   return (
     <View style={styles.root} onLayout={onLayout} {...pan.panHandlers}>
       {w > 0 && h > 0 ? (
         <>
-          <Scene w={w} h={h} steps={steps} accent={accent} pos={pos} intro={intro} plant={plant} reduced={reduced} ground={ground} />
+          <Scene w={w} h={h} steps={steps} accent={accent} pos={pos} intro={intro} plant={plant} reduced={reduced} ground={ground} zoom={zoom} />
 
           {steps.map((s, i) => (
             <StepChip
@@ -636,6 +645,7 @@ function OnboardingContent({
               t={entrances[i]}
               w={w}
               top={ground.horizon - (i % 2 === 0 ? 84 : 132)}
+              edge={tablet ? cardLeft : 20}
               side={i % 4 < 2 ? "right" : "left"}
               accent={accent}
               reduced={reduced}
@@ -657,7 +667,7 @@ function OnboardingContent({
             onSkip={() => goTo(last, DURATION.skip)}
           />
 
-          <Card top={cardTop} height={cardH} intro={intro} landed={landed} reduced={reduced}>
+          <Card top={cardTop} left={cardLeft} height={cardH} intro={intro} landed={landed} reduced={reduced}>
             <View style={styles.cardHead}>
               <Progress pos={pos} intro={intro} n={n} reduced={reduced} />
               <Clock pos={pos} intro={intro} steps={steps} reduced={reduced} />
@@ -717,9 +727,11 @@ type SceneProps = {
   plant: Animated.Value;
   reduced: boolean;
   ground: Ground;
+  /** 1 on a phone; a tablet's hills, trees, sun and moon are drawn larger. */
+  zoom: number;
 };
 
-function Scene({ w, h, steps, accent, pos, intro, plant, reduced, ground }: SceneProps) {
+function Scene({ w, h, steps, accent, pos, intro, plant, reduced, ground, zoom }: SceneProps) {
   const skies = useMemo(() => steps.map((s) => s.scene.sky), [steps]);
   const scrim = useMemo(() => intro.interpolate({ inputRange: [0, 0.6], outputRange: [1, 0], extrapolate: "clamp" }), [intro]);
 
@@ -730,9 +742,9 @@ function Scene({ w, h, steps, accent, pos, intro, plant, reduced, ground }: Scen
         {(i) => <LinearGradient colors={skies[i]} locations={[0, 0.5, 0.86]} style={StyleSheet.absoluteFill} />}
       </CrossfadeStack>
 
-      <Stars w={w} horizon={ground.horizon} steps={steps} pos={pos} intro={intro} />
-      <SkyBodies w={w} steps={steps} pos={pos} intro={intro} horizon={ground.horizon} reduced={reduced} />
-      <Landscape w={w} h={h} steps={steps} accent={accent} pos={pos} intro={intro} plant={plant} reduced={reduced} ground={ground} />
+      <Stars w={w} horizon={ground.horizon} steps={steps} pos={pos} intro={intro} zoom={zoom} />
+      <SkyBodies w={w} steps={steps} pos={pos} intro={intro} horizon={ground.horizon} reduced={reduced} zoom={zoom} />
+      <Landscape w={w} h={h} steps={steps} accent={accent} pos={pos} intro={intro} plant={plant} reduced={reduced} ground={ground} zoom={zoom} />
 
       {/* A soft scrim keeps the top bar legible on the brightest morning. */}
       <LinearGradient colors={["rgba(0,0,0,0.42)", "rgba(0,0,0,0)"]} style={styles.topScrim} />
@@ -767,16 +779,16 @@ function perStep(pos: Animated.Value, values: number[]) {
   return pos.interpolate({ inputRange: values.map((_, i) => i), outputRange: values, extrapolate: "clamp" });
 }
 
-function Stars({ w, horizon, steps, pos, intro }: { w: number; horizon: number; steps: OnboardingStep[]; pos: Animated.Value; intro: Animated.Value }) {
+function Stars({ w, horizon, steps, pos, intro, zoom }: { zoom: number; w: number; horizon: number; steps: OnboardingStep[]; pos: Animated.Value; intro: Animated.Value }) {
   const field = useMemo(() => {
     const rnd = seeded(23);
-    return Array.from({ length: 110 }, () => {
+    return Array.from({ length: Math.round(110 * zoom * zoom) }, () => {
       const y = rnd() * horizon;
       // Fainter and smaller toward the horizon, where the air is thicker.
       const depth = 1 - y / horizon;
       return { x: rnd() * w, y, r: 0.35 + rnd() * (0.5 + depth * 0.7), o: (0.25 + rnd() * 0.7) * (0.35 + depth * 0.65) };
     });
-  }, [w, horizon]);
+  }, [w, horizon, zoom]);
   const opacity = useMemo(
     () =>
       Animated.multiply(
@@ -797,12 +809,12 @@ function Stars({ w, horizon, steps, pos, intro }: { w: number; horizon: number; 
 }
 
 /** Sun and moon each travel their own path through the steps, with a gentle arc between keyframes. */
-function SkyBodies({ w, steps, pos, intro, horizon, reduced }: { w: number; steps: OnboardingStep[]; pos: Animated.Value; intro: Animated.Value; horizon: number; reduced: boolean }) {
-  const tracks = useMemo(() => ({ sun: bodyTrack(steps, "sun", w, horizon), moon: bodyTrack(steps, "moon", w, horizon) }), [steps, w, horizon]);
+function SkyBodies({ w, steps, pos, intro, horizon, reduced, zoom }: { w: number; steps: OnboardingStep[]; pos: Animated.Value; intro: Animated.Value; horizon: number; reduced: boolean; zoom: number }) {
+  const tracks = useMemo(() => ({ sun: bodyTrack(steps, "sun", w, horizon, zoom), moon: bodyTrack(steps, "moon", w, horizon, zoom) }), [steps, w, horizon, zoom]);
   return (
     <>
-      <SkyBody kind="sun" track={tracks.sun} pos={pos} intro={intro} reduced={reduced} />
-      <SkyBody kind="moon" track={tracks.moon} pos={pos} intro={intro} reduced={reduced} />
+      <SkyBody kind="sun" track={tracks.sun} zoom={zoom} pos={pos} intro={intro} reduced={reduced} />
+      <SkyBody kind="moon" track={tracks.moon} zoom={zoom} pos={pos} intro={intro} reduced={reduced} />
     </>
   );
 }
@@ -815,9 +827,9 @@ const SKY_CEILING = LAYOUT.topBar + 44 + 40;
 type BodyTrack = { input: number[]; xs: number[]; ys: number[] };
 
 /** Keyframes for one body: each step's position, plus a lifted midpoint between neighbours. */
-function bodyTrack(steps: OnboardingStep[], body: "sun" | "moon", w: number, horizon: number): BodyTrack {
+function bodyTrack(steps: OnboardingStep[], body: "sun" | "moon", w: number, horizon: number, zoom: number): BodyTrack {
   const track: BodyTrack = { input: [], xs: [], ys: [] };
-  const pts = steps.map((s) => ({ x: s.scene[body].x * w, y: Math.max(SKY_CEILING, horizon - s.scene[body].altitude) }));
+  const pts = steps.map((s) => ({ x: s.scene[body].x * w, y: Math.max(SKY_CEILING, horizon - s.scene[body].altitude * zoom) }));
   pts.forEach((p, i) => {
     if (i > 0) {
       const q = pts[i - 1];
@@ -843,7 +855,9 @@ function SkyBody({
   pos,
   intro,
   reduced,
+  zoom,
 }: {
+  zoom: number;
   kind: "sun" | "moon";
   track: BodyTrack;
   pos: Animated.Value;
@@ -851,7 +865,9 @@ function SkyBody({
   reduced: boolean;
 }) {
   const id = useSvgId(kind);
-  const { field: S, r, glow, core } = BODY[kind];
+  const { glow, core } = BODY[kind];
+  const S = BODY[kind].field * zoom;
+  const r = BODY[kind].r * zoom;
   const c = S / 2;
   const style = useMemo(() => {
     const at = (out: number[]) =>
@@ -907,13 +923,13 @@ const MOON_CRATERS: [dx: number, dy: number, radius: number][] = [
 
 type Wave = [amp: number, length: number, phase: number];
 
-function crestY(x: number, base: number, waves: Wave[]) {
-  return waves.reduce((y, [a, l, p]) => y - a * Math.sin((2 * Math.PI * x) / l + p), base);
+function crestY(x: number, base: number, waves: Wave[], zoom: number) {
+  return waves.reduce((y, [a, l, p]) => y - a * zoom * Math.sin((2 * Math.PI * x) / (l * zoom) + p), base);
 }
 
-function hillPaths(width: number, height: number, base: number, waves: Wave[]) {
+function hillPaths(width: number, height: number, base: number, waves: Wave[], zoom: number) {
   const pts: string[] = [];
-  for (let x = 0; x <= width + 6; x += 6) pts.push(`${x.toFixed(1)} ${crestY(x, base, waves).toFixed(1)}`);
+  for (let x = 0; x <= width + 6; x += 6) pts.push(`${x.toFixed(1)} ${crestY(x, base, waves, zoom).toFixed(1)}`);
   const crest = `M${pts.join(" L")}`;
   return { fill: `${crest} L${width + 6} ${height} L0 ${height} Z`, crest };
 }
@@ -968,7 +984,7 @@ function lightOf(scene: OnboardingScene) {
   return { strength: clamp(key.altitude / 180, 0.12, 1), cast: clamp((0.5 - key.x) * 2, -1, 1) };
 }
 
-function Landscape({ w, h, steps, accent, pos, intro, plant, reduced, ground }: SceneProps) {
+function Landscape({ w, h, steps, accent, pos, intro, plant, reduced, ground, zoom }: SceneProps) {
   const n = steps.length;
 
   /* Each layer is wide enough for its parallax travel plus rubber-band overscroll at both ends. */
@@ -995,11 +1011,11 @@ function Landscape({ w, h, steps, accent, pos, intro, plant, reduced, ground }: 
 
   const paths = useMemo(
     () => ({
-      far: hillPaths(layers.far.width, h, ground.horizon, WAVES.far),
-      mid: hillPaths(layers.mid.width, h, ground.mid, WAVES.mid),
-      near: hillPaths(layers.near.width, h, ground.near, WAVES.near),
+      far: hillPaths(layers.far.width, h, ground.horizon, WAVES.far, zoom),
+      mid: hillPaths(layers.mid.width, h, ground.mid, WAVES.mid, zoom),
+      near: hillPaths(layers.near.width, h, ground.near, WAVES.near, zoom),
     }),
-    [layers, h, ground.horizon, ground.mid, ground.near],
+    [layers, h, ground.horizon, ground.mid, ground.near, zoom],
   );
 
   /* Light per step: how bright the crests catch, how dark and which way the trees' shadows fall, how much mist. */
@@ -1036,9 +1052,9 @@ function Landscape({ w, h, steps, accent, pos, intro, plant, reduced, ground }: 
           return (
             <Tree
               key={`t${k}`}
-              spec={t}
+              spec={zoom === 1 ? t : { ...t, size: t.size * zoom }}
               x={x}
-              y={crestY(x, ground.near, WAVES.near)}
+              y={crestY(x, ground.near, WAVES.near, zoom)}
               accent={accent}
               pos={pos}
               plant={plant}
@@ -1381,6 +1397,7 @@ function BrandMark({ accent }: { accent: string }) {
 
 function Card({
   top,
+  left,
   height,
   intro,
   landed,
@@ -1388,6 +1405,8 @@ function Card({
   children,
 }: {
   top: number;
+  /** The gap on both sides, which centres the card on a tablet. */
+  left: number;
   height: number;
   intro: Animated.Value;
   landed: boolean;
@@ -1402,7 +1421,7 @@ function Card({
     [intro, reduced],
   );
   return (
-    <Animated.View style={[styles.cardWrap, { top, height }, landed ? null : { transform: [{ translateY: motion.rise }] }]}>
+    <Animated.View style={[styles.cardWrap, { top, left, right: left, height }, landed ? null : { transform: [{ translateY: motion.rise }] }]}>
       <Glass radius={32} intensity={60} wash={GLASS.card} fade={motion.glass} shadow={CARD_SHADOW} style={StyleSheet.absoluteFill} />
       <View style={styles.cardInner}>{children}</View>
     </Animated.View>
@@ -1464,6 +1483,7 @@ function StepChip({
   t,
   w,
   top,
+  edge,
   side,
   accent,
   reduced,
@@ -1475,6 +1495,8 @@ function StepChip({
   t: Animated.Value;
   w: number;
   top: number;
+  /** Distance from the side it hangs on. */
+  edge: number;
   side: "left" | "right";
   accent: string;
   reduced: boolean;
@@ -1499,7 +1521,7 @@ function StepChip({
   }, [pos, t, i, w, reduced]);
 
   return (
-    <Animated.View style={[styles.chipWrap, { top, [side]: 20 }, motion.wrap]}>
+    <Animated.View style={[styles.chipWrap, { top, [side]: edge }, motion.wrap]}>
       <Glass radius={22} intensity={30} wash={GLASS.chip} fade={motion.fade} shadow={CHIP_SHADOW} style={styles.chip}>
         <Animated.View style={[styles.chipRow, motion.content]}>
           <View style={styles.chipIcon} aria-hidden>
@@ -2066,7 +2088,7 @@ const styles = StyleSheet.create({
   badge: { flexDirection: "row", alignItems: "center", gap: 3, paddingHorizontal: 8, height: 24, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, marginLeft: 2 },
   badgeText: { userSelect: "none", fontSize: 12, fontWeight: "700", fontVariant: ["tabular-nums"] },
 
-  cardWrap: { position: "absolute", left: LAYOUT.inset, right: LAYOUT.inset },
+  cardWrap: { position: "absolute" },
   cardInner: { flex: 1, paddingHorizontal: 24, paddingTop: 22, paddingBottom: 20 },
   cardHead: { height: 20, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   copyArea: { flex: 1, marginTop: 18, marginHorizontal: -24, overflow: "hidden" },

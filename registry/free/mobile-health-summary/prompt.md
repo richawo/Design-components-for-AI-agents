@@ -36,6 +36,10 @@ Build a dark, monochrome daily health summary in React Native (core `Animated`, 
 **Code**
 - Small named pieces: `useCue` (a once-per-mount 0→1 cue), `Reveal` + `Veil`, `useCount` + `CountUp`, `Swap`, `Squish`, `Surface`, `Avatar`, `WeekSelector`, `RingStage`, `Legend`, `StepsCard`, `HeartCard`, `SleepCard`. Colour, motion and cue timings live in `COLOR`, `MOTION` and `CUE`. Memoise every interpolation, start animations a frame after mount, clean up every effect, and take SVG ids from `useId`.
 
+**Tablets**
+- From 600pt wide the content is centred at up to 720pt with 28pt gutters; the dial is drawn at 1.5 times its size (never scaled as a picture, so it stays sharp) and the Steps and Heart charts grow from 34pt to 120pt.
+- From 960pt the week bar runs across the top (content up to 1120pt) and the rings sit beside the three cards, 44pt apart. Measure the component's own box with onLayout, not the window, so a split-screen app falls back to the phone layout.
+
 **Don't**
 - Don't tint the page or the cards, colour the card icons, or give each sleep stage a hue. No coloured glows behind the content.
 - Don't use a single linear gradient on a full circle (it seams), emoji icons or Apple's exact ring colours.

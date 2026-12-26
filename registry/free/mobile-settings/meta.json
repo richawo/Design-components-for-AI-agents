@@ -3,6 +3,7 @@
   "name": "Glass Settings Screen",
   "tier": "free",
   "platform": "mobile",
+  "tablet": true,
   "category": "mobile",
   "description": "A dark, monochrome iOS settings screen for a journaling app: a title that folds into glass, springy switches, a snapping slider and sections that blur and count in.",
   "tags": [

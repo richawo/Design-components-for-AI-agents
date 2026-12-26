@@ -21,7 +21,6 @@ import {
   StyleSheet,
   Text,
   View,
-  useWindowDimensions,
   type LayoutChangeEvent,
   type StyleProp,
   type TextStyle,
@@ -128,6 +127,8 @@ const EASE_IN_OUT = Easing.bezier(0.65, 0, 0.35, 1);
 
 /** Bar geometry. */
 const BAR_SIDE = 14;
+/** On a tablet the bar stops here and floats in the middle instead of stretching its tabs apart. */
+const BAR_MAX = 460;
 const BAR_BOTTOM = 26;
 const BAR_H = 68;
 const LENS_INSET = 5;
@@ -303,6 +304,33 @@ const BlockClock = createContext(0);
 const Accent = createContext(DEFAULT_ACCENT);
 
 const useReduce = () => useContext(ReducedMotion);
+
+/** The component's own size. An iPad app can have a third of the screen, so the window is never asked. */
+function useRoom() {
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const onLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    setSize((was) => (Math.abs(was.width - width) < 1 && Math.abs(was.height - height) < 1 ? was : { width, height }));
+  };
+  return { ...size, tablet: size.width >= 600, wide: size.width >= 960, onLayout };
+}
+
+/** Which layout the screens are in: tablet from 600pt, two columns from 960pt. */
+const Layout = createContext({ width: 0, tablet: false, wide: false });
+
+/** Two columns on a tablet on its side. Anywhere narrower the blocks follow one another in the same order. */
+function Columns({ children }: { children: [ReactNode, ReactNode] }) {
+  const { wide } = useContext(Layout);
+  return (
+    <View style={[s.stack, wide && s.columns]}>
+      {children.map((column, i) => (
+        <View key={i} style={[s.stack, wide && s.flex]}>
+          {column}
+        </View>
+      ))}
+    </View>
+  );
+}
 
 function useReducedMotionSetting() {
   const [reduce, setReduce] = useState(false);
@@ -879,6 +907,11 @@ function GrowBar({ height, lag, style }: { height: number; lag: number; style: S
 
 const MAP_W = 360;
 const MAP_H = 172;
+/** On a tablet: upright, where the map is wide, and on its side, where it has a column to itself. */
+const MAP_H_TABLET = { upright: 210, side: 292 };
+const FEATURED_H = 196;
+const FEATURED_H_TABLET = { upright: 316, side: 250 };
+const MAP_FADE = 126;
 
 type MapLayout = "lea" | "marshes";
 
@@ -935,10 +968,13 @@ function RunMap({ route, height = MAP_H, layout = "lea" }: { route: Pt[]; height
 const RING = 92;
 const RING_R = 38;
 const BAR_TRACK = 40;
+const BAR_TRACK_TABLET = 92;
 const BAR_MIN = 6;
 
 function WeekHero({ km, goal, week }: { km: number; goal: number; week: WeekDay[] }) {
   const accent = useContext(Accent);
+  const { tablet } = useContext(Layout);
+  const track = tablet ? BAR_TRACK_TABLET : BAR_TRACK;
   const pct = Math.min(km / goal, 1);
   const left = Math.max(goal - km, 0);
   const base = week.reduce((sum, d) => sum + d.km, 0);
@@ -987,14 +1023,14 @@ function WeekHero({ km, goal, week }: { km: number; goal: number; week: WeekDay[
       <View style={s.days} accessibilityLabel={`Daily distance: ${week.map((d) => `${d.day} ${dayKm(d)} km`).join(", ")}`}>
         {week.map((d, i) => (
           <View key={i} style={s.dayCol}>
-            <View style={s.dayTrack}>
+            <View style={[s.dayTrack, { height: track }]}>
               {d.state === "planned" ? (
-                <View style={[s.dayBar, s.dayPlanned]} />
+                <View style={[s.dayBar, tablet && s.dayBarTablet, s.dayPlanned]} />
               ) : (
                 <GrowBar
-                  height={Math.max(BAR_MIN, (dayKm(d) / max) * BAR_TRACK)}
+                  height={Math.max(BAR_MIN, (dayKm(d) / max) * track)}
                   lag={T.barLag + i * T.barStagger}
-                  style={[s.dayBar, d.state === "today" ? { backgroundColor: accent, boxShadow: `0 0 14px ${withAlpha(accent, 0.45)}` } : s.dayDone]}
+                  style={[s.dayBar, tablet && s.dayBarTablet, d.state === "today" ? { backgroundColor: accent, boxShadow: `0 0 14px ${withAlpha(accent, 0.45)}` } : s.dayDone]}
                 />
               )}
             </View>
@@ -1065,6 +1101,8 @@ const TEMPO_ROUTE: Pt[] = [
 ];
 
 function LastRun() {
+  const { tablet, wide } = useContext(Layout);
+  const mapHeight = wide ? MAP_H_TABLET.side : tablet ? MAP_H_TABLET.upright : MAP_H;
   const stats: { value: number; format: (n: number) => string; label: string }[] = [
     { value: 12, format: (n) => n.toFixed(1), label: "km" },
     { value: 3504, format: clock, label: "time" },
@@ -1089,8 +1127,8 @@ function LastRun() {
             ))}
           </View>
         </View>
-        <View style={s.mapWrap}>
-          <RunMap route={TEMPO_ROUTE} />
+        <View style={[s.mapWrap, { height: mapHeight }]}>
+          <RunMap route={TEMPO_ROUTE} height={mapHeight} />
         </View>
       </Card>
     </Press>
@@ -1134,23 +1172,29 @@ function TodayScreen({ name, initials, dateLine, km, goal, week }: { name: strin
           </Pop>
         }
       />
-      <Reveal delay={at(1)}>
-        <WeekHero km={km} goal={goal} week={week} />
-      </Reveal>
-      <View style={s.tiles}>
-        <Reveal delay={at(2)} style={s.flex}>
-          <PaceTile />
-        </Reveal>
-        <Reveal delay={at(3)} style={s.flex}>
-          <StreakTile days={12} />
-        </Reveal>
-      </View>
-      <Reveal delay={at(4)}>
-        <LastRun />
-      </Reveal>
-      <Reveal delay={at(5)}>
-        <UpNext />
-      </Reveal>
+      <Columns>
+        <>
+          <Reveal delay={at(1)}>
+            <WeekHero km={km} goal={goal} week={week} />
+          </Reveal>
+          <View style={s.tiles}>
+            <Reveal delay={at(2)} style={s.flex}>
+              <PaceTile />
+            </Reveal>
+            <Reveal delay={at(3)} style={s.flex}>
+              <StreakTile days={12} />
+            </Reveal>
+          </View>
+        </>
+        <>
+          <Reveal delay={at(4)}>
+            <LastRun />
+          </Reveal>
+          <Reveal delay={at(5)}>
+            <UpNext />
+          </Reveal>
+        </>
+      </Columns>
     </>
   );
 }
@@ -1202,6 +1246,8 @@ const MARSHES_LOOP: Pt[] = [
 ];
 
 function FeaturedRoute() {
+  const { tablet, wide } = useContext(Layout);
+  const mapHeight = wide ? FEATURED_H_TABLET.side : tablet ? FEATURED_H_TABLET.upright : FEATURED_H;
   const stats: { value: number; format: (n: number) => string; label: string }[] = [
     { value: 10.2, format: (n) => n.toFixed(1), label: "km" },
     { value: 18, format: (n) => String(Math.round(n)), label: "m climb" },
@@ -1210,8 +1256,8 @@ function FeaturedRoute() {
   return (
     <Press label="Featured route: Hackney Marshes loop, 10.2 kilometres, flat" style={s.pressCard} scaleTo={0.98}>
       <Card pad={0}>
-        <RunMap route={MARSHES_LOOP} height={196} layout="marshes" />
-        <LinearGradient colors={["rgba(16,16,16,0)", "rgba(16,16,16,0.8)", "#101010"]} locations={[0, 0.55, 1]} style={s.mapFade} />
+        <RunMap route={MARSHES_LOOP} height={mapHeight} layout="marshes" />
+        <LinearGradient colors={["rgba(16,16,16,0)", "rgba(16,16,16,0.8)", "#101010"]} locations={[0, 0.55, 1]} style={[s.mapFade, { top: mapHeight - MAP_FADE }]} />
         <View style={s.featuredBody}>
           <Eyebrow color={INK.sub}>FEATURED · RIVERSIDE · LIT AFTER DARK</Eyebrow>
           <Text style={s.cardTitle}>Hackney Marshes loop</Text>
@@ -1232,11 +1278,12 @@ function FeaturedRoute() {
 const THUMB = 40;
 const ELEV_W = 76;
 const ELEV_W_NARROW = 52; // below 380pt the chart gives the route name room
+const ELEV_W_TABLET = 132;
 const NARROW = 380;
 const ELEV_H = 28;
 
 function RouteRow({ route, first }: { route: SavedRoute; first: boolean }) {
-  const { width } = useWindowDimensions();
+  const { width, tablet } = useContext(Layout);
   const shape = useMemo(() => ({ d: smoothPath(route.shape), length: strokeLength(route.shape) }), [route.shape]);
   return (
     <Press label={`${route.name}, ${route.km} kilometres, ${route.climb} metres climb`} style={[s.listRow, !first && s.listDivider]} scaleTo={0.985}>
@@ -1253,31 +1300,36 @@ function RouteRow({ route, first }: { route: SavedRoute; first: boolean }) {
           {route.km.toFixed(1)} km · {route.climb} m climb · {route.terrain}
         </Text>
       </View>
-      <Sparkline values={route.elevation} width={width < NARROW ? ELEV_W_NARROW : ELEV_W} height={ELEV_H} lag={T.dataLag + 60} dot={false} strokeWidth={1.5} />
+      <Sparkline values={route.elevation} width={tablet ? ELEV_W_TABLET : width > 0 && width < NARROW ? ELEV_W_NARROW : ELEV_W} height={ELEV_H} lag={T.dataLag + 60} dot={false} strokeWidth={1.5} />
     </Press>
   );
 }
 
 function RoutesScreen() {
+  const { wide } = useContext(Layout);
   return (
     <>
       <ScreenHeader kicker="NEAR HACKNEY · 14 SAVED" title="Routes" />
-      <Reveal delay={at(1)}>
-        <FeaturedRoute />
-      </Reveal>
-      <Reveal delay={at(2)} style={s.sectionLabel}>
-        <Eyebrow>SAVED NEARBY</Eyebrow>
-      </Reveal>
-      {/* The list's card arrives first, then its rows follow it in. */}
-      <Reveal delay={at(3)}>
-        <Card pad={0}>
-          {SAVED_ROUTES.map((r, i) => (
-            <Reveal key={r.name} delay={at(3) + (i + 1) * T.rowStagger}>
-              <RouteRow route={r} first={i === 0} />
-            </Reveal>
-          ))}
-        </Card>
-      </Reveal>
+      <Columns>
+        <Reveal delay={at(1)}>
+          <FeaturedRoute />
+        </Reveal>
+        <>
+          <Reveal delay={at(2)} style={[s.sectionLabel, wide && s.sectionLabelFirst]}>
+            <Eyebrow>SAVED NEARBY</Eyebrow>
+          </Reveal>
+          {/* The list's card arrives first, then its rows follow it in. */}
+          <Reveal delay={at(3)}>
+            <Card pad={0}>
+              {SAVED_ROUTES.map((r, i) => (
+                <Reveal key={r.name} delay={at(3) + (i + 1) * T.rowStagger}>
+                  <RouteRow route={r} first={i === 0} />
+                </Reveal>
+              ))}
+            </Card>
+          </Reveal>
+        </>
+      </Columns>
     </>
   );
 }
@@ -1357,25 +1409,29 @@ function ClubScreen({ youKm, initials }: { youKm: number; initials: string }) {
   return (
     <>
       <ScreenHeader kicker="HACKNEY HARRIERS · WEEK 41" title="Club" />
-      <Reveal delay={at(1)}>
-        <ClubGoal />
-      </Reveal>
-      <Reveal delay={at(2)}>
-        <Kudos />
-      </Reveal>
-      <Reveal delay={at(3)}>
-        <Card pad={0}>
-          <View style={s.boardHead}>
-            <Eyebrow>THIS WEEK’S DISTANCE</Eyebrow>
-          </View>
-          {rows.map((r, i) => (
-            <Reveal key={r.name} delay={at(3) + (i + 1) * T.rowStagger}>
-              <LeaderRow runner={r} rank={i + 1} />
-            </Reveal>
-          ))}
-          <View style={s.boardFoot} />
-        </Card>
-      </Reveal>
+      <Columns>
+        <>
+          <Reveal delay={at(1)}>
+            <ClubGoal />
+          </Reveal>
+          <Reveal delay={at(2)}>
+            <Kudos />
+          </Reveal>
+        </>
+        <Reveal delay={at(3)}>
+          <Card pad={0}>
+            <View style={s.boardHead}>
+              <Eyebrow>THIS WEEK’S DISTANCE</Eyebrow>
+            </View>
+            {rows.map((r, i) => (
+              <Reveal key={r.name} delay={at(3) + (i + 1) * T.rowStagger}>
+                <LeaderRow runner={r} rank={i + 1} />
+              </Reveal>
+            ))}
+            <View style={s.boardFoot} />
+          </Card>
+        </Reveal>
+      </Columns>
     </>
   );
 }
@@ -1485,28 +1541,33 @@ function Shoes() {
 }
 
 function YouScreen({ name, initials }: { name: string; initials: string }) {
+  const { wide } = useContext(Layout);
   return (
-    <>
-      <Reveal delay={0}>
-        <ProfileHeader name={name} initials={initials} yearKm={1284} yearGoal={1500} />
-      </Reveal>
-      <Reveal delay={at(1)}>
-        <YearStats />
-      </Reveal>
-      <Reveal delay={at(2)} style={s.sectionLabel}>
-        <Eyebrow>PERSONAL BESTS</Eyebrow>
-      </Reveal>
-      <View style={s.prGrid}>
-        {RECORDS.map((r, i) => (
-          <Reveal key={r.distance} delay={at(2) + (i + 1) * T.rowStagger} style={s.prCell}>
-            <RecordTile record={r} />
-          </Reveal>
-        ))}
-      </View>
-      <Reveal delay={at(5)}>
-        <Shoes />
-      </Reveal>
-    </>
+    <Columns>
+      <>
+        <Reveal delay={0}>
+          <ProfileHeader name={name} initials={initials} yearKm={1284} yearGoal={1500} />
+        </Reveal>
+        <Reveal delay={at(1)}>
+          <YearStats />
+        </Reveal>
+      </>
+      <>
+        <Reveal delay={at(2)} style={[s.sectionLabel, wide && s.sectionLabelFirst]}>
+          <Eyebrow>PERSONAL BESTS</Eyebrow>
+        </Reveal>
+        <View style={s.prGrid}>
+          {RECORDS.map((r, i) => (
+            <Reveal key={r.distance} delay={at(2) + (i + 1) * T.rowStagger} style={s.prCell}>
+              <RecordTile record={r} />
+            </Reveal>
+          ))}
+        </View>
+        <Reveal delay={at(5)}>
+          <Shoes />
+        </Reveal>
+      </>
+    </Columns>
   );
 }
 
@@ -1686,6 +1747,8 @@ function GlassBar({
   onSelect: (key: TabKey) => void;
 }) {
   const reduce = useReduce();
+  const { width, tablet } = useContext(Layout);
+  const side = tablet ? (width - BAR_MAX) / 2 : BAR_SIDE;
   const [barW, setBarW] = useState(0);
   const lensL = useRef(new Animated.Value(0)).current;
   const lensR = useRef(new Animated.Value(0)).current;
@@ -1727,7 +1790,7 @@ function GlassBar({
   const button = (t: TabItem) => <TabButton key={t.key} tab={t} selected={active === t.key} badge={badges[t.key] ?? 0} onPress={() => onSelect(t.key)} />;
 
   return (
-    <Animated.View style={[s.barShadow, { transform: [{ translateY: rise }] }]} accessibilityRole="tablist">
+    <Animated.View style={[s.barShadow, { left: side, right: side, transform: [{ translateY: rise }] }]} accessibilityRole="tablist">
       <View style={s.bar} onLayout={(e: LayoutChangeEvent) => setBarW(e.nativeEvent.layout.width)}>
         <BlurView intensity={100} tint="dark" style={StyleSheet.absoluteFill} />
         <LinearGradient
@@ -1872,8 +1935,9 @@ function ArcMenu({ actions, items, open, onPick }: { actions: QuickAction[]; ite
 }
 
 function Toast({ action, y }: { action: QuickAction | null; y: Animated.Value }) {
+  const { tablet } = useContext(Layout);
   return (
-    <Animated.View accessibilityLiveRegion="polite" style={[s.toastWrap, { transform: [{ translateY: y }] }]}>
+    <Animated.View accessibilityLiveRegion="polite" style={[s.toastWrap, tablet && s.toastWrapTablet, { transform: [{ translateY: y }] }]}>
       <View style={s.toast}>
         <BlurView intensity={100} tint="dark" style={StyleSheet.absoluteFill} />
         <LinearGradient colors={["rgba(40,40,40,0.55)", "rgba(22,22,22,0.7)"]} style={StyleSheet.absoluteFill} />
@@ -1919,6 +1983,8 @@ export function MobileTabBar({
   onAction,
 }: MobileTabBarProps) {
   const reduce = useReducedMotionSetting();
+  const { width, tablet, wide, onLayout } = useRoom();
+  const layout = useMemo(() => ({ width, tablet, wide }), [width, tablet, wide]);
   const firstName = runnerName.split(" ")[0];
   const initials = initialsOf(runnerName);
 
@@ -2065,36 +2131,38 @@ export function MobileTabBar({
   return (
     <ReducedMotion.Provider value={reduce}>
       <Accent.Provider value={accent}>
-        <View style={s.root}>
-          {/* a faint neutral light at the top of the stage */}
-          <View style={s.stageGlow}>
-            <Glow cx="85%" cy="0%" r="70%" color="#FFFFFF" opacity={0.06} />
-          </View>
+        <Layout.Provider value={layout}>
+          <View style={s.root} onLayout={onLayout}>
+            {/* a faint neutral light at the top of the stage */}
+            <View style={s.stageGlow}>
+              <Glow cx="85%" cy="0%" r="70%" color="#FFFFFF" opacity={0.06} />
+            </View>
 
-          <Animated.View style={[StyleSheet.absoluteFill, motion.recede]}>
-            <Animated.View style={[StyleSheet.absoluteFill, leaving && motion.leave]}>
-              <ScrollView key={`${view.tab}-${view.visit}`} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
-                {screen}
-              </ScrollView>
+            <Animated.View style={[StyleSheet.absoluteFill, motion.recede]}>
+              <Animated.View style={[StyleSheet.absoluteFill, leaving && motion.leave]}>
+                <ScrollView key={`${view.tab}-${view.visit}`} contentContainerStyle={[s.scroll, tablet && s.scrollTablet, wide && s.scrollWide]} showsVerticalScrollIndicator={false}>
+                  {screen}
+                </ScrollView>
+              </Animated.View>
             </Animated.View>
-          </Animated.View>
 
-          <GlassBar tabs={tabs} active={active} badges={badges} rise={rise} onSelect={select} />
+            <GlassBar tabs={tabs} active={active} badges={badges} rise={rise} onSelect={select} />
 
-          {/* scrim: darkens the content and lets a little of the accent bloom from the button */}
-          <Animated.View style={[StyleSheet.absoluteFill, { opacity: menu }, !open && s.inert]}>
-            <Pressable style={StyleSheet.absoluteFill} onPress={() => toggleMenu(false)} accessibilityRole="button" accessibilityLabel="Close quick actions">
-              <LinearGradient colors={["rgba(10,10,10,0.42)", "rgba(10,10,10,0.78)", "rgba(10,10,10,0.94)"]} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />
-              <View style={s.scrimGlow}>
-                <Glow cx="50%" cy="100%" r="60%" color={accent} opacity={0.16} />
-              </View>
-            </Pressable>
-          </Animated.View>
+            {/* scrim: darkens the content and lets a little of the accent bloom from the button */}
+            <Animated.View style={[StyleSheet.absoluteFill, { opacity: menu }, !open && s.inert]}>
+              <Pressable style={StyleSheet.absoluteFill} onPress={() => toggleMenu(false)} accessibilityRole="button" accessibilityLabel="Close quick actions">
+                <LinearGradient colors={["rgba(10,10,10,0.42)", "rgba(10,10,10,0.78)", "rgba(10,10,10,0.94)"]} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />
+                <View style={s.scrimGlow}>
+                  <Glow cx="50%" cy="100%" r="60%" color={accent} opacity={0.16} />
+                </View>
+              </Pressable>
+            </Animated.View>
 
-          <ArcMenu actions={actions} items={items} open={open} onPick={runAction} />
-          <CentreAction open={open} menu={menu} rise={rise} onToggle={() => toggleMenu(!open)} />
-          <Toast action={toast} y={toastY} />
-        </View>
+            <ArcMenu actions={actions} items={items} open={open} onPick={runAction} />
+            <CentreAction open={open} menu={menu} rise={rise} onToggle={() => toggleMenu(!open)} />
+            <Toast action={toast} y={toastY} />
+          </View>
+        </Layout.Provider>
       </Accent.Provider>
     </ReducedMotion.Provider>
   );
@@ -2125,6 +2193,10 @@ const s = StyleSheet.create({
   overlay: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, pointerEvents: "none" },
   stageGlow: { position: "absolute", top: 0, left: 0, right: 0, height: 360, pointerEvents: "none" },
   scroll: { paddingTop: 58, paddingHorizontal: 16, paddingBottom: 150, gap: 12 },
+  scrollTablet: { width: "100%", maxWidth: 720, alignSelf: "center", paddingHorizontal: 28 },
+  scrollWide: { maxWidth: 1120, paddingHorizontal: 36 },
+  stack: { gap: 12 },
+  columns: { flexDirection: "row" },
   flex: { flex: 1 },
   row: { flexDirection: "row", alignItems: "center" },
   center: { alignItems: "center", justifyContent: "center" },
@@ -2142,6 +2214,8 @@ const s = StyleSheet.create({
   h1: { fontSize: 32, fontWeight: "700", letterSpacing: -1, color: INK.text },
   h2: { fontSize: 26, fontWeight: "700", letterSpacing: -0.8, color: INK.text },
   sectionLabel: { paddingHorizontal: 4, marginTop: 8, marginBottom: -2 },
+
+  sectionLabelFirst: { marginTop: 0 },
 
   eyebrow: { fontFamily: MONO, fontSize: 10.5, letterSpacing: 1.3, fontWeight: "600" },
 
@@ -2176,8 +2250,9 @@ const s = StyleSheet.create({
   ringPct: { fontSize: 17, fontWeight: "700", color: "#FFFFFF", fontVariant: ["tabular-nums"], letterSpacing: -0.4 },
   days: { flexDirection: "row", marginTop: 18, gap: 8 },
   dayCol: { flex: 1, alignItems: "center" },
-  dayTrack: { height: BAR_TRACK, width: "100%", justifyContent: "flex-end" },
+  dayTrack: { width: "100%", justifyContent: "flex-end" },
   dayBar: { width: "64%", alignSelf: "center", borderRadius: 5 },
+  dayBarTablet: { width: 36, borderRadius: 8 },
   dayDone: { backgroundColor: "rgba(255,255,255,0.3)" },
   dayPlanned: { height: BAR_MIN, borderWidth: 1, borderColor: "rgba(255,255,255,0.22)", borderStyle: "dashed" },
   dayLabel: { fontFamily: MONO, fontSize: 10.5, color: INK.faint, marginTop: 6, fontWeight: "600" },
@@ -2200,8 +2275,8 @@ const s = StyleSheet.create({
   statRow: { flexDirection: "row", justifyContent: "space-between", marginTop: 14 },
   statVal: { fontSize: 17, fontWeight: "700", color: INK.text, fontVariant: ["tabular-nums"], letterSpacing: -0.3 },
   statLabel: { fontSize: 12, color: INK.faint, marginTop: 2, fontVariant: ["tabular-nums"] },
-  mapWrap: { height: MAP_H, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: INK.hairline },
-  mapFade: { position: "absolute", left: 0, right: 0, top: 70, height: 126, pointerEvents: "none" },
+  mapWrap: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: INK.hairline },
+  mapFade: { position: "absolute", left: 0, right: 0, height: MAP_FADE, pointerEvents: "none" },
 
   featuredBody: { paddingHorizontal: 18, paddingBottom: 18, marginTop: -54 },
   featuredStats: { flexDirection: "row", gap: 28, marginTop: 12 },
@@ -2257,8 +2332,6 @@ const s = StyleSheet.create({
   /* bar */
   barShadow: {
     position: "absolute",
-    left: BAR_SIDE,
-    right: BAR_SIDE,
     bottom: BAR_BOTTOM,
     height: BAR_H,
     borderRadius: BAR_H / 2,
@@ -2341,6 +2414,7 @@ const s = StyleSheet.create({
   arcLabel: { marginTop: 8, fontSize: 12.5, fontWeight: "600", color: "#FFFFFF", letterSpacing: -0.1 },
 
   toastWrap: { pointerEvents: "none", position: "absolute", top: 52, left: 16, right: 16 },
+  toastWrapTablet: { left: "50%", right: "auto", width: 400, marginLeft: -200 },
   toast: {
     flexDirection: "row",
     alignItems: "center",

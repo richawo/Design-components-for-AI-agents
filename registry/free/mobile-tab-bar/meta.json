@@ -3,6 +3,7 @@
   "name": "Glass Tab Bar",
   "tier": "free",
   "platform": "mobile",
+  "tablet": true,
   "category": "mobile",
   "description": "A floating glass tab bar for a monochrome running app: morphing icons, a stretching lens, rolling badges, an arc menu and four tabs that blur, count and draw in.",
   "tags": [

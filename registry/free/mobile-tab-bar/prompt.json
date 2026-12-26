@@ -116,7 +116,8 @@
     "barEntrance": "bar and centre action rise 36pt on spring 260/28 at first view"
   },
   "responsive": {
-    "width": "360–430pt; slots are measured with onLayout so the lens and arc scale with the bar; route rows narrow their elevation chart under 380pt"
+    "width": "360–430pt; slots are measured with onLayout so the lens and arc scale with the bar; route rows narrow their elevation chart under 380pt",
+    "tablet": "from 600pt: a 460pt bar floating in the middle, screens centred at 720pt; from 960pt: every screen in two columns up to 1120pt; measured with onLayout on the root"
   },
   "accessibility": [
     "Tabs use accessibilityRole tab with selected state and a label that includes the badge count",

@@ -3,6 +3,7 @@
   "name": "Health Summary Rings",
   "tier": "free",
   "platform": "mobile",
+  "tablet": true,
   "category": "mobile",
   "description": "A monochrome React Native health summary: activity rings that draw in and lap past 100%, figures that count up from a blur, drawn charts and a gliding week picker.",
   "tags": [

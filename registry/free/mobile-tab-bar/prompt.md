@@ -49,5 +49,9 @@ Build a floating glass tab bar for a fictional running app in React Native, usin
 - Tabs: `accessibilityRole="tab"`, `accessibilityState={{ selected }}`, a label that includes the badge count ("Club, 3 new").
 - Centre action: `role="button"`, label "Start an activity"/"Close quick actions", `expanded` state. The scrim is a labelled close button. The toast is a polite live region. Charts carry a text label (daily distances, streak). Icons are SVG and hidden from screen readers.
 
+**Tablets**
+- The bar never stretches: from 600pt wide it is 460pt, centred, with the raised action and its arc unchanged. The toast is 400pt, centred at the top.
+- The screens behind it use the room. Upright, one centred column up to 720pt with 92pt day bars and a 210pt map. From 960pt, two equal columns up to 1120pt: week, pace and streak beside the last run and what's next; the featured route beside saved routes; the club's goal beside its table; the profile beside personal bests. Measure the component's own box, never the window.
+
 **Don't**
 - No colour for decoration: no gradient hero card, no tinted backgrounds, no coloured avatars, no second accent. No flat translucent grey bar, no icon fonts or emoji, no tab content that pops in unanimated, no indicator that teleports, nothing that bounces more than once.

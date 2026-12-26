@@ -59,7 +59,8 @@
   },
   "responsive": {
     "width": "measured with onLayout; designed for 360-430pt",
-    "height": "compact layout under 760pt (card 304pt, title 28pt); sun and moon clamp below the top bar; never hard-codes the device height"
+    "height": "compact layout under 760pt (card 304pt, title 28pt); sun and moon clamp below the top bar; never hard-codes the device height",
+    "tablet": "from 600pt: 520pt card centred 48pt above the bottom, scene drawn 1.6 times larger behind it, chips aligned with the card's edges; measured with onLayout"
   },
   "accessibility": [
     "Back, Skip and the main button have accessibilityRole button, labels and state; main button disabled once planted",

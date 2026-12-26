@@ -138,7 +138,8 @@
     "swap": "values and footers crossfade with a 4pt rise when they change"
   },
   "responsive": {
-    "width": "360–430pt; time chips align to the text column from 380pt and take the full row below that"
+    "width": "360–430pt; time chips align to the text column from 380pt and take the full row below that",
+    "tablet": "from 600pt: one column of 680pt; from 960pt: two columns up to 1080pt; the delete sheet is a centred 420pt dialog on both; measured with onLayout on the root"
   },
   "accessibility": [
     "Switches use role switch with checked state; the whole row also toggles",

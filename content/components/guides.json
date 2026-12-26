@@ -6355,5 +6355,37 @@
       "mobile-settings"
     ],
     "updated": "2026-12-26"
+  },
+  "mobile-app-notebook": {
+    "useWhen": "People write and draw by hand in your React Native app, on a tablet with a pencil or on a phone with a finger.",
+    "avoidWhen": "You only need typed notes or a single signature. A text field, or a small box to sign in, asks much less of the device.",
+    "integration": [
+      "Pass `notebooks` with each page's strokes as points with pressure. They are read once, when the app mounts.",
+      "Save from `onSavePage`. It is called after every finished change, and a rejection marks the page Not saved without taking the ink away.",
+      "Delete for good only in `onDelete`. It is called once Undo has passed, or when the app closes.",
+      "Try it with a real pencil on your slowest tablet before release. Ink width follows pressure where the touch reports it, and speed where it does not."
+    ],
+    "related": [
+      "mobile-journal-prompt",
+      "mobile-review-annotations",
+      "mobile-file-preview"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-app-inspection": {
+    "useWhen": "Someone walks a site with your React Native app, checks it room by room, records faults on a plan and signs a report, often without signal.",
+    "avoidWhen": "You have a short list to tick with no plan, photos or signature. A packing list or a day planner covers that.",
+    "integration": [
+      "Pass `sites` with each plan as SVG paths on a 360 by 300 sheet, and its rooms as boxes. Pins and checks hang on those rooms.",
+      "Connect your camera with `takePhoto` and `renderPhoto`. Without them, sample drawings stand in.",
+      "Set `online` from the device's connection. Changes wait in order while it is false, and a rejection from `onChange` keeps the change marked Not sent.",
+      "Store what `onFinish` gives you: the answers, the faults with their marks, and the signature as an SVG path."
+    ],
+    "related": [
+      "mobile-offline-outbox",
+      "mobile-attachment-tray",
+      "mobile-review-annotations"
+    ],
+    "updated": "2026-12-26"
   }
 }

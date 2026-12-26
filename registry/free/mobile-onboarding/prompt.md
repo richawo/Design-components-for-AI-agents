@@ -61,6 +61,10 @@ Build a four-step onboarding pager in React Native for a fictional focus app, "g
 - The copy area is `adjustable`, labelled with the current title and body, value "Step n of 4", with increment/decrement actions.
 - Count-ups expose the final value as their label. Decorative SVG sits in `aria-hidden` wrappers. The planted state is announced.
 
+**Tablets**
+- From 600pt wide the card stops growing: 520pt wide, centred, 48pt clear of the bottom edge, with the chips hanging from its edges. The land still fills the whole screen behind it.
+- The scene is drawn 1.6 times larger there: ridge height and wavelength, trees, sun and moon, and their altitude. The ridges sit 150pt and 60pt above the card's top edge and 28pt below it, so the nearest passes behind the card. Stars grow in number, not size. Paging still travels the measured width. Never stretch the card or its button across a tablet.
+
 **Don't**
 - No colour beyond the one accent: no tinted skies, coloured washes or rainbow chips.
 - No Lottie, images, emoji, icon packs, Reanimated or gesture-handler.

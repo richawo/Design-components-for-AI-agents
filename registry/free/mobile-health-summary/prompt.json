@@ -146,7 +146,8 @@
   },
   "responsive": {
     "width": "360–430pt; rings fixed at 264pt, centred; cards flex; week columns divide the bar width",
-    "height": "never hard-coded; content scrolls"
+    "height": "never hard-coded; content scrolls",
+    "tablet": "from 600pt: centred, 720pt at most, dial drawn 1.5 times larger, 120pt charts; from 960pt: rings beside the cards, 1120pt at most; measured from the component's own box"
   },
   "accessibility": [
     "week days are tabs with selected and disabled state",
