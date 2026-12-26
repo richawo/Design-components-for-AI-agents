@@ -65,3 +65,5 @@ Design for AI isn't meant for children under 13.
 ## Changes
 
 If we change this page in a way that matters, we'll email account holders first.
+
+If a translation differs, the English version applies.

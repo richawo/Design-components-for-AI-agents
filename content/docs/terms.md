@@ -65,6 +65,8 @@ If we change these terms in a way that matters, we'll email licence holders at l
 
 These terms follow the law of England and Wales. If you're a consumer, you also keep the protection of the law where you live.
 
+If a translation differs, the English version applies.
+
 ## Contact
 
 Yaps AI Ltd is registered in England and Wales, company number 17112797. Registered office: 128 City Road, London, EC1V 2NX, United Kingdom. Email [hello@yaps.ai](mailto:hello@yaps.ai).
