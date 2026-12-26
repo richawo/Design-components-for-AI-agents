@@ -42,3 +42,5 @@ Build a mention field in React + Tailwind CSS v4 with `motion/react`. Dark and m
 - Don’t anchor the list to the field’s top or bottom. It follows the caret.
 
 The editor, title, placeholder and atomic tokens select their direction from their contents, preserving stored handles and the active caret.
+
+**Touch.** On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus.

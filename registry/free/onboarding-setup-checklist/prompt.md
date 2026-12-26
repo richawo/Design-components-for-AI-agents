@@ -29,3 +29,7 @@ Enter the whole checklist with opacity and an 8px rise over 320ms. Draw the ring
 Supply stable unique task IDs. Use defaultCompleted for a local checklist, or completed with onChange for host acknowledgement. onChange receives an independent normalized ID array synchronously. Perform setup work and persistence in the host; the checkbox records completion and does not run an external action.
 
 Use the source dark/light palettes, visible focus and 320/390/768/1024/1440/1920px container layouts.
+
+## Touch
+
+On a touch screen (`pointer: coarse`): small controls keep their drawn size but answer to a finger over a larger invisible area.

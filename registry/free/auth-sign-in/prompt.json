@@ -77,7 +77,8 @@
   },
   "responsive": {
     "390px": "three SSO buttons still fit with labels; 24px card padding; 16px inputs",
-    "1440px": "card centred on black, 32px padding"
+    "1440px": "card centred on black, 32px padding",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "form noValidate with type=email, autocomplete=username and current-password, inputMode=email, autocapitalize=none",

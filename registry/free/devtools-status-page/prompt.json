@@ -40,7 +40,8 @@
   "responsive": {
     "container": "the headline stays beside the status word; the email and button share a row",
     "bars": "90 integer columns and a 1px gap; a narrow track wraps into two or three equal rows of 8px stitches, packed tight so the phone card is the same height as the desktop card, and the page never scrolls sideways",
-    "overflow": "names truncate; the day sentence wraps inside the row"
+    "overflow": "names truncate; the day sentence wraps inside the row",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "Each row is one slider named with the component, with aria-valuetext for the day under the pointer",

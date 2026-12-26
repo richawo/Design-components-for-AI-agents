@@ -1257,7 +1257,7 @@ function DestinationEditor({
               setV(e.target.value);
               setErr(null);
             }}
-            className="h-11 w-full min-w-0 rounded-[11px] bg-[var(--otp-cell-filled)] px-3.5 text-[16px] text-[var(--otp-ink)] outline-none selection:bg-[color-mix(in_srgb,var(--otp-ink)_22%,transparent)] @sm:text-[15px]"
+            className="h-11 w-full min-w-0 rounded-[11px] bg-[var(--otp-cell-filled)] px-3.5 text-[16px] text-[var(--otp-ink)] outline-none selection:bg-[color-mix(in_srgb,var(--otp-ink)_22%,transparent)] @sm:text-[15px] pointer-coarse:text-base"
           />
         </div>
         <button

@@ -264,7 +264,7 @@ function PeriodSwitch({ periods, value, onChange, layoutId }: { periods: Breakdo
             aria-checked={on}
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(p.key)}
-            className={`relative h-full min-w-11 rounded-md px-3 font-mono text-[11.5px] font-medium tracking-[0.06em] transition-[color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--cb-ink)] active:scale-[0.97] ${
+            className={`relative h-full pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-2 min-w-11 rounded-md px-3 font-mono text-[11.5px] font-medium tracking-[0.06em] transition-[color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--cb-ink)] active:scale-[0.97] ${
               on ? "text-[var(--cb-ink)]" : "text-[var(--cb-faint)] hover:text-[var(--cb-ink)]"
             }`}
           >

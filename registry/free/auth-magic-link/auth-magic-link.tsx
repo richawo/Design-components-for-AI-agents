@@ -659,7 +659,7 @@ function FormView({
                   onBlurCheck();
                   if (live) setShown(live);
                 }}
-                className="h-11 w-full min-w-0 rounded-[11px] bg-transparent px-3.5 text-[16px] text-[var(--ml-ink)] outline-none selection:bg-[color-mix(in_srgb,var(--ml-ink)_22%,transparent)] placeholder:text-[var(--ml-placeholder)] @sm:text-[15px]"
+                className="h-11 w-full min-w-0 rounded-[11px] bg-transparent px-3.5 text-[16px] text-[var(--ml-ink)] outline-none selection:bg-[color-mix(in_srgb,var(--ml-ink)_22%,transparent)] placeholder:text-[var(--ml-placeholder)] @sm:text-[15px] pointer-coarse:text-base"
               />
             </div>
           </div>
@@ -717,7 +717,7 @@ function FormView({
       <motion.p {...enter(play, at(5), reduce)} className="mt-6 text-center text-[13.5px] leading-5">
         <a
           href={alternateHref}
-          className={`rounded-sm text-[var(--ml-muted)] underline decoration-[var(--ml-line)] underline-offset-[3px] transition-[color,text-decoration-color] duration-150 hover:text-[var(--ml-ink)] hover:decoration-[var(--ml-focus)] ${focusRing}`}
+          className={`pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:-inset-x-2 pointer-coarse:before:-inset-y-3 rounded-sm text-[var(--ml-muted)] underline decoration-[var(--ml-line)] underline-offset-[3px] transition-[color,text-decoration-color] duration-150 hover:text-[var(--ml-ink)] hover:decoration-[var(--ml-focus)] ${focusRing}`}
         >
           {alternateLabel}
         </a>

@@ -40,3 +40,5 @@ Build a passwordless “magic link” sign-in card in React + Tailwind CSS v4 + 
 
 **Don’t**
 - No paper-plane clichés, no confetti, no generic “Email sent!” toast, no `mailto:` button pretending to open someone’s inbox, and no hard cut between the two states.
+
+**Touch.** On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus. Small controls keep their drawn size but answer to a finger over a larger invisible area.

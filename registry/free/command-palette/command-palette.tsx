@@ -656,7 +656,7 @@ export function CommandPalette({
               <button
                 type="button"
                 onClick={close}
-                className={`hidden h-7 items-center rounded-[6px] border border-[var(--cp-line)] px-2 font-mono text-[11px] text-[var(--cp-muted)] transition-[background-color,color] duration-150 hover:bg-[var(--cp-hover)] hover:text-[var(--cp-ink)] active:translate-y-px @lg:inline-flex ${focusRing}`}
+                className={`hidden h-7 pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:-inset-x-2 pointer-coarse:before:-inset-y-2 items-center rounded-[6px] border border-[var(--cp-line)] px-2 font-mono text-[11px] text-[var(--cp-muted)] transition-[background-color,color] duration-150 hover:bg-[var(--cp-hover)] hover:text-[var(--cp-ink)] active:translate-y-px @lg:inline-flex ${focusRing}`}
               >
                 esc
               </button>

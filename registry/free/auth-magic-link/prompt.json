@@ -66,7 +66,8 @@
   },
   "responsive": {
     "390px": "24px card padding, copy wraps to two centred lines, back + resend share one row",
-    "1440px": "card centred on black with demo controls under it"
+    "1440px": "card centred on black with demo controls under it",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus. Small controls keep their drawn size but answer to a finger over a larger invisible area."
   },
   "accessibility": [
     "form noValidate, type=email, autocomplete=email, inputMode=email",

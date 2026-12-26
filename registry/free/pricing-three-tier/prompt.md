@@ -39,3 +39,5 @@ Build a three-plan pricing component in React + Tailwind CSS v4 with `motion/rea
 - No headline, eyebrow or marketing copy inside the component.
 - No emerald glow, tinted gradient on the featured card, gradient text or coloured checks.
 - No three identical cards: the featured one differs in light and lift, not hue.
+
+**Touch.** On a touch screen (`pointer: coarse`): small controls keep their drawn size but answer to a finger over a larger invisible area.

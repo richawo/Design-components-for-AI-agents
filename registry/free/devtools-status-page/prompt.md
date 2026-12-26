@@ -44,3 +44,5 @@ Build a public status page in React 19 + Tailwind CSS v4 (with `@container` quer
 - Don't capture the pointer on a vertical drag. That gesture scrolls the page.
 - Don't let the subscribe button change width when the check appears.
 - Don't pulse the status dot.
+
+**Touch.** On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus.

@@ -33,3 +33,5 @@ Build the action row that sits under an AI reply in React 19 + Tailwind CSS v4 +
 
 **Don't**
 - No sparkle icon, no gradient, no glow, no coloured icon per action, no labels under the icons, no toast for "Copied". Don't hide the version counter or a chosen rating on mouse-out. Don't swap the copy icon with a cut, don't let the row change height between states, and never make the reason popover required to rate.
+
+**Touch.** On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus.

@@ -46,7 +46,8 @@
       1440,
       1920
     ],
-    "rules": "Wrap long copy; stack secondary details inside narrow containers; keep any horizontal scrolling local and keyboard accessible."
+    "rules": "Wrap long copy; stack secondary details inside narrow containers; keep any horizontal scrolling local and keyboard accessible.",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "Use native buttons and form controls with visible 2px focus rings.",

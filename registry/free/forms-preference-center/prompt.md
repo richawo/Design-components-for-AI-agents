@@ -31,3 +31,7 @@ Provide stable option IDs. Use defaultValue for local drafts, or value with onCh
 Use the source dark/light palettes, the embedded control kit, 44px interaction areas and 320/390/768/1024/1440/1920px container layouts.
 
 Select natural text direction for complete headings, labels, descriptions, feedback and entered values. Keep the page layout direction and all saved callback data intact.
+
+## Touch
+
+On a touch screen (`pointer: coarse`): small controls keep their drawn size but answer to a finger over a larger invisible area.

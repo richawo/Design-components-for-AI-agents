@@ -31,3 +31,5 @@ Build a share-access panel in React + Tailwind CSS v4 with `motion/react` and `l
 
 **Don’t**
 - No modal-in-a-modal for roles, no coloured role badges, no avatar photos, no silent failure for bad emails, no removal without Undo, no Copy button that changes width.
+
+**Touch.** On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus.

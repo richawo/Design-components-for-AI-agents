@@ -63,7 +63,8 @@
   "responsive": {
     "container": "short environment labels and 44px controls below @lg; full names from @lg; import beside the chips and 32px chips from @2xl; list scrolls inside 28rem from @lg",
     "rows": "stacked key, value and equal-width scopes below @lg; one grid row from @lg",
-    "overflow": "keys truncate; long values wrap after :// or @ so a masked host stays whole; nothing scrolls the page sideways"
+    "overflow": "keys truncate; long values wrap after :// or @ so a masked host stays whole; nothing scrolls the page sideways",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "Environment control is a radiogroup of radios",

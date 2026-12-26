@@ -236,7 +236,7 @@ export function ChartPortfolio({
       <div
         ref={wrapRef}
         data-demo="plot"
-        className="relative mt-6 touch-none select-none rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-(--cp-ink)/30"
+        className="relative mt-6 touch-pan-y select-none rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-(--cp-ink)/30"
         style={{ height: h }}
         tabIndex={0}
         role="img"

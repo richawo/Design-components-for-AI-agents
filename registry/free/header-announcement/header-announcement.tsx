@@ -65,8 +65,8 @@ const THEMES = {
   dark: {
     strip: "relative overflow-hidden text-white",
     stripEdge: "@container border-b border-white/[0.08]",
-    dismiss: "relative z-10 flex size-11 items-center justify-center rounded-lg text-white/65 outline-none transition-[color,background-color,transform] duration-150 hover:bg-white/[0.06] hover:text-white active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-white/70 @2xl:size-7 @2xl:rounded-md",
-    segment: "group flex h-6 w-6 items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-white/70",
+    dismiss: "relative z-10 flex size-11 items-center justify-center rounded-lg text-white/65 outline-none transition-[color,background-color,transform] duration-150 hover:bg-white/[0.06] hover:text-white active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-white/70 @2xl:size-7 @2xl:rounded-md pointer-coarse:before:absolute pointer-coarse:before:-inset-1.5",
+    segment: "group flex h-6 w-6 pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-2 items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-white/70",
     segmentTrack: "relative block h-[3px] w-4 origin-left overflow-hidden rounded-full bg-white/[0.16] transition-colors duration-150 group-hover:bg-white/30",
     fillPaused: "bg-white/55",
     fillRunning: "bg-white/90",
@@ -86,8 +86,8 @@ const THEMES = {
   light: {
     strip: "relative overflow-hidden text-[#171719]",
     stripEdge: "@container border-b border-[#171719]/[0.09]",
-    dismiss: "relative z-10 flex size-11 items-center justify-center rounded-lg text-[#171719]/65 outline-none transition-[color,background-color,transform] duration-150 hover:bg-[#171719]/[0.06] hover:text-[#171719] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-[#171719]/70 @2xl:size-7 @2xl:rounded-md",
-    segment: "group flex h-6 w-6 items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#171719]/70",
+    dismiss: "relative z-10 flex size-11 items-center justify-center rounded-lg text-[#171719]/65 outline-none transition-[color,background-color,transform] duration-150 hover:bg-[#171719]/[0.06] hover:text-[#171719] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-[#171719]/70 @2xl:size-7 @2xl:rounded-md pointer-coarse:before:absolute pointer-coarse:before:-inset-1.5",
+    segment: "group flex h-6 w-6 pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-2 items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#171719]/70",
     segmentTrack: "relative block h-[3px] w-4 origin-left overflow-hidden rounded-full bg-[#171719]/[0.14] transition-colors duration-150 group-hover:bg-[#171719]/30",
     fillPaused: "bg-[#171719]/50",
     fillRunning: "bg-[#171719]/90",

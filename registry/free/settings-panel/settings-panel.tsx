@@ -278,7 +278,7 @@ function enter(play: boolean, delay: number, reduce: boolean) {
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sp-ink)]";
 const fieldCls =
-  "h-10 pointer-coarse:h-11 w-full rounded-lg border border-[var(--sp-fieldLine)] bg-[var(--sp-field)] px-3 text-[14px] text-[var(--sp-ink)] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--sp-faint)] hover:border-[var(--sp-ink)] focus:border-[var(--sp-ink)] focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--sp-ink)_10%,transparent)]";
+  "h-10 pointer-coarse:h-11 w-full rounded-lg border border-[var(--sp-fieldLine)] bg-[var(--sp-field)] px-3 text-[14px] pointer-coarse:text-base text-[var(--sp-ink)] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--sp-faint)] hover:border-[var(--sp-ink)] focus:border-[var(--sp-ink)] focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--sp-ink)_10%,transparent)]";
 
 /* ------------------------------------------------------------------ */
 /* Hooks                                                                */
@@ -519,7 +519,7 @@ function TextField({ id, value, onChange, placeholder, prefix, describedBy }: { 
         onChange={(e) => onChange(e.target.value)}
         aria-describedby={describedBy}
         spellCheck={false}
-        className="h-full min-w-0 flex-1 bg-transparent pr-3 font-mono text-[12.5px] text-[var(--sp-ink)] outline-none"
+        className="h-full min-w-0 flex-1 bg-transparent pr-3 font-mono text-[12.5px] text-[var(--sp-ink)] outline-none pointer-coarse:text-base"
       />
     </div>
   );

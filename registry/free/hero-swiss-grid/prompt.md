@@ -53,3 +53,5 @@ Build a Swiss (International Typographic Style) conference hero in React + Tailw
 
 **Press feel**
 - Buttons and links press to 0.97, index rows to 0.99, in 150ms, springing back on release. Colour and transform share one transition so nothing snaps. Hover changes are a single step, and focus rings appear instantly.
+
+**Touch.** On a touch screen (`pointer: coarse`): small controls keep their drawn size but answer to a finger over a larger invisible area.

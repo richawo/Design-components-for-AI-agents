@@ -50,6 +50,10 @@ const CSS = `
 .sc-ctl-check > input:disabled { cursor: not-allowed; }
 .sc-ctl-check:has(> input:disabled) { opacity: 0.4; }
 .sc-ctl-check:has(> input:active:not(:disabled)) { transform: scale(0.88); }
+/* A finger gets 38px around the 18px box. The drawing stays put. */
+@media (pointer: coarse) {
+  .sc-ctl-check > input::before { content: ""; position: absolute; inset: -10px; }
+}
 .sc-ctl-check > svg {
   grid-area: 1 / 1;
   width: 100%;

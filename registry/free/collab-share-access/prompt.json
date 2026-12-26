@@ -44,7 +44,8 @@
   },
   "responsive": {
     "320": "Invite button under the field; long names and emails truncate",
-    "768+": "Invite beside the field; menus anchored to their trigger"
+    "768+": "Invite beside the field; menus anchored to their trigger",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "menu triggers: aria-haspopup=listbox, aria-expanded, aria-label naming the person",

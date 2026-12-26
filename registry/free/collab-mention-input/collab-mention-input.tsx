@@ -524,7 +524,7 @@ export function CollabMentionInput({
           className="relative mx-5 mb-4 rounded-xl border border-[var(--mi-line)] bg-[var(--mi-sunken)] @md:mx-6"
         >
           {empty && (
-            <span aria-hidden="true" dir="auto" className="pointer-events-none absolute left-4 top-3 text-[15px] leading-[1.65] text-[var(--mi-faint)]">
+            <span aria-hidden="true" dir="auto" className="pointer-events-none absolute left-4 top-3 text-[15px] leading-[1.65] pointer-coarse:text-base text-[var(--mi-faint)]">
               {placeholder}
             </span>
           )}
@@ -556,7 +556,7 @@ export function CollabMentionInput({
               // Wait a tick so a click on a suggestion (which blurs the field) still lands.
               window.setTimeout(() => setQuery(null), 120);
             }}
-            className={`min-h-[9.5rem] whitespace-pre-wrap px-4 py-3 text-[var(--mi-muted)] caret-[var(--mi-ink)] outline-none selection:bg-[color-mix(in_srgb,var(--mi-accent)_35%,transparent)] ${voice === "serif" ? "font-serif text-[17px] leading-[1.55]" : "text-[15px] leading-[1.65]"} ${FOCUS_RING}`}
+            className={`min-h-[9.5rem] whitespace-pre-wrap px-4 py-3 text-[var(--mi-muted)] caret-[var(--mi-ink)] outline-none selection:bg-[color-mix(in_srgb,var(--mi-accent)_35%,transparent)] ${voice === "serif" ? "font-serif text-[17px] leading-[1.55]" : "text-[15px] leading-[1.65] pointer-coarse:text-base"} ${FOCUS_RING}`}
           />
           <AnimatePresence key={reduce ? "reduced" : "full"}>
             {query && (

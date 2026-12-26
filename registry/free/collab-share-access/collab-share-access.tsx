@@ -716,7 +716,7 @@ export function CollabShareAccess({
                   aria-label="Emails to invite"
                   aria-describedby={`${uid}-hint`}
                   aria-invalid={problems.length > 0}
-                  className="h-8 min-w-[6rem] flex-1 bg-transparent px-1.5 text-[14px] text-[var(--sa-ink)] outline-none placeholder:text-[var(--sa-faint)]"
+                  className="h-8 min-w-[6rem] flex-1 bg-transparent px-1.5 text-[14px] text-[var(--sa-ink)] outline-none placeholder:text-[var(--sa-faint)] pointer-coarse:text-base"
                 />
               </div>
               <Menu<ShareRole> value={role} options={ROLE_OPTIONS} onChange={setRole} label="Role for new invites" trigger={<span>{ROLE_LABEL[role]}</span>} demo="invite-role" />
@@ -818,7 +818,7 @@ export function CollabShareAccess({
                       transition={{ duration: 0.22, ease: EASE_OUT }}
                       className="flex items-center"
                     >
-                      <span className="text-[13px] text-[var(--sa-faint)]" aria-hidden="true">
+                      <span className="text-[13px] text-[var(--sa-faint)] pointer-coarse:@max-sm:hidden" aria-hidden="true">
                         ·
                       </span>
                       <Menu<ShareRole>

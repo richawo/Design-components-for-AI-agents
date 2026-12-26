@@ -423,7 +423,7 @@ function Field({
         inputMode={inputMode}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1.5 h-11 w-full rounded-[10px] bg-(--pay-raised) px-3 text-[14px] text-(--pay-ink) shadow-[inset_0_0_0_1px_var(--pay-line)] outline-none placeholder:text-(--pay-muted) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--pay-ink)"
+        className="mt-1.5 h-11 w-full rounded-[10px] bg-(--pay-raised) px-3 text-[14px] text-(--pay-ink) shadow-[inset_0_0_0_1px_var(--pay-line)] outline-none placeholder:text-(--pay-muted) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--pay-ink) pointer-coarse:text-base"
       />
     </label>
   );

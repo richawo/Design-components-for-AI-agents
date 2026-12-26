@@ -253,7 +253,7 @@ function SecondaryLink({ link }: { link: Link }) {
       href={link.href}
       data-demo="secondary"
       {...hot}
-      className={`text-[15px] font-medium underline decoration-1 underline-offset-[5px] transition-[color,transform] duration-150 data-[hot=true]:text-(--sg-accent) active:scale-[0.97] ${FOCUS}`}
+      className={`pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:-inset-x-2 pointer-coarse:before:-inset-y-2.5 text-[15px] font-medium underline decoration-1 underline-offset-[5px] transition-[color,transform] duration-150 data-[hot=true]:text-(--sg-accent) active:scale-[0.97] ${FOCUS}`}
     >
       {link.label}
     </a>

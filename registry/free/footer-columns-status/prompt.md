@@ -44,3 +44,5 @@ Each column is a `nav` labelled by its heading. Disclosure buttons carry `aria-e
 - Don't let the light cross hairlines as one blob; the clipping is the point.
 - Don't make the status dot ping like an alarm when everything is fine.
 - Don't use a native `<select>` for locale or a checkbox toggle for a three-way theme.
+
+**Touch.** On a touch screen (`pointer: coarse`): small controls keep their drawn size but answer to a finger over a larger invisible area.

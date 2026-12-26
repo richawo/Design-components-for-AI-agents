@@ -45,3 +45,5 @@ Build a slim, monochrome announcement strip that sits above a site header, in Re
 - Don't loop the shimmer or pulse the badge.
 
 Each announcement slide has an instance-scoped ID that includes its message ID. A leaving slide becomes inert and aria-hidden immediately, so its link cannot stay in the tab order or compete with the new slide while fading.
+
+**Touch.** On a touch screen (`pointer: coarse`): small controls keep their drawn size but answer to a finger over a larger invisible area.

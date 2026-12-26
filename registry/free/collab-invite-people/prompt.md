@@ -33,3 +33,5 @@ Build an invite panel in React + Tailwind CSS v4 with `motion/react` and `lucide
 - Don’t drop invalid addresses on the floor. Don’t close a role menu on blur in a way that eats the option click.
 
 Sending and withdrawing need host callbacks. Await their acknowledgement before moving drafts into Pending or removing pending invitations. Reject failed requests with quiet inline feedback and retain their data. Prevent overlapping actions; the default demo explicitly provides simulated callbacks.
+
+**Touch.** On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus.

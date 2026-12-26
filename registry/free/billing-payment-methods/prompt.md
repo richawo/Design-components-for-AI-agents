@@ -37,3 +37,7 @@ Set default, Remove, Undo, Cancel and Add are buttons. The subtitle is a polite 
 ## Don’t
 
 Don’t draw Visa, Mastercard or any other network mark. Don’t use a toast library for undo. Don’t make Remove red. Don’t disable Add: an incomplete form explains itself when submitted, and a complete one is the accent.
+
+## Touch
+
+On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus.

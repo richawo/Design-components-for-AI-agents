@@ -24,3 +24,5 @@ Build a ranked channel breakdown in React + Tailwind CSS v4 with `motion/react` 
 
 **Don’t**
 - No donut, no rainbow of channel colours, no glow. No re-staggering rows on every switch: rows move, they don’t re-enter. No proportional figures.
+
+**Touch.** On a touch screen (`pointer: coarse`): small controls keep their drawn size but answer to a finger over a larger invisible area.

@@ -73,7 +73,8 @@
   },
   "responsive": {
     "narrow": "4-col grid, quarter circle above the headline (cols 3-4), headline 19cqi, index rows stack speaker/time",
-    "@3xl+": "12-col grid as specified"
+    "@3xl+": "12-col grid as specified",
+    "touch": "On a touch screen (pointer: coarse): small controls keep their drawn size but answer to a finger over a larger invisible area."
   },
   "accessibility": [
     "h1 headline",

@@ -87,7 +87,8 @@
   },
   "responsive": {
     "390": "fields and segmented controls full width under their labels; switches stay inline",
-    "680": "two-column field rows"
+    "680": "two-column field rows",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "role=switch with aria-checked, labelled and described by the row",

@@ -65,7 +65,8 @@
   },
   "responsive": {
     "390": "deltas hidden below @sm; card padding 16px",
-    "wide": "deltas shown; padding 24px"
+    "wide": "deltas shown; padding 24px",
+    "touch": "On a touch screen (pointer: coarse): small controls keep their drawn size but answer to a finger over a larger invisible area."
   },
   "accessibility": [
     "period switch is a radiogroup with arrow keys",

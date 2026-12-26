@@ -45,3 +45,5 @@ Build a six-digit one-time-code verification card in React + Tailwind CSS v4 + `
 Require an explicit verifier before enabling code entry. Missing resend and destination callbacks disable their actions, and only acknowledged host callbacks can claim a code was sent or verified. Prevent concurrent verification or resend calls, retain the code on connection failure and ignore acknowledgements after unmount. Keep all simulated callbacks in the default demo.
 
 During input-method composition, preserve the draft and caret. Leave composing keys to the input method and defer verification until composition commits; the final input event must not duplicate that submission.
+
+**Touch.** On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus.

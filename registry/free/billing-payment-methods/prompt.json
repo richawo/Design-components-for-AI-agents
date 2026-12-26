@@ -54,7 +54,8 @@
   },
   "responsive": {
     "390": "the two cards stack; the number stays one line; Set default and Remove stay on one row",
-    "1440": "the two cards sit side by side inside the 560px panel"
+    "1440": "the two cards sit side by side inside the 560px panel",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "Set default, Remove, Undo, Cancel and Add are buttons",

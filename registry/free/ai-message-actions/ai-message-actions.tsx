@@ -469,7 +469,7 @@ function ReasonPopover({ author, reasons, reduce, onSend, onClose }: ReasonPopov
         onChange={(e) => setNote(e.target.value)}
         rows={2}
         placeholder="Anything else? (optional)"
-        className="mt-3 block w-full resize-none rounded-[10px] border border-[var(--ma-pop-line)] bg-[var(--ma-field)] px-3 py-2 text-[13px] leading-[1.5] text-[var(--ma-ink)] placeholder:text-[var(--ma-faint)] focus-visible:border-[var(--ma-faint)] focus-visible:outline-none"
+        className="mt-3 block w-full resize-none rounded-[10px] border border-[var(--ma-pop-line)] bg-[var(--ma-field)] px-3 py-2 text-[13px] leading-[1.5] text-[var(--ma-ink)] placeholder:text-[var(--ma-faint)] focus-visible:border-[var(--ma-faint)] focus-visible:outline-none pointer-coarse:text-base"
       />
       <div className="mt-3 flex items-center justify-end gap-1.5">
         <button

@@ -495,7 +495,7 @@ export function AiComposerMinimal({
               <div
                 ref={mirrorRef}
                 aria-hidden="true"
-                className="pointer-events-none overflow-hidden break-words whitespace-pre-wrap py-[7px] font-sans text-[15px] leading-[22px] tracking-[-0.005em]"
+                className="pointer-events-none overflow-hidden break-words whitespace-pre-wrap py-[7px] font-sans text-[15px] leading-[22px] tracking-[-0.005em] pointer-coarse:text-base"
                 style={{ color: "var(--cc-ink)", maxHeight: fieldMaxHeight }}
               >
                 {renderText(value.slice(0, caret), known, "p")}
@@ -528,7 +528,7 @@ export function AiComposerMinimal({
                 onKeyDown={onKeyDown}
                 onFocus={() => setKeyboardFocus(lastInput.current === "keyboard")}
                 onBlur={() => setKeyboardFocus(false)}
-                className="absolute inset-0 w-full resize-none overflow-y-auto bg-transparent py-[7px] font-sans text-[15px] leading-[22px] tracking-[-0.005em] break-words outline-none [scrollbar-width:none] placeholder:text-[color:var(--cc-faint)] [&::-webkit-scrollbar]:hidden"
+                className="absolute inset-0 w-full resize-none overflow-y-auto bg-transparent py-[7px] font-sans text-[15px] leading-[22px] tracking-[-0.005em] pointer-coarse:text-base break-words outline-none [scrollbar-width:none] placeholder:text-[color:var(--cc-faint)] [&::-webkit-scrollbar]:hidden"
                 style={{ color: "transparent", caretColor: "var(--cc-ink)" }}
               />
             </div>

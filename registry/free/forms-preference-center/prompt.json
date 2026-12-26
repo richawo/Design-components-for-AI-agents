@@ -45,7 +45,8 @@
       1440,
       1920
     ],
-    "rules": "Wrap long copy; stack secondary details inside narrow containers; keep any horizontal scrolling local and keyboard accessible."
+    "rules": "Wrap long copy; stack secondary details inside narrow containers; keep any horizontal scrolling local and keyboard accessible.",
+    "touch": "On a touch screen (pointer: coarse): small controls keep their drawn size but answer to a finger over a larger invisible area."
   },
   "accessibility": [
     "Use native buttons and form controls with visible 2px focus rings. Pending Save retains focus with aria-busy/aria-disabled and a synchronous duplicate-request guard; only a missing handler natively disables it. Rejection retains the same focused retry target.",

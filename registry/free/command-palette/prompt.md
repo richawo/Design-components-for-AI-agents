@@ -41,3 +41,5 @@ Build a ⌘K command palette in React + Tailwind CSS (v4), using `motion/react` 
 - No fake app, sidebar or skeleton behind the palette. No glass panel (the scrim may blur), no gradient border, no sparkle "Ask AI" row.
 - No coloured icon tiles or a colour per group. Don't highlight matches with bold or colour alone; the highlighter is the idea.
 - Don't drop the palette in as one block, and don't move focus into the list.
+
+**Touch.** On a touch screen (`pointer: coarse`): small controls keep their drawn size but answer to a finger over a larger invisible area.

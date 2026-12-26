@@ -331,6 +331,8 @@ const stepperCss = `
 @media (pointer: coarse) {
   .ns-ctl-stepper { height: 44px; }
   .ns-ctl-stepper > button { width: 44px; }
+  /* Under 16px, iPhones and iPads zoom the page when the field takes focus. */
+  .ns-ctl-stepper > input { font-size: max(16px, 1em); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ns-ctl-stepper > button > svg { transition: none; transform: none !important; }

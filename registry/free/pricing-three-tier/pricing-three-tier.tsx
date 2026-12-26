@@ -629,7 +629,7 @@ function NoteMarker({ note, uid, hot, onNote }: { note: number; uid: string; hot
         onPointerLeave={() => onNote(null)}
         onFocus={() => onNote(note)}
         onBlur={() => onNote(null)}
-        className={`rounded-[3px] px-0.5 font-mono text-[11px] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-(--pt-ink) ${
+        className={`pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:-inset-x-2.5 pointer-coarse:before:-inset-y-2.5 rounded-[3px] px-0.5 font-mono text-[11px] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-(--pt-ink) ${
           hot ? "bg-(--pt-ink)/10 text-(--pt-ink)" : "text-(--pt-ink)/65 hover:text-(--pt-ink)/70"
         }`}
       >

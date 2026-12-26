@@ -84,7 +84,8 @@
     "failure": "Catch synchronous throws and rejected promises, keep the editable draft, reset to idle, and show configurable errorMessage in a role=alert paragraph described by the field. Ignore stopped, stale or unmounted requests."
   },
   "responsive": {
-    "widths": "Designed at 320, 390, 768, 1024, 1440 and 1920px. The field fills the width, the popover clamps to the field, and under 420px of container width the footer hides the shift-return hint (and the @ and / hints only while generating). No horizontal overflow."
+    "widths": "Designed at 320, 390, 768, 1024, 1440 and 1920px. The field fills the width, the popover clamps to the field, and under 420px of container width the footer hides the shift-return hint (and the @ and / hints only while generating). No horizontal overflow.",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "The field is a textarea labelled Message with aria-autocomplete list; while a menu is open it carries aria-controls, aria-activedescendant and aria-describedby pointing at a visually hidden hint.",

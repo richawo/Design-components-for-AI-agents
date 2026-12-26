@@ -45,7 +45,8 @@
   "responsive": {
     "panel": "min(460px, 100vw - 2rem) wide and at most 100dvh - 2rem tall, centred in the viewport, so it is reachable from a 320px-wide or 560px-tall screen wherever the card sits; the footer is laid out per panel width rather than wrapping",
     "card": "stacks the trigger under the copy below @md",
-    "touch": "every control is at least 44px tall, the trigger and the field included"
+    "touch": "every control is at least 44px tall, the trigger and the field included",
+    "touchTargets": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "behaviour": {
     "match": "Delete enables when the trimmed field equals resourceName; a green check appears at the field's right edge",

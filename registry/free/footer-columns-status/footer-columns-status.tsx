@@ -640,7 +640,7 @@ function LinkColumn({
                 href={l.href}
                 target={l.external ? "_blank" : undefined}
                 rel={l.external ? "noreferrer" : undefined}
-                className={`inline-flex max-w-full items-center gap-2 rounded-[5px] text-[14.5px] tracking-[-0.005em] text-(--fcs-ink)/60 transition-[color] duration-150 group-has-[a:hover]/list:text-(--fcs-ink)/65 group-has-[a:focus-visible]/list:text-(--fcs-ink)/65 hover:text-(--fcs-ink)! focus-visible:text-(--fcs-ink)! active:translate-y-px ${FOCUS} ${
+                className={`pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:-inset-x-3 pointer-coarse:before:inset-y-0 inline-flex max-w-full items-center gap-2 rounded-[5px] text-[14.5px] tracking-[-0.005em] text-(--fcs-ink)/60 transition-[color] duration-150 group-has-[a:hover]/list:text-(--fcs-ink)/65 group-has-[a:focus-visible]/list:text-(--fcs-ink)/65 hover:text-(--fcs-ink)! focus-visible:text-(--fcs-ink)! active:translate-y-px ${FOCUS} ${
                   compact ? "min-h-11" : "min-h-8"
                 }`}
               >

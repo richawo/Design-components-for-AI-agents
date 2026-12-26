@@ -344,7 +344,7 @@ function Menu({
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, transition: { duration: 0.12, ease: EASE_IN } }}
             transition={{ duration: 0.2, ease: EASE_OUT }}
-            className="absolute right-0 z-30 mt-1.5 w-56 origin-top-right rounded-xl border border-[var(--ip-line)] bg-[var(--ip-raised)] p-1 shadow-[var(--ip-pop)]"
+            className="absolute left-0 z-30 mt-1.5 w-56 origin-top-left @md:left-auto @md:right-0 @md:origin-top-right rounded-xl border border-[var(--ip-line)] bg-[var(--ip-raised)] p-1 shadow-[var(--ip-pop)]"
           >
             {options.map((o, i) => {
               const selected = o.value === value;
@@ -758,7 +758,7 @@ export function CollabInvitePeople({
                   aria-label="Email addresses to invite"
                   aria-invalid={problems.length > 0}
                   aria-describedby={`${uid}-hint`}
-                  className="h-9 w-full bg-transparent px-1 text-[14px] text-[var(--ip-ink)] outline-none placeholder:text-[var(--ip-faint)]"
+                  className="h-9 w-full bg-transparent px-1 text-[14px] text-[var(--ip-ink)] outline-none placeholder:text-[var(--ip-faint)] pointer-coarse:text-base"
                 />
               </div>
             </motion.div>

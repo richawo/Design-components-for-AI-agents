@@ -459,7 +459,7 @@ export function StatusPage({
                 setEmail(event.target.value);
                 if (hint) setHint("");
               }}
-              className="h-11 w-full min-w-0 rounded-[9px] bg-transparent px-3 text-[13.5px] text-(--sp-ink) shadow-[inset_0_0_0_1px_var(--sp-line-strong)] transition-shadow duration-150 outline-none placeholder:text-(--sp-faint) hover:shadow-[inset_0_0_0_1px_var(--sp-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sp-ink) disabled:opacity-60 @lg:h-9"
+              className="h-11 w-full min-w-0 rounded-[9px] bg-transparent px-3 text-[13.5px] text-(--sp-ink) shadow-[inset_0_0_0_1px_var(--sp-line-strong)] transition-shadow duration-150 outline-none placeholder:text-(--sp-faint) hover:shadow-[inset_0_0_0_1px_var(--sp-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sp-ink) disabled:opacity-60 @lg:h-9 pointer-coarse:text-base"
             />
             <button
               type="submit"

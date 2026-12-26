@@ -39,3 +39,5 @@ Pending Save and Discard remain native focus targets with aria-disabled and sync
 Stop owned entry blur and translation immediately when the mounted reduced-motion preference changes. Use clear field boundaries in both themes. On coarse pointers, fields, week choices and Save/Discard actions are at least 44px high. On narrow containers, put complete save feedback above the actions and allow error text to wrap.
 
 Select natural text direction for complete headings, labels, descriptions, feedback and entered values. Keep the page layout direction and all saved callback data intact.
+
+**Touch.** On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus.

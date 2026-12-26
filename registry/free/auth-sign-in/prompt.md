@@ -40,3 +40,5 @@ Build an email-and-password sign-in card in React + Tailwind CSS v4 + `motion/re
 
 **Don’t**
 - No glow around the card, no gradient buttons, no green success fill, no floating labels that jump, no generic grey disabled button for the lockout, no `outline-none` on buttons (it kills the focus ring in Tailwind v4), no inline hex outside the palette, no setTimeout left running after unmount.
+
+**Touch.** On a touch screen (`pointer: coarse`): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus.

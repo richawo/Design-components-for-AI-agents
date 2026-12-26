@@ -46,7 +46,8 @@
   "responsive": {
     "narrow": "stacked cards, toggle and saving stacked, cards land as they scroll in",
     "@2xl": "each card two columns",
-    "@5xl": "three columns, featured taller"
+    "@5xl": "three columns, featured taller",
+    "touch": "On a touch screen (pointer: coarse): small controls keep their drawn size but answer to a finger over a larger invisible area."
   },
   "accessibility": [
     "section aria-label \"Pricing plans\"; each card an article labelled by its plan",

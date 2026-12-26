@@ -62,7 +62,8 @@
   "responsive": {
     "320": "the well stays inset, the list clamps to the well width, rows stay 44px and names truncate",
     "390": "the seeded sentence wraps to two or three lines inside the 9.5rem well; the list still opens at the caret",
-    "768+": "the well’s side inset grows from 20px to 24px; the note keeps a comfortable measure inside the 560px card"
+    "768+": "the well’s side inset grows from 20px to 24px; the note keeps a comfortable measure inside the 560px card",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "textbox is multiline, named by the title, with aria-autocomplete, aria-expanded, aria-controls and aria-activedescendant",

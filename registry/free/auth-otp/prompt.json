@@ -74,7 +74,8 @@
   },
   "responsive": {
     "390px": "cells 52px tall and ~44px wide, card padding 24px",
-    "1440px": "cells 56px, card centred on black"
+    "1440px": "cells 56px, card centred on black",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "single input: inputMode=numeric, autocomplete=one-time-code, pattern=[0-9]*, maxLength=6, labelled '6-digit verification code'",

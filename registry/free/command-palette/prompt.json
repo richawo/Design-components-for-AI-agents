@@ -64,7 +64,8 @@
   "responsive": {
     "narrow": "palette 12px from the edges, input 16px (no iOS zoom), keycaps and esc hidden",
     "@lg (512px)": "palette 24px from the edges, input 17px, shortcuts and esc visible",
-    "@2xl (672px)": "trigger and palette sit lower (96/88px)"
+    "@2xl (672px)": "trigger and palette sit lower (96/88px)",
+    "touch": "On a touch screen (pointer: coarse): small controls keep their drawn size but answer to a finger over a larger invisible area."
   },
   "accessibility": [
     "palette is role=dialog with aria-label",

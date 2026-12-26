@@ -117,9 +117,12 @@ Buttons repeat while held: 400 ms before the first repeat, then every 60 ms.
 ## The bar
 
 - Track 4 px, thumb 18 px; checkbox and radio 18 px; switch 36 × 20; stepper
-  36 px tall. The slider and stepper grow to 44 px on coarse pointers; a
-  checkbox, radio or switch gets its 44 px target from the label row around it,
-  so always give that row a 44 px minimum height.
+  36 px tall. The slider and stepper grow to 44 px on coarse pointers, and
+  the stepper's field is at least 16 px there so iPhones and iPads don't zoom
+  the page when it takes focus. A bare checkbox answers to a finger within
+  38 px and a switch within 44 px without looking any bigger; a radio gets its
+  target from the label row around it, so always give that row a 44 px minimum
+  height.
 - Kit inputs reset their own margin, and that reset beats Tailwind utilities
   (which live in a cascade layer). Put spacing such as `mt-px` on the wrapper
   span or a surrounding element, not on the `<input>`.

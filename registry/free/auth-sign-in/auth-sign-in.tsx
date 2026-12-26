@@ -852,7 +852,7 @@ function PasswordField({
 }
 
 const inputCls =
-  "h-11 w-full min-w-0 rounded-[11px] bg-transparent px-3.5 text-[16px] text-[var(--si-ink)] outline-none selection:bg-[color-mix(in_srgb,var(--si-ink)_22%,transparent)] placeholder:text-[var(--si-placeholder)] @sm:text-[15px]";
+  "h-11 w-full min-w-0 rounded-[11px] bg-transparent px-3.5 text-[16px] text-[var(--si-ink)] outline-none selection:bg-[color-mix(in_srgb,var(--si-ink)_22%,transparent)] placeholder:text-[var(--si-placeholder)] @sm:text-[15px] pointer-coarse:text-base";
 
 function FieldShell({ focused, invalid, disabled, reduce, children }: { focused: boolean; invalid: boolean; disabled: boolean; reduce: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);

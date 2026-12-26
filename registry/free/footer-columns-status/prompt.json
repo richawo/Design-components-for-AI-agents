@@ -76,7 +76,8 @@
   "responsive": {
     "desktop": "brand cell + 4 columns in one row (≥1024px container)",
     "tablet": "brand row over 4 columns (640–1023px)",
-    "mobile": "accordion below 640px; 44px+ targets; theme buttons 44px; light disabled for touch"
+    "mobile": "accordion below 640px; 44px+ targets; theme buttons 44px; light disabled for touch",
+    "touch": "On a touch screen (pointer: coarse): small controls keep their drawn size but answer to a finger over a larger invisible area."
   },
   "accessibility": [
     "each column is a nav labelled by its heading",

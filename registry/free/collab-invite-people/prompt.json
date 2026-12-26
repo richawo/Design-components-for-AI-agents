@@ -68,7 +68,8 @@
   "responsive": {
     "320": "avatar, full name and remove stay on one line; the role trigger drops under the email; Send is full width; the team line is just the count",
     "390": "same stack as 320. Names such as Kade Adeyemi stay whole, with the Guest tag beside them",
-    "768+": "role trigger sits on the row’s right; Send sits on the hint’s right at a 9.5rem minimum width"
+    "768+": "role trigger sits on the row’s right; Send sits on the hint’s right at a 9.5rem minimum width",
+    "touch": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "seat meter is role=img with a name that includes taken, included and how many the send would add",

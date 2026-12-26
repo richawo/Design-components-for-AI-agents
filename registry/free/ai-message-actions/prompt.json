@@ -45,7 +45,8 @@
   "responsive": {
     "container": "the meta slot hides below a 26rem container so the row never wraps or overflows",
     "touch": "actions always visible on hover: none; buttons and popover controls grow to 44px on pointer: coarse",
-    "popover": "width min(340px, 100%) so it fits a 320px column"
+    "popover": "width min(340px, 100%) so it fits a 320px column",
+    "touchTargets": "On a touch screen (pointer: coarse): text fields are at least 16px, so iPhones and iPads don't zoom the page when one takes focus."
   },
   "accessibility": [
     "article labelled with the author and 'version N of M'",

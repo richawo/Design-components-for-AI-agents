@@ -662,7 +662,7 @@ export function DialogConfirmTyped({
                 autoComplete="off"
                 spellCheck={false}
                 aria-describedby={bodyId}
-                className="h-11 w-full rounded-[11px] bg-[var(--dcf-field)] px-3.5 pr-10 font-mono text-[14px] text-[var(--dcf-ink)] shadow-[inset_0_0_0_1px_var(--dcf-line)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-focus)]"
+                className="h-11 w-full rounded-[11px] bg-[var(--dcf-field)] px-3.5 pr-10 font-mono text-[14px] text-[var(--dcf-ink)] shadow-[inset_0_0_0_1px_var(--dcf-line)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-focus)] pointer-coarse:text-base"
               />
               <AnimatePresence initial={false}>
                 {matches ? (

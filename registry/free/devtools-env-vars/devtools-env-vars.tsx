@@ -539,7 +539,7 @@ export function EnvVars({
                   autoCorrect="off"
                   rows={3}
                   placeholder={"STRIPE_SECRET_KEY=sk_live_…\nLOG_LEVEL=debug"}
-                  className="w-full resize-none bg-transparent font-mono text-[12.5px] leading-[1.55] text-(--ev-ink) outline-none placeholder:text-(--ev-faint) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ev-ink)"
+                  className="w-full resize-none bg-transparent font-mono text-[12.5px] leading-[1.55] text-(--ev-ink) outline-none placeholder:text-(--ev-faint) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ev-ink) pointer-coarse:text-base"
                 />
                 <AnimatePresence initial={false}>
                   {parsed.length > 0 && (

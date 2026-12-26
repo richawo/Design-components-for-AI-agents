@@ -49,7 +49,8 @@
   "responsive": {
     "1440": "pager left, centred long message, link label",
     "768": "short message, pager still visible",
-    "390": "badge + short text + arrow, 44px dismiss, whole row tappable"
+    "390": "badge + short text + arrow, 44px dismiss, whole row tappable",
+    "touch": "On a touch screen (pointer: coarse): small controls keep their drawn size but answer to a finger over a larger invisible area."
   },
   "accessibility": [
     "section aria-label=Announcements aria-roledescription=carousel",
