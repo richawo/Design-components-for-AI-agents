@@ -34,7 +34,9 @@ export function validateComposition(meta, code, catalogue) {
   const errors = [];
   if (meta.kind !== undefined && !["component", "block"].includes(meta.kind))
     errors.push("kind must be component or block");
-  const local = imports(code).filter((item) => item.specifier.startsWith("."));
+  let local;
+  try { local = imports(code).filter((item) => item.specifier.startsWith(".")); }
+  catch (error) { return [`the source does not parse: ${error.message}`]; }
   if (meta.kind !== "block") {
     if (meta.components !== undefined || meta.blockType !== undefined)
       errors.push("composition metadata is only supported on blocks");

@@ -54,7 +54,7 @@ export const CATEGORIES = {
   data: { label: "Tables & lists", noun: "table and list", blurb: "Data tables, editable grids, file trees, kanban boards, inbox lists." },
   charts: { label: "Charts & maps", noun: "chart", blurb: "Financial-grade charts, heatmaps, funnels, sankeys and dot maps, with motion that explains the data." },
   // Platforms
-  mobile: { label: "Mobile", noun: "React Native screen", blurb: "React Native screens and parts for iOS and Android, previewed live on the web." },
+  mobile: { label: "Mobile", noun: "React Native screen", blurb: "React Native screens, parts and whole apps for phones and tablets, on iOS and Android, previewed live on the web." },
 } as const;
 
 export type Category = keyof typeof CATEGORIES;

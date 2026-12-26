@@ -183,7 +183,7 @@ function validateCompleteness(slug, m, prompt, promptJson, code) {
     else if (params !== undefined && !params.trim()) fail(slug, `controls are set but ${name}() takes no props; accept overrides: Partial<Props> and spread them on the featured instance`);
   }
   if (m.demo && Array.isArray(m.demo.steps) && code) {
-    const names = [...new Set(m.demo.steps.map((st) => /@([a-z][a-z0-9-]*)/.exec(String(st))?.[1]).filter(Boolean))];
+    const names = [...new Set(m.demo.steps.filter((st) => !String(st).startsWith("type:")).map((st) => /@([a-z][a-z0-9-]*)/.exec(String(st))?.[1]).filter(Boolean))];
     // A block's walkthrough can target elements in a declared child component.
     const nestedDemoCode = m.kind === "block" && Array.isArray(m.components) ? m.components.flatMap(id => ["free", "pro"].flatMap(tier => {
       const file = path.join(registryDir, tier, id, `${id}.tsx`);

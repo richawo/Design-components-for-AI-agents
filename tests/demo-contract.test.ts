@@ -415,6 +415,7 @@ describe("registry demos and controls", () => {
       if (c.meta.demo) {
         const names = new Set(
           c.meta.demo.steps
+            .filter((s) => !s.startsWith("type:"))
             .map((s) => /@([a-z][a-z0-9-]*)/.exec(s)?.[1])
             .filter(Boolean),
         );
@@ -425,10 +426,23 @@ describe("registry demos and controls", () => {
                 .map((id) => all.find((child) => child.slug === id)?.code ?? "")
                 .join("\n")
             : "");
+        // Native apps name their targets with `demo="name"` or `demoTarget("name")`,
+        // and lists with a template, such as demo={`row-${id}`}.
+        const nativeTargets = [
+          ...demoCode.matchAll(
+            /(?:\bdemo=\{?|demoTarget\()[^"`\n}]*(?:"([\w-]+)"|`([^`]+)`)/g,
+          ),
+        ].map(
+          ([, literal, template]) =>
+            new RegExp(
+              `^${literal ?? template.replace(/\$\{[^}]*\}/g, "[\\w-]+")}$`,
+            ),
+        );
         for (const n of names)
           expect(
             demoCode.includes(`data-demo="${n}"`) ||
-              /data-demo=\{/.test(demoCode),
+              /data-demo=\{/.test(demoCode) ||
+              nativeTargets.some((name) => name.test(n!)),
             `@${n}`,
           ).toBe(true);
       }

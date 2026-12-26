@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { cardEntrance, ComponentCard, FIRST_VIEW_CARDS } from "@/components/site/component-card";
 import { CountUp } from "@/components/site/count-up";
 import { JsonLd } from "@/components/site/json-ld";
-import { categoriesWithCounts, componentsIn, toCard } from "@/lib/registry";
+import { allBlocks, categoriesWithCounts, componentsIn, toCard } from "@/lib/registry";
 import { CATEGORIES, type Category } from "@/lib/registry-types";
 import { absoluteUrl } from "@/lib/site";
 
@@ -40,9 +40,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const c = CATEGORIES[category];
   const items = componentsIn(category);
   if (!items.length) notFound();
+  // Whole native apps live with the blocks, but this is where someone building for a phone looks first.
+  const apps = category === "mobile" ? allBlocks().filter((entry) => entry.blockType === "app") : [];
   const others = categoriesWithCounts().filter((x) => x.key !== category);
   return (
-    localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "cards", items.map(item => item.name))}><div className="mx-auto max-w-[80rem] px-5 pb-28 sm:px-8">
+    localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "cards", [...apps, ...items].map(item => item.name))}><div className="mx-auto max-w-[80rem] px-5 pb-28 sm:px-8">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -79,12 +81,22 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           {c.blurb} Every {c.noun} comes with its code, a prompt and a JSON prompt.
         </p>
       </section>
+      {apps.length > 0 && (
+        <section aria-labelledby="apps-title" className="pb-16">
+          <h2 id="apps-title" className="text-[clamp(1.4rem,1.2rem+0.8vw,1.9rem)] font-semibold tracking-[-0.035em]">Whole apps</h2>
+          <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-site-fg-2">One file each, laid out for a phone, a tablet and a tablet on its side.</p>
+          <div className="mt-6 grid gap-x-5 gap-y-8 md:grid-cols-2">
+            {apps.map((e, i) => <div key={e.slug} className="flex"><ComponentCard c={toCard(e)} priority={i < 2} imageSizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" /></div>)}
+          </div>
+          <h2 className="mt-16 text-[clamp(1.4rem,1.2rem+0.8vw,1.9rem)] font-semibold tracking-[-0.035em]">Screens and parts</h2>
+        </section>
+      )}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((e, i) => {
           const entrance = cardEntrance(i, 3);
           return (
             <div key={e.slug} className={`flex ${entrance.className}`} style={entrance.style}>
-              <ComponentCard c={toCard(e)} priority={i < FIRST_VIEW_CARDS} />
+              <ComponentCard c={toCard(e)} priority={!apps.length && i < FIRST_VIEW_CARDS} />
             </div>
           );
         })}

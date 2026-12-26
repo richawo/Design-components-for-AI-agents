@@ -6227,5 +6227,133 @@
       "mobile-swipe-list"
     ],
     "updated": "2026-12-26"
+  },
+  "mobile-app-banking": {
+    "useWhen": "People check a balance, find a payment and send money in your React Native app, and you want one design that suits a phone and a tablet.",
+    "avoidWhen": "You only need to add a card at checkout or show one total. A checkout sheet or a wallet stack is far smaller.",
+    "integration": [
+      "Pass `accounts`, `payments` and `people` with amounts in the currency's smallest unit. Money out is negative.",
+      "Move the money in `onSend`. It is called once the stop time in `holdSeconds` is over, and a rejection with an Error shows its message and puts the amount back.",
+      "Freezing and limits are only drawn by the app. Enforce them on your server from `onCard`, and reject to put the card back as it was.",
+      "Give the app the whole screen or a pane of any width. It measures its own box, so split view on an iPad works without extra code."
+    ],
+    "related": [
+      "mobile-wallet-stack",
+      "mobile-budget-envelope",
+      "mobile-checkout-sheet"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-app-home": {
+    "useWhen": "Your React Native app controls lights, blinds, heating and a door, and people should be able to do it at a glance from a phone or a tablet on the wall.",
+    "avoidWhen": "You have one or two switches to show. A settings list says that with much less.",
+    "integration": [
+      "Describe your home with `rooms`, `plan` and `devices`: the floor plan and the lamps on it are drawn from those.",
+      "Send changes from `onDevice` and `onScene`. A reading is sent once, when the finger lifts, and a rejection puts the device back.",
+      "Resolve `onLock` only after the bolt has really moved, because the app says Locked on the strength of it.",
+      "Give the app the whole screen or a pane of any width. It measures its own box, so split view on an iPad works without extra code."
+    ],
+    "related": [
+      "mobile-settings",
+      "mobile-live-activity",
+      "mobile-now-playing"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-app-till": {
+    "useWhen": "Staff take orders at a counter in your React Native app, with choices, held orders, split bills, and card or cash.",
+    "avoidWhen": "Customers order for themselves. A checkout sheet expects someone paying once, not someone serving a queue.",
+    "integration": [
+      "Pass `products` and `choices` with prices in whole minor units, tax included, and both tax rates where eating in differs from taking away.",
+      "Charge your card reader in `onCard`. Stop when its signal aborts: a payment approved anyway still counts towards the bill.",
+      "Store the order in `onSale`. A rejection keeps it on the till and offers it again, so no sale is lost.",
+      "Give the app the whole screen or a pane of any width. It measures its own box, so split view on an iPad works without extra code."
+    ],
+    "related": [
+      "mobile-checkout-sheet",
+      "commerce-operations-dashboard",
+      "commerce-return-desk"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-app-ward": {
+    "useWhen": "Nurses record observations and medicines at the bedside in your React Native app, and need to see who comes first and why.",
+    "avoidWhen": "You need a certified early warning score or medicines system out of the box. The scoring here is a made-up sample and has no clinical approval.",
+    "integration": [
+      "Replace `scoring` with your hospital's own, checked by the people responsible for it. While its `sample` is true, the app says so on screen.",
+      "Save from `onObservations` and `onMedicine`. A rejection keeps the entry, marks it and offers it again.",
+      "Set `online` from the device's connection. Entries wait while it is false and are sent when it turns true.",
+      "Give the app the whole screen or a pane of any width. It measures its own box, so split view on an iPad works without extra code."
+    ],
+    "related": [
+      "mobile-health-summary",
+      "mobile-offline-outbox",
+      "mobile-sync-conflict"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-app-training": {
+    "useWhen": "People log strength training set by set in your React Native app, one-handed and between lifts.",
+    "avoidWhen": "You track runs, classes or a simple daily habit. A habit grid or a focus timer fits those better.",
+    "integration": [
+      "Pass `lifts` with their history and today's `plan`. The plates on the bar come from `barWeight` and `plates`.",
+      "Write what `onChange` gives you to the device after every tick, and pass it back as `saved` so a closed app opens at the same set.",
+      "Save the workout in `onFinish`. A rejection keeps the summary open and says so.",
+      "Give the app the whole screen or a pane of any width. It measures its own box, so split view on an iPad works without extra code."
+    ],
+    "related": [
+      "mobile-habit-grid",
+      "mobile-focus-session",
+      "mobile-health-summary"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-app-driver": {
+    "useWhen": "Drivers work through a round of stops in your React Native app and prove each delivery, often without signal.",
+    "avoidWhen": "Customers follow a parcel. A live activity shows one delivery with far less on screen.",
+    "integration": [
+      "Pass `stops` in driving order. The sample town is drawn in code, so swap the `Town` component for your own map before you use real addresses.",
+      "Pass a camera to `renderCamera`, and connect `onScan` and `onTakePhoto`. Without them a drawing of the door stands in.",
+      "Set `offline` from the device's connection. Finished stops wait in order and `onSend` is called for each when it is false again.",
+      "Give the app the whole screen or a pane of any width. It measures its own box, so split view on an iPad works without extra code."
+    ],
+    "related": [
+      "mobile-offline-outbox",
+      "mobile-live-activity",
+      "mobile-trip-itinerary"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-app-community": {
+    "useWhen": "A street, a club or a small group talks, plans and lends things to each other in your React Native app.",
+    "avoidWhen": "People follow strangers or brands. There is no search for people, no follower counts and nothing to rank a very large feed.",
+    "integration": [
+      "Pass `posts` newest first with stable IDs. They are read once, so remount with a new `key` to load fresh ones.",
+      "Save from the callbacks, such as `onReact`, `onReply` and `onPost`. Each may return a promise, and a rejection puts the change back with a message.",
+      "Pictures take a photo's address in place of a drawing. Give `album` what your picker returns.",
+      "Send `onReport` to someone who will read it, and carry out muting on your server as well."
+    ],
+    "related": [
+      "mobile-channel-thread",
+      "mobile-chat",
+      "screen-team-chat"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-app-sign-in": {
+    "useWhen": "New people create an account in your React Native app, prove their address and finish setting up, and returning ones get back in quickly.",
+    "avoidWhen": "You only need to introduce the app. A few onboarding pages do that without asking for an address.",
+    "integration": [
+      "Connect `onSendCode`, `onCheckCode`, `onPassword` and `onTwoStep` to your own auth service. The app never decides by itself that someone is signed in.",
+      "Reject with a `SignInProblem`, such as wrong-code or too-many, and the card explains it and offers the next step.",
+      "Leave out `hints` in your release. It prints a sample code under the field while you try the app out.",
+      "Ask the system for notifications only inside `onAskNotifications`, so people see why first."
+    ],
+    "related": [
+      "mobile-onboarding",
+      "mobile-paywall",
+      "mobile-settings"
+    ],
+    "updated": "2026-12-26"
   }
 }
