@@ -183,4 +183,15 @@ const verifiedRuntimeBytes = filesIn(verifiedDirectory).filter((name) => /\.(?:j
   .reduce((sum, name) => sum + fs.statSync(path.join(verifiedDirectory, name)).size, 0);
 if (verifiedEntryBytes >= 4 * 1024 * 1024 || verifiedRuntimeBytes >= 64 * 1024 * 1024) throw new Error("Final no-bundle artifact exceeds the unchanged Worker limits");
 console.log(`Final no-bundle runtime: ${verifiedRuntimeBytes} bytes (64 MiB limit)`);
-if (!process.argv.includes("--dry-run")) run(["deploy", entry, "--no-bundle"]);
+// Every check has passed by now, so a failure here is the upload itself. On 26 December 2026 Cloudflare
+// answered its upload request with "An unknown error has occurred" and a finished 15-minute build was lost.
+// The upload sends only what is missing, so trying it again is safe.
+if (!process.argv.includes("--dry-run")) {
+  for (let attempt = 1; ; attempt++) {
+    try { run(["deploy", entry, "--no-bundle"]); break; } catch (error) {
+      if (attempt === 3) throw error;
+      console.warn(`Upload ${attempt} of 3 failed. Trying again in ${attempt * 20} seconds.`);
+      await new Promise((resolve) => setTimeout(resolve, attempt * 20_000));
+    }
+  }
+}
