@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-24-editorial-five",
+  "requestId": "2026-12-25-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-24T08:04:56.808474+00:00",
-  "privateContentCommit": "6795e4ffad2383ba3fb12f56d8784f3fc952885f",
-  "sourceInputsSha256": "3fe02bd6ef4c253433d313323e1f46cf76fd6b3ae4d320372be0dd730c0875ac",
-  "approvalSha256": "3142d4252a2ea2d1e4c8f7f14e2973371155c978ad5aac7695934dfdd6de783c",
+  "requestedAt": "2026-12-25T07:12:20.067338+00:00",
+  "privateContentCommit": "b812d77cb67739c75748f27238e1f98016862fde",
+  "sourceInputsSha256": "e302f9402f1bf1ac6f8d4686fdbfce891f13b506f373ce997c19dd6ca3501ac4",
+  "approvalSha256": "334880c622dfc019f2a16523682dff49f6d78604965c1ea56755883e3d318370",
   "articleSlugs": [
-    "react-api-key-management-ui",
-    "react-two-factor-authentication-setup-ui",
-    "react-sso-setup-ui",
-    "react-team-chat-ui",
-    "react-project-tracker-ui"
+    "react-crm-accounts-ui",
+    "react-fulfillment-exceptions-ui",
+    "react-week-calendar-drag-and-drop",
+    "react-spreadsheet-fill-handle",
+    "react-glass-ui"
   ]
 }
