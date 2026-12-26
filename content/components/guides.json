@@ -6211,5 +6211,21 @@
       "screen-admin-console"
     ],
     "updated": "2026-12-25"
+  },
+  "mobile-app-mail": {
+    "useWhen": "People read and answer messages in your React Native app, on a phone and on a tablet, and need to clear a list quickly without losing anything by accident.",
+    "avoidWhen": "A list of alerts nobody answers. A notification digest takes less room and asks less of the reader.",
+    "integration": [
+      "Pass conversations through `threads`, oldest message first, with stable IDs: drafts, undo and the open conversation all key on them. Remount with a new `key` to load another account.",
+      "Send from `onSend`. It is called once the undo time is over, may return a promise, and a rejection puts the words back in the box.",
+      "Pass `insets` from your safe area library, and `now` with `timeZone` so that Tomorrow means the reader's tomorrow.",
+      "Give the app the whole screen or a pane of any width. It measures its own box, so split view on an iPad works without extra code."
+    ],
+    "related": [
+      "screen-shared-inbox",
+      "mobile-notification-digest",
+      "mobile-swipe-list"
+    ],
+    "updated": "2026-12-26"
   }
 }

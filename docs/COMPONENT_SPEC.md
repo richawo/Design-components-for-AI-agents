@@ -516,7 +516,9 @@ done until its recording feels right at full speed.
   own box with `onLayout`, never the window, because an iPad app can have a
   third of the screen. Under 600pt is a phone, from 960 a tablet on its side.
   They are built on `registry/pro/_kit/app-kit.tsx`: name the parts between the
-  `@app-kit` markers and run `node scripts/sync-screen-kit.mjs`.
+  `@app-kit` markers and run `node scripts/sync-screen-kit.mjs`. Film them with
+  `node scripts/record-apps.mjs <slug>`, which puts the tablet and the phone in
+  one picture, by night and by day.
 
 ## 5. Accessibility
 

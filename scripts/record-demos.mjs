@@ -18,6 +18,7 @@
 //        [--report=dir] retains metrics and rejected encoded/source inputs before cleanup
 //        [--visual-style=glass] records the licensed style with DESIGN_FOR_AI_LICENSE
 //        [--crf=24] starting quality; use 19 for soft full-bleed light, which bands at 24
+//        [--device=phone|tablet] films only the screen of a native app, unframed, for scripts/record-apps.mjs
 //        [--steps-file=path.json] uses a reviewed input script for one named specimen
 //
 // With no slugs it records every component with a demo or reviewed style recipe. Drives the
@@ -57,6 +58,10 @@ const flag = (name, dflt) => {
   const hit = args.find((a) => a.startsWith(`--${name}=`));
   return hit ? hit.split("=").slice(1).join("=") : dflt;
 };
+// The preview gives a tablet a 32px border, which is cropped away again.
+const TABLET = { width: 1180, height: 820, border: 32, dpr: 1.5 };
+const device = flag("device", undefined);
+if (device !== undefined && !["phone", "tablet"].includes(device)) throw new Error("--device is phone or tablet");
 const base = flag("base", process.env.PREVIEW_BASE || "http://localhost:3100");
 const visualStyle = flag("visual-style", "original");
 const surface = flag("surface", "");
@@ -217,15 +222,17 @@ async function record(browser, slug) {
   const steps = gallery ? gallerySteps(parsed) : parsed;
   const setupScroll = skipLeadScroll && steps[0]?.cmd === "scroll" ? steps.shift().px : 0;
   const mobile = meta.platform === "mobile";
+  if (device && !mobile) throw new Error("--device is for native apps");
+  const tablet = device === "tablet";
   if (mobile && extendStageEdges) throw new Error("--extend-stage-edges is for web stages; mobile keeps its complete phone mask");
   if (mobile && frameUnionSelector !== undefined) throw new Error("--frame-union is for web demos; mobile keeps its complete phone mask");
   if (mobile && webScaleFlag !== undefined) throw new Error("--web-scale is for web demos; mobile keeps its complete 2x phone mask");
   const strip = meta.category === "headers" || meta.category === "footers";
   if (mobile && (webWidthFlag !== undefined || webHeightFlag !== undefined)) throw new Error("--web-width/height are for web demos; mobile keeps its complete phone geometry");
-  const vw = mobile ? 390 : webWidthFlag !== undefined ? Number(webWidthFlag) : plan.viewport?.width ?? (strip ? 1024 : 1440);
+  const vw = tablet ? TABLET.width + TABLET.border * 2 : mobile ? 390 : webWidthFlag !== undefined ? Number(webWidthFlag) : plan.viewport?.width ?? (strip ? 1024 : 1440);
   // Expanded workspace recordings honour the validated preview height.
-  const vh = mobile ? 844 : webHeightFlag !== undefined ? Number(webHeightFlag) : plan.viewport?.height ?? (fullViewport ? Math.max(900, Math.min(1600, Number(meta.previewHeight) || 900)) : (strip ? 640 : 900));
-  const dpr = mobile ? 2 : webScale;
+  const vh = tablet ? TABLET.height + TABLET.border * 2 : mobile ? 844 : webHeightFlag !== undefined ? Number(webHeightFlag) : plan.viewport?.height ?? (fullViewport ? Math.max(900, Math.min(1600, Number(meta.previewHeight) || 900)) : (strip ? 640 : 900));
+  const dpr = tablet ? TABLET.dpr : mobile ? 2 : webScale;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `dfa-rec-${slug}-`));
   const problems = [];
   let materialEvidence;
@@ -331,7 +338,7 @@ async function record(browser, slug) {
       : initialFrame && fullViewport ? fitViewportFrame(vw, vh, initialFrame.bg, OUT_W, OUT_H) : initialFrame;
 
     // Frames: Chrome's screencast, with timestamps, at full quality.
-    if(frameStepped)await page.evaluate((ambient)=>(window.__dfaCursor.dataset.on=ambient?"0":"1"),!!sceneAmbientMs);
+    if(frameStepped)await page.evaluate((ambient)=>(window.__dfaCursor.dataset.on=ambient?"0":"1"),!!sceneAmbientMs || device === "phone");
     const region=frameStepped&&!mobile?{
       x:Math.max(0,Math.floor(frame.cx/2)*2),y:Math.max(0,Math.floor(frame.cy/2)*2),
       width:0,height:0,
@@ -390,7 +397,7 @@ async function record(browser, slug) {
     const wait=ms=>stepped?stepped.advance(ms):page.waitForTimeout(ms);
     const t0 = stepped?.startTime ?? nativeStart?.startTime ?? now();
     if (cdp) await cdp.send("Page.startScreencast", { format: "jpeg", quality: captureJpegQuality, everyNthFrame: 1, maxWidth: vw * dpr, maxHeight: vh * dpr });
-    await page.evaluate((ambient) => (window.__dfaCursor.dataset.on = ambient ? "0" : "1"), !!sceneAmbientMs);
+    await page.evaluate((ambient) => (window.__dfaCursor.dataset.on = ambient ? "0" : "1"), !!sceneAmbientMs || device === "phone");
     // A screencast can wait for compositor damage before emitting its first
     // frame. Do not let the first action become that damage: otherwise a clip
     // begins halfway through its first change and its poster misses the demo's
@@ -529,7 +536,10 @@ async function record(browser, slug) {
 
     let inputs = nativeEnd ? ["-i", nativeEnd.file] : ["-f", "concat", "-safe", "0", "-i", path.join(tmp, "frames.txt")];
     let graph;
-    if (mobile) {
+    if (device) {
+      const [w, h, at] = tablet ? [TABLET.width, TABLET.height, TABLET.border] : [vw, vh, 0];
+      graph = `[0:v]crop=trunc(iw*${w}/${vw}/2)*2:trunc(ih*${h}/${vh}/2)*2:iw*${at}/${vw}:ih*${at}/${vh},fps=${FPS},format=yuv420p`;
+    } else if (mobile) {
       const mask = path.join(tmp, "mask.png");
       const { h } = await phoneMask(mask, vw, vh);
       inputs = [...inputs, "-i", mask];
