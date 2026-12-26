@@ -1,7 +1,7 @@
 import "server-only";
 import { cataloguePath } from "./catalogue-path";
 import { BLOCK_COLLECTIONS } from "./block-collections.mjs";
-import { BLOCK_LABELS } from "./block-types.mjs";
+import { BLOCK_DESCRIPTIONS, BLOCK_LABELS } from "./block-types.mjs";
 import { allDocs, allPosts, getDoc } from "./content";
 import { HOME_FAQ, PRICING_FAQ, planFeatures, YEARLY_RELEASE_ACCESS_NOTE } from "./copy";
 import { installText } from "./install";
@@ -264,10 +264,16 @@ export async function markdownForPage(path: string): Promise<string | null> {
       "",
       ...allBlocks().filter((entry) => entry.blockType === "screen").map(row),
       "",
+      "## Phone and tablet apps",
+      "",
+      BLOCK_DESCRIPTIONS.app,
+      "",
+      ...allBlocks().filter((entry) => entry.blockType === "app").map(row),
+      "",
       ...BLOCK_COLLECTIONS.flatMap((group) => [`## ${group.title}`, "", group.description, "", ...group.slugs.flatMap((slug) => { const entry = getComponent(slug); return entry ? [row(entry)] : []; }), ""]),
       "## More whole pages",
       "",
-      ...allBlocks().filter((entry) => entry.blockType !== "screen").flatMap((entry) => [
+      ...allBlocks().filter((entry) => entry.blockType !== "screen" && entry.blockType !== "app").flatMap((entry) => [
         row(entry),
         "",
         `Page type: ${entry.blockType ? BLOCK_LABELS[entry.blockType] : "Product page"}.`,

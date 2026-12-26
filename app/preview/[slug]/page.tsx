@@ -23,5 +23,5 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug: 
   const source = await readSource(slug);
   const accentConfig = previewAccent(source?.code ?? "", entry.controls ?? [], entry.props);
   const { t } = await serverI18n(locale);
-  return <PreviewI18n key={`${locale}/${slug}`} locale={locale} slug={slug} url={await previewDictionaryUrl(locale, slug)} loadingLabel={t("Loading preview")} retryLabel={t("Retry preview")}><PreviewRenderer accentConfig={accentConfig} slug={slug} platform={entry.platform} theme={entry.theme} glassTheme={entry.glassTheme} surface={surfaceProp(entry.controls)} demo={entry.demo} initialLocale={previewFormatLocale(entry.controls ?? [], locale)} /></PreviewI18n>;
+  return <PreviewI18n key={`${locale}/${slug}`} locale={locale} slug={slug} url={await previewDictionaryUrl(locale, slug)} loadingLabel={t("Loading preview")} retryLabel={t("Retry preview")}><PreviewRenderer accentConfig={accentConfig} slug={slug} platform={entry.platform} tablet={entry.tablet} theme={entry.theme} glassTheme={entry.glassTheme} surface={surfaceProp(entry.controls)} demo={entry.demo} initialLocale={previewFormatLocale(entry.controls ?? [], locale)} /></PreviewI18n>;
 }

@@ -19,7 +19,7 @@ import {
 } from "@/registry/__generated__/server-data";
 import type { CardStylePreviews, CardStylePosters, DaylightMedia } from "./card-style-media";
 import type { VisualStyle } from "./visual-styles";
-import { SCREEN_ORDER } from "./block-collections.mjs";
+import { APP_ORDER, SCREEN_ORDER } from "./block-collections.mjs";
 import { frameFocus, type CardFocus } from "./card-focus";
 import cardFocus from "@/content/card-focus.json";
 import styleFrames from "@/content/style-frames.json";
@@ -34,10 +34,14 @@ export function individualComponents(): RegistryEntry[] {
   return entries.filter((entry) => entry.kind !== "block");
 }
 
-/** Screens first, in their chosen order. */
+/** Screens first, then native apps, each in their chosen order, then the rest. */
 export function allBlocks(): RegistryEntry[] {
-  const place = (entry: RegistryEntry) => entry.blockType !== "screen" ? Infinity : SCREEN_ORDER.includes(entry.slug) ? SCREEN_ORDER.indexOf(entry.slug) : SCREEN_ORDER.length;
-  return entries.filter((entry) => entry.kind === "block").sort((a, b) => Math.sign(place(a) - place(b)) || 0);
+  const place = (entry: RegistryEntry) => {
+    const order = entry.blockType === "screen" ? SCREEN_ORDER : entry.blockType === "app" ? APP_ORDER : null;
+    if (!order) return 2000;
+    return (order === APP_ORDER ? 1000 : 0) + (order.includes(entry.slug) ? order.indexOf(entry.slug) : order.length);
+  };
+  return entries.filter((entry) => entry.kind === "block").sort((a, b) => place(a) - place(b));
 }
 
 export function getComponent(slug: string): RegistryEntry | undefined {

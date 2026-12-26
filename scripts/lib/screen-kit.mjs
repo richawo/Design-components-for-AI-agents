@@ -1,4 +1,5 @@
 // The parts full screens share, and how a screen carries only the ones it names.
+// Web screens use screen-kit.tsx between `@screen-kit` markers; native apps use app-kit.tsx between `@app-kit` ones.
 import fs from "node:fs";
 import path from "node:path";
 import { root } from "./controls-kit.mjs";
@@ -7,8 +8,9 @@ import { root } from "./controls-kit.mjs";
 export const KIT_FILE = "registry/pro/_kit/screen-kit.tsx";
 export const hasScreenKit = () => fs.existsSync(path.join(root, KIT_FILE));
 
-const START = /\/\* @screen-kit ([\w ]+) \*\//;
-const BLOCK = /\/\* @screen-kit ([\w ]+) \*\/[\s\S]*?\/\* @screen-kit end \*\//;
+export const APP_KIT_FILE = "registry/pro/_kit/app-kit.tsx";
+const START = /\/\* @(screen|app)-kit ([\w ]+) \*\//;
+const BLOCK = /\/\* @(screen|app)-kit ([\w ]+) \*\/[\s\S]*?\/\* @\1-kit end \*\//;
 
 /** Every part in the kit, in order, with what it needs. */
 export function screenParts(source = fs.readFileSync(path.join(root, KIT_FILE), "utf8")) {
@@ -22,17 +24,18 @@ export function screenParts(source = fs.readFileSync(path.join(root, KIT_FILE), 
 
 /** The file with its parts regenerated, or null when it uses none. */
 export function embedScreenKit(text, parts) {
-  const names = START.exec(text)?.[1].trim();
+  const [, kit, listed = ""] = START.exec(text) ?? [], names = listed.trim();
   if (!names || names === "end") return null;
-  parts ??= screenParts();
+  const file = kit === "app" ? APP_KIT_FILE : KIT_FILE;
+  parts ??= screenParts(fs.readFileSync(path.join(root, file), "utf8"));
   const wanted = new Set();
   const add = (name) => {
     if (wanted.has(name)) return;
-    if (!parts.has(name)) throw new Error(`${KIT_FILE} has no part called ${name}`);
+    if (!parts.has(name)) throw new Error(`${file} has no part called ${name}`);
     wanted.add(name);
     parts.get(name).needs.forEach(add);
   };
   names.split(/\s+/).forEach(add);
   const code = [...parts].filter(([name]) => wanted.has(name)).map(([, part]) => part.code).join("\n\n");
-  return text.replace(BLOCK, () => `/* @screen-kit ${names} */\n${code}\n/* @screen-kit end */`);
+  return text.replace(BLOCK, () => `/* @${kit}-kit ${names} */\n${code}\n/* @${kit}-kit end */`);
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Copies the shared screen parts (registry/pro/_kit/screen-kit.tsx) into the screens that use them.
 // A screen names its parts, `/* @screen-kit Button Menu */`, and closes with
-// `/* @screen-kit end */`. Edit registry/pro/_kit/screen-kit.tsx, never a copy.
+// `/* @screen-kit end */`. Native apps do the same with app-kit.tsx and `@app-kit`.
+// Edit the files in registry/pro/_kit, never a copy.
 //
 //   node scripts/sync-screen-kit.mjs [slug…]    rewrite every embedded copy, or only these
 //   node scripts/sync-screen-kit.mjs --check    fail if any copy has drifted

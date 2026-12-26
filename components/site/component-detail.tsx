@@ -29,6 +29,8 @@ import { SiteI18n } from "./site-i18n";
 import { ProOffer } from "./pro-offer";
 
 function seoTitle(e: NonNullable<ReturnType<typeof getComponent>>) {
+  if (e.blockType === "app")
+    return `${e.name}: complete React Native app for phone and tablet`;
   if (e.kind === "block")
     return `${e.name}: complete React + Tailwind ${e.blockType ?? "page"} block`;
   return e.platform === "mobile"
@@ -231,6 +233,7 @@ export async function ComponentDetail({ locale = "en", entry: e }: { entry: Regi
             name={e.name}
             height={e.previewHeight}
             platform={e.platform}
+            tablet={e.tablet}
             theme={e.theme}
             glassTheme={e.glassTheme}
             tier={e.tier}

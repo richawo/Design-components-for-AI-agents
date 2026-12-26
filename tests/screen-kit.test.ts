@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { expect, it as test } from "vitest";
-import { embedScreenKit, hasScreenKit, screenParts } from "../scripts/lib/screen-kit.mjs";
+import { APP_KIT_FILE, embedScreenKit, hasScreenKit, screenParts } from "../scripts/lib/screen-kit.mjs";
 
 /** The kit is private. A public checkout has nothing to compare. */
 const it = test.runIf(hasScreenKit());
@@ -37,12 +37,23 @@ it("carries the named parts and what they need, and nothing else", () => {
 });
 
 it("only depends on parts that exist", () => {
-  const parts = screenParts() as Map<string, { needs: string[] }>;
-  for (const [name, part] of parts) for (const need of part.needs) expect(parts.has(need), `${name} needs ${need}`).toBe(true);
+  for (const source of [undefined, fs.readFileSync(path.join(root, APP_KIT_FILE), "utf8")]) {
+    const parts = screenParts(source) as Map<string, { needs: string[] }>;
+    expect(parts.size).toBeGreaterThan(5);
+    for (const [name, part] of parts) for (const need of part.needs) expect(parts.has(need), `${name} needs ${need}`).toBe(true);
+  }
+});
+
+it("gives a native app the native parts", () => {
+  const next = embedScreenKit("/* @app-kit Sheet */\n/* @app-kit end */\n");
+  expect(next).toContain("function Sheet(");
+  expect(next).toContain("function Glass(");
+  expect(next).not.toContain("function Swipe(");
+  expect(next).not.toContain("SCREEN_TONES");
 });
 
 test("keeps the shared parts out of the public repository", () => {
   expect(fs.existsSync(path.join(root, "lib/screen-kit.tsx"))).toBe(false);
   const tracked = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" });
-  expect(tracked).not.toMatch(/screen-kit\.tsx/);
+  expect(tracked).not.toMatch(/(screen|app)-kit\.tsx/);
 });

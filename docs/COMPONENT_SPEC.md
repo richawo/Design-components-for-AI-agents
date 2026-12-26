@@ -507,9 +507,16 @@ done until its recording feels right at full speed.
   alone: hover reveals have a tap or always-visible equivalent on touch.
 - Tables become cards or scroll inside their container on small screens.
 - Use `clamp()` for display type. Don't make text tiny to fit.
-- Mobile (React Native) components use `useWindowDimensions` or flex and
-  must work from 360 to 430pt wide. They respect the safe area by padding
-  the top 54pt or so in the demo, and they never hard-code a device height.
+- Mobile (React Native) components work from 360 to 430pt wide and look right
+  on a tablet: at 820 and 1180pt nothing stretches edge to edge. They respect
+  the safe area by padding the top 54pt or so in the demo, and they never
+  hard-code a device height.
+- **Native apps** (`blockType: "app"`, `"tablet": true`) are laid out three
+  times: a phone, a tablet upright and a tablet on its side. They measure their
+  own box with `onLayout`, never the window, because an iPad app can have a
+  third of the screen. Under 600pt is a phone, from 960 a tablet on its side.
+  They are built on `registry/pro/_kit/app-kit.tsx`: name the parts between the
+  `@app-kit` markers and run `node scripts/sync-screen-kit.mjs`.
 
 ## 5. Accessibility
 

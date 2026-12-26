@@ -153,6 +153,7 @@ function validateMeta(slug, tier, m) {
   if (!Array.isArray(m.tags) || m.tags.length < 3) fail(slug, "needs at least 3 tags");
   if (!Array.isArray(m.dependencies)) fail(slug, "dependencies must be an array");
   if (!["light", "dark"].includes(m.theme)) fail(slug, "theme must be light or dark");
+  if (m.tablet !== undefined && (m.tablet !== true || m.platform !== "mobile")) fail(slug, "tablet is true, and only for native components");
   if (typeof m.previewHeight !== "number") fail(slug, "previewHeight must be a number");
   if (typeof m.usage !== "string" || !m.usage.trim()) fail(slug, "usage missing");
   if (!Array.isArray(m.props)) fail(slug, "props must be an array");
@@ -188,7 +189,7 @@ function validateCompleteness(slug, m, prompt, promptJson, code) {
       const file = path.join(registryDir, tier, id, `${id}.tsx`);
       return fs.existsSync(file) ? [fs.readFileSync(file, "utf8")] : [];
     })).join("\n") : "";
-    const dynamic = /data-demo=\{/.test(code + nestedDemoCode);
+    const dynamic = /data-demo=\{|demoTarget\(/.test(code + nestedDemoCode);
     for (const n of names) if (!code.includes(`data-demo="${n}"`) && !dynamic) fail(slug, `demo targets @${n} but no element has data-demo="${n}"`);
   }
   if ((prompt ?? "").trim().length < 600) fail(slug, "prompt.md is too short to rebuild the component (min 600 chars)");

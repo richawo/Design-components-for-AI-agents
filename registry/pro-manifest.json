@@ -41175,6 +41175,180 @@
     ]
   },
   {
+    "slug": "mobile-app-mail",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Mail App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A whole React Native mail app in glass. Swipe a message away or bring it back later, reply with undo, and read side by side on a tablet.",
+    "tags": [
+      "mail app",
+      "inbox",
+      "react native",
+      "ipad",
+      "tablet layout",
+      "swipe actions",
+      "snooze",
+      "undo send",
+      "split view",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppMail } from \"@/components/design-for-ai/native/mobile-app-mail\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppMail\n  key={account.id}\n  me={account}\n  threads={threads}\n  now={new Date().toISOString()}\n  timeZone={account.timeZone}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Reject and the words go back in the box, with a message.\n  onSend={(draft) => api.send(draft)}\n  onSnooze={(id, until) => api.snooze(id, until)}\n  onDone={(id, done) => api.archive(id, done)}\n/>",
+    "props": [
+      {
+        "name": "threads",
+        "type": "MailThread[]",
+        "description": "Conversations, read once when the app mounts. Each has a subject, a kind (person or update) and its messages, oldest first, with optional unread, starred, files and short answers. Remount with a new key to replace them."
+      },
+      {
+        "name": "me",
+        "type": "MailPerson",
+        "description": "Whose mail it is. Messages from this address read as You."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T09:24:00Z\"",
+        "description": "The moment the app opens, as an ISO instant. Tomorrow and Monday are worked out from it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone the times are read in, whatever zone the device is in."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How days and hours are written."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#1B5FD0\"",
+        "description": "Unread dots, badges, focus and Send. Text on it turns black or white by itself."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "openThread",
+        "type": "string",
+        "description": "Opens one conversation straight away, say from a notification."
+      },
+      {
+        "name": "holdSeconds",
+        "type": "number",
+        "default": "6",
+        "description": "How long a message waits before it goes, so Undo can stop it. Anything still waiting is sent when the app closes."
+      },
+      {
+        "name": "onSend",
+        "type": "(draft: MailDraft) => Promise<void>",
+        "description": "Called once the wait is over. Reject and the message comes off the page and its words go back in the box."
+      },
+      {
+        "name": "onDone",
+        "type": "(threadId: string, done: boolean) => void",
+        "description": "A conversation was finished, or brought back."
+      },
+      {
+        "name": "onSnooze",
+        "type": "(threadId: string, until: string | null) => void",
+        "description": "Bring it back at an instant, or now when null."
+      },
+      {
+        "name": "onStar",
+        "type": "(threadId: string, starred: boolean) => void",
+        "description": "Starred or not."
+      },
+      {
+        "name": "onRead",
+        "type": "(threadId: string, read: boolean) => void",
+        "description": "Opened, or marked unread."
+      },
+      {
+        "name": "onOpenFile",
+        "type": "(threadId: string, file: MailFile) => void",
+        "description": "Open an attachment in your own viewer."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#1B5FD0",
+        "options": [
+          "#1B5FD0",
+          "#0E7A5F",
+          "#B4431F",
+          "#6A3FC4"
+        ]
+      },
+      {
+        "prop": "holdSeconds",
+        "label": "Undo time",
+        "kind": "slider",
+        "default": 6,
+        "min": 2,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@open-boat",
+        "wait:700",
+        "click:@answer-0",
+        "wait:400",
+        "click:@send",
+        "wait:900",
+        "click:@later",
+        "wait:500",
+        "click:@later-1",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
     "slug": "mobile-attachment-tray",
     "name": "Native Attachment Review Tray",
     "tier": "pro",

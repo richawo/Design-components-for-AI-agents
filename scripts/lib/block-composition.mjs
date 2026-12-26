@@ -42,13 +42,13 @@ export function validateComposition(meta, code, catalogue) {
       errors.push("standalone components cannot import local files");
     return errors;
   }
-  if (meta.platform !== "web") errors.push("blocks currently target web");
+  if (meta.platform !== (meta.blockType === "app" ? "mobile" : "web")) errors.push("apps are native; every other block targets web");
   if (!BLOCK_TYPES.includes(meta.blockType))
     errors.push("blockType must name a supported page pattern");
   // A screen is one self-contained file; every other block is put together from the catalogue.
-  if (meta.blockType === "screen") {
+  if (meta.blockType === "screen" || meta.blockType === "app") {
     if (meta.components !== undefined || local.length)
-      errors.push("screens are self-contained and declare no components");
+      errors.push("screens and apps are self-contained and declare no components");
     return errors;
   }
   // A landing page may be put together from the catalogue, or stand alone in one file like a screen.

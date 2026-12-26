@@ -29,6 +29,11 @@ function useDaylight() {
   }, () => (window.parent === window ? new URLSearchParams(window.location.search).get("surface") === "light" : window.parent.document.documentElement.dataset.theme !== "dark"), () => false);
 }
 
+/** A tablet-ready app gets a tablet to run on as soon as the frame has room for one. */
+function useRoomForTablet(ready: boolean) {
+  return useSyncExternalStore((notify) => { window.addEventListener("resize", notify); return () => window.removeEventListener("resize", notify); }, () => ready && window.innerWidth >= 700, () => false);
+}
+
 type AnyComponent = ComponentType<Record<string, ControlValue>>;
 
 /**
@@ -41,8 +46,9 @@ type AnyComponent = ComponentType<Record<string, ControlValue>>;
  * demo's own, and the parent can play, stop or replay the demo script. Opened
  * on its own (screenshots, a new tab) nothing autoplays.
  */
-export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, surface, demo, accentConfig, initialLocale }: { surface?: string; accentConfig: PreviewAccent; slug: string; platform: "web" | "mobile"; theme: "light" | "dark"; glassTheme?: "light"; demo?: DemoScript; initialLocale?: string }) {
+export function PreviewRenderer({ slug, platform, tablet = false, theme: ownTheme, glassTheme, surface, demo, accentConfig, initialLocale }: { surface?: string; accentConfig: PreviewAccent; slug: string; platform: "web" | "mobile"; tablet?: boolean; theme: "light" | "dark"; glassTheme?: "light"; demo?: DemoScript; initialLocale?: string }) {
   const { localize, locale } = useSiteI18n();
+  const onTablet = useRoomForTablet(tablet);
 
   const accent = useAccent();
   const [styleMaterial, setStyleMaterial] = useState<string | null>(null);
@@ -221,12 +227,12 @@ export function PreviewRenderer({ slug, platform, theme: ownTheme, glassTheme, s
       localize(<div data-preview-slug={slug} data-preview-ready={!!Comp} className={`flex min-h-dvh items-center justify-center p-0 sm:p-8 ${daylit ? "bg-[linear-gradient(160deg,#f1f3f9,#dfe5f1_55%,#f2e9e6)]" : "bg-black"}`}>
         <div
           data-preview-device="mobile"
-          className={`relative w-full overflow-hidden bg-white sm:rounded-[54px] ${daylit ? "sm:shadow-[0_0_0_10px_#16161a,0_0_0_11px_#3a3a42,0_44px_90px_-28px_rgba(40,52,92,0.5)]" : "sm:shadow-[0_0_0_10px_#1a1a1c,0_0_0_11px_#2e2e33,0_40px_120px_-20px_rgba(0,0,0,0.9)]"}`}
+          className={`relative w-full overflow-hidden bg-white ${onTablet ? "sm:rounded-[36px]" : "sm:rounded-[54px]"} ${daylit ? "sm:shadow-[0_0_0_10px_#16161a,0_0_0_11px_#3a3a42,0_44px_90px_-28px_rgba(40,52,92,0.5)]" : "sm:shadow-[0_0_0_10px_#1a1a1c,0_0_0_11px_#2e2e33,0_40px_120px_-20px_rgba(0,0,0,0.9)]"}`}
           // Registry utilities use a later CSS layer; keep the device bounds independent of them.
-          style={{ maxWidth: 390, height: "min(844px, 100dvh)" }}
+          style={onTablet ? { maxWidth: 1210, height: "min(1180px, calc(100dvh - 64px))" } : { maxWidth: 390, height: "min(844px, 100dvh)" }}
         >
           <div className="flex h-full w-full flex-col">{node}</div>
-          <div className="pointer-events-none absolute left-1/2 top-[11px] hidden h-[34px] w-[122px] -translate-x-1/2 rounded-full bg-black sm:block" />
+          {!onTablet && <div className="pointer-events-none absolute left-1/2 top-[11px] hidden h-[34px] w-[122px] -translate-x-1/2 rounded-full bg-black sm:block" />}
         </div>
         {steps && <DemoCursor ref={cursor} />}
       </div>)

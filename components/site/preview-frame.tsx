@@ -26,6 +26,13 @@ const VIEWPORTS = [
   { key: "mobile", label: "Mobile", width: "390px", icon: "M5 1.5h6v13H5zM7.5 12.5h1" },
 ] as const;
 
+/** A native app that fits tablets is shown on one, either way up, or on a phone. */
+const DEVICES = [
+  { ...VIEWPORTS[0], label: "Tablet on its side", icon: "M1.5 4h13v8h-13zM12.5 7.5v1" },
+  { ...VIEWPORTS[1], width: "876px" },
+  { ...VIEWPORTS[2], label: "Phone" },
+] as const;
+
 /** How much of the preview must be on screen before its demo plays. */
 const AUTOPLAY_AT = 0.45;
 
@@ -37,6 +44,7 @@ export function PreviewFrame({
   name,
   height,
   platform,
+  tablet = false,
   theme: ownTheme,
   glassTheme,
   tier = "free",
@@ -51,6 +59,8 @@ export function PreviewFrame({
   name: string;
   height: number;
   platform: "web" | "mobile";
+  /** A native component laid out for tablets as well. */
+  tablet?: boolean;
   theme: "light" | "dark";
   /** The surface it opens with in Glass, when that differs. */
   glassTheme?: "light";
@@ -92,8 +102,9 @@ export function PreviewFrame({
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ref = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const width = platform === "mobile" ? "390px" : VIEWPORTS.find((v) => v.key === vp)!.width;
-  const frameHeight = platform === "mobile" ? 844 : height;
+  const sizes = platform === "web" ? VIEWPORTS : tablet ? DEVICES : null;
+  const width = sizes ? sizes.find((v) => v.key === vp)!.width : "390px";
+  const frameHeight = platform === "web" ? height : tablet && vp !== "mobile" ? { desktop: 880, tablet: 1180 }[vp] : 844;
 
   /* -------------------------------------------------------------- */
   /* Tuned values and the demo, over the preview protocol            */
@@ -345,9 +356,9 @@ export function PreviewFrame({
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          {platform === "web" && (
+          {sizes && (
             <div role="radiogroup" aria-label="Preview width" className="hidden rounded-lg border border-site-ink/[0.06] bg-site-ink/[0.02] p-0.5 md:flex">
-              {VIEWPORTS.map((v) => (
+              {sizes.map((v) => (
                 <button
                   key={v.key}
                   type="button"
@@ -358,8 +369,8 @@ export function PreviewFrame({
                     const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0;
                     if (!direction && event.key !== "Home" && event.key !== "End") return;
                     event.preventDefault();
-                    const next = event.key === "Home" ? 0 : event.key === "End" ? VIEWPORTS.length - 1 : (VIEWPORTS.indexOf(v) + direction + VIEWPORTS.length) % VIEWPORTS.length;
-                    setViewport(VIEWPORTS[next].key);
+                    const next = event.key === "Home" ? 0 : event.key === "End" ? sizes.length - 1 : (sizes.findIndex((one) => one.key === v.key) + direction + sizes.length) % sizes.length;
+                    setViewport(sizes[next].key);
                     event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("button")[next]?.focus();
                   }}
                   aria-label={v.label}

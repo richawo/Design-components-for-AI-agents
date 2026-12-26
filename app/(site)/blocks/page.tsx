@@ -24,10 +24,11 @@ export default async function BlocksPage({ params }: { params: Promise<{ locale?
   const { localize } = await serverI18n(locale);
   const blocks = allBlocks();
   const screens = blocks.filter((block) => block.blockType === "screen");
-  const pages = blocks.filter((block) => block.blockType !== "screen");
+  const apps = blocks.filter((block) => block.blockType === "app");
+  const pages = blocks.filter((block) => block.blockType !== "screen" && block.blockType !== "app");
   const flows = BLOCK_COLLECTIONS.map((group) => ({ ...group, entries: group.slugs.flatMap((slug) => getComponent(slug) ?? []) }));
-  const listed = [...screens, ...flows.flatMap((group) => group.entries), ...pages];
-  const contents = [{ id: "screens", title: "Screens" }, ...flows, { id: "pages", title: "More whole pages" }];
+  const listed = [...screens, ...apps, ...flows.flatMap((group) => group.entries), ...pages];
+  const contents = [{ id: "screens", title: "Screens" }, ...(apps.length ? [{ id: "apps", title: "Phone and tablet" }] : []), ...flows, { id: "pages", title: "More whole pages" }];
 
   return (
     localize(<SiteI18n inherit locale={locale} dictionary={await siteCopy(locale, "cards", listed.map((entry) => entry.name))}><div className="mx-auto max-w-[86rem] px-5 pb-28 sm:px-8">
@@ -65,6 +66,18 @@ export default async function BlocksPage({ params }: { params: Promise<{ locale?
           })}
         </div>
       </section>
+
+      {apps.length > 0 && (
+        <section id="apps" aria-labelledby="apps-title" className="scroll-mt-24 pt-20 lg:pt-28">
+          <GroupHead id="apps-title" title="Phone and tablet apps">Whole apps in React Native, for iOS and Android. On a tablet the list and what it opens stand side by side, and turning it over changes the layout again.</GroupHead>
+          <div className="mt-8 grid gap-x-5 gap-y-10 md:grid-cols-2">
+            {apps.map((entry, index) => {
+              const wide = index === 0 && apps.length % 2 === 1;
+              return <div key={entry.slug} className={`site-reveal ${wide ? "md:col-span-2" : ""}`}><ComponentCard c={toCard(entry)} imageSizes={wide ? "(min-width: 1440px) 1310px, 100vw" : "(min-width: 1440px) 645px, (min-width: 768px) 50vw, 100vw"} /></div>;
+            })}
+          </div>
+        </section>
+      )}
 
       {flows.map((group) => (
         <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24 pt-20 lg:pt-28">

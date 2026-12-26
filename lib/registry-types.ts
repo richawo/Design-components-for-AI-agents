@@ -131,6 +131,8 @@ export interface ComponentMeta {
   theme: "light" | "dark";
   /** The surface it opens with in Glass, when that differs from `theme`. */
   glassTheme?: "light";
+  /** A native component laid out for tablets too. Its preview then offers a tablet, upright and on its side. */
+  tablet?: boolean;
   /** Height of the preview frame at desktop width, in px. */
   previewHeight: number;
   /** A short usage example. */
