@@ -408,7 +408,7 @@ describe("registry demos and controls", () => {
         expect(sig, "default export signature").not.toBeNull();
         if (sig && !sig[1].startsWith("Partial<")) {
           expect(c.code).toMatch(
-            new RegExp(`type ${sig[1]}\\s*=\\s*Partial<\\w+Props>`),
+            new RegExp(`type ${sig[1]}\\s*=\\s*Partial<\\w+Props(?:<\\w+>)?>`),
           );
         }
       }

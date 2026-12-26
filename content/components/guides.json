@@ -6387,5 +6387,95 @@
       "mobile-review-annotations"
     ],
     "updated": "2026-12-26"
+  },
+  "mobile-date-range": {
+    "useWhen": "People choose a first and last day in your React Native app, for a stay, a hire or time off, and some days are already taken.",
+    "avoidWhen": "You need one date or a time of day. The system's own picker is quicker and people know it.",
+    "integration": [
+      "Pass `unavailable` as YYYY-MM-DD days. A range stops at them, so a taken night can never end up inside one.",
+      "Set `unit` to nights when somebody else may arrive on the last day, and to days when both ends count.",
+      "Check the dates again on your server in `onSave`. A rejection is said out loud and the dates are kept."
+    ],
+    "related": [
+      "mobile-trip-itinerary",
+      "mobile-day-planner",
+      "mobile-checkout-sheet"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-search-filters": {
+    "useWhen": "People search a list in your React Native app and narrow it by price, type or a few yes or no answers.",
+    "avoidWhen": "The list is short enough to read. A plain search field above it is enough.",
+    "integration": [
+      "Pass every item to search in `items`. It filters on the device, so for a very large catalogue search on your server and pass the results.",
+      "Describe the filters with `choices` and `switches`. Each option counts what it would leave, worked out from your items.",
+      "Keep what `onSearch` gives you and pass it back as `recent`."
+    ],
+    "related": [
+      "mobile-swipe-list",
+      "mobile-checkout-sheet",
+      "mobile-bottom-sheet"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-photo-viewer": {
+    "useWhen": "People look through their own photos in your React Native app and want to open, zoom, share and delete them.",
+    "avoidWhen": "You show one picture, or a document with pages. A file preview handles those with less.",
+    "integration": [
+      "Draw your pictures in `renderPhoto`. It is asked for a small size in the grid and a large one in the viewer, so load each size to suit.",
+      "Give every photo its real width and height. Rows keep each photo's proportions.",
+      "Delete from storage in `onDelete`, and put the photo back in `onRestore` when Undo is tapped. A rejection from `onDelete` brings it back as well."
+    ],
+    "related": [
+      "mobile-file-preview",
+      "mobile-attachment-tray",
+      "mobile-review-annotations"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-pull-refresh": {
+    "useWhen": "A list in your React Native app gets new items at the top, and people pull it down to look for them.",
+    "avoidWhen": "The list updates by itself as things happen. Pulling then does nothing, and people stop trusting it.",
+    "integration": [
+      "Resolve `onRefresh` with only the new items. A rejection says so, keeps the list and offers to try again.",
+      "Return the next older page from `onMore`, and an empty array once there are no more.",
+      "Set `offline` from the device's connection and pass `updatedAt`, so people know how old the list is."
+    ],
+    "related": [
+      "mobile-swipe-list",
+      "mobile-notification-digest",
+      "mobile-offline-outbox"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-context-menu": {
+    "useWhen": "Things on a screen in your React Native app each have a few extra actions, and you want them close at hand without buttons on every one.",
+    "avoidWhen": "An action is the main thing to do. Give it a button people can see, because nobody is told to press and hold.",
+    "integration": [
+      "Wrap your screen in `MobileContextMenu`, then wrap each thing in a `ContextItem` with its `actions`.",
+      "Keep the button that opens the same menu. It is how people using a screen reader or a switch reach the actions.",
+      "Do the work in `onAction`. It runs once the item is back in its place, so the change is seen."
+    ],
+    "related": [
+      "mobile-swipe-list",
+      "mobile-bottom-sheet",
+      "mobile-task-move"
+    ],
+    "updated": "2026-12-26"
+  },
+  "mobile-code-scanner": {
+    "useWhen": "Staff scan tickets, parcels or passes one after another with your React Native app and need a clear answer each time.",
+    "avoidWhen": "Someone scans one code to open a link. The phone's own camera already does that.",
+    "integration": [
+      "Put your live camera view in `camera`, and pass each code it reports to `found` with its corners. The part draws the frame and does not read codes itself.",
+      "Look the code up in `onCheck`, and mark it used on your server in the same step so that two doors can't both let it in.",
+      "Reject from `onCheck` when there was no answer. It is shown as a missing signal, never as a bad ticket."
+    ],
+    "related": [
+      "mobile-wallet-stack",
+      "mobile-offline-outbox",
+      "mobile-attachment-tray"
+    ],
+    "updated": "2026-12-26"
   }
 }
