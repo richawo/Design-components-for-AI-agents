@@ -1,0 +1,36 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+// Found by running every native part on an iPhone and an iPad (RN 0.88, Hermes, 26 December 2026). A browser forgives all of it.
+// The other half, animations that stop a phone, is tests/browser/native-animation-rules.mjs.
+const files = ["registry/free", "registry/pro"].flatMap((dir) => (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((slug) => slug.startsWith("mobile-")).map((slug) => path.join(dir, slug, `${slug}.tsx`)));
+
+/** What React Native's engine leaves out, or answers wrongly without saying so. */
+const MISSING: [RegExp, string][] = [
+  [/new Intl\.(PluralRules|ListFormat|Segmenter|DisplayNames|RelativeTimeFormat)\b/, "Hermes has no such formatter, so this throws"],
+  [/(?<!try \{\n\s*(?:const \w+ = )?)new Intl\.Locale\b/, "Hermes has no Intl.Locale: put it in a try with a fallback"],
+  [/NumberFormat\([^;\n]*\)\.formatToParts\(/, "Hermes can only take dates apart, not numbers"],
+  [/style: "unit"/, 'Hermes writes 5 minutes as "300s" and ignores the number of decimals'],
+  [/signDisplay:/, "Hermes leaves the plus sign off"],
+  [/notation: "compact"/, "Hermes writes 12.5K as 12,500"],
+  [/\.(toSorted|toReversed|toSpliced)\(/, "Hermes has no such array method"],
+  [/<(?:Rect|Circle|Ellipse|Line)\b[^>]*="100%"/, 'iOS keeps a shape\'s first 100% when the box changes, as when an iPad is turned. Give the Svg viewBox="0 0 100 100" preserveAspectRatio="none", or draw a pattern far too big and let the Svg crop it'],
+  [/patternTransform/, "iOS leaves out a pattern that is turned: draw its lines on the slant"],
+  [/\bcrypto\.(randomUUID|getRandomValues|subtle)\b/, "Hermes has no crypto"],
+];
+
+describe("native parts on a real phone's engine", () => {
+  it("finds them", () => expect(files.length).toBeGreaterThan(3));
+  it.each(files)("%s uses nothing the engine lacks", (file) => {
+    const source = fs.readFileSync(file, "utf8");
+    for (const [pattern, why] of MISSING) expect(source.match(pattern)?.[0], why).toBeUndefined();
+    if (source.includes(".formatRange(")) expect(source, "Hermes has no formatRange: check for it first").toMatch(/typeof \w+\.formatRange === "function"/);
+  });
+  it.each(files)("%s gives late columns a width, not flex: 1", (file) => {
+    // React Native keeps a view's old width when flex: 1 arrives after the first layout. Use { width: 0, flexGrow: 1 }.
+    const source = fs.readFileSync(file, "utf8");
+    const late = [...source.matchAll(/\b(?:tablet|wide|half|length > 1)(?: && !\w+)? && \[?(?:s|styles)\.(\w+)/g)].map((m) => m[1]);
+    for (const name of new Set(late)) expect(source.match(new RegExp(`^\\s*${name}: \\{ flex: 1\\b.*`, "m"))?.[0], name).toBeUndefined();
+  });
+});

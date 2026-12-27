@@ -324,7 +324,7 @@ function Columns({ children }: { children: [ReactNode, ReactNode] }) {
   return (
     <View style={[s.stack, wide && s.columns]}>
       {children.map((column, i) => (
-        <View key={i} style={[s.stack, wide && s.flex]}>
+        <View key={i} style={[s.stack, wide && s.column]}>
           {column}
         </View>
       ))}
@@ -737,7 +737,7 @@ function Grain({ opacity = 0.05 }: { opacity?: number }) {
             <Circle cx={3} cy={3} r={0.45} fill="#000000" opacity={opacity * 1.4} />
           </Pattern>
         </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${id})`} />
+        <Rect width={3000} height={3000} fill={`url(#${id})`} />
       </Svg>
     </View>
   );
@@ -748,14 +748,14 @@ function Glow({ cx, cy, r, color, opacity }: { cx: string; cy: string; r: string
   const id = useSvgId("glow");
   return (
     <View style={s.overlay}>
-      <Svg width="100%" height="100%" aria-hidden>
+      <Svg width="100%" height="100%" aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none">
         <Defs>
           <RadialGradient id={id} cx={cx} cy={cy} r={r}>
             <Stop offset="0" stopColor={color} stopOpacity={opacity} />
             <Stop offset="1" stopColor={color} stopOpacity={0} />
           </RadialGradient>
         </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${id})`} />
+        <Rect width={100} height={100} fill={`url(#${id})`} />
       </Svg>
     </View>
   );
@@ -2197,6 +2197,8 @@ const s = StyleSheet.create({
   scrollWide: { maxWidth: 1120, paddingHorizontal: 36 },
   stack: { gap: 12 },
   columns: { flexDirection: "row" },
+  // Not flex: 1. React Native keeps the old width when that arrives after the first layout, and the columns come out uneven.
+  column: { width: 0, flexGrow: 1 },
   flex: { flex: 1 },
   row: { flexDirection: "row", alignItems: "center" },
   center: { alignItems: "center", justifyContent: "center" },

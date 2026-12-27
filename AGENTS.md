@@ -67,6 +67,7 @@ Richard asked for the site and the components to stand far above the competition
 - **Ink is the accent**: near-black by day, white at night. Orange survives only in the logo (`--color-site-mark`). Colour comes from components and from the light behind them. No uppercase monospace labels as decoration.
 - **The home page's hero is the product**: free glass components, live, loaded after the words. Only MIT source may be embedded there. Never put Pro source in a site page.
 - **Cards show the interface, not the stage.** `scripts/build-card-focus.mjs` measures each recording and writes `content/card-focus.json`. Run it after recording media. It lights near-black stages and brings small interfaces forward.
+- **A native part isn't finished until it has run on a phone and a tablet.** The browser forgives mistakes that crash an iPhone or hide half a screen. Read "A phone is stricter than the browser preview" in `docs/COMPONENT_SPEC.md`, then run `npx vitest run tests/native-engine.test.ts` and `node tests/browser/native-animation-rules.mjs <slug>`.
 - **Motion bar**: springs for anything held, given as stiffness and damping so release velocity survives; interruptible at any frame; shared elements travel instead of fading in twice; text never stretches; check frames 40 to 160ms into every transition, not only the resting states.
 - A component whose motion depends on its original look can set `"originalOnly": true` in `meta.json` to opt out of the Glass style. Read `docs/COMPONENT_STYLES.md` before changing that style.
 

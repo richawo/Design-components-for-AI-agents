@@ -519,6 +519,29 @@ done until its recording feels right at full speed.
   `@app-kit` markers and run `node scripts/sync-screen-kit.mjs`. Film them with
   `node scripts/record-apps.mjs <slug>`, which puts the tablet and the phone in
   one picture, by night and by day.
+- **A phone is stricter than the browser preview.** These all looked perfect on
+  the web and crashed or broke on an iPhone or iPad. `tests/native-engine.test.ts`
+  and `tests/browser/native-animation-rules.mjs` hold them:
+  - One view, one driver. JavaScript can't animate a value the native driver
+    has, or one that shares a view's style with it. Put the two on nested views.
+  - The native driver can't set `width`, `height`, `left`, `top` or margins.
+  - A column that only becomes one on a wide screen takes
+    `{ width: 0, flexGrow: 1 }`, not `flex: 1`: iOS keeps the width from the
+    first layout. `aspectRatio` with a fixed `height` does the same.
+  - The phone's engine has no `Intl.RelativeTimeFormat`, `Intl.ListFormat`,
+    `Intl.PluralRules`, `formatToParts`, `formatRange` or `toSorted`, and it
+    ignores unit, compact and sign options. Write those out by hand, with a
+    fallback.
+  - An undrawn stroke with round caps leaves a dot on iOS. Hide it.
+  - A child is measured inside the room its parent has. Content in a drawer
+    that opens to its own height is `position: "absolute"`, or it measures 0
+    and never opens. Text in a very short row needs a `height`.
+  - `react-native-svg` finds a gradient or pattern only inside the same `Svg`,
+    leaves out one with a `patternTransform`, and takes 100% on an absolute
+    `Svg` inside its parent's padding: wrap it in an absolute `View`.
+  - A shape at 100% keeps its first size when an iPad is turned. Stretch lights
+    with `viewBox="0 0 100 100" preserveAspectRatio="none"`; draw patterns
+    3000 wide and let the `Svg` crop them.
 
 ## 5. Accessibility
 

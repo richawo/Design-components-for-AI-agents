@@ -872,7 +872,7 @@ function Grain({ opacity }: { opacity: number }) {
             <Circle cx={3} cy={3} r={0.45} fill="#000000" opacity={opacity * 1.4} />
           </Pattern>
         </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${id})`} />
+        <Rect width={3000} height={3000} fill={`url(#${id})`} />
       </Svg>
     </View>
   );
@@ -884,14 +884,14 @@ function StageLight() {
   const id = useSvgId("stage");
   return (
     <View style={s.overlay}>
-      <Svg width="100%" height="100%" aria-hidden>
+      <Svg width="100%" height="100%" aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none">
         <Defs>
           <RadialGradient id={id} cx="0%" cy="0%" r="85%">
             <Stop offset="0" stopColor={t.glow.color} stopOpacity={t.glow.opacity} />
             <Stop offset="1" stopColor={t.glow.color} stopOpacity={0} />
           </RadialGradient>
         </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${id})`} />
+        <Rect width={100} height={100} fill={`url(#${id})`} />
       </Svg>
       <Grain opacity={t.grain} />
     </View>
@@ -1159,15 +1159,18 @@ function Preview({ paper, size, sample }: { paper: Paper; size: number; sample: 
 function SepiaSheen() {
   const id = useSvgId("sepia");
   return (
-    <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" aria-hidden>
-      <Defs>
-        <RadialGradient id={id} cx="0%" cy="0%" r="100%">
-          <Stop offset="0" stopColor="#FFF7E8" stopOpacity={0.9} />
-          <Stop offset="1" stopColor="#E8D4B2" stopOpacity={0.35} />
-        </RadialGradient>
-      </Defs>
-      <Rect width="100%" height="100%" fill={`url(#${id})`} />
-    </Svg>
+    // The View fills the card. React Native takes an Svg's 100% inside the padding, which left the light short of the edges.
+    <View style={StyleSheet.absoluteFill} aria-hidden>
+      <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <Defs>
+          <RadialGradient id={id} cx="0%" cy="0%" r="100%">
+            <Stop offset="0" stopColor="#FFF7E8" stopOpacity={0.9} />
+            <Stop offset="1" stopColor="#E8D4B2" stopOpacity={0.35} />
+          </RadialGradient>
+        </Defs>
+        <Rect width={100} height={100} fill={`url(#${id})`} />
+      </Svg>
+    </View>
   );
 }
 
@@ -2018,7 +2021,8 @@ const makeStyles = (t: Palette) =>
     scrollTablet: { width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 28 },
     scrollWide: { maxWidth: 1080, paddingHorizontal: 40 },
     columns: { flexDirection: "row", gap: 28 },
-    column: { flex: 1 },
+    // Not flex: 1. React Native keeps the old width when that arrives after the first layout, and the columns come out uneven.
+    column: { width: 0, flexGrow: 1 },
     /** Its first group lines up with the profile card rather than sitting a group's gap lower. */
     columnNext: { marginTop: -26 },
     /** Decoration and motion layers never take touches. */

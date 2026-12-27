@@ -616,20 +616,24 @@ function Backdrop({ uid }: { uid: string }) {
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <LinearGradient colors={COLOR.bg} locations={[0, 0.5, 1]} style={StyleSheet.absoluteFill} />
-      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+      <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={StyleSheet.absoluteFill}>
         <Defs>
           <RadialGradient id={`${uid}-light`} cx="50%" cy="0%" rx="80%" ry="42%">
             <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.07} />
             <Stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
           </RadialGradient>
+        </Defs>
+        <Rect width={100} height={100} fill={`url(#${uid}-light)`} />
+      </Svg>
+      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+        <Defs>
           <Pattern id={`${uid}-dither`} width="4" height="4" patternUnits="userSpaceOnUse">
             <Rect x="0" y="0" width="1" height="1" fill="#FFFFFF" fillOpacity={0.045} />
             <Rect x="2" y="2" width="1" height="1" fill="#FFFFFF" fillOpacity={0.025} />
             <Rect x="3" y="0" width="1" height="1" fill="#000000" fillOpacity={0.14} />
           </Pattern>
         </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${uid}-light)`} />
-        <Rect width="100%" height="100%" fill={`url(#${uid}-dither)`} />
+        <Rect width={3000} height={3000} fill={`url(#${uid}-dither)`} />
       </Svg>
     </View>
   );
@@ -1033,7 +1037,7 @@ function FocusHalo({ uid, opacity, size }: { uid: string; opacity: Animated.Valu
             <Stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
           </RadialGradient>
         </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${uid}-halo)`} />
+        <Rect width={size} height={size} fill={`url(#${uid}-halo)`} />
       </Svg>
     </Animated.View>
   );
@@ -1051,7 +1055,7 @@ function RingLight({ uid, size }: { uid: string; size: number }) {
             <Stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
           </RadialGradient>
         </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${uid}-pool)`} />
+        <Rect width={size} height={size} fill={`url(#${uid}-pool)`} />
       </Svg>
     </View>
   );
@@ -1312,27 +1316,30 @@ const Sparkline = memo(function Sparkline({
   return (
     <View style={{ width, height: h }}>
       <Svg width={width} height={h} style={StyleSheet.absoluteFill}>
-        <Defs>
-          <SvgLinearGradient id={`${uid}-spark-fill`} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.12} />
-            <Stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
-          </SvgLinearGradient>
-          <SvgLinearGradient id={`${uid}-spark-line`} x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.3} />
-            <Stop offset="1" stopColor="#FFFFFF" stopOpacity={0.95} />
-          </SvgLinearGradient>
-        </Defs>
         {[0.33, 0.66].map((f) => (
           <Path key={f} d={`M 0 ${h * f} H ${width}`} stroke={COLOR.grid} strokeWidth={1} strokeDasharray="2 3" />
         ))}
       </Svg>
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: anim.fill }]}>
         <Svg width={width} height={h}>
+          {/* In the drawing that uses it: React Native can't see a gradient from another Svg. */}
+          <Defs>
+            <SvgLinearGradient id={`${uid}-spark-fill`} x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.12} />
+              <Stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
+            </SvgLinearGradient>
+          </Defs>
           <Path d={area} fill={`url(#${uid}-spark-fill)`} />
         </Svg>
       </Animated.View>
       <View style={StyleSheet.absoluteFill}>
         <Svg width={width} height={h}>
+          <Defs>
+            <SvgLinearGradient id={`${uid}-spark-line`} x1="0" y1="0" x2="1" y2="0">
+              <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.3} />
+              <Stop offset="1" stopColor="#FFFFFF" stopOpacity={0.95} />
+            </SvgLinearGradient>
+          </Defs>
           <AnimatedPath
             d={d}
             stroke={`url(#${uid}-spark-line)`}
@@ -1704,7 +1711,8 @@ const styles = StyleSheet.create({
   scrollTablet: { width: "100%", maxWidth: 720, alignSelf: "center", paddingHorizontal: 28, paddingBottom: 56 },
   scrollWide: { maxWidth: 1120, paddingHorizontal: 40 },
   sides: { flexDirection: "row", alignItems: "center", gap: 44, marginTop: 20 },
-  side: { flex: 1 },
+  // Not flex: 1. React Native keeps the old width when that arrives after the first layout, and the columns come out uneven.
+  side: { width: 0, flexGrow: 1 },
   fill: { flex: 1 },
   veil: { position: "absolute" },
   figure: { flexDirection: "row", alignItems: "baseline" },
