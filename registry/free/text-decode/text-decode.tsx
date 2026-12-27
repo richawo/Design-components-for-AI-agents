@@ -1,7 +1,17 @@
 "use client";
 
-import { createElement, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { motion, useInView, useReducedMotion, type Variants } from "motion/react";
+import { createElement, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
+import { motion, useInView, type Variants } from "motion/react";
+
+const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
+function subscribeToMotionPreference(onChange: () => void) {
+  const query = matchMedia(REDUCED_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(subscribeToMotionPreference, () => matchMedia(REDUCED_QUERY).matches, () => true);
+}
 
 /* ------------------------------------------------------------------ */
 /* Glyph sets                                                           */
@@ -133,7 +143,7 @@ export function TextDecode({
   style,
   onDone,
 }: TextDecodeProps) {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = usePrefersReducedMotion();
   const flash = FLASH[theme];
   const flashColor = !flashProp ? flash.color : theme === "light" ? printable(flashProp) : flashProp;
   const rootRef = useRef<HTMLElement | null>(null);
@@ -181,6 +191,7 @@ export function TextDecode({
       over.style.opacity = glyph ? "1" : "0";
     } else if (state === "final") {
       base.style.opacity = "1";
+      over.getAnimations().forEach((a) => a.cancel());
       over.style.opacity = "0";
     } else {
       base.style.opacity = "1";
@@ -489,7 +500,7 @@ function TextDecodeDemo({ theme = "dark", flashColor: flash, ...overrides }: Par
   const look = THEMES[theme];
   const flashColor = flash === FLASH.dark.color ? undefined : flash;
   const [replay, setReplay] = useState(0);
-  const reduce = useReducedMotion() ?? false;
+  const reduce = usePrefersReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const reading = useReadings(stageRef);
   // Same threshold as the decodes, so the frame and the type start together.

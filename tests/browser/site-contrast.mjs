@@ -43,7 +43,15 @@ try {
             if (opacity < 0.9) continue;
             canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = style.color; canvas.fillRect(0, 0, 1, 1);
             const size = parseFloat(style.fontSize), large = size >= 24 || (size >= 18.6 && Number(style.fontWeight) >= 700);
-            found.push({ text: text.slice(0, 40), color: [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3), need: large ? 3 : 4.5, x: r.left, y: r.top, w: r.width, h: r.height });
+            // A floating panel can cover one part of a text range while its centre
+            // remains visible. Sample only the pixels still painted by this
+            // element, so that panel's background is tested with its own text.
+            const samples = [];
+            for (let y = Math.floor(r.top); y < r.bottom; y += 3) for (let x = Math.floor(r.left); x < r.right; x += 4) {
+              const painted = document.elementFromPoint(x, y);
+              if (painted && (painted === el || el.contains(painted) || painted.contains(el))) samples.push({ x, y });
+            }
+            found.push({ text: text.slice(0, 40), color: [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3), need: large ? 3 : 4.5, samples });
           }
           return found;
         });
@@ -53,7 +61,7 @@ try {
         for (const t of texts) {
           let worst = 99;
           const ink = luminance(t.color), values = [];
-          for (let y = Math.floor(t.y); y < t.y + t.h; y += 3) for (let x = Math.floor(t.x); x < t.x + t.w; x += 4) { const i = (y * info.width + x) * 3; if (i >= 0 && i + 2 < data.length) values.push(ratio(ink, luminance([data[i], data[i + 1], data[i + 2]]))); }
+          for (const { x, y } of t.samples) { const i = (y * info.width + x) * 3; if (i >= 0 && i + 2 < data.length) values.push(ratio(ink, luminance([data[i], data[i + 1], data[i + 2]]))); }
           values.sort((a, b) => a - b); worst = values[Math.floor(values.length * 0.05)] ?? 99;
           if (worst >= t.need || seen.has(t.text)) continue;
           seen.add(t.text); short++;

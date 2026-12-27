@@ -1,7 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionStyle } from "motion/react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { motion, useMotionValue, useSpring, useTransform, type MotionStyle } from "motion/react";
+
+const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
+function subscribeToMotionPreference(onChange: () => void) {
+  const query = matchMedia(REDUCED_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(subscribeToMotionPreference, () => matchMedia(REDUCED_QUERY).matches, () => true);
+}
 
 /* ------------------------------------------------------------------ */
 /* Types                                                                */
@@ -125,7 +135,7 @@ export function MagneticCta({
   disabled = false,
   className = "",
 }: MagneticCtaProps) {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = usePrefersReducedMotion();
   const fill = accent ?? DEFAULT_FILL[theme];
   const ink = inkOn(fill);
   // A light fill lifts toward white under the pointer; a dark one gets a faint veil of light.
@@ -167,6 +177,8 @@ export function MagneticCta({
     if (reduce || disabled) {
       pullX.set(0);
       pullY.set(0);
+      leanX.jump(0);
+      leanY.jump(0);
       return;
     }
     // The pointer is read from the window, not the button: the lean starts before the pointer arrives.
@@ -201,7 +213,7 @@ export function MagneticCta({
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerout", onOut);
     };
-  }, [field, reduce, disabled, pullX, pullY]);
+  }, [field, reduce, disabled, pullX, pullY, leanX, leanY]);
 
   // A disabled button must not keep a hover or press it picked up before it was disabled.
   useEffect(() => {
@@ -332,7 +344,7 @@ const STAGE = {
 export default function MagneticCtaDemo(overrides: Partial<MagneticCtaProps> = {}) {
   const theme = overrides.theme ?? "dark";
   const stage = STAGE[theme];
-  const reduce = useReducedMotion() ?? false;
+  const reduce = usePrefersReducedMotion();
   return (
     <div className="flex min-h-[560px] w-full items-center justify-center px-6 py-16" style={{ background: stage.bg }}>
       <motion.div

@@ -51801,7 +51801,7 @@
         "name": "animateOn",
         "type": "\"hover\" | \"mount\" | \"none\"",
         "default": "\"hover\"",
-        "description": "hover: the nearest button, link, tab or [data-icon-trigger] plays it on pointer hover and keyboard focus. mount: once when mounted. none: only play and selection drive it."
+        "description": "hover: the nearest button, link, tab or [data-icon-trigger] plays it on pointer hover and keyboard focus. mount: once when mounted. none: only play drives playback; active still changes selected styling."
       },
       {
         "name": "play",
