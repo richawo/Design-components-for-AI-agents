@@ -31,6 +31,9 @@ import Svg, {
   type PathProps,
 } from "react-native-svg";
 
+/** Android can’t blur what is behind a view, so its glass gets a nearly solid body: words never show through words. */
+const FROST = Platform.OS === "android" ? { backgroundColor: "rgba(24,24,24,0.96)" } : null;
+
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
 /* ------------------------------------------------------------------ */
@@ -241,8 +244,8 @@ const demoTarget = (name: string): { dataSet: { demo: string } } => ({ dataSet: 
 const TABULAR = { fontVariant: ["tabular-nums" as const] };
 // On the web a mouse drag would otherwise select text.
 const noSelect = (Platform.OS === "web" ? { userSelect: "none" } : {}) as ViewStyle;
-// Figures settle through a light blur where the platform can draw one; iOS has no `filter: blur`.
-const CAN_BLUR_TEXT = Platform.OS !== "ios";
+// Figures settle through a light blur on the web. iOS draws no `filter`, and on Android one that has finished still crops shadows.
+const CAN_BLUR_TEXT = Platform.OS === "web";
 
 /* ------------------------------------------------------------------ */
 /* Formatting                                                          */
@@ -660,7 +663,7 @@ function StatusGlass({ scrollY }: { scrollY: Animated.Value }) {
   return (
     <>
       <LinearGradient pointerEvents="none" colors={[alpha(COLOR.bg[0], 0.94), alpha(COLOR.bg[0], 0)]} style={styles.scrimTop} />
-      <AnimatedBlurView pointerEvents="none" intensity={50} tint="dark" style={[styles.statusGlass, { opacity: frost }]} />
+      <AnimatedBlurView pointerEvents="none" intensity={50} tint="dark" style={[styles.statusGlass, FROST, { opacity: frost }]} />
       <Animated.View pointerEvents="none" style={[styles.statusHairline, { opacity: frost }]} />
     </>
   );

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-// Found by running every native part on an iPhone and an iPad (RN 0.88, Hermes, 26 December 2026). A browser forgives all of it.
+// Found by running every native part on an iPhone and an iPad (RN 0.88, Hermes, 26 December 2026), then on an Android phone and tablet (API 36, 27 December). A browser forgives all of it.
 // The other half, animations that stop a phone, is tests/browser/native-animation-rules.mjs.
 const files = ["registry/free", "registry/pro"].flatMap((dir) => (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((slug) => slug.startsWith("mobile-")).map((slug) => path.join(dir, slug, `${slug}.tsx`)));
 
@@ -17,6 +17,7 @@ const MISSING: [RegExp, string][] = [
   [/\.(toSorted|toReversed|toSpliced)\(/, "Hermes has no such array method"],
   [/<(?:Rect|Circle|Ellipse|Line)\b[^>]*="100%"/, 'iOS keeps a shape\'s first 100% when the box changes, as when an iPad is turned. Give the Svg viewBox="0 0 100 100" preserveAspectRatio="none", or draw a pattern far too big and let the Svg crop it'],
   [/patternTransform/, "iOS leaves out a pattern that is turned: draw its lines on the slant"],
+  [/Platform\.OS !== "ios"/, "Android crops shadows to any view that has had a filter, even one that has finished. Blur text in on the web alone"],
   [/\bcrypto\.(randomUUID|getRandomValues|subtle)\b/, "Hermes has no crypto"],
 ];
 
@@ -26,6 +27,19 @@ describe("native parts on a real phone's engine", () => {
     const source = fs.readFileSync(file, "utf8");
     for (const [pattern, why] of MISSING) expect(source.match(pattern)?.[0], why).toBeUndefined();
     if (source.includes(".formatRange(")) expect(source, "Hermes has no formatRange: check for it first").toMatch(/typeof \w+\.formatRange === "function"/);
+  });
+  it.each(files)("%s gives Android glass a body", (file) => {
+    // Without a blur target expo-blur only tints on Android, so a page shows through whatever floats over it.
+    const source = fs.readFileSync(file, "utf8");
+    const glass = [...source.matchAll(/<(?:Animated)?Blur(?:View)?\s[^]*?\/>/g)].map((m) => m[0]).filter((tag) => !/veil|VEIL|pointerEvents="none"|intensity=\{(?:motion|blurIntensity|30|40)/.test(tag));
+    if (glass.length > 1 || /function Glass(?:Fill)?\(/.test(source)) expect(source, "Give it a nearly solid colour when Platform.OS is android").toMatch(/Platform\.OS === "android" \?/);
+  });
+  it.each(files)("%s keeps what is being typed above the keyboard", (file) => {
+    // Both systems draw their keyboard over the app, and padding does not move a child placed by its edges.
+    const source = fs.readFileSync(file, "utf8");
+    if (!/<TextInput\b/.test(source)) return;
+    expect(source, "Put the screen inside AboveKeyboard").toMatch(/<AboveKeyboard\b/);
+    expect(source, "Android needs the padding too").not.toMatch(/Platform\.OS === "ios" \? "padding"/);
   });
   it.each(files)("%s gives late columns a width, not flex: 1", (file) => {
     // React Native keeps a view's old width when flex: 1 arrives after the first layout. Use { width: 0, flexGrow: 1 }.

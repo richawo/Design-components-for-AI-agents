@@ -33,11 +33,11 @@ function rules() {
   globalThis.__animate = (value, animation) => { if (animation.__native) return take(value); for (const one of joined(value)) if (one.__taken) return void found.add(`JavaScript animation on a native value: ${where()}`); };
   globalThis.__event = (mapping, config) => { if (!config?.useNativeDriver) return; const visit = (x) => { if (isNode(x)) take(x); else if (x && typeof x === "object") Object.values(x).forEach(visit); }; setTimeout(() => visit(mapping)); };
 }
-// The phone-sized pass stands for iOS and the tablet-sized one for Android: a few parts blur text on one and not the other.
-const patch = (js, ios) => js
+// iOS and Android run the same code here: text is blurred in on the web alone.
+const patch = (js) => js
   // Some parts turn the native driver off on the web. Here they are held to what they do on a phone.
   .replace(/useNativeDriver: (?:NATIVE|ND)\b/g, "useNativeDriver: true").replace(/\?\? (?:NATIVE|ND)\b/g, "?? true").replace(/\b(native|nativeDriver) = NATIVE\b/g, "$1 = true").replace(/, NATIVE(, replay)?\)/g, ", true$1)")
-  .replace(/(CAN_BLUR\w* = )[^;\n]*\.OS === "web"/g, "$1false").replace(/(CAN_BLUR\w* = )[^;\n]*\.OS !== "ios"/g, `$1${!ios}`).replace(/&& [^&?\n]*\.OS === "web" \?/g, "&& false ?")
+  .replace(/(CAN_BLUR\w* = )[^;\n]*\.OS === "web"/g, "$1false").replace(/&& [^&?\n]*\.OS === "web" \?/g, "&& false ?")
   .replace(/this\._useNativeDriver = [^;\n]*\(config\);/g, "$& this.__native = !!config.useNativeDriver;")
   .replace(/((?:\n|\*\/)\s*animate\(animation, callback\) \{)/g, "$1 globalThis.__animate?.(this, animation);")
   .replace(/this\.__isNative = [^;\n]*shouldUseNativeDriver[^;\n]*\(config\);/g, "$& globalThis.__event?.(this._argMapping, config);");
@@ -63,7 +63,7 @@ const layouts = () => { const out = new Set(), auto = (el) => !/r-height-|r-maxH
 async function check(browser, meta, [width, height]) {
   const page = await browser.newPage({ viewport: { width, height } }); let patched = false; const lines = new Map();
   page.setDefaultTimeout(4000); await page.addInitScript(rules);
-  await page.route(/\.js(\?|$)/, async (route) => { const response = await route.fetch(), body = await response.text(), next = patch(body, width < 600); if (next.includes("globalThis.__animate?.(this")) patched = true; lines.set(route.request().url().split("/").pop().split("?")[0], next.split("\n")); await route.fulfill({ response, body: next }); });
+  await page.route(/\.js(\?|$)/, async (route) => { const response = await route.fetch(), body = await response.text(), next = patch(body); if (next.includes("globalThis.__animate?.(this")) patched = true; lines.set(route.request().url().split("/").pop().split("?")[0], next.split("\n")); await route.fulfill({ response, body: next }); });
   const code = (fault) => { const [, file, line] = fault.match(/([\w.-]+\.js):(\d+):\d+\)?/) ?? []; return `${fault.split(": ")[0]}: ${lines.get(file)?.[line - 1]?.trim().replace(/\(0, __TURBOPACK__\S*?\["(\w+)"\]\)|__TURBOPACK__\S*?\["(\w+)"\]/g, "$1$2").slice(0, 170) ?? ""} [${fault.match(/at ([\w.[\] ]+) /)?.[1] ?? ""}]`; };
   const faults = async () => (await page.evaluate(() => [...(globalThis.__nativeFaults ?? [])]).catch(() => [])).map(code), all = new Set();
   try {

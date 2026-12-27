@@ -30,6 +30,9 @@ import Svg, {
   Stop,
 } from "react-native-svg";
 
+/** Android can’t blur what is behind a view, so its glass gets a nearly solid body: words never show through words. */
+const FROST = Platform.OS === "android" ? { backgroundColor: "rgba(24,24,24,0.96)" } : null;
+
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
 /* ------------------------------------------------------------------ */
@@ -394,7 +397,7 @@ function Glass({ radius, style, children, intensity = 40, wash = GLASS.chip, sha
     <View style={[round, style]}>
       {shadow ? <Animated.View style={[StyleSheet.absoluteFill, round, styles.noTouch, { boxShadow: shadow, opacity: fade }]} /> : null}
       <View style={[StyleSheet.absoluteFill, round, styles.clip]}>
-        <AnimatedBlur intensity={intensity} tint="dark" style={[StyleSheet.absoluteFill, { opacity: fade }]} />
+        <AnimatedBlur intensity={intensity} tint="dark" style={[StyleSheet.absoluteFill, FROST, { opacity: fade }]} />
         <Animated.View style={[StyleSheet.absoluteFill, { opacity: fade }]}>
           <LinearGradient colors={wash} start={{ x: 0, y: 0 }} end={{ x: 0.3, y: 1 }} style={StyleSheet.absoluteFill} />
         </Animated.View>

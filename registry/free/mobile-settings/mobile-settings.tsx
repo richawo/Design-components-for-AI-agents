@@ -44,6 +44,9 @@ import Svg, {
   type PathProps,
 } from "react-native-svg";
 
+/** Android can’t blur what is behind a view, so its glass gets a nearly solid body: words never show through words. */
+const FROST = Platform.OS === "android" ? { dark: { backgroundColor: "rgba(24,24,24,0.96)" }, light: { backgroundColor: "rgba(248,248,248,0.96)" } } : null;
+
 /** A gesture reports its speed per millisecond and a spring wants it per second. A hard flick is held to 3000 so nothing flies off. */
 const perSecond = (speed: number) => Math.max(-3000, Math.min(3000, speed * 1000));
 
@@ -286,7 +289,7 @@ const REVEAL_MARGIN = 48;
  * ignores it, so there entrances run on the native driver and settle with a
  * 0.98 scale instead.
  */
-const CAN_BLUR = Platform.OS !== "ios";
+const CAN_BLUR = Platform.OS === "web";
 
 /** Room left past each end of a dashed stroke so its round cap hides. */
 const DASH_PAD = 12;
@@ -1621,7 +1624,7 @@ function ConfirmSheet({ open, entries, tablet, onCancel, onConfirm }: { open: bo
       </Animated.View>
       <Animated.View style={[s.sheetWrap, tablet && s.dialogWrap, motion.sheet]} {...pan.panHandlers} accessibilityViewIsModal>
         <View style={[s.sheet, tablet && s.dialog]}>
-          <BlurView intensity={100} tint={t.blurTint} style={StyleSheet.absoluteFill} />
+          <BlurView intensity={100} tint={t.blurTint} style={[StyleSheet.absoluteFill, FROST?.[t.blurTint]]} />
           <LinearGradient colors={t.sheetWash} style={StyleSheet.absoluteFill} />
           <View style={s.sheetEdge} />
           {!tablet && <View style={s.grabber} />}
@@ -1695,7 +1698,7 @@ function NavBar({ glass, small, onDone, tablet }: { glass: Animated.Value; small
   return (
     <View style={s.nav}>
       {/* Opacity goes on the BlurView itself: a faded parent would cut it off from its backdrop on the web. */}
-      <AnimatedBlurView intensity={100} tint={t.blurTint} style={[StyleSheet.absoluteFill, { opacity: glass }]} />
+      <AnimatedBlurView intensity={100} tint={t.blurTint} style={[StyleSheet.absoluteFill, FROST?.[t.blurTint], { opacity: glass }]} />
       <Animated.View style={[s.overlay, { opacity: glass }]}>
         <LinearGradient colors={t.navWash} style={StyleSheet.absoluteFill} />
         <View style={s.navHairline} />

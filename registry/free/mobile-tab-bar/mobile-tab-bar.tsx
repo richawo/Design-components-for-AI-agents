@@ -42,6 +42,9 @@ import Svg, {
   type PathProps,
 } from "react-native-svg";
 
+/** Android can’t blur what is behind a view, so its glass gets a nearly solid body: words never show through words. */
+const FROST = Platform.OS === "android" ? { backgroundColor: "rgba(24,24,24,0.96)" } : null;
+
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
 /* ------------------------------------------------------------------ */
@@ -167,7 +170,7 @@ const at = (step: number) => step * T.stagger;
  * ignores it, so there entrances run on the native driver and use a 0.98
  * scale for the settle instead of blur.
  */
-const CAN_BLUR = Platform.OS !== "ios";
+const CAN_BLUR = Platform.OS === "web";
 
 /** Room left past each end of a dashed stroke so its round cap hides. */
 const DASH_PAD = 12;
@@ -1792,7 +1795,7 @@ function GlassBar({
   return (
     <Animated.View style={[s.barShadow, { left: side, right: side, transform: [{ translateY: rise }] }]} accessibilityRole="tablist">
       <View style={s.bar} onLayout={(e: LayoutChangeEvent) => setBarW(e.nativeEvent.layout.width)}>
-        <BlurView intensity={100} tint="dark" style={StyleSheet.absoluteFill} />
+        <BlurView intensity={100} tint="dark" style={[StyleSheet.absoluteFill, FROST]} />
         <LinearGradient
           colors={["rgba(255,255,255,0.12)", "rgba(255,255,255,0.04)", "rgba(255,255,255,0.02)"]}
           locations={[0, 0.45, 1]}
@@ -1939,7 +1942,7 @@ function Toast({ action, y }: { action: QuickAction | null; y: Animated.Value })
   return (
     <Animated.View accessibilityLiveRegion="polite" style={[s.toastWrap, tablet && s.toastWrapTablet, { transform: [{ translateY: y }] }]}>
       <View style={s.toast}>
-        <BlurView intensity={100} tint="dark" style={StyleSheet.absoluteFill} />
+        <BlurView intensity={100} tint="dark" style={[StyleSheet.absoluteFill, FROST]} />
         <LinearGradient colors={["rgba(40,40,40,0.55)", "rgba(22,22,22,0.7)"]} style={StyleSheet.absoluteFill} />
         <LinearGradient colors={["rgba(255,255,255,0.1)", "rgba(255,255,255,0)"]} locations={[0, 0.6]} style={StyleSheet.absoluteFill} />
         <View style={s.toastIcon}>
@@ -2044,7 +2047,10 @@ export function MobileTabBar({
     [],
   );
 
+  /** The menu's own run. Stopped before the next, or buttons still waiting to spring open would do so after it had closed. */
+  const menuRun = useRef<Animated.CompositeAnimation | null>(null);
   const toggleMenu = (next: boolean) => {
+    menuRun.current?.stop();
     setOpen(next);
     onMenuChange?.(next ? "open" : "closed");
     if (reduce) {
@@ -2053,11 +2059,12 @@ export function MobileTabBar({
     }
     if (next) {
       Animated.spring(menu, { toValue: 1, stiffness: 380, damping: 26, useNativeDriver: true }).start();
-      Animated.stagger(50, items.map((v) => Animated.spring(v, { toValue: 1, stiffness: 400, damping: 25, useNativeDriver: true }))).start();
+      menuRun.current = Animated.stagger(50, items.map((v) => Animated.spring(v, { toValue: 1, stiffness: 400, damping: 25, useNativeDriver: true })));
     } else {
       Animated.timing(menu, { toValue: 0, duration: 260, easing: EASE_IN_OUT, useNativeDriver: true }).start();
-      Animated.stagger(30, [...items].reverse().map((v) => Animated.timing(v, { toValue: 0, duration: 170, easing: EASE_IN, useNativeDriver: true }))).start();
+      menuRun.current = Animated.stagger(30, [...items].reverse().map((v) => Animated.timing(v, { toValue: 0, duration: 170, easing: EASE_IN, useNativeDriver: true })));
     }
+    menuRun.current.start();
   };
 
   /**

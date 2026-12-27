@@ -520,7 +520,7 @@ done until its recording feels right at full speed.
   `node scripts/record-apps.mjs <slug>`, which puts the tablet and the phone in
   one picture, by night and by day.
 - **A phone is stricter than the browser preview.** These all looked perfect on
-  the web and crashed or broke on an iPhone or iPad. `tests/native-engine.test.ts`
+  the web and crashed or broke on an iPhone, an iPad or Android. `tests/native-engine.test.ts`
   and `tests/browser/native-animation-rules.mjs` hold them:
   - One view, one driver. JavaScript can't animate a value the native driver
     has, or one that shares a view's style with it. Put the two on nested views.
@@ -544,6 +544,19 @@ done until its recording feels right at full speed.
     3000 wide and let the `Svg` crop them.
   - After a native animation ends, move its value with another animation, not
     `setValue`: the next render puts the old one back. Turn the iPad to check.
+  - `expo-blur` only tints on Android, so words show through glass that floats
+    over a page. Give it a nearly solid colour there (`FROST` in any native
+    part). Glass over a plain backdrop can stay clear.
+  - Android crops shadows and glows to a view that has a `filter`, even
+    `blur(0px)` once it has finished. Blur text in on the web alone.
+  - Both systems draw the keyboard over the app. Put a screen with a text field
+    inside `AboveKeyboard`, and place its bottom bar in there too: padding does
+    not move a child placed by its edges. Tap the field on a phone to check.
+  - Give a text field its value in the same render as the keystroke. A value
+    passed on from an effect (a `Swap` that holds its children, an overlay set
+    from below) arrives late: the cursor jumps and quick letters are lost.
+  - Stop a running `Animated.stagger` before starting its reverse, or parts
+    still waiting to open will open after everything has closed.
 
 ## 5. Accessibility
 
