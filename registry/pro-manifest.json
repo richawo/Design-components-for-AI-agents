@@ -40944,6 +40944,7 @@
     "name": "Agent Approval Sheet",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A mobile sheet for an agent that paused on a risky step: the exact command, a risk meter, and Approve as a hold-to-confirm bar a pocket tap cannot trigger.",
     "tags": [
@@ -41175,6 +41176,1053 @@
     ]
   },
   {
+    "slug": "mobile-app-banking",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Banking App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A whole React Native bank in glass. Slide along the month and the balance follows, carry money across to someone, and watch the card ice over when you freeze it.",
+    "tags": [
+      "banking app",
+      "fintech",
+      "react native",
+      "ipad",
+      "tablet layout",
+      "send money",
+      "spending chart",
+      "card freeze",
+      "bill split",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppBanking } from \"@/components/design-for-ai/native/mobile-app-banking\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppBanking\n  key={customer.id}\n  owner={customer.name}\n  accounts={accounts} // balances in pence, cents or yen\n  payments={payments} // this month and last\n  people={payees}\n  card={card}\n  currency=\"GBP\"\n  now={new Date().toISOString()}\n  timeZone={customer.timeZone}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Reject with a message for the reader and the money is put back.\n  onSend={(transfer) => api.transfers.create(transfer)}\n  onCard={(card) => api.cards.update(card)}\n  onReport={(report) => api.disputes.open(report)}\n/>",
+    "props": [
+      {
+        "name": "accounts",
+        "type": "BankAccount[]",
+        "description": "Accounts with a name, the last four digits and a balance in the currency's smallest unit. The first one is what the card pays from. Read once when the app mounts."
+      },
+      {
+        "name": "payments",
+        "type": "BankPayment[]",
+        "description": "This month and last month. Money out is negative. The line, the totals and the balance on any past evening are all worked out from these. Read once when the app mounts."
+      },
+      {
+        "name": "people",
+        "type": "BankPerson[]",
+        "description": "People money can be sent to or split with. `detail` tells two of the same name apart."
+      },
+      {
+        "name": "card",
+        "type": "BankCard",
+        "description": "Whether the card is frozen, its daily limit, and if it can pay online and contactless."
+      },
+      {
+        "name": "maxDayLimit",
+        "type": "number",
+        "default": "200000",
+        "description": "The highest daily limit, in the smallest unit."
+      },
+      {
+        "name": "owner",
+        "type": "string",
+        "default": "\"Amara Lindholm\"",
+        "description": "The name on the card."
+      },
+      {
+        "name": "bank",
+        "type": "string",
+        "default": "\"Fennick\"",
+        "description": "The bank's name, drawn on the card."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T15:24:00Z\"",
+        "description": "The moment the app opens, as an ISO instant. Today and this month are worked out from it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone that days and hours are read in."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How money, days and hours are written."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO 4217 code. It also sets how many decimals the pad offers: none for yen."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#0B6A56\"",
+        "description": "The spending line, the coin you slide and main buttons. Text on it turns black or white by itself."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "holdSeconds",
+        "type": "number",
+        "default": "6",
+        "description": "How long a payment waits before it leaves, so it can be stopped. One still waiting goes when the app closes."
+      },
+      {
+        "name": "onSend",
+        "type": "(transfer: BankTransfer) => Promise<void>",
+        "description": "Called once the wait is over. Reject with an Error: its message is shown, the money goes back and the amount is still typed in."
+      },
+      {
+        "name": "onCard",
+        "type": "(card: BankCard) => Promise<void>",
+        "description": "The card was frozen, thawed or limited. Reject to put it back."
+      },
+      {
+        "name": "onCategory",
+        "type": "(paymentId: string, category: BankCategory) => void",
+        "description": "A payment counts as something else now, or was put back."
+      },
+      {
+        "name": "onSplit",
+        "type": "(split: BankSplit) => Promise<void>",
+        "description": "Ask these people for this share each. Odd pennies stay with the owner."
+      },
+      {
+        "name": "onReport",
+        "type": "(report: BankReport) => Promise<void>",
+        "description": "Something is wrong with a payment, and what."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "kind": "segmented",
+        "default": "GBP",
+        "options": [
+          {
+            "value": "GBP",
+            "label": "Pound"
+          },
+          {
+            "value": "EUR",
+            "label": "Euro"
+          },
+          {
+            "value": "USD",
+            "label": "Dollar"
+          },
+          {
+            "value": "JPY",
+            "label": "Yen"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#0B6A56",
+        "options": [
+          "#0B6A56",
+          "#1D4FC4",
+          "#A33A1C",
+          "#5B3AB5"
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@chart:0.48,0.6",
+        "down",
+        "hover:@chart:0.12,0.6",
+        "hover:@chart:0.36,0.6",
+        "up",
+        "wait:500",
+        "click:@tab-card",
+        "wait:350",
+        "click:@freeze",
+        "wait:1500"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-app-community",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Community App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native app for a street or a club. Pictures lift out of the feed and drag back down, reactions slide along a tray, polls settle into results.",
+    "tags": [
+      "community app",
+      "neighbourhood",
+      "social feed",
+      "react native",
+      "ipad",
+      "tablet layout",
+      "reactions",
+      "polls",
+      "events",
+      "threaded replies",
+      "shared element",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppCommunity } from \"@/components/design-for-ai/native/mobile-app-community\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppCommunity\n  key={club.id}\n  place={club.name}\n  neighbours={club.memberCount}\n  me={session.userId}\n  people={people}\n  posts={posts}\n  groups={groups}\n  events={events}\n  now={new Date().toISOString()}\n  timeZone={club.timeZone}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Resolve with the new id. Reject and the words go back in the box, with a message.\n  onPost={(draft) => api.createPost(draft)}\n  onReply={(postId, text, to) => api.reply(postId, text, to)}\n  onReact={(postId, reaction) => api.react(postId, reaction)}\n/>",
+    "props": [
+      {
+        "name": "place",
+        "type": "string",
+        "default": "\"Tern Street\"",
+        "description": "What the street or club is called."
+      },
+      {
+        "name": "neighbours",
+        "type": "number",
+        "default": "214",
+        "description": "How many people belong. Shown when choosing who can see a post."
+      },
+      {
+        "name": "me",
+        "type": "string",
+        "default": "\"ines\"",
+        "description": "The id of the person using the app. Their own posts can be taken down."
+      },
+      {
+        "name": "people",
+        "type": "CommunityPerson[]",
+        "description": "Everyone who appears: name, home, the year they came, and optionally a line about them and things they lend."
+      },
+      {
+        "name": "posts",
+        "type": "CommunityPost[]",
+        "description": "The feed, newest first, read once when the app mounts. A post can carry pictures, a poll, an event or something to lend, and a group limits who sees it. Remount with a new key to replace them."
+      },
+      {
+        "name": "groups",
+        "type": "CommunityGroup[]",
+        "description": "Groups to join, each with a picture, a line about it and a member count."
+      },
+      {
+        "name": "events",
+        "type": "CommunityEvent[]",
+        "description": "What's coming up, with who is going and what still needs bringing."
+      },
+      {
+        "name": "album",
+        "type": "CommunityPicture[]",
+        "description": "Pictures offered when writing. Give it your picker's results: `art` takes a photo's address or the name of a drawing."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T09:24:00Z\"",
+        "description": "The moment the app opens, as an ISO instant. Days, weeks and \"minutes ago\" are worked out from it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone the times are read in, whatever zone the device is in."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How days and hours are written."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Main buttons and chosen pictures, as #RRGGBB. Text on it turns black or white by itself. Left out, it is ink by day and white at night."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "openPost",
+        "type": "string",
+        "description": "Opens one post straight away, say from a notification."
+      },
+      {
+        "name": "onReact",
+        "type": "(postId: string, reaction: CommunityReaction | null) => Promise<void> | void",
+        "description": "A reaction was chosen, changed or taken back. As with every callback here, reject and the change is put back with a message."
+      },
+      {
+        "name": "onVote",
+        "type": "(postId: string, optionId: string | null) => Promise<void> | void",
+        "description": "A vote was cast, moved or withdrawn."
+      },
+      {
+        "name": "onJoinEvent",
+        "type": "(eventId: string, going: boolean) => Promise<void> | void",
+        "description": "Going, or not going after all."
+      },
+      {
+        "name": "onBring",
+        "type": "(eventId: string, what: string, bringing: boolean) => Promise<void> | void",
+        "description": "Someone offered to bring a thing on the list, or changed their mind."
+      },
+      {
+        "name": "onBorrow",
+        "type": "(postId: string, day: string | null) => Promise<void> | void",
+        "description": "A question to the owner: the first of two days, as \"2026-10-17\", or null when it is withdrawn."
+      },
+      {
+        "name": "onReply",
+        "type": "(postId: string, text: string, to?: string) => Promise<string | void>",
+        "description": "A reply was sent. Resolve with its id. Reject and the words go back in the box."
+      },
+      {
+        "name": "onPost",
+        "type": "(draft: CommunityDraft) => Promise<string | void>",
+        "description": "A post was written: words, pictures and a group or null for everyone. Resolve with its id."
+      },
+      {
+        "name": "onRemove",
+        "type": "(postId: string) => Promise<void> | void",
+        "description": "A post was taken down."
+      },
+      {
+        "name": "onSave",
+        "type": "(postId: string, saved: boolean) => Promise<void> | void",
+        "description": "Saved for later, or not."
+      },
+      {
+        "name": "onJoinGroup",
+        "type": "(groupId: string, joined: boolean) => Promise<void> | void",
+        "description": "Joined or left a group."
+      },
+      {
+        "name": "onMute",
+        "type": "(personId: string, muted: boolean) => Promise<void> | void",
+        "description": "Someone was muted or unmuted. They are never told."
+      },
+      {
+        "name": "onReport",
+        "type": "(postId: string, reason: string) => Promise<void> | void",
+        "description": "A post was reported as untrue, unkind, private, selling or worried."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "place",
+        "label": "Place",
+        "kind": "text",
+        "default": "Tern Street"
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#101014",
+        "options": [
+          "#101014",
+          "#0E7A5F",
+          "#B4431F",
+          "#3D4FC4"
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@react-plot",
+        "down",
+        "wait:420",
+        "hover:@mark-flower",
+        "wait:300",
+        "up",
+        "wait:500",
+        "click:@picture-plot",
+        "wait:1300",
+        "click:@close",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-app-driver",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Delivery Driver App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native delivery app over a living map. Pull up the next stop, scan its parcels, take a real signature, re-order the round and keep going without signal.",
+    "tags": [
+      "delivery driver",
+      "courier app",
+      "route map",
+      "signature",
+      "react native",
+      "ipad",
+      "tablet layout",
+      "bottom sheet",
+      "offline queue",
+      "drag to reorder",
+      "proof of delivery",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppDriver } from \"@/components/design-for-ai/native/mobile-app-driver\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppDriver\n  key={round.id}\n  stops={round.stops}\n  done={round.done}\n  depot={round.depot}\n  // 0 to 1 along the current leg, from your location updates.\n  van={location.legShare}\n  offline={!network.isConnected}\n  now={new Date().toISOString()}\n  timeZone={round.timeZone}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Reject and the stop stays in line, marked, until it's tried again.\n  onSend={(record) => api.recordStop(record)}\n  onScan={() => scanner.readOne()}\n  renderCamera={() => <CameraView style={{ flex: 1 }} />}\n  onTakePhoto={(stop) => camera.take(stop.id)}\n  onReorder={(ids) => api.saveOrder(round.id, ids)}\n/>",
+    "props": [
+      {
+        "name": "stops",
+        "type": "DriverStop[]",
+        "description": "The round, in driving order. Each stop has a name, address, spot on the streets, window, door, notes, neighbours, parcels and what counts as delivered: signature, photo or anyone."
+      },
+      {
+        "name": "done",
+        "type": "DriverRecord[]",
+        "description": "What's already been done today. Pass back what you saved and the day carries on from there."
+      },
+      {
+        "name": "depot",
+        "type": "[number, number]",
+        "default": "[2, 11]",
+        "description": "Where the van sets off from, in streets across and down."
+      },
+      {
+        "name": "offline",
+        "type": "boolean",
+        "default": "false",
+        "description": "No signal. Finished stops wait in line and send themselves, in order, once it's false again."
+      },
+      {
+        "name": "van",
+        "type": "number",
+        "description": "How far along the current leg the van is, 0 to 1. Left out, the van drives itself."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T09:42:00Z\"",
+        "description": "The moment the app opens, as an ISO instant. Arrival times count on from it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone the times are read in, whatever zone the device is in."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How times and distances are written."
+      },
+      {
+        "name": "distance",
+        "type": "\"mile\" | \"kilometer\"",
+        "default": "\"mile\"",
+        "description": "What distances are given in."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "The day map, or the night map for a dark cab."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#FFC629\"",
+        "description": "The van, the next stop and the main button. Text on it turns black or white by itself."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onSend",
+        "type": "(record: DriverRecord) => Promise<void>",
+        "description": "Sends one finished stop, six seconds after it was saved so Undo can stop it. Reject and it stays in line with a way to try again."
+      },
+      {
+        "name": "onArrive",
+        "type": "(stopId: string) => void",
+        "description": "The driver is at the door."
+      },
+      {
+        "name": "onReorder",
+        "type": "(stopIds: string[]) => void",
+        "description": "The remaining stops in their new order."
+      },
+      {
+        "name": "onCall",
+        "type": "(stop: DriverStop) => void",
+        "description": "Ring the person."
+      },
+      {
+        "name": "onScan",
+        "type": "(stop: DriverStop) => Promise<string>",
+        "description": "Read one label and give back its code. A code for another door is refused and said so."
+      },
+      {
+        "name": "renderCamera",
+        "type": "(stop: DriverStop) => ReactNode",
+        "description": "Your camera's live picture. Left out, a drawing of the door stands in."
+      },
+      {
+        "name": "onTakePhoto",
+        "type": "(stop: DriverStop) => Promise<string>",
+        "description": "Take the picture and give back where it was kept."
+      },
+      {
+        "name": "onEndDay",
+        "type": "(records: DriverRecord[]) => void",
+        "description": "The last stop is done and the driver has finished."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "offline",
+        "label": "No signal",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "accent",
+        "label": "Sign colour",
+        "kind": "color",
+        "default": "#FFC629",
+        "options": [
+          "#FFC629",
+          "#FF8A3D",
+          "#7ED957",
+          "#5BB8FF"
+        ]
+      },
+      {
+        "prop": "distance",
+        "label": "Distances in",
+        "kind": "segmented",
+        "default": "mile",
+        "options": [
+          {
+            "value": "mile",
+            "label": "Miles"
+          },
+          {
+            "value": "kilometer",
+            "label": "Kilometres"
+          }
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:200",
+        "click:@arrive",
+        "wait:250",
+        "click:@scan",
+        "wait:350",
+        "click:@hand-over",
+        "wait:450",
+        "hover:@pad:0.14,0.62",
+        "down",
+        "hover:@pad:0.36,0.24",
+        "hover:@pad:0.42,0.66",
+        "hover:@pad:0.82,0.4",
+        "up",
+        "click:@save-signature",
+        "wait:300"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-app-home",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Smart Home App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A whole React Native home app you touch directly. Push light up a tile, turn the heating, slide the bolt, and on a tablet tap lamps on a floor plan that glows.",
+    "tags": [
+      "smart home app",
+      "home automation",
+      "react native",
+      "ipad",
+      "tablet layout",
+      "floor plan",
+      "dimmer",
+      "thermostat dial",
+      "door lock",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppHome } from \"@/components/design-for-ai/native/mobile-app-home\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppHome\n  key={home.id}\n  rooms={home.rooms} // each with its outline on the plan\n  plan={home.plan}\n  devices={devices}\n  scenes={scenes}\n  heating={heating}\n  door={door}\n  energy={energy}\n  camera={<DoorCamera id={door.cameraId} />}\n  now={new Date().toISOString()}\n  timeZone={home.timeZone}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Reject and the tile goes back to where it was, and says so.\n  onDevice={(device) => hub.set(device)}\n  onScene={(id, changed) => hub.setAll(changed)}\n  onLock={(locked) => hub.lock(door.id, locked)}\n  onRetry={(id) => hub.ping(id)}\n/>",
+    "props": [
+      {
+        "name": "devices",
+        "type": "HomeDevice[]",
+        "description": "Lights and blinds, each in a room and at a place on the plan. A light has a level, a warmth in kelvin and its watts; a blind has how far it is open. `offlineSince` marks one that can't be reached. Read once when the app mounts."
+      },
+      {
+        "name": "rooms",
+        "type": "HomeRoom[]",
+        "description": "Rooms in order, each with its outline, a spot for its name and its furniture as an SVG path."
+      },
+      {
+        "name": "plan",
+        "type": "HomePlan",
+        "description": "The size of the floor plan and its walls as one SVG path, with gaps for doors and windows."
+      },
+      {
+        "name": "scenes",
+        "type": "HomeScene[]",
+        "description": "What a scene sets: lights by level, blinds, warmth, the heating, the lock and the time of day. Anything it doesn't name stays as it is."
+      },
+      {
+        "name": "heating",
+        "type": "HomeHeating",
+        "description": "The temperature now, the target and the daily schedule, in Celsius."
+      },
+      {
+        "name": "door",
+        "type": "HomeDoor",
+        "description": "The front door: its name, whether it is locked and what happened today."
+      },
+      {
+        "name": "energy",
+        "type": "HomeEnergy",
+        "description": "kWh for each hour so far and on a usual day, the price of one, and what else is running."
+      },
+      {
+        "name": "camera",
+        "type": "ReactNode",
+        "description": "Your camera's view. Left out, a drawn front step stands in for it and follows the time of day."
+      },
+      {
+        "name": "mood",
+        "type": "\"day\" | \"evening\" | \"night\"",
+        "description": "The light the house and the app are in. Left out, it comes from `now`. Scenes can change it."
+      },
+      {
+        "name": "unit",
+        "type": "\"celsius\" | \"fahrenheit\"",
+        "default": "\"celsius\"",
+        "description": "How temperatures are shown."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T17:42:00Z\"",
+        "description": "The moment the app opens, as an ISO instant."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone the house is in."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How hours, numbers and money are written."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO 4217 code for the cost of energy."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Light or dark. Each has its own day, evening and night."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#A94E0C\"",
+        "description": "Main buttons and the hour being read. Lamps keep their own colour."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onDevice",
+        "type": "(device: HomeDevice) => Promise<void>",
+        "description": "A light or blind was changed by hand, sent once when the finger lifts. Reject and it goes back."
+      },
+      {
+        "name": "onScene",
+        "type": "(sceneId: string | null, changed: HomeDevice[]) => void",
+        "description": "A scene ran, with everything it changed. The id is null when it was undone."
+      },
+      {
+        "name": "onHeating",
+        "type": "(target: number, at?: string) => Promise<void>",
+        "description": "A new target in Celsius. `at` names the schedule entry it belongs to; without it, it holds until the next one."
+      },
+      {
+        "name": "onLock",
+        "type": "(locked: boolean) => Promise<void>",
+        "description": "Resolve once the bolt has moved. Reject and the door stays as it was."
+      },
+      {
+        "name": "onRetry",
+        "type": "(deviceId: string) => Promise<boolean>",
+        "description": "Look for an offline device. Resolve true if it answered."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "mood",
+        "label": "Time of day",
+        "kind": "segmented",
+        "default": "evening",
+        "options": [
+          {
+            "value": "day",
+            "label": "Day"
+          },
+          {
+            "value": "evening",
+            "label": "Evening"
+          },
+          {
+            "value": "night",
+            "label": "Night"
+          }
+        ]
+      },
+      {
+        "prop": "unit",
+        "label": "Degrees",
+        "kind": "segmented",
+        "default": "celsius",
+        "options": [
+          {
+            "value": "celsius",
+            "label": "Celsius"
+          },
+          {
+            "value": "fahrenheit",
+            "label": "Fahrenheit"
+          }
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@tile-sofa:0.5,0.75",
+        "down",
+        "hover:@tile-sofa:0.5,0.4",
+        "up",
+        "wait:250",
+        "click:@scene-film",
+        "wait:1500",
+        "click:@undo",
+        "wait:1200"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-app-inspection",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Site Inspection App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native site inspection app. Swipe checks to pass or fail, drop faults on the floor plan, draw on the photo, sign, and send it all when there’s a signal.",
+    "tags": [
+      "inspection app",
+      "site inspection",
+      "floor plan",
+      "punch list",
+      "snagging",
+      "photo markup",
+      "signature",
+      "offline",
+      "react native",
+      "ipad"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppInspection } from \"@/components/design-for-ai/native/mobile-app-inspection\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppInspection\n  sites={visits}\n  people={trades}\n  inspector={me.name}\n  now={new Date().toISOString()}\n  timeZone={account.timeZone}\n  online={network.isConnected}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Give back a picture’s address, or null if the camera was closed.\n  takePhoto={async () => (await camera.open())?.uri ?? null}\n  renderPhoto={(uri) => <Image source={{ uri }} style={{ flex: 1 }} contentFit=\"cover\" />}\n  // One at a time, in order. Reject and it stays in the queue, marked, until it is tried again.\n  onChange={(change) => api.record(change)}\n  onFinish={(report) => api.submit(report)}\n/>",
+    "props": [
+      {
+        "name": "sites",
+        "type": "InspectionSite[]",
+        "description": "Today’s visits, read once when the app mounts. Each has a name, a time, a drawn plan (SVG paths on a 360 by 300 sheet, with its rooms as boxes), its checks, and anything already answered."
+      },
+      {
+        "name": "people",
+        "type": "Tradesperson[]",
+        "description": "Who a fault can be given to."
+      },
+      {
+        "name": "inspector",
+        "type": "string",
+        "default": "\"Imani Castellane\"",
+        "description": "Who is checking and signing."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T09:24:00Z\"",
+        "description": "The moment the app opens, as an ISO instant. Its clock runs on from there."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "The site’s IANA zone. Dates to fix by are days in that zone."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How days and hours are written."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. The report stays black on white in both."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "near-black, or white at night",
+        "description": "The main buttons, as #RRGGBB. Text on it turns black or white by itself."
+      },
+      {
+        "name": "online",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether there is a signal. Without one, changes are kept in order and sent when it comes back."
+      },
+      {
+        "name": "gloves",
+        "type": "boolean",
+        "default": "false",
+        "description": "Bigger buttons: 58pt instead of 48pt."
+      },
+      {
+        "name": "openSite",
+        "type": "string",
+        "description": "Opens one site straight away on a phone. A tablet always has one open."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "takePhoto",
+        "type": "(site: string, fault: Fault) => Promise<string | null>",
+        "description": "Opens your camera and gives back a picture’s address. Left out, sample drawings stand in."
+      },
+      {
+        "name": "renderPhoto",
+        "type": "(photo: string) => ReactNode",
+        "description": "Draws a picture that takePhoto gave back, filling its box."
+      },
+      {
+        "name": "onChange",
+        "type": "(change: InspectionChange) => Promise<void>",
+        "description": "One change, sent in order. A later change to the same thing replaces one that is still waiting. Reject and it stays, marked Not sent."
+      },
+      {
+        "name": "onFinish",
+        "type": "(report: InspectionReport) => Promise<void>",
+        "description": "The signed report: answers, faults with their marks, and the signature as an SVG path. It waits in the same queue, behind the changes it depends on."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "online",
+        "label": "Signal",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "gloves",
+        "label": "Glove size",
+        "kind": "toggle",
+        "default": false
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@pin-1",
+        "down",
+        "hover:@plan:0.92,0.5",
+        "wait:200",
+        "up",
+        "wait:300",
+        "click:@pin-1",
+        "wait:500",
+        "hover:@photo:0.86,0.24",
+        "down",
+        "hover:@photo:0.62,0.42",
+        "up",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
     "slug": "mobile-app-mail",
     "kind": "block",
     "blockType": "app",
@@ -41349,10 +42397,1029 @@
     "added": "2026-12-26"
   },
   {
+    "slug": "mobile-app-notebook",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Notebook App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native notebook with ink that feels like ink. Write, highlight, lasso and rub out, with a glass tool palette that springs to any edge.",
+    "tags": [
+      "notebook app",
+      "handwriting",
+      "drawing",
+      "react native",
+      "ipad",
+      "pencil",
+      "ink",
+      "lasso",
+      "whiteboard",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppNotebook } from \"@/components/design-for-ai/native/mobile-app-notebook\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppNotebook\n  notebooks={notebooks}\n  openNotebook={lastOpened}\n  now={new Date().toISOString()}\n  timeZone={account.timeZone}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Reject and the ink stays, marked \"Not saved\", with a way to try again.\n  onSavePage={(notebookId, page) => api.savePage(notebookId, page)}\n  onAddNotebook={(notebook) => api.addNotebook(notebook)}\n  onDelete={(notebookId, pageId) => api.remove(notebookId, pageId)}\n/>",
+    "props": [
+      {
+        "name": "notebooks",
+        "type": "Notebook[]",
+        "description": "The shelf, read once when the app mounts. Each has a name, a cover, a cloth colour, when it was edited and its pages; a page has its paper, its strokes (x, y and pressure) and its typed text."
+      },
+      {
+        "name": "openNotebook",
+        "type": "string | null",
+        "default": "null",
+        "description": "Opens one notebook straight away. Null starts on the shelf."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T09:24:00Z\"",
+        "description": "The moment the app opens, as an ISO instant. Changed notebooks are dated with it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone the dates are read in."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How days and hours are written."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Inks are named, so a page written by day is readable on dark paper."
+      },
+      {
+        "name": "dock",
+        "type": "\"bottom\" | \"left\" | \"top\" | \"right\"",
+        "default": "\"bottom\"",
+        "description": "The edge the tools start on. Changing it moves them."
+      },
+      {
+        "name": "penColor",
+        "type": "\"ink\" | \"blue\" | \"red\" | \"green\" | \"orange\" | \"yellow\"",
+        "default": "\"ink\"",
+        "description": "The pen’s colour. Changing it changes the pen."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onSavePage",
+        "type": "(notebookId: string, page: NotebookPage) => Promise<void>",
+        "description": "Called after every finished change. Reject and the page is marked Not saved, with a way to try again. The ink is never taken away."
+      },
+      {
+        "name": "onAddNotebook",
+        "type": "(notebook: Notebook) => Promise<void>",
+        "description": "A new notebook. Reject and it leaves the shelf, with a message."
+      },
+      {
+        "name": "onRename",
+        "type": "(notebookId: string, name: string) => void",
+        "description": "A notebook was renamed."
+      },
+      {
+        "name": "onDelete",
+        "type": "(notebookId: string, pageId?: string) => void",
+        "description": "A page, or a whole notebook when there is no page id. Called once Undo has passed, or when the app closes."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "dock",
+        "label": "Tools at the",
+        "kind": "segmented",
+        "default": "bottom",
+        "options": [
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          },
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "top",
+            "label": "Top"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "prop": "penColor",
+        "label": "Pen",
+        "kind": "segmented",
+        "default": "ink",
+        "options": [
+          {
+            "value": "ink",
+            "label": "Black"
+          },
+          {
+            "value": "blue",
+            "label": "Blue"
+          },
+          {
+            "value": "red",
+            "label": "Red"
+          },
+          {
+            "value": "green",
+            "label": "Green"
+          }
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@tool-highlighter",
+        "wait:150",
+        "hover:@page:0.48,0.429",
+        "down",
+        "hover:@page:0.765,0.429",
+        "up",
+        "wait:250",
+        "hover:@palette-grip",
+        "down",
+        "move:0.96,0.5",
+        "up",
+        "wait:1300"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-app-sign-in",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Sign-in and Setup App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "The first two minutes of a React Native app. One glass card changes shape from email to code to a finished profile, with coloured glass swinging behind.",
+    "tags": [
+      "sign in",
+      "sign up",
+      "onboarding",
+      "one-time code",
+      "passkey",
+      "two-step",
+      "biometrics",
+      "react native",
+      "ipad",
+      "notification permission",
+      "error states",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppSignIn, SignInProblem } from \"@/components/design-for-ai/native/mobile-app-sign-in\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppSignIn\n  brand={{ name: \"Yours\", line: \"What it's for, in one line\", detail: \"And one more sentence.\" }}\n  start={lastPerson ? \"unlock\" : \"welcome\"}\n  returning={lastPerson}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  onSendCode={(email, purpose) => api.sendCode(email, purpose)}\n  onCheckCode={async (email, code) => {\n    const answer = await api.checkCode(email, code);\n    // Reject with a SignInProblem and the card says what happened and what to do.\n    if (answer.wrong) throw new SignInProblem(\"wrong-code\", { triesLeft: answer.triesLeft });\n    if (answer.needsTwoStep) return \"two-step\";\n  }}\n  onAskNotifications={() => askTheSystem()}\n  onDone={(result) => showApp(result)}\n/>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "{ name, line, detail }",
+        "description": "The product's name, what it's for, and one more sentence. All three are on the first card."
+      },
+      {
+        "name": "start",
+        "type": "SignInStep",
+        "default": "\"welcome\"",
+        "description": "Opens at any step: welcome, email, password, forgot, code, two-step, unlock, profile, interests, notifications, invite or landing."
+      },
+      {
+        "name": "problem",
+        "type": "SignInTrouble",
+        "description": "Opens with something already wrong, to see how it reads: offline, exists, unknown-address, wrong-code, expired, too-many, wrong-password, cancelled or unknown."
+      },
+      {
+        "name": "returning",
+        "type": "{ name, email, portrait }",
+        "description": "Someone who has signed in on this device before. The unlock step greets them by name."
+      },
+      {
+        "name": "choices",
+        "type": "SignInChoice[]",
+        "description": "Other ways in, offered quietly under the main one. Up to three, each with a passkey, work or phone icon."
+      },
+      {
+        "name": "unlockWith",
+        "type": "\"face\" | \"fingerprint\"",
+        "default": "\"face\"",
+        "description": "What this device unlocks with."
+      },
+      {
+        "name": "interests",
+        "type": "{ id, label, job }[]",
+        "description": "What the interests step offers. `job` is the first thing to do if it was chosen, listed on the last card."
+      },
+      {
+        "name": "resendSeconds",
+        "type": "number",
+        "default": "30",
+        "description": "How long before another code can be sent."
+      },
+      {
+        "name": "hints",
+        "type": "{ code?, password? }",
+        "description": "Shown under a field while you try the app out. Leave it out in yours."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "Main buttons, focus and the progress ring, as #RRGGBB. Text on it turns black or white by itself. Left out, it is ink by day and white at night."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onSendCode",
+        "type": "(email: string, purpose: SignInPurpose) => Promise<void>",
+        "description": "Send six numbers to an address, to create, sign in or reset. As with every callback here, reject with a SignInProblem and the card says what happened."
+      },
+      {
+        "name": "onCheckCode",
+        "type": "(email: string, code: string, purpose: SignInPurpose) => Promise<\"two-step\" | void>",
+        "description": "Check the numbers. Resolve with \"two-step\" when this account needs one more."
+      },
+      {
+        "name": "onPassword",
+        "type": "(email: string, password: string, purpose: SignInPurpose) => Promise<\"two-step\" | void>",
+        "description": "A password was typed, or a new one chosen. After creating one the card asks for a code, so send it here."
+      },
+      {
+        "name": "onTwoStep",
+        "type": "(code: string, isRecovery: boolean) => Promise<void>",
+        "description": "The second code, or a recovery code."
+      },
+      {
+        "name": "onChoice",
+        "type": "(id: string) => Promise<\"two-step\" | void>",
+        "description": "A passkey or another account was chosen. Reject with \"cancelled\" if they closed it."
+      },
+      {
+        "name": "onUnlock",
+        "type": "() => Promise<void>",
+        "description": "Ask the device for a face or a fingerprint. After two refusals the card points to the password."
+      },
+      {
+        "name": "onAskNotifications",
+        "type": "() => Promise<boolean>",
+        "description": "Ask the system now, and never before. Resolve with whether it was allowed."
+      },
+      {
+        "name": "onInvite",
+        "type": "(emails: string[]) => Promise<void>",
+        "description": "Send the invitations."
+      },
+      {
+        "name": "onDone",
+        "type": "(result: SignInResult) => Promise<void>",
+        "description": "The end: who they are, what they chose, and the first job if they tapped one. Show your app once it resolves."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "start",
+        "label": "Step",
+        "kind": "select",
+        "default": "welcome",
+        "remount": true,
+        "options": [
+          {
+            "value": "welcome",
+            "label": "Welcome"
+          },
+          {
+            "value": "email",
+            "label": "Email"
+          },
+          {
+            "value": "code",
+            "label": "Code"
+          },
+          {
+            "value": "password",
+            "label": "Password"
+          },
+          {
+            "value": "forgot",
+            "label": "Forgotten password"
+          },
+          {
+            "value": "two-step",
+            "label": "Two-step"
+          },
+          {
+            "value": "unlock",
+            "label": "Unlock"
+          },
+          {
+            "value": "profile",
+            "label": "Profile"
+          },
+          {
+            "value": "interests",
+            "label": "Interests"
+          },
+          {
+            "value": "notifications",
+            "label": "Notifications"
+          },
+          {
+            "value": "invite",
+            "label": "Invite"
+          },
+          {
+            "value": "landing",
+            "label": "Landing"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#101014",
+        "options": [
+          "#101014",
+          "#1F6F5C",
+          "#B4431F",
+          "#3D4FC4"
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:200",
+        "click:@main",
+        "wait:350",
+        "type:ada@ok.example",
+        "click:@main",
+        "wait:1100",
+        "type:204816",
+        "wait:1600"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-app-till",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Café Till App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native café till in glass. An oat flat white takes three taps, orders wait on hold, and the bill splits by dragging each item to a person.",
+    "tags": [
+      "point of sale",
+      "pos",
+      "cafe",
+      "react native",
+      "ipad",
+      "tablet layout",
+      "split bill",
+      "checkout",
+      "receipt",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppTill } from \"@/components/design-for-ai/native/mobile-app-till\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppTill\n  cafe=\"Quayside Coffee\"\n  products={menu}\n  choices={choices}\n  order={{ number: nextNumber, lines: [], at: now }}\n  held={[]}\n  earlier={hoursSoFar}\n  soldEarlier={soldSoFar}\n  now={now}\n  timeZone=\"Europe/London\"\n  currency=\"GBP\"\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Your card reader. Stop asking when the signal aborts.\n  onCard={(amount, order, signal) => reader.charge(amount, { order: order.number, signal })}\n  // Reject and the till keeps the sale and offers to send it again.\n  onSale={(sale) => api.recordSale(sale)}\n/>",
+    "props": [
+      {
+        "name": "products",
+        "type": "TillProduct[]",
+        "description": "The menu, in order. Each has a name, a group, one of the 30 drawings, a price in minor units with tax included, the tax rate eaten in and taken away, and optionally its choices and how many are left."
+      },
+      {
+        "name": "choices",
+        "type": "TillChoice[]",
+        "description": "Sizes, milks and extras that products name. The first option of a single choice is the plain one and isn't printed on the order."
+      },
+      {
+        "name": "order",
+        "type": "TillOrder",
+        "description": "The order on the till when it opens. Read once."
+      },
+      {
+        "name": "held",
+        "type": "TillOrder[]",
+        "description": "Orders already waiting. Read once."
+      },
+      {
+        "name": "earlier",
+        "type": "TillHour[]",
+        "description": "What was taken earlier today by local hour, split into card and cash."
+      },
+      {
+        "name": "soldEarlier",
+        "type": "Record<string, number>",
+        "description": "How many of each product went earlier today."
+      },
+      {
+        "name": "float",
+        "type": "number",
+        "default": "10000",
+        "description": "Cash in the drawer when the day began, in minor units."
+      },
+      {
+        "name": "cafe",
+        "type": "string",
+        "default": "\"Quayside Coffee\"",
+        "description": "The name printed on receipts."
+      },
+      {
+        "name": "tables",
+        "type": "number",
+        "default": "12",
+        "description": "How many tables there are."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T09:24:00Z\"",
+        "description": "The moment on the till, as an ISO instant. Pass a fresh one each minute and the waiting times follow it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone for times and for the hours of the day."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How money and times are written."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO 4217 code. Prices are whole minor units of it, so 340 is £3.40 or ¥340."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or evening. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "A \"#RRGGBB\" fill for the main buttons. Left out, it is ink by day and white at night."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onCard",
+        "type": "(amount, order, signal) => Promise<{ approved: boolean; reason?: string }>",
+        "description": "Charge your reader. Cancel aborts the signal. If it is approved anyway, the payment still counts."
+      },
+      {
+        "name": "sampleCard",
+        "type": "\"approved\" | \"declined\"",
+        "default": "\"approved\"",
+        "description": "The answer to play when there is no onCard. After a decline the next try goes through."
+      },
+      {
+        "name": "onSale",
+        "type": "(sale: TillSale) => Promise<void> | void",
+        "description": "An order was paid in full, with its payments and the tax at each rate. Reject and it is kept and offered again."
+      },
+      {
+        "name": "onHold",
+        "type": "(order: TillOrder) => void",
+        "description": "An order was put to one side."
+      },
+      {
+        "name": "onSoldOut",
+        "type": "(productId: string, soldOut: boolean) => void",
+        "description": "Something ran out, or came back."
+      },
+      {
+        "name": "onReceipt",
+        "type": "(sale: TillSale, how: \"print\" | \"email\", address?: string) => Promise<void> | void",
+        "description": "A receipt was asked for, with the address when it's by email. Reject and the till says it didn't go."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "kind": "segmented",
+        "default": "GBP",
+        "options": [
+          {
+            "value": "GBP",
+            "label": "£"
+          },
+          {
+            "value": "EUR",
+            "label": "€"
+          },
+          {
+            "value": "JPY",
+            "label": "¥"
+          }
+        ]
+      },
+      {
+        "prop": "sampleCard",
+        "label": "Next card",
+        "kind": "segmented",
+        "default": "approved",
+        "options": [
+          {
+            "value": "approved",
+            "label": "Goes through"
+          },
+          {
+            "value": "declined",
+            "label": "Declined"
+          }
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@product-flat-white",
+        "wait:350",
+        "click:@pick-oat",
+        "wait:300",
+        "click:@add",
+        "wait:900",
+        "click:@pay",
+        "wait:2300"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-app-training",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Training App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native strength training app. Drag a ruler to set the weight, watch the plates load to scale, and tick a set to start your rest. Tablet layouts too.",
+    "tags": [
+      "training app",
+      "strength",
+      "workout",
+      "react native",
+      "ipad",
+      "tablet layout",
+      "rest timer",
+      "plate calculator",
+      "ruler",
+      "progress chart",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppTraining } from \"@/components/design-for-ai/native/mobile-app-training\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileAppTraining\n  key={plan.id}\n  lifts={lifts}\n  plan={plan}\n  week={week}\n  // Written on every tick, so a closed app opens on the same set.\n  saved={storage.read(plan.id)}\n  onChange={(workout) => storage.write(plan.id, workout)}\n  now={new Date().toISOString()}\n  timeZone={user.timeZone}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Reject and the summary stays open, with a message.\n  onFinish={(result) => api.saveWorkout(result)}\n/>",
+    "props": [
+      {
+        "name": "lifts",
+        "type": "TrainingLift[]",
+        "description": "Every exercise the plan or a swap can use: name, pose for the figure, kit (barbell, dumbbell or body), step, rest in seconds, one cue, swaps and history, oldest first. Read once when the app mounts."
+      },
+      {
+        "name": "plan",
+        "type": "TrainingPlan",
+        "description": "Today: an id, a name, and the work in order. Each piece of work is a lift id and its sets."
+      },
+      {
+        "name": "week",
+        "type": "TrainingDay[]",
+        "description": "This week's training days, with done on the ones behind you."
+      },
+      {
+        "name": "saved",
+        "type": "TrainingWorkout",
+        "description": "A workout closed part way through. The app opens on it at the same set, with any rest still running down."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T06:41:32Z\"",
+        "description": "The moment the app opens, as an ISO instant. The timers count on from it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone the days are read in, whatever zone the device is in."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How days and numbers are written."
+      },
+      {
+        "name": "unit",
+        "type": "\"kg\" | \"lb\"",
+        "default": "\"kg\"",
+        "description": "What the weights are in. It also picks the bar and the plates."
+      },
+      {
+        "name": "barWeight",
+        "type": "number",
+        "default": "20",
+        "description": "What the empty bar weighs. 45 when the unit is lb."
+      },
+      {
+        "name": "plates",
+        "type": "number[]",
+        "default": "[25, 20, 15, 10, 5, 2.5, 1.25]",
+        "description": "The plates in the rack. A weight they can't make says how much is short."
+      },
+      {
+        "name": "restSeconds",
+        "type": "number",
+        "description": "Rest this long after every set. Left out, each lift uses its own time."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#33691E\"",
+        "description": "Finished sets, the rest bar, the chart and the main button. Text on it turns black or white by itself."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onChange",
+        "type": "(workout: TrainingWorkout) => void",
+        "description": "After every tick, step, swap and rest. Write it to the device and no set is lost."
+      },
+      {
+        "name": "onFinish",
+        "type": "(result: TrainingResult) => Promise<void>",
+        "description": "The finished sets, times and how it felt. Reject and the summary stays open and says so."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "unit",
+        "label": "Weights in",
+        "kind": "segmented",
+        "default": "kg",
+        "remount": true,
+        "options": [
+          {
+            "value": "kg",
+            "label": "Kilograms"
+          },
+          {
+            "value": "lb",
+            "label": "Pounds"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#33691E",
+        "options": [
+          "#33691E",
+          "#1F4FC4",
+          "#A8341C",
+          "#6A3A9C"
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@weight-up",
+        "wait:350",
+        "click:@weight-up",
+        "wait:600",
+        "click:@set-done",
+        "wait:1100",
+        "click:@rest-add",
+        "wait:1200"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-app-ward",
+    "kind": "block",
+    "blockType": "app",
+    "name": "Ward Round App",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native ward round for nurses. See who needs you first and why, read 24 hours of charts under one finger, and score new observations as you enter them.",
+    "tags": [
+      "healthcare",
+      "nursing",
+      "hospital",
+      "react native",
+      "ipad",
+      "tablet layout",
+      "charts",
+      "observations",
+      "handover",
+      "offline"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileAppWard } from \"@/components/design-for-ai/native/mobile-app-ward\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\n// The scoring in this file is a made-up sample, not a clinical tool.\n// Pass your hospital's own, approved by the people responsible for it.\nconst insets = useSafeAreaInsets();\n\n<MobileAppWard\n  ward=\"Larch Ward\"\n  me={nurse.name}\n  staff={onShift}\n  patients={patients}\n  emptyBeds={[{ bed: \"4\", note: \"Empty\" }]}\n  scoring={hospitalScoring}\n  now={now}\n  since={shiftStart}\n  timeZone=\"Europe/London\"\n  online={connected}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Reject and it is kept, marked as not saved, and offered again.\n  onObservations={(patient, set) => api.observations(patient, set)}\n  onMedicine={(patient, medicine) => api.medicine(patient, medicine)}\n  onNote={(patient, note) => api.note(patient, note)}\n  onTask={(patient, task) => api.task(patient, task)}\n  onHandover={(patients) => api.handover(patients)}\n/>",
+    "props": [
+      {
+        "name": "patients",
+        "type": "WardPatient[]",
+        "description": "Who is on the ward, with their observations, medicines, notes and tasks. Read once when it mounts. The sample patients are all invented."
+      },
+      {
+        "name": "emptyBeds",
+        "type": "{ bed: string; note: string }[]",
+        "description": "Beds with nobody in them, listed last."
+      },
+      {
+        "name": "scoring",
+        "type": "WardScoring",
+        "description": "Points for each reading, points for not being alert, and the levels with their words and how often to look again. THE DEFAULT IS A MADE-UP SAMPLE, not a clinical tool: replace it with your hospital's own. While its `sample` is true, the app says so on screen."
+      },
+      {
+        "name": "ward",
+        "type": "string",
+        "default": "\"Larch Ward\"",
+        "description": "The name of the ward."
+      },
+      {
+        "name": "me",
+        "type": "string",
+        "default": "\"Maren Adeyemi\"",
+        "description": "Who is holding the tablet. Everything recorded carries this name."
+      },
+      {
+        "name": "staff",
+        "type": "string[]",
+        "description": "Who can be the second person when a medicine needs one."
+      },
+      {
+        "name": "phrases",
+        "type": "string[]",
+        "description": "Quick phrases under the note box."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T08:10:00Z\"",
+        "description": "The moment on the ward, as an ISO instant. Pass a fresh one each minute and what is late follows it."
+      },
+      {
+        "name": "since",
+        "type": "string",
+        "default": "\"2026-10-14T19:00:00Z\"",
+        "description": "When the shift being handed over began. Handover lists what changed after it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "IANA zone the times are read in."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How dates and times are written."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Day or night. Night is dim, with full contrast on the text."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "description": "A \"#RRGGBB\" fill for the main buttons. Left out, it is ink by day and white at night, so colour is kept for what is wrong."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "online",
+        "type": "boolean",
+        "default": "true",
+        "description": "False while there is no connection. Everything is kept and listed, and sent when it turns true."
+      },
+      {
+        "name": "onObservations",
+        "type": "(patientId: string, set: WardSet) => Promise<void> | void",
+        "description": "A set was recorded. Readings not taken are left out. Reject and it is kept, marked, and offered again."
+      },
+      {
+        "name": "onMedicine",
+        "type": "(patientId: string, medicine: WardMedicine) => Promise<void> | void",
+        "description": "Given, withheld, or put back as due, with who, when, the reason and the second person."
+      },
+      {
+        "name": "onNote",
+        "type": "(patientId: string, note: WardNote) => Promise<void> | void",
+        "description": "A note was written."
+      },
+      {
+        "name": "onTask",
+        "type": "(patientId: string, task: WardTask) => Promise<void> | void",
+        "description": "Something to do was added, finished or reopened."
+      },
+      {
+        "name": "onHandover",
+        "type": "(patientIds: string[]) => Promise<void> | void",
+        "description": "Every patient was handed over."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Day"
+          },
+          {
+            "value": "dark",
+            "label": "Night"
+          }
+        ]
+      },
+      {
+        "prop": "online",
+        "label": "Connected",
+        "kind": "toggle",
+        "default": true
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@bed-2",
+        "wait:600",
+        "hover:@charts:0.9,0.4",
+        "down",
+        "move:0.4,0.5",
+        "up",
+        "wait:300",
+        "click:@observe",
+        "wait:400",
+        "click:@breathing-up",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
     "slug": "mobile-attachment-tray",
     "name": "Native Attachment Review Tray",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native attachment tray under a chat: drawn file previews, a size meter that fills as you pick, live uploads and a send that flies into the thread.",
     "tags": [
@@ -41521,6 +43588,7 @@
     "name": "Live Delivery Sheet",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A frosted React Native bottom sheet over a monochrome night map: an amber route draws in, the ETA counts up, and the sheet morphs from ETA pill to full order.",
     "tags": [
@@ -41754,6 +43822,7 @@
     "name": "Budget Envelope",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native zero-based budget: tap an envelope, drag a ruler to move money, and watch Ready to Assign rebalance live before you save.",
     "tags": [
@@ -41935,6 +44004,7 @@
     "name": "Native Channel Thread",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native channel thread: a spine draws through the replies, Quote pins a reply above a glass composer, and your answer lands with sending, sent or retry.",
     "tags": [
@@ -42090,6 +44160,7 @@
     "name": "Assistant Chat",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A monochrome dark React Native assistant chat: glass header and composer, one accent, replies that stream word by word, and a schedule card that draws in.",
     "tags": [
@@ -42276,6 +44347,7 @@
     "name": "Hold-to-Pay Checkout Sheet",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native checkout sheet over a product page that animates in: cards deal in, totals count up, hold to pay morphs into a spinner, a check and a receipt pill.",
     "tags": [
@@ -42486,10 +44558,588 @@
     ]
   },
   {
+    "slug": "mobile-code-scanner",
+    "name": "Code Scanner",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native scanner for tickets and parcels. The frame springs round the code, and good, used, wrong day and not found each have their own shape and words.",
+    "tags": [
+      "qr scanner",
+      "barcode",
+      "ticket scanner",
+      "check in",
+      "camera",
+      "react native",
+      "ipad",
+      "door list",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileCodeScanner } from \"@/components/design-for-ai/native/mobile-code-scanner\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\nimport { CameraView } from \"expo-camera\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\nconst [found, setFound] = useState(null);\nconst [torch, setTorch] = useState(false);\n\n<MobileCodeScanner\n  title={event.name}\n  detail={door.name}\n  // Any camera will do. It fills the space it's given.\n  camera={\n    <CameraView\n      style={{ flex: 1 }}\n      enableTorch={torch}\n      barcodeScannerSettings={{ barcodeTypes: [\"qr\"] }}\n      onBarcodeScanned={({ data, cornerPoints }) => setFound({ data, corners: cornerPoints })}\n    />\n  }\n  found={found}\n  torch={torch}\n  onTorch={setTorch}\n  // Reject when there is no answer, and it offers to try again.\n  onCheck={(code) => api.checkIn(event.id, code)}\n  admitted={event.admitted}\n  capacity={event.capacity}\n  now={new Date().toISOString()}\n  onNext={() => setFound(null)}\n  onClose={() => router.back()}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "What is being checked, such as the event."
+      },
+      {
+        "name": "detail",
+        "type": "string",
+        "description": "One quiet line under it, such as the door."
+      },
+      {
+        "name": "camera",
+        "type": "ReactNode",
+        "description": "Your live camera view. It fills the space it's given."
+      },
+      {
+        "name": "found",
+        "type": "{ data: string; corners: [Point, Point, Point, Point] } | null",
+        "description": "The code in view just now, with its corners clockwise from the top left, in points inside the camera view. Pass every one the camera reports: repeats are ignored."
+      },
+      {
+        "name": "onCheck",
+        "type": "(code: string) => Promise<ScanResult>",
+        "description": "Looks a code up. Resolve with status good, used, wrong-day or unknown, and name, detail, reason and admits. Reject when there was no answer."
+      },
+      {
+        "name": "torch",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the light is on."
+      },
+      {
+        "name": "onTorch",
+        "type": "(on: boolean) => void",
+        "description": "Shows the light button."
+      },
+      {
+        "name": "many",
+        "type": "boolean",
+        "default": "false",
+        "description": "Goes straight on to the next one when a code is good, and keeps count."
+      },
+      {
+        "name": "history",
+        "type": "Scan[]",
+        "description": "Earlier scans, newest first."
+      },
+      {
+        "name": "admitted",
+        "type": "number",
+        "default": "0",
+        "description": "How many are in already."
+      },
+      {
+        "name": "capacity",
+        "type": "number",
+        "description": "How many there could be."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-17T18:52:00Z\"",
+        "description": "The present moment, as an ISO instant. New scans are stamped with it."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How times are written."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "Where the door is."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night for everything over the camera and beside it."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#101014\"",
+        "description": "The main buttons."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onScan",
+        "type": "(scan: Scan) => void",
+        "description": "Every finished scan. A good place for a sound or a haptic tap."
+      },
+      {
+        "name": "onNext",
+        "type": "() => void",
+        "description": "Ready for another. Clear found here."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "description": "Shows a close button."
+      },
+      {
+        "name": "list",
+        "type": "\"online\" | \"silent\"",
+        "default": "\"online\"",
+        "description": "Demo only. Silent makes the sample's checks fail, to show what happens without a signal."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "many",
+        "label": "Scan many",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "list",
+        "label": "Guest list",
+        "kind": "segmented",
+        "default": "online",
+        "options": [
+          {
+            "value": "online",
+            "label": "Answers"
+          },
+          {
+            "value": "silent",
+            "label": "No signal"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#101014",
+        "options": [
+          "#101014",
+          "#1F4E57",
+          "#1B5FD0",
+          "#8A2F4B"
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:2200",
+        "click:@next",
+        "wait:1900",
+        "click:@next",
+        "wait:1600"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-context-menu",
+    "name": "Context Menu",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native context menu: hold and the item lifts off the page, glass grows from it, and one finger slides to an action. Right click and keys on a tablet.",
+    "tags": [
+      "context menu",
+      "long press",
+      "popup menu",
+      "actions",
+      "react native",
+      "ipad",
+      "right click",
+      "haptics",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { ContextItem, MobileContextMenu } from \"@/components/design-for-ai/native/mobile-context-menu\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n// Once, round the screen.\n<MobileContextMenu label=\"Photos\" insets={insets} theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}>\n  {photos.map((photo) => (\n    // Round anything a person can hold.\n    <ContextItem\n      key={photo.id}\n      label={photo.title}\n      onOpen={() => router.push(`/photo/${photo.id}`)}\n      actions={[\n        { id: \"share\", label: \"Share\", icon: \"send\" },\n        { id: \"album\", label: \"Add to\", icon: \"archive\", choices: albums.map((album) => ({ id: album.id, label: album.name, chosen: album.id === photo.albumId })) },\n        { id: \"delete\", label: \"Delete\", icon: \"trash\", destructive: true },\n      ]}\n      onAction={(action, choice) => run(action, photo.id, choice)}\n    >\n      <PhotoCard photo={photo} />\n    </ContextItem>\n  ))}\n</MobileContextMenu>",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Your screen. Anything inside it can be a ContextItem."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What the screen is called, for a screen reader."
+      },
+      {
+        "name": "overlay",
+        "type": "ReactNode",
+        "description": "Drawn over everything: your own sheets and messages."
+      },
+      {
+        "name": "lights",
+        "type": "{ light?: AppLight[]; dark?: AppLight[] }",
+        "description": "Soft pools of colour behind the glass."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#101014\"",
+        "description": "Fills the main buttons."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. The menu and the lifted item stay inside it."
+      },
+      {
+        "name": "ContextItem.label",
+        "type": "string",
+        "description": "What it is. Also the menu's name."
+      },
+      {
+        "name": "ContextItem.actions",
+        "type": "MenuAction[]",
+        "description": "id, label, icon or path, optional choices (a second list), destructive and disabled. Destructive ones go last, in their own piece of glass."
+      },
+      {
+        "name": "ContextItem.onOpen",
+        "type": "() => void",
+        "description": "A quick tap, a click or Enter."
+      },
+      {
+        "name": "ContextItem.onAction",
+        "type": "(action: string, choice?: string) => void",
+        "description": "Runs once the item is back in its place."
+      },
+      {
+        "name": "ContextItem.preview",
+        "type": "ReactNode",
+        "description": "Shown lifted instead of the item itself, with previewSize."
+      },
+      {
+        "name": "ContextItem.radius",
+        "type": "number",
+        "default": "22",
+        "description": "The item's corner radius, so the lifted copy matches."
+      },
+      {
+        "name": "ContextItem.button",
+        "type": "\"top\" | \"middle\"",
+        "default": "\"top\"",
+        "description": "Where the button that opens the same menu goes."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#101014",
+        "options": [
+          "#101014",
+          "#2F6A3F",
+          "#1B5FD0",
+          "#B4431F"
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@plant-monstera",
+        "down",
+        "wait:700",
+        "hover:@menu-water",
+        "wait:200",
+        "hover:@menu-move",
+        "wait:750",
+        "hover:@menu-balcony",
+        "wait:300",
+        "up",
+        "wait:1500"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
+    "slug": "mobile-date-range",
+    "name": "Date Range Picker",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native date picker for a stay or time off. Drag either end and the range flows round the week as one shape, stopping where it should.",
+    "tags": [
+      "date picker",
+      "date range",
+      "calendar",
+      "booking",
+      "react native",
+      "ipad",
+      "availability",
+      "drag",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileDateRange } from \"@/components/design-for-ai/native/mobile-date-range\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileDateRange\n  title={home.name}\n  detail={home.place}\n  picture={(size) => <Image source={home.photo} style={size} />}\n  unavailable={home.takenDays}\n  shortest={2}\n  longest={14}\n  price={(day) => home.rates[day]}\n  currency=\"GBP\"\n  now={new Date().toISOString()}\n  timeZone={home.timeZone}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  // Reject and the dates stay, with a message.\n  onSave={(range) => api.hold(home.id, range)}\n  onClose={() => router.back()}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "What the dates are for."
+      },
+      {
+        "name": "detail",
+        "type": "string",
+        "description": "One quiet line under the title."
+      },
+      {
+        "name": "picture",
+        "type": "(size: { width, height }) => ReactNode",
+        "description": "Drawn small in the bar, and full width in the side pane of a wide tablet."
+      },
+      {
+        "name": "unit",
+        "type": "\"nights\" | \"days\"",
+        "default": "\"nights\"",
+        "description": "Nights leave on the last day, which someone else may arrive on. Days count both ends."
+      },
+      {
+        "name": "range",
+        "type": "{ start: string; end: string } | null",
+        "description": "Chosen when it opens, as YYYY-MM-DD."
+      },
+      {
+        "name": "unavailable",
+        "type": "string[]",
+        "description": "Days that are taken. A range stops at them and never runs over one."
+      },
+      {
+        "name": "shortest",
+        "type": "number",
+        "default": "1",
+        "description": "The fewest nights or days."
+      },
+      {
+        "name": "longest",
+        "type": "number",
+        "default": "28",
+        "description": "The most nights or days."
+      },
+      {
+        "name": "price",
+        "type": "(day: string) => number | undefined",
+        "description": "What a night or day costs. Left out, no prices are shown."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO currency code for the prices."
+      },
+      {
+        "name": "months",
+        "type": "number",
+        "default": "12",
+        "description": "How many months can be scrolled through, from this one."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T09:24:00Z\"",
+        "description": "The present moment, as an ISO instant. Earlier days can't be chosen."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "Where today is worked out. The days themselves belong to the place."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How days and money are written, and which day a week starts on."
+      },
+      {
+        "name": "startLabel",
+        "type": "string",
+        "default": "\"Arrive\"",
+        "description": "Name of the first end. With days it's First day."
+      },
+      {
+        "name": "endLabel",
+        "type": "string",
+        "default": "\"Leave\"",
+        "description": "Name of the second end. With days it's Last day."
+      },
+      {
+        "name": "saveLabel",
+        "type": "string",
+        "default": "\"Save dates\"",
+        "description": "Words on the main button."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#101014\"",
+        "description": "Fills the two ends and the main button. Text on it turns black or white by itself."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onChange",
+        "type": "(range: DateRange | null) => void",
+        "description": "Every finished change, and null while there isn't a whole range."
+      },
+      {
+        "name": "onSave",
+        "type": "(range: DateRange) => Promise<void>",
+        "description": "The main button. It waits, and a rejection is said out loud with the dates kept."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "description": "Shows a close button."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "unit",
+        "label": "Choosing",
+        "kind": "segmented",
+        "default": "nights",
+        "options": [
+          {
+            "value": "nights",
+            "label": "A stay"
+          },
+          {
+            "value": "days",
+            "label": "Time off"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#101014",
+        "options": [
+          "#101014",
+          "#0F5C73",
+          "#1B5FD0",
+          "#B4431F"
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "hover:@day-2026-10-27",
+        "down",
+        "hover:@day-2026-10-29",
+        "wait:350",
+        "up",
+        "wait:600",
+        "click:@day-2026-11-03",
+        "wait:350",
+        "click:@day-2026-11-09",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
     "slug": "mobile-day-planner",
     "name": "Day Schedule Studio",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A React Native day timeline: drag an event up or down, it snaps to 15-minute slots, flags clashes, leaves a ghost behind and confirms the move from a glass bar.",
     "tags": [
@@ -42653,6 +45303,7 @@
     "name": "Document Reader",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A React Native document reader: real pages under a glass bar, a thumbnail strip you scrub to flip pages, and a download button that draws its progress, then saves.",
     "tags": [
@@ -42784,6 +45435,7 @@
     "name": "Focus Session Dial",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native focus timer: drag a lit dial to set the length, watch the arc run down with a glowing head, then log the minutes to today's goal.",
     "tags": [
@@ -42991,6 +45643,7 @@
     "name": "Weekly Habit Ledger",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A React Native habit week: five rituals across seven days in one graphite ledger. Marks bloom with a drawn check, streaks count up, today’s column lights when done.",
     "tags": [
@@ -43124,6 +45777,7 @@
     "name": "Prompt Journal",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A React Native journal: reflection prompts as a deck you flick through, a ruled page that takes over while you write, a word ring and a keep button that remembers.",
     "tags": [
@@ -43275,6 +45929,7 @@
     "name": "Delivery Live Activity",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark iOS lock screen: neutral-glass delivery Live Activity, a springing Dynamic Island, one lime accent, ETA counting up and a route that draws to the courier.",
     "tags": [
@@ -43486,6 +46141,7 @@
     "name": "Meeting Preflight",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native pre-call screen: a live self-view with glass controls and a mic meter, background blur, readiness checks, device sheets and join.",
     "tags": [
@@ -43663,6 +46319,7 @@
     "name": "Mood Check-in Map",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A React Native mood check-in: drag a light across an energy × pleasantness map, it lands on a named feeling, colours the field and logs onto today’s strip.",
     "tags": [
@@ -43813,6 +46470,7 @@
     "name": "Notification Digest",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native evening summary: notifications pile per app on frosted glass, fan out with springs, and swipe away to read or snooze with Undo.",
     "tags": [
@@ -43975,6 +46633,7 @@
     "name": "Now Playing",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native Now Playing screen: near-black glass lit by the cover's colours, white controls, a choreographed entrance, a growing scrubber and synced lyrics.",
     "tags": [
@@ -44196,6 +46855,7 @@
     "name": "Native Offline Outbox",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A React Native outbox for changes saved offline: a segmented ring fills as each change sends, rows check and fold away, and a glass sheet fixes a rejected note.",
     "tags": [
@@ -44316,6 +46976,7 @@
     "name": "Packing List",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native packing list: check an item and it flies into a drawn carry-on that fills toward the airline limit, under a glass header that warns when over.",
     "tags": [
@@ -44411,6 +47072,7 @@
     "name": "Night Sky Paywall",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark, monochrome React Native paywall: a moonlit lake in true greys, a glass plan picker, amber only on the CTA and selection, prices that count and roll.",
     "tags": [
@@ -44648,10 +47310,177 @@
     ]
   },
   {
+    "slug": "mobile-photo-viewer",
+    "name": "Photo Viewer",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native gallery where a photo grows out of the grid into a full screen viewer: swipe, pinch, pull down to put it back, run a finger along the strip.",
+    "tags": [
+      "photo viewer",
+      "gallery",
+      "image viewer",
+      "lightbox",
+      "pinch to zoom",
+      "react native",
+      "ipad",
+      "shared element",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobilePhotoViewer } from \"@/components/design-for-ai/native/mobile-photo-viewer\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\nimport { Image, Share } from \"react-native\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobilePhotoViewer\n  title={album.name}\n  photos={album.photos}\n  // Called at the size of the grid, the strip and the screen.\n  renderPhoto={(photo, size) => <Image source={{ uri: urlFor(photo.id, size) }} style={size} />}\n  timeZone={album.timeZone}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  onFavourite={(id, favourite) => api.favourite(id, favourite)}\n  onShare={(photo) => Share.share({ url: linkTo(photo.id), title: photo.title })}\n  // Reject and the photo comes back, with a message.\n  onDelete={(id) => api.moveToBin(id)}\n  onRestore={(id) => api.takeOutOfBin(id)}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Name of the album."
+      },
+      {
+        "name": "photos",
+        "type": "ViewerPhoto[]",
+        "description": "Each has an id, title, optional place, takenAt, width, height and whether it's a favourite. Only the proportions of width and height matter."
+      },
+      {
+        "name": "renderPhoto",
+        "type": "(photo: ViewerPhoto, size: { width: number; height: number }) => ReactNode",
+        "description": "Draws a photo at the size it's given. The same photo is asked for small in the grid and strip, and large in the viewer."
+      },
+      {
+        "name": "size",
+        "type": "\"small\" | \"medium\" | \"large\"",
+        "default": "\"medium\"",
+        "description": "How big the photos are in the grid. Rows always fill the width."
+      },
+      {
+        "name": "openPhoto",
+        "type": "string",
+        "description": "Opens one photo straight away, from a link or a notification."
+      },
+      {
+        "name": "maxZoom",
+        "type": "number",
+        "default": "5",
+        "description": "How far in a pinch can go."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How dates and times are written."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "Where the photos were taken, for their times."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onOpen",
+        "type": "(id: string) => void",
+        "description": "A photo was opened from the grid."
+      },
+      {
+        "name": "onFavourite",
+        "type": "(id: string, favourite: boolean) => void",
+        "description": "The star was tapped."
+      },
+      {
+        "name": "onShare",
+        "type": "(photo: ViewerPhoto) => void",
+        "description": "Share was tapped. Open the system's share sheet here."
+      },
+      {
+        "name": "onDelete",
+        "type": "(id: string) => Promise<void> | void",
+        "description": "A photo was deleted. Reject and it comes back."
+      },
+      {
+        "name": "onRestore",
+        "type": "(id: string) => void",
+        "description": "Undo was tapped after deleting."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "size",
+        "label": "Photos",
+        "kind": "segmented",
+        "default": "medium",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@photo-harbour",
+        "wait:900",
+        "hover:@thumb-4",
+        "down",
+        "hover:@thumb-1",
+        "wait:300",
+        "up",
+        "wait:700",
+        "click:@favourite",
+        "wait:400",
+        "click:@close",
+        "wait:700"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
     "slug": "mobile-project-switcher",
     "name": "Project Switcher",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A React Native project switcher: a glass sheet over the receding project home, searchable rows, and a pick that flies its mark into the header as the home re-lights.",
     "tags": [
@@ -44798,10 +47627,253 @@
     ]
   },
   {
+    "slug": "mobile-pull-refresh",
+    "name": "Pull to Refresh List",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native list you pull to refresh: a glass drop stretches, lets go and becomes progress, then says what's new. Offline, failed, empty and loading are all done.",
+    "tags": [
+      "pull to refresh",
+      "list",
+      "infinite scroll",
+      "skeleton",
+      "loading",
+      "offline",
+      "react native",
+      "ipad",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobilePullRefresh } from \"@/components/design-for-ai/native/mobile-pull-refresh\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\nimport * as Haptics from \"expo-haptics\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobilePullRefresh\n  title=\"Deliveries\"\n  items={deliveries}\n  updatedAt={fetchedAt}\n  now={new Date().toISOString()}\n  loading={isFirstLoad}\n  offline={!isConnected}\n  keyOf={(delivery) => delivery.id}\n  labelOf={(delivery) => delivery.address}\n  sectionOf={(delivery) => dayName(delivery.dueAt)}\n  renderItem={(delivery, { fresh }) => <DeliveryRow delivery={delivery} fresh={fresh} />}\n  // The same row with nothing in it, so nothing jumps when the real ones arrive.\n  renderPlaceholder={() => <DeliveryRow />}\n  renderDetail={(delivery) => <DeliveryDetail delivery={delivery} />}\n  // Resolve with what's new. Reject and it offers to try again.\n  onRefresh={() => api.deliveriesSince(deliveries[0].id)}\n  onMore={() => api.olderDeliveries()}\n  onLetGo={() => Haptics.impactAsync()}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Name of the list, in the floating bar."
+      },
+      {
+        "name": "items",
+        "type": "T[]",
+        "description": "The first page, newest first. After that the list keeps what it fetches; pass a new array to start again."
+      },
+      {
+        "name": "keyOf",
+        "type": "(item: T) => string",
+        "description": "A stable id."
+      },
+      {
+        "name": "renderItem",
+        "type": "(item: T, state: { fresh: boolean; selected: boolean }) => ReactNode",
+        "description": "One row. Fresh ones arrived with the last refresh and stop being fresh a few seconds after they've been seen."
+      },
+      {
+        "name": "renderPlaceholder",
+        "type": "() => ReactNode",
+        "description": "The same row with nothing in it."
+      },
+      {
+        "name": "labelOf",
+        "type": "(item: T) => string",
+        "description": "What a screen reader says for a row."
+      },
+      {
+        "name": "sectionOf",
+        "type": "(item: T) => string",
+        "description": "A heading goes in wherever this changes, such as the day."
+      },
+      {
+        "name": "renderDetail",
+        "type": "(item: T) => ReactNode",
+        "description": "Opens in a sheet on a phone and stays open beside the list on a tablet."
+      },
+      {
+        "name": "onRefresh",
+        "type": "() => Promise<T[]>",
+        "description": "Resolves with what's new. Reject and it says so and offers to try again."
+      },
+      {
+        "name": "onMore",
+        "type": "() => Promise<T[]>",
+        "description": "The next older page, asked for before the end is reached. An empty array is the end."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "The first load is on its way. Shows placeholders."
+      },
+      {
+        "name": "offline",
+        "type": "boolean",
+        "default": "false",
+        "description": "Keeps what's there, says when it's from, and doesn't call onRefresh."
+      },
+      {
+        "name": "updatedAt",
+        "type": "string",
+        "description": "When the items were fetched, as an ISO instant."
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "default": "\"2026-10-15T09:24:00Z\"",
+        "description": "The present moment, as an ISO instant."
+      },
+      {
+        "name": "newLabel",
+        "type": "(count: number) => string",
+        "default": "\"3 new\"",
+        "description": "Words for the count, such as 3 new sightings."
+      },
+      {
+        "name": "empty",
+        "type": "{ title: string; detail: string }",
+        "description": "What it says when there is nothing."
+      },
+      {
+        "name": "endLabel",
+        "type": "string",
+        "description": "Said under the oldest one."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How times are written."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "\"Europe/London\"",
+        "description": "For the time it was fetched."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#101014\"",
+        "description": "The progress ring and the main button."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onOpen",
+        "type": "(item: T) => void",
+        "description": "A row was tapped."
+      },
+      {
+        "name": "onLetGo",
+        "type": "() => void",
+        "description": "The moment the drop lets go. A good place for a haptic tap."
+      },
+      {
+        "name": "connection",
+        "type": "\"online\" | \"offline\" | \"failing\"",
+        "default": "\"online\"",
+        "description": "Demo only. Offline sets the offline prop; failing makes the sample's requests reject."
+      },
+      {
+        "name": "start",
+        "type": "\"list\" | \"loading\" | \"empty\"",
+        "default": "\"list\"",
+        "description": "Demo only. What the sample starts with."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "connection",
+        "label": "Connection",
+        "kind": "segmented",
+        "default": "online",
+        "options": [
+          {
+            "value": "online",
+            "label": "Online"
+          },
+          {
+            "value": "offline",
+            "label": "Offline"
+          },
+          {
+            "value": "failing",
+            "label": "Failing"
+          }
+        ]
+      },
+      {
+        "prop": "start",
+        "label": "Contents",
+        "kind": "segmented",
+        "default": "list",
+        "options": [
+          {
+            "value": "list",
+            "label": "List"
+          },
+          {
+            "value": "loading",
+            "label": "Loading"
+          },
+          {
+            "value": "empty",
+            "label": "Empty"
+          }
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "hover:@row-0",
+        "down",
+        "hover:@row-3",
+        "wait:500",
+        "up",
+        "wait:1900",
+        "click:@said",
+        "wait:1300"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
     "slug": "mobile-reading-progress",
     "name": "Reading Progress",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native reading screen: a drawn cover, the book’s page edge you drag to flip to any page, bookmark ribbons, chapters and a glass resume bar.",
     "tags": [
@@ -44952,6 +48024,7 @@
     "name": "Review Annotations",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native design review: numbered pins drop onto the artwork, the camera glides to each, glass comment cards ride over it, and you tap to pin new notes.",
     "tags": [
@@ -45094,10 +48167,205 @@
     ]
   },
   {
+    "slug": "mobile-search-filters",
+    "name": "Search and Filters",
+    "tier": "pro",
+    "platform": "mobile",
+    "tablet": true,
+    "category": "mobile",
+    "description": "A React Native search that marks its matches, forgives a slip, and filters in a sheet whose button always says how many results you’ll get.",
+    "tags": [
+      "search",
+      "filters",
+      "price range",
+      "histogram",
+      "chips",
+      "react native",
+      "ipad",
+      "results",
+      "glass"
+    ],
+    "dependencies": [
+      "expo-blur",
+      "react-native-svg"
+    ],
+    "theme": "light",
+    "originalOnly": true,
+    "previewHeight": 860,
+    "usage": "import { MobileSearchFilters } from \"@/components/design-for-ai/native/mobile-search-filters\";\nimport { useSafeAreaInsets } from \"react-native-safe-area-context\";\n\n// Bare React Native apps: run `npx install-expo-modules` once for expo-blur.\nconst insets = useSafeAreaInsets();\n\n<MobileSearchFilters\n  title=\"Second-hand\"\n  items={books}\n  noun={[\"book\", \"books\"]}\n  choices={[{ key: \"shelf\", label: \"Shelf\", options: shelves }]}\n  switches={[{ key: \"signed\", label: \"Signed copies\" }]}\n  amountMax={30}\n  recent={recentSearches}\n  renderArt={(book, size) => <Image source={covers[book.id]} style={size} />}\n  insets={insets}\n  theme={useColorScheme() === \"dark\" ? \"dark\" : \"light\"}\n  onSearch={saveSearch}\n  onOpen={(id) => router.push(`/books/${id}`)}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The large title above the field. It tucks away as you scroll or search."
+      },
+      {
+        "name": "items",
+        "type": "SearchItem[]",
+        "description": "What is searched: id, title, by, an optional note, an amount, its value in each group of choices, and the switches it answers to."
+      },
+      {
+        "name": "noun",
+        "type": "[string, string]",
+        "default": "[\"result\", \"results\"]",
+        "description": "One and many. Every count and button uses them."
+      },
+      {
+        "name": "choices",
+        "type": "SearchChoice[]",
+        "description": "Groups to pick any number from. Each option shows how many it would leave."
+      },
+      {
+        "name": "switches",
+        "type": "SearchSwitch[]",
+        "description": "Yes or no filters, matched against an item's flags."
+      },
+      {
+        "name": "amountLabel",
+        "type": "string",
+        "default": "\"Price\"",
+        "description": "Name of the range."
+      },
+      {
+        "name": "amountMax",
+        "type": "number",
+        "description": "Where the scale stops. Its top end means that much or more. Left out, it's the dearest item."
+      },
+      {
+        "name": "recent",
+        "type": "string[]",
+        "description": "Searches made before, newest first."
+      },
+      {
+        "name": "filters",
+        "type": "Partial<SearchFilters>",
+        "description": "Filters it opens with: range, picked and on."
+      },
+      {
+        "name": "renderArt",
+        "type": "(item, size) => ReactNode",
+        "description": "The picture at the front of a row."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "How numbers and money are written."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"GBP\"",
+        "description": "ISO currency code for the amounts."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "default": "\"light\"",
+        "description": "Daylight or night. Both are designed."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#101014\"",
+        "description": "Chosen options, the range and the main button. Text on it turns black or white by itself."
+      },
+      {
+        "name": "insets",
+        "type": "{ top, right, bottom, left }",
+        "description": "The safe area. Left out, a phone gets 54pt at the top and 28pt at the bottom."
+      },
+      {
+        "name": "onOpen",
+        "type": "(id: string) => void",
+        "description": "A result was tapped."
+      },
+      {
+        "name": "onSearch",
+        "type": "(words: string) => void",
+        "description": "A search was finished or picked again, so you can keep it."
+      },
+      {
+        "name": "onFilters",
+        "type": "(filters: SearchFilters, count: number) => void",
+        "description": "Any filter changed, with how many results are left."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "kind": "segmented",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ]
+      },
+      {
+        "prop": "accent",
+        "label": "Accent",
+        "kind": "color",
+        "default": "#101014",
+        "options": [
+          "#101014",
+          "#2F5D46",
+          "#1B5FD0",
+          "#B4431F"
+        ]
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "kind": "segmented",
+        "default": "GBP",
+        "options": [
+          {
+            "value": "GBP",
+            "label": "£"
+          },
+          {
+            "value": "EUR",
+            "label": "€"
+          },
+          {
+            "value": "USD",
+            "label": "$"
+          }
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@search",
+        "type:lan",
+        "wait:650",
+        "click:@leave",
+        "click:@filters",
+        "wait:400",
+        "click:@pick-nature",
+        "wait:250",
+        "click:@pick-travel",
+        "wait:400",
+        "click:@show",
+        "wait:600"
+      ]
+    },
+    "added": "2026-12-26"
+  },
+  {
     "slug": "mobile-swipe-list",
     "name": "Swipe Inbox",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A monochrome, dark-first React Native inbox: rows rise from blur, swipe actions fill at their thresholds, a full swipe archives with glass undo, and new mail lands.",
     "tags": [
@@ -45223,6 +48491,7 @@
     "name": "Sync Conflict Merge",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native sync conflict: drag one version of a field over the other to keep it, watch the shared event fill in, then merge and sync.",
     "tags": [
@@ -45363,6 +48632,7 @@
     "name": "Task Status Rail",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A React Native task move: drag a glass puck down a workflow rail, the status glyph fills as it travels, locked columns refuse, and the move lands with a timed undo.",
     "tags": [
@@ -45500,6 +48770,7 @@
     "name": "Trip Itinerary",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native trip itinerary: a route map that draws itself, a timeline line that draws as you scroll, local times per zone and delays in amber.",
     "tags": [
@@ -45641,6 +48912,7 @@
     "name": "Voice Memo",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A dark React Native voice memo: drag the waveform under a fixed playhead to scrub, a transcript that lights word by word, markers and a glass transport.",
     "tags": [
@@ -45799,6 +49071,7 @@
     "name": "Wallet Card Stack",
     "tier": "pro",
     "platform": "mobile",
+    "tablet": true,
     "category": "mobile",
     "description": "A React Native wallet of engraved cards drawn in code on a neutral dark stage: they deal in, a tapped card lifts to the top and its balance and activity count in.",
     "tags": [

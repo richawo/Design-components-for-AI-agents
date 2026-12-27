@@ -542,6 +542,8 @@ done until its recording feels right at full speed.
   - A shape at 100% keeps its first size when an iPad is turned. Stretch lights
     with `viewBox="0 0 100 100" preserveAspectRatio="none"`; draw patterns
     3000 wide and let the `Svg` crop them.
+  - After a native animation ends, move its value with another animation, not
+    `setValue`: the next render puts the old one back. Turn the iPad to check.
 
 ## 5. Accessibility
 
