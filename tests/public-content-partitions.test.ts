@@ -102,7 +102,7 @@ describe("bounded public editorial partitions", () => {
     for (const locale of blogLocales()) {
       const posts = allPosts(locale.code);
       expect(posts.length).toBeGreaterThan(0);
-      expect(rawPost(posts[0].slug, locale.code)?.content).toBeTruthy();
+      expect((await rawPost(posts[0].slug, locale.code))?.content).toBeTruthy();
     }
     expect(Object.keys(parser.cache)).toEqual([]);
   }, 90_000);

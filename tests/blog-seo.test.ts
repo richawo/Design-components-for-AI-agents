@@ -102,14 +102,14 @@ describe.skipIf(!allPosts().length)("published multilingual blog SEO", () => {
     delete entry.languages!.en;
     expect(sitemapEntries("en").find((item) => item.path === expected.path)).toEqual(expected);
   });
-  it("keeps feeds and Markdown companions in the selected language with canonical provenance", () => {
+  it("keeps feeds and Markdown companions in the selected language with canonical provenance", async () => {
     for (const language of blogLocales()) {
       const post = allPosts(language.code)[0];
       expect(rss(language.code)).toContain(`<language>${language.htmlLang}</language>`);
-      const markdown = blogMarkdown([language.code, post.slug])!;
+      const markdown = (await blogMarkdown([language.code, post.slug]))!;
       expect(markdown.body).toContain(`canonical: ${absoluteUrl(blogPath(language.code, post.slug))}`);
       expect(markdown.body).toContain(`language: ${language.htmlLang}`);
-      expect(blogMarkdown([language.code, "not-a-post"])).toBeNull();
+      expect(await blogMarkdown([language.code, "not-a-post"])).toBeNull();
       expect(hubInfo({ locale: language.code, page: 999 })).toBeNull();
     }
   });

@@ -245,7 +245,7 @@ export async function markdownForPage(path: string): Promise<string | null> {
   const locale =
     localeByCode(parts[0]) && parts[1] === "blog" ? parts.shift()! : "en";
   if (parts[0] === "blog")
-    return blogMarkdown([locale, ...parts.slice(1)])?.body ?? null;
+    return (await blogMarkdown([locale, ...parts.slice(1)]))?.body ?? null;
   if (p === "sitemap") return markdownSitemap();
   if (
     parts[0] === "sitemaps" &&

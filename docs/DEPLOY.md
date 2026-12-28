@@ -28,6 +28,19 @@ invalidates older build caches when this policy changes. Existing gzip and Brotl
 formats, exact decoded content, selected-language partitions and runtime limits
 remain unchanged; the extra compression work happens during generation.
 
+**Article texts live beside the Worker, not in it (28 December 2026).** With 487
+components the runtime reached 68.2 MB and the 64 MiB guard stopped the upload;
+24 MB of it was blog text in 30 languages. `scripts/lib/served-content.mjs` now
+derives what the site runs on from the complete pack: front matter and docs stay
+in the Worker, and each article partition is a static file in
+`public/article-text/`, named by its contents and ending in `.article`: Wrangler
+takes `.bin`, `.txt` and `.html` files for modules and packs them into the Worker. Lists, feeds, sitemaps and
+alternates read front matter only. `articleText()` fetches one partition through
+the assets binding (from disk in a Node build) and keeps the last two. The deploy
+script refuses to upload unless every partition is present and byte for byte the
+pack's. These texts are public already as pages and Markdown. Component source is
+licensed and must never move there.
+
 Preparation stores the public pack's compressed bytes in one internal binary
 Data module rather than base64 JavaScript strings. The selected payload's getter
 recreates its existing base64 decoder input only when that payload is requested.

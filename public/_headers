@@ -7,6 +7,11 @@
   Cache-Control: public, max-age=31536000, immutable
   X-Robots-Tag: noindex
 
+# Compressed article texts, named by their contents. The site reads them; the articles are the pages.
+/article-text/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex
+
 # Openly licensed display fonts also serve installed components on other origins.
 /fonts/*
   Access-Control-Allow-Origin: *

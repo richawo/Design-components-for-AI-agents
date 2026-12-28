@@ -184,14 +184,14 @@ export function rss(locale = "en") {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${xml(config.title)}</title><link>${absoluteUrl(blogPath(locale))}</link><description>${xml(config.description)}</description><language>${localeByCode(locale)!.htmlLang}</language><atom:link href="${absoluteUrl(blogFeedPath(locale))}" rel="self" type="application/rss+xml"/><lastBuildDate>${new Date(latest).toUTCString()}</lastBuildDate>\n${posts.map((post) => `<item><title>${xml(post.title)}</title><link>${absoluteUrl(blogPath(locale, post.slug))}</link><guid isPermaLink="true">${absoluteUrl(blogPath(locale, post.slug))}</guid><description>${xml(post.excerpt)}</description><pubDate>${new Date(post.date).toUTCString()}</pubDate><category>${xml(post.category)}</category></item>`).join("\n")}\n</channel></rss>\n`;
 }
 
-export function blogMarkdown(parts: string[]) {
+export async function blogMarkdown(parts: string[]) {
   const [locale, ...path] = parts;
   if (!LOCALES.some((l) => l.code === locale)) return null;
   if (path.length === 1 && !["page", "category"].includes(path[0])) {
     const meta = allPosts(locale).find(
       (post) => post.slug === path[0] || post.sourceSlug === path[0],
     );
-    const raw = meta && rawPost(meta.slug, locale);
+    const raw = meta && await rawPost(meta.slug, locale);
     if (!meta || !raw) return null;
     const canonical = blogPath(locale, meta.slug);
     return {

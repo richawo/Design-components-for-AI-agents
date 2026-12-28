@@ -14,6 +14,7 @@ content/i18n
 public/blog-images
 public/card-previews
 public/locale-previews
+public/article-text
 public/.well-known/design-build.json
 registry/__generated__
 test-results

@@ -35,6 +35,7 @@ export function packPublicContent(content, pack = packContent) {
 }
 
 export function publicContentPayloads(packed) {
+  if (packed.encoding === "served-public-v1") return [packed.core, ...Object.values(packed.locales).map((entry) => entry.heads)];
   return packed.encoding === "partitioned-public-v1" || packed.encoding === "partitioned-public-v2"
     ? [packed.core, ...Object.values(packed.locales).flatMap((entry) => entry.partitions ? entry.partitions.map((part) => part.packed) : [entry.packed])]
     : [packed];

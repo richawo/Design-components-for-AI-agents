@@ -5,7 +5,7 @@ import { highlight, type HighlightLanguage } from "./highlight";
 // content/**/*.md, bundled by scripts/build-registry.mjs so request-time routes
 // (the Markdown twins) work on Cloudflare Workers, which have no filesystem.
 // Edited a post in dev? Re-run `npm run registry`.
-import { BLOG_DATA, blogFiles, blogConfig, blogPath } from "./blog/runtime";
+import { BLOG_DATA, articleFiles, articleHeads, articleText, blogConfig, blogPath } from "./blog/runtime";
 import { imageDimensions } from "./blog/image-markup";
 import { visibleHowToSteps } from "./blog/how-to";
 import { sourceFaqHeading } from "./blog/faq-heading";
@@ -138,13 +138,8 @@ function extractFaqs(html: string, heading = "Frequently asked questions"): QA[]
     .filter((x) => x.q && x.a);
 }
 
-function readDir(dir: "blog" | "docs") {
-  return Object.keys(FILES[dir]);
-}
-
-function readFile(dir: "blog" | "docs", file: string) {
-  return Object.hasOwn(FILES[dir], file) ? FILES[dir][file] : null;
-}
+const readDocs = () => Object.keys(FILES.docs);
+const readDoc = (file: string) => Object.hasOwn(FILES.docs, file) ? FILES.docs[file] : null;
 
 // ------------------------------------------------------------------ blog
 
@@ -152,26 +147,21 @@ const metaCache = new Map<string, PostMeta[]>();
 export function allPosts(locale = "en"): PostMeta[] {
   const cached = metaCache.get(locale);
   if (cached) return cached;
-  const files = blogFiles(locale);
-  const posts = Object.keys(files)
-    .filter((file) => !matter(files[file], {}).data.draft)
+  const heads = articleHeads(locale), sources = locale === "en" ? heads : articleHeads();
+  const posts = articleFiles(locale)
+    .filter((file) => !heads[file].draft)
     .map((f) => {
-      const raw = files[f];
-      // gray-matter's default process-wide cache retains the entire input and
-      // parsed body. Options disable that unbounded second copy of the corpus.
-      const { data, content } = matter(raw, {});
-      const source = locale === "en" ? content : matter(FILES.blog[f], {}).content;
-      const words = source.split(/\s+/).filter(Boolean).length;
+      const data = heads[f], { words } = sources[f];
       return {
         slug: data.slug ?? f.replace(/\.md$/, ""),
         sourceSlug: data.sourceSlug ?? f.replace(/\.md$/, ""),
-        title: data.title,
-        seoTitle: data.seoTitle ?? data.title,
-        description: data.description,
-        seoDescription: data.seoDescription ?? data.description,
-        excerpt: data.excerpt ?? data.description,
-        date: String(data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date),
-        dateModified: String(data.dateModified instanceof Date ? data.dateModified.toISOString().slice(0, 10) : (data.dateModified ?? data.date)),
+        title: data.title!,
+        seoTitle: data.seoTitle ?? data.title!,
+        description: data.description!,
+        seoDescription: data.seoDescription ?? data.description!,
+        excerpt: data.excerpt ?? data.description!,
+        date: String(data.date),
+        dateModified: String(data.dateModified ?? data.date),
         category: data.category ?? "Guides",
         author: data.author ?? "Design for AI",
         keywords: String(data.keywords ?? "")
@@ -182,7 +172,7 @@ export function allPosts(locale = "en"): PostMeta[] {
         categoryKey: data.categoryKey ?? Object.entries(blogConfig("en")?.categories ?? {}).find(([, category]) => category.name === data.category)?.[0] ?? "guides",
         image: data.heroImage ?? `/blog-images/${data.sourceSlug ?? data.slug}.png`,
         displayImage: data.heroAsset ? `/blog-images/${data.sourceSlug ?? data.slug}.webp` : data.heroImage ?? `/blog-images/${data.sourceSlug ?? data.slug}.png`,
-        imageAlt: data.heroImageAlt ?? data.title,
+        imageAlt: data.heroImageAlt ?? data.title!,
         editorialCover: Boolean(data.heroAsset),
         noindex: data.noindex === true,
       } satisfies PostMeta;
@@ -192,21 +182,22 @@ export function allPosts(locale = "en"): PostMeta[] {
   return posts;
 }
 
-export function rawPost(slug: string, locale = "en") {
+export async function rawPost(slug: string, locale = "en") {
   const meta = allPosts(locale).find((post) => post.slug === slug || post.sourceSlug === slug);
   if (!meta) return null;
-  const raw = blogFiles(locale)[`${meta.sourceSlug}.md`];
+  const raw = await articleText(`${meta.sourceSlug}.md`, locale);
+  // Options turn off gray-matter's process-wide cache, which would keep every article it ever read.
   return raw ? matter(raw, {}) : null;
 }
 
 export async function getPost(slug: string, locale = "en") {
   const meta = allPosts(locale).find((p) => p.slug === slug || p.sourceSlug === slug);
-  const raw = rawPost(slug, locale);
+  const raw = await rawPost(slug, locale);
   if (!meta || !raw) return null;
   const { html, intro, body, headings } = await render(raw.content, locale, undefined, true);
   let faqs = extractFaqs(html, raw.data.faqHeading);
   if (!faqs.length) {
-    const source = locale === "en" ? raw : rawPost(meta.sourceSlug);
+    const source = locale === "en" ? raw : await rawPost(meta.sourceSlug);
     const heading = source && sourceFaqHeading(source.content, headings);
     if (heading) faqs = extractFaqs(html, heading);
   }
@@ -236,9 +227,9 @@ export function localizedBlogLink(href: string, locale = "en") {
 // ------------------------------------------------------------------ docs
 
 export function allDocs(): DocMeta[] {
-  return readDir("docs")
+  return readDocs()
     .map((f) => {
-      const { data } = matter(readFile("docs", f)!, {});
+      const { data } = matter(readDoc(f)!, {});
       return { slug: f.replace(/\.md$/, ""), title: data.title, description: data.description, order: data.order ?? 99, section: data.section ?? "Guides" };
     })
     .sort((a, b) => a.order - b.order);
@@ -252,7 +243,7 @@ export async function localizedDocs(locale = "en"): Promise<DocMeta[]> {
 export async function getDoc(slug: string, locale = "en") {
   const meta = (await localizedDocs(locale)).find((d) => d.slug === slug);
   if (!meta) return null;
-  const { content } = matter(readFile("docs", `${slug}.md`) ?? "", {});
+  const { content } = matter(readDoc(`${slug}.md`) ?? "", {});
   const translated = (await siteDoc(locale, slug)) ?? content;
   const markdown = locale === "en" ? translated : mapMarkdown(translated, (html: string) => localizedHtmlLinks(html, locale));
   // Keep deep links valid when switching languages, while translating the

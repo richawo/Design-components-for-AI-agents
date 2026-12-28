@@ -9,6 +9,7 @@ import { copyPreparedServerAssets } from "./lib/prepared-server-assets.mjs";
 import { assertPublicationBuildReceipt } from "./lib/publication-build.mjs";
 import { prepareBinaryPublicContent, assertBinaryPublicContentCopy, PUBLIC_CONTENT_BINARY } from "./lib/public-content-binary.mjs";
 import { loadRegistryContentPacks, prepareBinaryRegistryContent, assertBinaryRegistryContentCopy, REGISTRY_CONTENT_BINARY } from "./lib/registry-content-binary.mjs";
+import { assertArticleText } from "./lib/served-content.mjs";
 import { packRouterManifest } from "./lib/router-manifest-pack.mjs";
 import { omitUnusedCacheManifest } from "./lib/unused-cache-manifest.mjs";
 import { cacheReadonlyNextManifests, loadReadonlyNextManifestSources } from "./lib/readonly-next-manifests.mjs";
@@ -72,13 +73,15 @@ const serverEntry = ["server-entry.js", "server-entry.mjs"].find(name => fs.exis
 if (!serverEntry) throw new Error("Wrangler did not emit the prepared Next server");
 fs.mkdirSync(lazyDirectory, { recursive: true });
 const lazyServer = path.join(lazyDirectory, "lazy-server.mjs");
-const publicPack = JSON.parse(fs.readFileSync(path.join(root, "registry/__generated__/content-packed.json"), "utf8"));
+const publicPack = JSON.parse(fs.readFileSync(path.join(root, "registry/__generated__/content-served.json"), "utf8"));
 const serverMap = path.join(serverDirectory, `${serverEntry}.map`);
 const binaryPublic = prepareBinaryPublicContent(
   fs.readFileSync(path.join(serverDirectory, serverEntry), "utf8").replace(/sourceMappingURL=[^\s]+/, "sourceMappingURL=lazy-server.mjs.map"),
   publicPack,
   { sourceMap: fs.existsSync(serverMap) ? JSON.parse(fs.readFileSync(serverMap, "utf8")) : undefined },
 );
+const articleText = assertArticleText(path.join(root, ".open-next/assets"), JSON.parse(fs.readFileSync(path.join(root, "registry/__generated__/content-packed.json"), "utf8")));
+console.log(`Article texts: ${articleText.files} static files, ${articleText.bytes} bytes outside the Worker`);
 const registryPacks = loadRegistryContentPacks(root);
 const binaryRegistry = prepareBinaryRegistryContent(binaryPublic.code, registryPacks, { sourceMap: binaryPublic.map ?? undefined });
 // The adapter's inlined loadManifest otherwise allocates a fresh multi-MiB

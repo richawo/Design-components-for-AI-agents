@@ -27,7 +27,7 @@ export default async function BlogPost({ slug, locale = "en" }: { slug: string; 
   const related = relatedPosts(meta.slug, 3, locale);
   const t = (text: string) => blogText(text, locale);
   const fmt = (date: string) => new Date(date).toLocaleDateString(localeByCode(locale)!.htmlLang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const source = locale === "en" ? markdown : rawPost(meta.sourceSlug)?.content ?? "";
+  const source = locale === "en" ? markdown : (await rawPost(meta.sourceSlug))?.content ?? "";
   const jsonLd = articleJsonLd(meta, locale, markdown.split(/\s+/).length, faqs, howToSteps);
   const example = await blogExample(meta.sourceSlug, source, locale);
 
