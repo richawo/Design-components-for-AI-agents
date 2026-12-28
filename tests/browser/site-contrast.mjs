@@ -35,7 +35,7 @@ try {
             const text = walk.currentNode.textContent.trim(), el = walk.currentNode.parentElement;
             if (!text || !el || el.closest(".sr-only,[aria-hidden=true],[inert],:disabled,.shiki,nextjs-portal,script,style")) continue;
             const range = document.createRange(); range.selectNodeContents(walk.currentNode);
-            const r = range.getBoundingClientRect(), style = getComputedStyle(el);
+            const r = range.getBoundingClientRect(), lineRects = [...range.getClientRects()], style = getComputedStyle(el);
             if (r.width < 3 || r.height < 6 || r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth || style.visibility === "hidden" || style.color === "rgba(0, 0, 0, 0)") continue;
             const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
             if (!top || !(top === el || el.contains(top) || top.contains(el))) continue;
@@ -48,6 +48,9 @@ try {
             // element, so that panel's background is tested with its own text.
             const samples = [];
             for (let y = Math.floor(r.top); y < r.bottom; y += 3) for (let x = Math.floor(r.left); x < r.right; x += 4) {
+              // A wrapped text node's bounding box also covers sibling links.
+              // Their visible underlines are not this text's background.
+              if (!lineRects.some((line) => x >= line.left && x < line.right && y >= Math.floor(line.top) && y < line.bottom)) continue;
               const painted = document.elementFromPoint(x, y);
               if (painted && (painted === el || el.contains(painted) || painted.contains(el))) samples.push({ x, y });
             }

@@ -175,9 +175,14 @@ sync uses `--require-source`, so missing credentials or incomplete Pro source
 fail the build and leave the previous deployment active. `LICENSE_SECRET`
 remains configured separately as a runtime secret.
 
-The source-bound publication build runs the complete test suite with one worker.
-This keeps image, source-pack and multilingual checks from competing for build-host
-resources. Test coverage, assertions and timeouts remain unchanged.
+The hosted source-bound publication build runs the complete test suite with two
+workers, as specified in `scripts/build-publication.mjs`. Every local Vitest run
+uses `--maxWorkers=1`. Local production rehearsals use one static-page worker;
+with the installed Next 16.4.6, `CIRCLE_NODE_TOTAL=2` selects that worker count.
+Recheck the installed selector after an upgrade. Monitor the owned build process
+tree against the 8 GiB aggregate RSS stop threshold, require 9 GiB of actual free
+disk before production and final-package phases, and retain the full resource
+cooldown after a stop. Coverage, assertions and timeouts remain unchanged.
 
 Email-code accounts, hosted Stripe Checkout, signed billing events, licence
 recovery, Team seats and a dedicated billing portal are configured. Commerce

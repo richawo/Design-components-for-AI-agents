@@ -59,7 +59,7 @@ Swap the families for your brand's and every component follows. That's the whole
 
 ## Glass style (Pro)
 
-The site header and component pages have an Original / Glass selector. Your selection follows you across the catalogue. Glass is visible to everyone and requires a Pro licence to activate, including on free components. Select it to see a component in clear glass, then copy its styled source or install command. The named component, props and callbacks stay the same.
+Choose `Original` or `Glass` on a component's page when both styles are available. The header's light/dark switch changes the theme. The catalogue uses your style choice where it is supported. Anyone can watch public `Glass` video recordings. A Pro licence unlocks the interactive `Glass` preview, styled source and installation, including for free components. The component name, properties and callback functions stay the same.
 
 For shadcn, add a separate authenticated registry to your `components.json`:
 

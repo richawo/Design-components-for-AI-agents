@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-27-editorial-five",
+  "requestId": "2026-12-28-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-27T11:41:09.648882+00:00",
-  "privateContentCommit": "c56df34d4e5b79a605e0498ef10ed0e43e2e681a",
-  "sourceInputsSha256": "26938535821cc16eb602ae178f3216d23d49377f8233f7e7481c3a1c5a797696",
-  "approvalSha256": "8d299b4d974f69447055c6b1047f06788dcec88ed391288c7e513dc763c09be5",
+  "requestedAt": "2026-12-28T16:51:57.291868+00:00",
+  "privateContentCommit": "4280b068093a088e746e970a2f78cb95ee9280fb",
+  "sourceInputsSha256": "93c4aa4ac953099ef17430ba5ef2b229437983afe88317fe2683f9b798bec23b",
+  "approvalSha256": "f9de21719a987a15a7bd82fba13396b625fd80312c6d368eea384011880b0e17",
   "articleSlugs": [
-    "react-magnetic-button",
-    "react-text-scramble-effect",
-    "react-horizontal-scroll-gallery",
-    "react-animated-icons",
-    "react-bento-grid"
+    "react-dock-navigation",
+    "react-svg-text-path",
+    "react-animated-gradient-background",
+    "react-animated-border",
+    "react-cursor-trail"
   ]
 }

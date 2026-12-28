@@ -5,21 +5,28 @@ Editorial source lives in the private `richawo/Design-for-AI` repository:
 The public site reads its ignored `registry/pro/` checkout at build time.
 Generated content and social cards stay out of the public Git index.
 
-The readable generated `content.json` remains available for audits. Runtime
-routes import `content-packed.json`, a lossless compressed/base64 pack decoded once per Worker
-isolate through Node zlib. This keeps the multilingual corpus below the Worker
-module limit without removing text or language editions. Registry generation also
-writes the ignored `@design-yaps/public-content-runtime` package in `node_modules`.
-Next treats it as server external so independently compiled routes share one
-packed editorial payload. Development retains the directly watched JSON bundle.
-The final deployment rejects a missing or duplicated public pack. The content-pack test
-checks the complete generated payload against the readable source.
+The readable generated `content.json` and complete `content-packed.json` remain
+available for audits. Runtime routes use `content-served.json`: public article
+metadata and documentation stay in the Worker; complete article bodies live in
+content-hashed static partitions under `public/article-text/`. The ignored
+`@design-yaps/public-content-runtime` package is server external so compiled
+routes share the same metadata payload. Development reads the generated served
+bundle. Lists, feeds, sitemaps and language alternatives need only metadata.
 
-The prepared Worker keeps these compressed public bytes in one internal binary
-module. A selected payload recreates its unchanged base64 decoder input on
-demand, retaining the bounded article partitions and two-entry decoding cache.
-Build/audit JSON stays readable by the existing tooling. Full corpus round trips
-and the final runtime guard include the binary module.
+`articleText()` reads the selected article partition through the Cloudflare
+Assets binding, with a disk fallback during Node builds. Each decoded partition
+stays below 2 MiB; the shared cache retains at most two completed partitions.
+The final deployment requires every current asset to match the complete pack
+byte for byte. Full corpus round trips preserve every original article and
+language edition. These bodies are public article text; licensed component
+source stays behind its separate authorization boundary.
+
+The prepared Worker keeps the compressed metadata and documentation payload in
+one internal binary module. A selected payload recreates its unchanged base64
+decoder input on demand. Final runtime accounting includes that internal binary,
+all runtime modules and routing/cache metadata. Public `.article` assets stay
+outside the attached Worker modules and use immutable content-hash caching with
+`noindex`; HTML and build provenance retain their existing cache policies.
 
 Registry component sources have their own internal binary module. Repeated
 compiled source declarations share the same compressed bytes; the selected

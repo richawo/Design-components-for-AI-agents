@@ -12,10 +12,12 @@ in Original. `shownStyle` in `lib/visual-styles.ts` is the only place that
 decides, and it needs just the tier and the recordings, so the server's first
 render is already right.
 
-A choice in the header or the component toolbar applies to every component that
-supports it. It is remembered in the browser and carried in catalogue and
-component URLs as `?visualStyle=glass` or `?visualStyle=original`. "Not chosen
-yet" is a state, not a third option in the menu.
+Choose Original or Glass in the component toolbar when the component supports
+both. The header switches the site between light and dark; it does not select
+a component style. The style choice is remembered in the browser and carried
+in catalogue and component URLs as `?visualStyle=glass` or
+`?visualStyle=original`. "Not chosen yet" is a state, not a third option in
+the component menu.
 
 A visitor without a licence sees the public recording of Glass in the preview
 frame, labelled as a recording, with the original component live behind it. The
