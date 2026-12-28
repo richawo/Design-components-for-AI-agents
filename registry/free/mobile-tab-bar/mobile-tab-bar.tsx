@@ -19,8 +19,9 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
+  Text as PlainText,
   View,
+  type TextProps,
   type LayoutChangeEvent,
   type StyleProp,
   type TextStyle,
@@ -41,6 +42,23 @@ import Svg, {
   type CircleProps,
   type PathProps,
 } from "react-native-svg";
+
+/** Words grow with the reader's own text size, up to 1.4 times, so rows keep their shape. */
+const GROWTH = 1.4;
+/** An iPhone calls each thing in a tab bar "tab, 1 of 4", but only when the row says it is one. */
+const TAB_ROW = Platform.OS === "ios" ? ({ accessibilityRole: "tabbar" } as const) : ({ accessibilityRole: "tablist" } as const);
+const Text = (props: TextProps) => <PlainText maxFontSizeMultiplier={GROWTH} {...props} />;
+
+/** iOS has no live regions, so VoiceOver is told when these words change. Android and browsers read a live region by themselves. */
+function Say({ words }: { words?: string | null }) {
+  const before = useRef<string | null>(null);
+  useEffect(() => {
+    const now = words ?? "", first = before.current === null, same = before.current === now;
+    before.current = now;
+    if (Platform.OS === "ios" && now && !first && !same) AccessibilityInfo.announceForAccessibilityWithOptions(now, { queue: true });
+  }, [words]);
+  return null;
+}
 
 /** Android can’t blur what is behind a view, so its glass gets a nearly solid body: words never show through words. */
 const FROST = Platform.OS === "android" ? { backgroundColor: "rgba(24,24,24,0.96)" } : null;
@@ -530,7 +548,7 @@ function CountUp({
     return { opacity, filter: settle.interpolate({ inputRange: [0, 1], outputRange: ["blur(5px)", "blur(0px)"] }) };
   }, [settle]);
 
-  return <Animated.Text style={[style, !landed && look]}>{format(shown)}</Animated.Text>;
+  return <Animated.Text maxFontSizeMultiplier={GROWTH} style={[style, !landed && look]}>{format(shown)}</Animated.Text>;
 }
 
 /** A stroke that draws along its path to `progress` (0–1), then follows changes. */
@@ -802,9 +820,9 @@ const AVATAR_TONES: Record<AvatarTone, { fill: readonly [string, string]; ink: s
 function Avatar({ initials, tone, size = 26, ring = INK.black }: { initials: string; tone: AvatarTone; size?: number; ring?: string }) {
   const { fill, ink } = AVATAR_TONES[tone];
   return (
-    <View style={[s.avatar, { width: size, height: size, borderRadius: size / 2, borderColor: ring }]}>
+    <View aria-hidden style={[s.avatar, { width: size, height: size, borderRadius: size / 2, borderColor: ring }]}>
       <LinearGradient colors={fill} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      <Text style={[s.avatarText, { fontSize: size * 0.38, color: ink }]}>{initials}</Text>
+      <Text allowFontScaling={false} style={[s.avatarText, { fontSize: size * 0.38, color: ink }]}>{initials}</Text>
     </View>
   );
 }
@@ -995,16 +1013,16 @@ function WeekHero({ km, goal, week }: { km: number; goal: number; week: WeekDay[
       <View style={s.heroTop}>
         <View style={s.flex}>
           <Eyebrow>THIS WEEK</Eyebrow>
-          <View style={s.heroNumRow}>
+          <View accessible accessibilityLabel={`${km.toFixed(1)} of ${goal} km, ${Math.round(pct * 100)}%`} style={s.heroNumRow}>
             <CountUp value={km} format={(v) => v.toFixed(1)} style={s.heroNum} />
             <Text style={s.heroUnit}>km</Text>
           </View>
-          <View style={s.row}>
+          <View accessible accessibilityLabel={left > 0.05 ? `${left.toFixed(1)} km to go` : "Goal reached"} style={s.row}>
             <Text style={s.heroSub}>of {goal} km · </Text>
             <CountUp value={left} format={(v) => (v > 0.05 ? `${v.toFixed(1)} to go` : "goal reached")} style={s.heroSub} />
           </View>
         </View>
-        <View style={s.ringWrap}>
+        <View aria-hidden style={s.ringWrap}>
           <Svg width={RING} height={RING} viewBox={`0 0 ${RING} ${RING}`} aria-hidden>
             <Circle cx={RING / 2} cy={RING / 2} r={RING_R} stroke={INK.track} strokeWidth={9} fill="none" />
             <Stroke
@@ -1023,7 +1041,7 @@ function WeekHero({ km, goal, week }: { km: number; goal: number; week: WeekDay[
         </View>
       </View>
 
-      <View style={s.days} accessibilityLabel={`Daily distance: ${week.map((d) => `${d.day} ${dayKm(d)} km`).join(", ")}`}>
+      <View accessible style={s.days} accessibilityLabel={`Daily distance: ${week.map((d) => `${d.day} ${dayKm(d)} km`).join(", ")}`}>
         {week.map((d, i) => (
           <View key={i} style={s.dayCol}>
             <View style={[s.dayTrack, { height: track }]}>
@@ -1051,7 +1069,7 @@ function PaceTile() {
   return (
     <Card style={s.flex} pad={16}>
       <Eyebrow>AVG PACE</Eyebrow>
-      <View style={s.tileNumRow}>
+      <View accessible accessibilityLabel={`${clock(292)} per km`} style={s.tileNumRow}>
         <CountUp value={292} format={clock} style={s.tileNum} />
         <Text style={s.tileUnit}>/km</Text>
       </View>
@@ -1070,11 +1088,11 @@ function StreakTile({ days }: { days: number }) {
   return (
     <Card style={s.flex} pad={16}>
       <Eyebrow>STREAK</Eyebrow>
-      <View style={s.tileNumRow}>
+      <View accessible accessibilityLabel={`${days} days`} style={s.tileNumRow}>
         <CountUp value={days} format={(v) => String(Math.round(v))} style={s.tileNum} />
         <Text style={s.tileUnit}>days</Text>
       </View>
-      <View style={s.streakRow} accessibilityRole="image" accessibilityLabel={`Ran on each of the last ${days} days`}>
+      <View accessible style={s.streakRow} accessibilityRole="image" accessibilityLabel={`Ran on each of the last ${days} days`}>
         {Array.from({ length: STREAK_SLOTS }, (_, i) => {
           const on = i >= firstOn;
           const today = i === STREAK_SLOTS - 1;
@@ -1393,7 +1411,7 @@ function Kudos() {
 
 function LeaderRow({ runner, rank }: { runner: Runner; rank: number }) {
   return (
-    <View style={[s.leadRow, runner.you && s.leadYou]} accessibilityLabel={`${rank}. ${runner.name}, ${runner.km.toFixed(1)} kilometres`}>
+    <View accessible style={[s.leadRow, runner.you && s.leadYou]} accessibilityLabel={`${rank}. ${runner.name}, ${runner.km.toFixed(1)} kilometres`}>
       <Text style={[s.leadRank, runner.you && s.textStrong]}>{rank}</Text>
       <Avatar initials={runner.initials} tone={runner.tone} size={30} ring="rgba(255,255,255,0.1)" />
       <View style={s.leadBody}>
@@ -1627,9 +1645,9 @@ function Badge({ count }: { count: number }) {
       <LinearGradient colors={["#FFFFFF", "#E2E2E2"]} style={StyleSheet.absoluteFill} />
       <View style={s.badgeClip}>
         {rolling && (
-          <Animated.Text style={[s.badgeText, s.badgeAbs, { opacity: motion.outOpacity, transform: [{ translateY: motion.outY }] }]}>{fmt(pair.prev)}</Animated.Text>
+          <Animated.Text allowFontScaling={false} style={[s.badgeText, s.badgeAbs, { opacity: motion.outOpacity, transform: [{ translateY: motion.outY }] }]}>{fmt(pair.prev)}</Animated.Text>
         )}
-        <Animated.Text style={[s.badgeText, rolling && { opacity: roll, transform: [{ translateY: motion.inY }] }]}>
+        <Animated.Text allowFontScaling={false} style={[s.badgeText, rolling && { opacity: roll, transform: [{ translateY: motion.inY }] }]}>
           {fmt(pair.curr > 0 ? pair.curr : pair.prev)}
         </Animated.Text>
       </View>
@@ -1718,8 +1736,8 @@ function TabButton({ tab, selected, badge, onPress }: { tab: TabItem; selected: 
           <Badge count={badge} />
         </View>
         <View style={s.labelBox}>
-          <Animated.Text style={[s.tabLabel, { opacity: morph.outline.opacity }]}>{tab.label}</Animated.Text>
-          <Animated.Text style={[s.tabLabel, s.tabLabelOn, { opacity: morph.filled.opacity }]}>{tab.label}</Animated.Text>
+          <Animated.Text maxFontSizeMultiplier={1.15} style={[s.tabLabel, { opacity: morph.outline.opacity }]}>{tab.label}</Animated.Text>
+          <Animated.Text maxFontSizeMultiplier={1.15} style={[s.tabLabel, s.tabLabelOn, { opacity: morph.filled.opacity }]}>{tab.label}</Animated.Text>
         </View>
       </Animated.View>
     </Pressable>
@@ -1793,7 +1811,7 @@ function GlassBar({
   const button = (t: TabItem) => <TabButton key={t.key} tab={t} selected={active === t.key} badge={badges[t.key] ?? 0} onPress={() => onSelect(t.key)} />;
 
   return (
-    <Animated.View style={[s.barShadow, { left: side, right: side, transform: [{ translateY: rise }] }]} accessibilityRole="tablist">
+    <Animated.View style={[s.barShadow, { left: side, right: side, transform: [{ translateY: rise }] }]} {...TAB_ROW}>
       <View style={s.bar} onLayout={(e: LayoutChangeEvent) => setBarW(e.nativeEvent.layout.width)}>
         <BlurView intensity={100} tint="dark" style={[StyleSheet.absoluteFill, FROST]} />
         <LinearGradient
@@ -2168,6 +2186,7 @@ export function MobileTabBar({
             <ArcMenu actions={actions} items={items} open={open} onPick={runAction} />
             <CentreAction open={open} menu={menu} rise={rise} onToggle={() => toggleMenu(!open)} />
             <Toast action={toast} y={toastY} />
+            <Say words={toast?.label} />
           </View>
         </Layout.Provider>
       </Accent.Provider>
@@ -2375,7 +2394,7 @@ const s = StyleSheet.create({
   tab: { flex: 1, alignItems: "center", justifyContent: "center" },
   tabInner: { alignItems: "center", justifyContent: "center", paddingTop: 2 },
   iconBox: { width: ICON, height: ICON },
-  labelBox: { height: 14, marginTop: 3, alignItems: "center", justifyContent: "center" },
+  labelBox: { height: 16, marginTop: 3, alignItems: "center", justifyContent: "center" },
   tabLabel: { fontSize: 10.5, fontWeight: "600", letterSpacing: 0.1, color: "rgba(245,245,245,0.6)" },
   tabLabelOn: { position: "absolute", color: "#FFFFFF", fontWeight: "700" },
 

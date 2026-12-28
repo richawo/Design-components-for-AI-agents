@@ -21,6 +21,16 @@ const MISSING: [RegExp, string][] = [
   [/\bcrypto\.(randomUUID|getRandomValues|subtle)\b/, "Hermes has no crypto"],
 ];
 
+/** Where a JSX tag closes, past any braces and arrows inside it. */
+function tagEnd(source: string, from: number) {
+  for (let i = from, deep = 0; i < source.length; i++) {
+    if (source[i] === "{") deep++;
+    else if (source[i] === "}") deep--;
+    else if (source[i] === ">" && deep === 0) return i;
+  }
+  return source.length;
+}
+
 describe("native parts on a real phone's engine", () => {
   it("finds them", () => expect(files.length).toBeGreaterThan(3));
   it.each(files)("%s uses nothing the engine lacks", (file) => {
@@ -46,5 +56,39 @@ describe("native parts on a real phone's engine", () => {
     const source = fs.readFileSync(file, "utf8");
     const late = [...source.matchAll(/\b(?:tablet|wide|half|length > 1)(?: && !\w+)? && \[?(?:s|styles)\.(\w+)/g)].map((m) => m[1]);
     for (const name of new Set(late)) expect(source.match(new RegExp(`^\\s*${name}: \\{ flex: 1\\b.*`, "m"))?.[0], name).toBeUndefined();
+  });
+  it.each(files)("%s grows with the reader's text, up to a point", (file) => {
+    // Without a cap Android doubles every word and boxes with a set size cut them off. 1.4 times is what every part is checked at.
+    const source = fs.readFileSync(file, "utf8").replace(/\/\*\*?[^]*?\*\//g, "");
+    const capped = /const Text = \(props: TextProps\) => <PlainText maxFontSizeMultiplier=/.test(source);
+    const loose = [...source.matchAll(/<(Text|Animated\.Text|TextInput)\b[^>]*/g)].filter(([tag, name]) => !(capped && name === "Text") && !/maxFontSizeMultiplier|allowFontScaling=\{false\}/.test(tag));
+    expect(loose.map((m) => m[0].slice(0, 90)), "Give it maxFontSizeMultiplier={1.4}, or allowFontScaling={false} if it is a picture of words").toEqual([]);
+  });
+  it.each(files)("%s speaks up on an iPhone too", (file) => {
+    // iOS has no live regions, so React Native drops accessibilityLiveRegion there without a word. Say it with useSaid or <Say>.
+    const source = fs.readFileSync(file, "utf8");
+    if (/accessibilityLiveRegion=(?:"|\{(?!Platform|WEB))/.test(source)) expect(source).toMatch(/function (?:useSaid|Say)\(|announceForAccessibility/);
+  });
+  it.each(files)("%s lets go of what it opens", (file) => {
+    // accessibilityViewIsModal hides the backdrop's Close from VoiceOver, so its escape gesture has to work. Android ignores it, and closes with Back.
+    const source = fs.readFileSync(file, "utf8");
+    if (!source.includes("accessibilityViewIsModal")) return;
+    expect(source, "VoiceOver's two-finger scrub").toContain("onAccessibilityEscape=");
+    expect(source, "Android's back button").toContain('"hardwareBackPress"');
+    expect(source, "TalkBack still reads the screen behind it").toMatch(/no-hide-descendants|aria-hidden=\{/);
+    expect(source, "a screen reader stays on the button unless it is taken to what opened").toMatch(/sendAccessibilityEvent\([^)]*"focus"\)|collapsable=\{false\} role="dialog"|tabIndex=\{-1\} role="dialog"/);
+  });
+  it.each(files)("%s can be worked by VoiceOver", (file) => {
+    const source = fs.readFileSync(file, "utf8");
+    // On an iPhone role="slider" is only a word: swiping up and down works for accessibilityRole="adjustable" alone, and a role beside it wins.
+    expect(source).not.toMatch(/\brole=(?:"slider"|\{[^}]*"slider"[^}]*\})/);
+    for (const [at, end] of [...source.matchAll(/<(?:View|Animated\.View)\b/g)].map((m) => [m.index, tagEnd(source, m.index)])) {
+      const tag = source.slice(at, end), line = source.slice(0, at).split("\n").length;
+      const labelled = /accessibilityLabel=|aria-label=/.test(tag), works = /"(?:adjustable|progressbar|img|image|timer)"|name: "increment"/.test(tag);
+      // iOS skips a View that has a label but isn't marked as one thing.
+      if (labelled && works) expect(tag, `line ${line} needs accessible`).toMatch(/\baccessible\b/);
+      // A control moved by dragging or holding ignores the tap VoiceOver sends, unless it is told what a double tap means.
+      if (/name: "activate"/.test(tag)) expect(tag, `line ${line} needs onAccessibilityTap`).toContain("onAccessibilityTap=");
+    }
   });
 });

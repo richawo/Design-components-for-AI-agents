@@ -6,8 +6,9 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
+  Text as PlainText,
   View,
+  type TextProps,
   type GestureResponderEvent,
   type LayoutChangeEvent,
   type PressableProps,
@@ -30,6 +31,12 @@ import Svg, {
   Stop,
   type PathProps,
 } from "react-native-svg";
+
+/** Words grow with the reader's own text size, up to 1.4 times, so rows keep their shape. */
+const GROWTH = 1.4;
+/** An iPhone calls each thing in a tab bar "tab, 1 of 4", but only when the row says it is one. */
+const TAB_ROW = Platform.OS === "ios" ? ({ accessibilityRole: "tabbar" } as const) : ({ accessibilityRole: "tablist" } as const);
+const Text = (props: TextProps) => <PlainText maxFontSizeMultiplier={GROWTH} {...props} />;
 
 /** Android can’t blur what is behind a view, so its glass gets a nearly solid body: words never show through words. */
 const FROST = Platform.OS === "android" ? { backgroundColor: "rgba(24,24,24,0.96)" } : null;
@@ -432,7 +439,8 @@ type CountUpProps = {
 /** A tabular figure that counts up and settles through a light blur. */
 function CountUp({ value, format = group, delay = 0, reduce, style, suffix }: CountUpProps) {
   const [shown, settleStyle] = useCount(value, delay, reduce);
-  const figure = <Animated.Text style={[style, TABULAR, settleStyle]}>{format(shown)}</Animated.Text>;
+  // A figure beside its goal shares a narrow column, so it grows less.
+  const figure = <Animated.Text maxFontSizeMultiplier={suffix ? 1.15 : GROWTH} style={[style, TABULAR, settleStyle]}>{format(shown)}</Animated.Text>;
   if (!suffix) return figure;
   return (
     <View style={styles.figure}>
@@ -729,7 +737,7 @@ function Avatar({ uid, initials, reduce }: { uid: string; initials: string; redu
   return (
     <Squish to={0.92} reduce={reduce} accessibilityRole="button" accessibilityLabel="Profile" style={styles.avatarWrap}>
       <Animated.View style={[styles.avatar, anim.disc]}>
-        <Text style={styles.avatarText}>{initials}</Text>
+        <Text allowFontScaling={false} style={styles.avatarText}>{initials}</Text>
       </Animated.View>
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Svg width={AVATAR} height={AVATAR}>
@@ -842,7 +850,7 @@ function WeekSelector({
 
   return (
     <Surface radius={22}>
-      <View accessibilityRole="tablist" accessibilityLabel="Day of the week" style={styles.weekInner} onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}>
+      <View {...TAB_ROW} accessibilityLabel="Day of the week" style={styles.weekInner} onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}>
         {itemW > 0 ? (
           <Animated.View pointerEvents="none" style={[styles.pill, { width: itemW - 4 }, pillMotion]}>
             <LinearGradient colors={["rgba(255,255,255,0.15)", "rgba(255,255,255,0.06)"]} style={StyleSheet.absoluteFill} />
@@ -1167,7 +1175,7 @@ function RingStage({ uid, rings, values, dayName, focus, onFocus, intro, reduce,
         ))}
         <View pointerEvents="none" style={styles.centre}>
           <Swap id={focused ? focused.key : dayName} reduce={reduce} style={styles.centreSwap}>
-            <Text style={[styles.centreLabel, { color: focused ? focused.colors[1] : COLOR.sub }]}>{focused ? focused.label.toUpperCase() : dayName}</Text>
+            <Text maxFontSizeMultiplier={1.15} style={[styles.centreLabel, { color: focused ? focused.colors[1] : COLOR.sub }]}>{focused ? focused.label.toUpperCase() : dayName}</Text>
           </Swap>
           <CountUp
             value={readout}
@@ -1178,7 +1186,7 @@ function RingStage({ uid, rings, values, dayName, focus, onFocus, intro, reduce,
             suffix={<Text style={styles.centreSuffix}>{focused ? "%" : `/${rings.length}`}</Text>}
           />
           <Swap id={`${focused?.key ?? "all"}-${sub}`} reduce={reduce}>
-            <Text style={styles.centreSub}>{sub}</Text>
+            <Text maxFontSizeMultiplier={1.1} style={styles.centreSub}>{sub}</Text>
           </Swap>
         </View>
       </Pressable>
@@ -1217,7 +1225,7 @@ function Legend({ rings, values, focus, onFocus, reduce }: { rings: HealthRing[]
                 delay={delay + CUE.figures}
                 reduce={reduce}
                 style={styles.legendValue}
-                suffix={<Text style={styles.legendGoal}>{`/${ring.goal} ${ring.unit.toUpperCase()}`}</Text>}
+                suffix={<Text maxFontSizeMultiplier={1.05} style={styles.legendGoal}>{`/${ring.goal} ${ring.unit.toUpperCase()}`}</Text>}
               />
             </Squish>
           </Reveal>
@@ -1513,7 +1521,7 @@ function StepsCard({ uid, day, accent, intro, reduce, chart = CHART_H }: CardPro
         <View style={styles.card} onLayout={onLayout}>
           <CardLabel icon={<StepsIcon color={COLOR.sub} />} label="Steps" />
           <CountUp value={day.steps} delay={CUE.steps + CUE.figures} reduce={reduce} style={styles.cardValue} />
-          <View style={styles.cardSubRow}>
+          <View accessible accessibilityLabel={`${oneDecimal(day.distanceKm)} km, goal 10,000 steps`} style={styles.cardSubRow}>
             <CountUp value={day.distanceKm} format={oneDecimal} delay={CUE.steps + CUE.figures + 60} reduce={reduce} style={styles.cardSub} />
             <Text style={styles.cardSub}> km · goal 10,000</Text>
           </View>
@@ -1537,8 +1545,10 @@ function HeartCard({ day, accent, intro, reduce, chart = CHART_H }: Omit<CardPro
       <Surface style={styles.fill}>
         <View style={styles.card} onLayout={onLayout}>
           <CardLabel icon={<HeartIcon color={COLOR.sub} />} label="Heart" />
-          <CountUp value={day.restingHr} delay={figures} reduce={reduce} style={styles.cardValue} suffix={<Text style={styles.cardUnit}>bpm</Text>} />
-          <View style={styles.cardSubRow}>
+          <View accessible accessibilityLabel={`${day.restingHr} beats a minute, resting`}>
+            <CountUp value={day.restingHr} delay={figures} reduce={reduce} style={styles.cardValue} suffix={<Text style={styles.cardUnit}>bpm</Text>} />
+          </View>
+          <View accessible accessibilityLabel={`From ${day.hrRange[0]} to ${day.hrRange[1]} today`} style={styles.cardSubRow}>
             <Text style={styles.cardSub}>resting · </Text>
             <CountUp value={day.hrRange[0]} delay={figures + 60} reduce={reduce} style={styles.cardSub} />
             <Text style={styles.cardSub}>–</Text>
@@ -1566,7 +1576,7 @@ function SleepCard({ day, intro, reduce }: Omit<CardProps, "uid" | "accent">) {
               <CardLabel icon={<MoonIcon color={COLOR.sub} />} label="Sleep" />
               <CountUp value={sumSleep(day.sleep) - day.sleep.awake} format={hm} delay={figures} reduce={reduce} style={styles.cardValue} />
             </View>
-            <View style={styles.sleepTimesCol}>
+            <View accessible accessibilityLabel={`In bed ${day.bedtime} to ${day.wake}`} style={styles.sleepTimesCol}>
               <Text style={styles.sleepTimesLabel}>IN BED</Text>
               <Swap id={day.dateLabel} reduce={reduce}>
                 <Text style={[styles.sleepTimes, TABULAR]}>
@@ -1577,7 +1587,8 @@ function SleepCard({ day, intro, reduce }: Omit<CardProps, "uid" | "accent">) {
           </View>
           {/* the bar grows in after the card lands; later days re-flex it instead */}
           <SleepBar sleep={day.sleep} delay={intro ? CUE.sleep + CUE.charts : 0} reduce={reduce} />
-          <View style={styles.sleepLegend}>
+          {/* The bar above already says all four. */}
+          <View aria-hidden style={styles.sleepLegend}>
             {SLEEP_STAGES.map((s, i) => (
               <View key={s.key} style={styles.sleepKey}>
                 <View style={styles.sleepKeyHead}>

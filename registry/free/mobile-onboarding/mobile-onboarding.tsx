@@ -4,11 +4,13 @@ import {
   Animated,
   Easing,
   PanResponder,
+  PixelRatio,
   Platform,
   Pressable,
   StyleSheet,
-  Text,
+  Text as PlainText,
   View,
+  type TextProps,
   type LayoutChangeEvent,
   type PressableProps,
   type StyleProp,
@@ -29,6 +31,12 @@ import Svg, {
   Rect,
   Stop,
 } from "react-native-svg";
+
+/** Words grow with the reader's own text size, up to 1.4 times, so rows keep their shape. */
+const GROWTH = 1.4;
+/** How much bigger the reader’s words are than usual, from 1 to 1.4. Boxes with a set size grow by it, so nothing is cut off. */
+const GROW = Math.max(1, Math.min(GROWTH, PixelRatio.getFontScale()));
+const Text = (props: TextProps) => <PlainText maxFontSizeMultiplier={GROWTH} {...props} />;
 
 /** Android can’t blur what is behind a view, so its glass gets a nearly solid body: words never show through words. */
 const FROST = Platform.OS === "android" ? { backgroundColor: "rgba(24,24,24,0.96)" } : null;
@@ -621,7 +629,7 @@ function OnboardingContent({
   };
 
   const compact = h > 0 && h < LAYOUT.compactBelow;
-  const cardH = compact ? LAYOUT.cardCompact : LAYOUT.card;
+  const cardH = (compact ? LAYOUT.cardCompact : LAYOUT.card) + Math.round((GROW - 1) * 210);
   const tablet = w >= LAYOUT.tabletFrom;
   const zoom = tablet ? LAYOUT.tabletZoom : 1;
   const cardTop = h - (tablet ? LAYOUT.tabletInset : LAYOUT.inset) - cardH;
@@ -1359,7 +1367,7 @@ function TopBar({
         </Squish>
       </Animated.View>
 
-      <Animated.View style={[styles.brand, motion.brand]} accessibilityRole="header" accessibilityLabel={brand}>
+      <Animated.View accessible style={[styles.brand, motion.brand]} accessibilityRole="header" accessibilityLabel={brand}>
         <View aria-hidden>
           <BrandMark accent={accent} />
         </View>
@@ -1369,7 +1377,7 @@ function TopBar({
       <View style={{ pointerEvents: index === last || done ? "none" : "auto" }}>
         <Squish reduced={reduced} onPress={onSkip} accessibilityRole="button" accessibilityLabel={`${skipLabel} to the last step`} hitSlop={6} {...demoTarget("skip")}>
           <Glass radius={20} wash={GLASS.control} fade={skipFade} style={styles.skipBtn}>
-            <Animated.Text style={[styles.skipText, { opacity: skipFade }]}>{skipLabel}</Animated.Text>
+            <Animated.Text maxFontSizeMultiplier={GROWTH} style={[styles.skipText, { opacity: skipFade }]}>{skipLabel}</Animated.Text>
           </Glass>
         </Squish>
       </View>
@@ -1465,12 +1473,12 @@ function StepCopy({
   }, [pos, t, i, w, reduced]);
 
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, styles.copy, motion.page]}>
-      <Animated.Text style={[styles.kicker, motion.kicker]}>{step.kicker}</Animated.Text>
-      <Animated.Text style={[styles.title, compact && styles.titleCompact, motion.title]} accessibilityRole="header">
+    <Animated.View aria-hidden={Platform.OS !== "web"} style={[StyleSheet.absoluteFill, styles.copy, motion.page]}>
+      <Animated.Text maxFontSizeMultiplier={GROWTH} style={[styles.kicker, motion.kicker]}>{step.kicker}</Animated.Text>
+      <Animated.Text maxFontSizeMultiplier={1.15} style={[styles.title, compact && styles.titleCompact, motion.title]} accessibilityRole="header">
         {step.title}
       </Animated.Text>
-      <Animated.Text style={[styles.body, compact && styles.bodyCompact, motion.body]}>{step.body}</Animated.Text>
+      <Animated.Text maxFontSizeMultiplier={GROWTH} style={[styles.body, compact && styles.bodyCompact, motion.body]}>{step.body}</Animated.Text>
     </Animated.View>
   );
 }
@@ -1758,7 +1766,7 @@ function CountUp({ text, t, cue, reduced, style }: { text: string; t: Animated.V
 
   const settle = useMemo(() => revealStyle(cueNode(t, cue), reduced, 0, 3), [t, cue, reduced]);
   return (
-    <Animated.Text style={[style, settle]} numberOfLines={1} accessibilityLabel={text}>
+    <Animated.Text maxFontSizeMultiplier={GROWTH} style={[style, settle]} numberOfLines={1} accessibilityLabel={text}>
       {shown}
     </Animated.Text>
   );

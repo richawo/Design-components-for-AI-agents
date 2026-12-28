@@ -557,6 +557,35 @@ done until its recording feels right at full speed.
     from below) arrives late: the cursor jumps and quick letters are lost.
   - Stop a running `Animated.stagger` before starting its reverse, or parts
     still waiting to open will open after everything has closed.
+  - Words grow with the reader's text setting, and Android doubles them at the
+    largest. Cap every `Text` and `TextInput` at 1.4 times, and multiply boxes
+    with a set size by the same amount (`GROW`), so nothing is cut off. Words in
+    a picture (a printed ticket, a status bar) don't grow. Check at the largest
+    setting on both systems. Android grows a set `lineHeight` past the cap.
+- **What a screen reader hears.** Walk each part with TalkBack and VoiceOver, or
+  read the list of stops:
+  - iOS has no live regions, and React Native drops `accessibilityLiveRegion`
+    there silently. Use `useSaid` or `<Say>` as well, which speak only on iOS:
+    announcing on Android too says everything twice.
+  - A sheet hides the screen behind it (`importantForAccessibility=
+    "no-hide-descendants"` on Android, `accessibilityViewIsModal` on iOS),
+    takes focus when it opens, and closes with Android's Back and VoiceOver's
+    escape gesture (`onAccessibilityEscape`).
+  - A number and its unit are one stop: `accessible` with a label on the row.
+    Initials in a circle beside a name, axis marks and drawings are hidden.
+  - Anything done by dragging can also be done by a tap or an action.
+  - A slider is `accessibilityRole="adjustable"`, never `role="slider"`: iOS
+    gives the second no swipe up and down. It needs `accessible` too, as iOS
+    skips a labelled `View` without it.
+  - A control you slide or hold also needs `onAccessibilityTap`. An `activate`
+    action alone leaves VoiceOver's double tap doing nothing.
+  - Hide the text inside anything with `increment` and `decrement` actions.
+    TalkBack takes those for a scroller and reads what is inside again.
+  - TalkBack reads a number again each time it changes while it rests there. A
+    clock gets a label in minutes, or steps of 15 seconds, with the ticking
+    text hidden. Otherwise it counts every second out loud.
+  - Android sorts neighbours by where they were laid out, not by `transform`.
+    Lay moved rows out in reading order, in a layer of their own.
 
 ## 5. Accessibility
 
