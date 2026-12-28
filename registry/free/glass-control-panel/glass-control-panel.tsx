@@ -917,7 +917,7 @@ function LampButton({ lamp, on, lit, onToggle, look }: { lamp: GlassLamp; on: bo
   }, [on, presence, reduce, wake]);
 
   return (
-    <motion.div ref={drop} className="relative" style={{ width: look.unit, height: look.unit }} whileTap={reduce ? undefined : { scale: 1.12 }} transition={PRESS}>
+    <motion.div ref={drop} tabIndex={-1} className="relative" style={{ width: look.unit, height: look.unit }} whileTap={reduce ? undefined : { scale: 1.12 }} transition={PRESS}>
       <div ref={fill} className="absolute" style={{ inset: WELL }} />
       <button
         type="button"

@@ -7167,5 +7167,380 @@
       "play-tile-merge"
     ],
     "updated": "2026-12-28"
+  },
+  "game-friends": {
+    "useWhen": "Use this when players need to see who is on, who they are with, and get into the same game in one press, with a small chat and a narrow version for during play.",
+    "avoidWhen": "Avoid it as a full messenger or a guild manager. Chats here are short, and groups are only filters. For a party that has already formed, use the lobby.",
+    "integration": [
+      "Give friends in the same match the same game.party, and they share a boat, a tag and a joined state.",
+      "Return a promise from onJoin and onInvite. False puts the row back and says why, true sails you or them alongside.",
+      "Control compact to shrink the panel when a match starts. The faces stay, and anyone who writes gets a count."
+    ],
+    "related": [
+      "game-lobby",
+      "game-squad-voice",
+      "game-matchmaking"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-scoreboard": {
+    "useWhen": "Use this in a match between two teams of up to five, when players glance at the standings for a second or two and need to see where they are ahead, who is out and who to mute.",
+    "avoidWhen": "Avoid it for free for all games, more than two sides, or season rankings with hundreds of names. Use the leaderboard for those.",
+    "integration": [
+      "Send a new teams array whenever something happens. Rows, numbers and the shape work out their own travel.",
+      "Set best to \"low\" on columns where small is good, such as falls and ping, so both the order and the shape read the right way.",
+      "Leave open alone and the board handles the held key itself. Set active to false while a menu has the keys."
+    ],
+    "related": [
+      "game-leaderboard",
+      "game-friends",
+      "game-squad-voice"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-graphics-settings": {
+    "useWhen": "Use this when players choose between looks and speed and should see both, with the cost of each choice and a way back if the screen goes wrong.",
+    "avoidWhen": "Avoid it for sound, language or controls, and in games where the picture has only one or two options. A plain pair of switches is quicker there.",
+    "integration": [
+      "Pass a cost function built from your own benchmark. The default is a guess at an ordinary laptop and shouldn't ship as fact.",
+      "Use the settings at once in onApply, but only save them in onKeep. onRevert hands you the old ones.",
+      "The scene is a small renderer of its own. To show your game instead, pass a backdrop and draw both halves from onDraft."
+    ],
+    "related": [
+      "game-pause-menu",
+      "game-key-bindings",
+      "game-photo-mode"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-save-slots": {
+    "useWhen": "Use this when a game has several saves worth telling apart by where the player was, with autosaves, a cloud copy, or both.",
+    "avoidWhen": "Avoid it when the game keeps one save by itself, or for hundreds of quick saves. A list with a search is better there.",
+    "integration": [
+      "Pass now while the game is running so players can save. Leave it out on the title screen and they can only load.",
+      "Return a promise from onLoad. The screen stays inside the picture until it settles, so loading has somewhere to happen.",
+      "onDelete runs after undo has passed, not on the press. Erase the file there."
+    ],
+    "related": [
+      "game-main-menu",
+      "game-pause-menu",
+      "game-loading-screen"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-accessibility": {
+    "useWhen": "Use this before a game starts, or as the first page of its options, so players can set up reading, colour, aim and buttons and see each one work.",
+    "avoidWhen": "Avoid it for apps without a moving picture. It covers nine common needs, not everything: remapped buttons and sound have screens of their own.",
+    "integration": [
+      "Use onChange in the game at once and save on every change. Nobody should lose their settings because they closed the window.",
+      "The colour correction here is for the scene. Run the same step over your own picture, and keep shapes on anything that matters.",
+      "Leave out value and defaultValue the first time, and it begins with the player's own system settings."
+    ],
+    "related": [
+      "game-key-bindings",
+      "game-graphics-settings",
+      "game-dialogue"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-chart": {
+    "useWhen": "People need to read exact figures off a line, compare two moments or keep an eye on something as it changes: levels, temperatures, spending, traffic. It suits one chart that matters on a page.",
+    "avoidWhen": "You have a wall of small charts, or a figure people only glance at. Use a plain sparkline there; each glass stage has its own graphics context, and browsers allow only a few.",
+    "integration": [
+      "Pass times in milliseconds, in rising order, and use null for a missing reading. The line breaks there instead of guessing.",
+      "Add new readings to the end of `points` in a new array to feed it live. If the lens is resting on the newest reading, it follows.",
+      "Set `timeZone` when readings belong to a place, so that midnight on the axis is midnight there."
+    ],
+    "related": [
+      "glass-daylight-dial",
+      "glass-carousel",
+      "glass-timer"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-carousel": {
+    "useWhen": "A handful of pictures or cards deserve to be seen one at a time, large, with a sense of what comes next: places to visit, a collection, the parts of a story.",
+    "avoidWhen": "People need to compare items or find one quickly. A grid shows everything at once. Avoid it for anything they must not miss, since most people never reach the later panes.",
+    "integration": [
+      "Give it a height through `className`. The panes fit whatever room they get, and the light takes its colours from the picture in front.",
+      "Pictures from another domain need CORS headers, or the browser won't let them be drawn behind the glass.",
+      "Keep `items` in a constant or `useMemo`. Links, buttons and fields inside the front pane work as usual; add `data-no-drag` to anything that is dragged itself."
+    ],
+    "related": [
+      "glass-chart",
+      "glass-lightbox",
+      "glass-tab-bar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-lightbox": {
+    "useWhen": "People want to look closely at photos: products, artwork, listings, specimens, scans. The loupe and zoom earn their place when there is real detail to find.",
+    "avoidWhen": "The pictures are only decoration, or are small to begin with. A loupe over a 600px file shows blur. For films, use a player.",
+    "integration": [
+      "Give every photo its real `width` and `height`, and a small `thumbnail` for the page. The full file loads only when it, or the photo beside it, is in view.",
+      "`picture` can be a function that returns an address or a promise, which suits signed links.",
+      "Files from another domain need CORS headers, or the browser won't let them be drawn under the glass."
+    ],
+    "related": [
+      "glass-carousel",
+      "glass-chart",
+      "glass-now-playing"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-widgets": {
+    "useWhen": "People come back to the same screen and care about different things on it: a home screen, a shop or ward board, a personal dashboard.",
+    "avoidWhen": "Everyone should see the same page in the same order, such as a report or a checkout. Lay that out yourself.",
+    "integration": [
+      "A widget is `{ kind, name, icon, sizes, render }`. `render` gets the size and the room inside, so draw each size on its own terms instead of scaling one.",
+      "Use `useKept` in place of `useState` for anything a widget must remember when it is resized, stacked or put away.",
+      "`storageKey` saves in this browser. To follow people between devices, pass `layout` and save what `onLayoutChange` gives you."
+    ],
+    "related": [
+      "glass-chart",
+      "glass-timer",
+      "glass-now-playing"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-timer": {
+    "useWhen": "Several things are being timed at once and people glance at them from a distance: cooking, training, lab work, workshops, exams.",
+    "avoidWhen": "One small countdown sits in a form or a toolbar, or a server decides when time is up. Show that server's end time in plain text instead.",
+    "integration": [
+      "Play your sound in `onFinish` and stop it in `onQuiet`. Browsers allow sound only after somebody has touched the page, so load it on the first start.",
+      "Save what `onTimersChange` gives you and pass it back as `defaultTimers`. Timers keep their end times, so they carry on after a reload.",
+      "A closed tab can't ring. For timers that matter, also schedule a notification from your server at `endAt`."
+    ],
+    "related": [
+      "glass-chart",
+      "glass-daylight-dial",
+      "glass-now-playing"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-dialog": {
+    "useWhen": "One question has to be answered before anything else happens: deleting something, naming it, agreeing to terms.",
+    "avoidWhen": "The person needs to see the page while they answer, or the task has several steps. Use a side panel or a page of its own.",
+    "integration": [
+      "Wrap the page in `GlassDialogStage`, then put a `GlassDialog` wherever its button belongs. Give the button's words as `trigger`.",
+      "Return a promise from `onConfirm` to keep the dialog open while it runs. Reject with an `Error` whose message says what to do next, and it is shown above the answers.",
+      "Pass `guard` to ask before changed fields are thrown away. Inside the dialog, `useGlassDialog().confirm()` asks any other question the same way."
+    ],
+    "related": [
+      "dialog-confirm-typed",
+      "glass-pay-sheet",
+      "button-hold-confirm"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-select": {
+    "useWhen": "Somebody picks from a known list: a time zone, a card, a reminder. It stays quick with five options or several thousand.",
+    "avoidWhen": "There are two or three options and room to show them, or people need to enter something that isn't on the list.",
+    "integration": [
+      "Put the page inside one `GlassSelectStage`, then use `GlassSelect` wherever a field belongs. Lists open over the page in the same glass.",
+      "Give options as data: `{ value, label, note, group, disabled }`. Options with the same `group` in a row share a heading, and only the rows on screen are drawn.",
+      "Add `multiple` and `value` becomes a list. Set `name` to send the choice with an ordinary form."
+    ],
+    "related": [
+      "select-listbox",
+      "combobox-async",
+      "multiselect-chips"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-toast": {
+    "useWhen": "Something has happened and nobody needs to stop for it: a file saved, an upload running, a message archived that they may want back.",
+    "avoidWhen": "The person has to decide something before going on, or the message must still be there tomorrow. Use a dialog or a list of notifications.",
+    "integration": [
+      "Put one `GlassToastProvider` round the app, then call `toast()` from anywhere, inside React or out.",
+      "Give `undo` and the message carries a clock and an Undo button. Do the permanent part in `onClose` when it says \"expired\" or \"dismissed\".",
+      "Use `toast.promise` for one request, or `toast.progress` when you know how far along it is. Both finish into a tick or a warning in the same message."
+    ],
+    "related": [
+      "toast-promise",
+      "toast-stack",
+      "glass-notification-stack"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-context-menu": {
+    "useWhen": "Things on the page have several actions each, and people expect to right-click them: photos, files, rows, cards on a board.",
+    "avoidWhen": "An action is only in this menu. Many people never right-click, so give the important ones a visible button as well.",
+    "integration": [
+      "Wrap the page in `GlassContextMenuStage` and the area in `GlassContextMenu`. One area can serve a whole grid.",
+      "Give `items` a function: it gets the element that was pressed, so read an id from the nearest data attribute and return the actions for it.",
+      "Pass pictures behind the menu as `backdrop` to have the glass bend them, and use the `ref` to open the same menu from a More button."
+    ],
+    "related": [
+      "glass-action-menu",
+      "dropdown-menu-nested",
+      "glass-select"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-tooltip": {
+    "useWhen": "A toolbar or a row of icon buttons needs names and shortcuts, and people move along it looking for the right one.",
+    "avoidWhen": "The words are needed to finish the task, or there is a link or button inside. Put those on the page or in a popover.",
+    "integration": [
+      "Wrap the page once in `GlassTooltipStage`. Every `GlassTooltip` inside shares its one drop.",
+      "Give each tooltip one control that passes its ref and aria attributes to a real button. Icon buttons take their name from `label`.",
+      "`keys` only shows the shortcut and tells screen readers about it. Listen for the keys in your own page."
+    ],
+    "related": [
+      "tooltip-group",
+      "glass-toolbar",
+      "glass-context-menu"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-sidebar": {
+    "useWhen": "An app has more than a handful of places to go, some with places inside them, and people sometimes want the whole width for their work.",
+    "avoidWhen": "There are five places or fewer. A tab bar keeps them all in view and takes less room.",
+    "integration": [
+      "Give your page a left padding of `var(--sidebar)`. It follows the glass on every frame of the fold and is 0 on a phone.",
+      "Set `storageKey` to remember the fold, the width and the open sections. With a controlled `folded`, the remembered state arrives through `onFoldedChange`.",
+      "Give items an `href` to make them real links, and set `value` from your router."
+    ],
+    "related": [
+      "glass-tab-bar",
+      "glass-command-bar",
+      "glass-action-menu"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-toolbar": {
+    "useWhen": "People edit things of different kinds on one surface, such as a canvas, a page builder or a photo, and each kind needs its own few tools.",
+    "avoidWhen": "The same tools are always needed. Use a plain toolbar that never changes, so people learn where things are.",
+    "integration": [
+      "Work out `groups` from what is selected on each render. Keep each group's `id` the same between selections so it stays put while the others split off.",
+      "Give the tools for the current selection the highest `priority`. The rest fold into the last drop first when the bar is short of room.",
+      "Pass your drawing canvas as `backdrop` so the glass bends the real work. Glass can't bend ordinary HTML."
+    ],
+    "related": [
+      "glass-action-menu",
+      "glass-command-bar",
+      "glass-context-menu"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-search": {
+    "useWhen": "People search a set of things they can also see, such as places, products or recipes, and often want to narrow it by one or two traits as they type.",
+    "avoidWhen": "Search runs commands or jumps between tools. Use a command bar. For long filter lists with many values, give them a panel of their own.",
+    "integration": [
+      "`onSearch` receives the words, the ids of the chosen filters and an abort signal. Pass the signal to `fetch`, and reject when it fails to offer another try.",
+      "List the words people really type in each filter's `words`, so “beach” brings up “On the coast”.",
+      "Use `onResultsChange` to dim or reorder the page behind. It reports null when the search closes."
+    ],
+    "related": [
+      "glass-command-bar",
+      "glass-action-menu",
+      "glass-tab-bar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-bottom-sheet": {
+    "useWhen": "Something behind the sheet has to stay in view and usable: a map, a photo, a player. Details arrive in three sizes and people choose how much to see.",
+    "avoidWhen": "The content is one short question or a form that must be finished. Use a dialog, which has a clear start and end.",
+    "integration": [
+      "Glass can only bend a picture, video or canvas. Pass your map's canvas as `backdrop` and put your buttons in `page`, over the drawn pins.",
+      "Read `showing` to keep the chosen place clear of the sheet: it is the height in px on every frame, during a drag as well.",
+      "Give the stage a real height with `className`. The lowest height is as tall as the title and summary, so keep those to three lines."
+    ],
+    "related": [
+      "glass-pay-sheet",
+      "mobile-bottom-sheet",
+      "glass-dialog"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-login": {
+    "useWhen": "Your product offers more than one way in and you want them in one calm place: a code by email first, with a passkey, a password and other accounts close by.",
+    "avoidWhen": "Company sign-in decides the route from the domain, or people sign in on shared terminals all day. A plain form with fewer steps will serve them better.",
+    "integration": [
+      "Every handler returns a promise. Reject with an Error and its message is shown as you wrote it; add `retryAfter` in seconds to close the field and count down.",
+      "Pass the `signal` to your requests and to `navigator.credentials.get()`, so going back really cancels them.",
+      "Count tries and expire codes on your server. The clock and the closed field are courtesy, not protection."
+    ],
+    "related": [
+      "auth-two-factor-setup",
+      "glass-pay-sheet",
+      "auth-passkey"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-slider": {
+    "useWhen": "Use Glass Slider when someone needs to feel their way to a value: exposure, volume, a price range. The result should change while they drag.",
+    "avoidWhen": "Avoid it when an exact figure matters more than the feel of it, such as a bank amount. Offer a plain number field instead.",
+    "integration": [
+      "Put it inside GlassScene and GlassPane, both in the same file, and pass your photo or canvas as the scene's source so the droplet bends the real thing.",
+      "onChange runs on every movement and onCommit once the droplet is let go. Update the picture with the first and save with the second.",
+      "Give it two numbers instead of one for a range. minGap sets how close the two droplets may come before one pushes the other."
+    ],
+    "related": [
+      "glass-control-panel",
+      "glass-time-wheel",
+      "glass-tab-bar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-switch": {
+    "useWhen": "Use Glass Switch for a setting that takes effect at once, above all when a server or a device has to agree before it is true.",
+    "avoidWhen": "Avoid it in a form that is only saved at the end, where a checkbox is clearer, and for choosing between two things that aren't on and off.",
+    "integration": [
+      "Return the promise from your save call in onChange. The switch waits on its new side, and an Error you reject with is shown beneath in its own words.",
+      "Give detail a line for on and a line for off, so the row says what is true now instead of repeating its label.",
+      "GlassSwitchGroup keeps the ids that are on. Its onChange also hands you the ids that changed, so you can save only those."
+    ],
+    "related": [
+      "glass-control-panel",
+      "glass-tab-bar",
+      "glass-pay-sheet"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-segmented": {
+    "useWhen": "Use Glass Segments for two to six views of the same thing, or a short setting with one answer, where seeing every option helps.",
+    "avoidWhen": "Avoid it for moving between separate pages, which is navigation, and for long lists of options, where a select is easier to scan.",
+    "integration": [
+      "Give GlassSegmented and GlassSegmentedPanel the same id, and pass the panel every value in order so content arrives from the right side.",
+      "Set as to \"radio\" when it picks a setting and nothing beneath is swapped. The roles and arrow keys follow.",
+      "On its own it is a bar of glass. Inside a pane, set surface to \"inset\" so glass never lies on glass."
+    ],
+    "related": [
+      "glass-tab-bar",
+      "glass-control-panel",
+      "glass-time-wheel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-date-picker": {
+    "useWhen": "Use Glass Calendar when the length of a stay matters as much as its dates: bookings, hire, leave, anything with days that are already taken.",
+    "avoidWhen": "Avoid it for a birthday or a card's expiry date, where three typed fields are quicker than any calendar.",
+    "integration": [
+      "Dates go in and out as \"2027-05-20\" strings, so no time zone can shift them. Store them as they are.",
+      "Pass taken nights as blocked, and set endOnBlocked when one guest leaves the morning the next arrives. A range can never be pulled across a taken night.",
+      "Return a price or dots for each day from day, and draw the total in footer, which is given the range and its nights."
+    ],
+    "related": [
+      "glass-time-wheel",
+      "glass-pay-sheet",
+      "glass-control-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-stepper": {
+    "useWhen": "Use Glass Stepper when an answer changes what comes next: orders, applications, claims, repairs. People see both ways before they choose, and what they have left after.",
+    "avoidWhen": "Avoid it for two or three short questions, which fit on one page, or for more than about ten steps.",
+    "integration": [
+      "Describe the path as data. Each step names the ones after it in next, and branch says which way was taken. Keep branch in the same state as the answer that decides it.",
+      "Set state to failed with a note when something goes wrong, and to busy while you wait. Lock a step once it can't be undone, such as a payment.",
+      "Your fields go in children, which is given the open step and its moves. Call moves.next when they are valid."
+    ],
+    "related": [
+      "glass-segmented",
+      "glass-pay-sheet",
+      "glass-date-picker"
+    ],
+    "updated": "2026-12-28"
   }
 }

@@ -30416,6 +30416,218 @@
     "added": "2026-12-28"
   },
   {
+    "slug": "game-accessibility",
+    "name": "Play Your Way",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Subtitles, colours, aim, holds, shake, reading time and one hand, all on one screen. Change one and a small live street shows you at once what it does.",
+    "tags": [
+      "game ui",
+      "accessibility",
+      "subtitles",
+      "colour blindness",
+      "aim assist",
+      "one-handed",
+      "screen shake",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameAccessibility, type PlaySettings } from \"@/components/design-for-ai/game-accessibility\";\n\nconst [settings, setSettings] = useState<PlaySettings>(saved);\n\n<GameAccessibility\n  className=\"h-dvh\"\n  // Leave `value` out and it begins with what the player's own computer asks for.\n  value={settings}\n  // Runs on every change. Use it in the game straight away.\n  onChange={(next) => { setSettings(next); game.play(next); }}\n  done=\"Start playing\"\n  onDone={(final) => { save(final); router.push(\"/play\"); }}\n/>",
+    "props": [
+      {
+        "name": "value",
+        "type": "PlaySettings",
+        "description": "The nine settings, if you hold them yourself."
+      },
+      {
+        "name": "defaultValue",
+        "type": "PlaySettings",
+        "description": "The settings to begin with. Without it, less motion and more contrast are read from the player's system."
+      },
+      {
+        "name": "starts",
+        "type": "StartingPoint[]",
+        "description": "Ready-made sets across the top, each with a name and all nine settings. Five are included."
+      },
+      {
+        "name": "startFrom",
+        "type": "string",
+        "default": "\"made\"",
+        "description": "The ready-made set that is chosen first."
+      },
+      {
+        "name": "onChange",
+        "type": "(settings: PlaySettings, changed: keyof PlaySettings | \"all\") => void",
+        "description": "Runs on every change, with the setting that changed."
+      },
+      {
+        "name": "onDone",
+        "type": "(settings: PlaySettings) => void",
+        "description": "Runs when the main button is pressed."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Play your way\"",
+        "description": "The heading."
+      },
+      {
+        "name": "done",
+        "type": "string",
+        "default": "\"Start playing\"",
+        "description": "The words on the main button."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is in front. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"city\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@size-3",
+        "wait:900",
+        "click:@colours-green",
+        "wait:1300",
+        "click:@reach-right",
+        "wait:900",
+        "click:@start-calm",
+        "wait:1200"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "city"
+      },
+      {
+        "prop": "startFrom",
+        "label": "Start from",
+        "kind": "select",
+        "options": [
+          {
+            "value": "made",
+            "label": "As made"
+          },
+          {
+            "value": "see",
+            "label": "Easier to see"
+          },
+          {
+            "value": "follow",
+            "label": "Easier to follow"
+          },
+          {
+            "value": "hands",
+            "label": "Easier on the hands"
+          },
+          {
+            "value": "calm",
+            "label": "Calmer"
+          }
+        ],
+        "default": "made"
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "slug": "game-achievements",
     "name": "Achievement Cabinet",
     "tier": "pro",
@@ -33048,6 +33260,502 @@
           }
         ],
         "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-friends",
+    "name": "Friends Panel",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A friends list where people who play together share a boat behind the glass. Join or invite in one press, chat inside a row, or shrink it to play over.",
+    "tags": [
+      "game ui",
+      "friends list",
+      "presence",
+      "party invite",
+      "chat",
+      "social panel",
+      "overlay",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameFriends, type Friend } from \"@/components/design-for-ai/game-friends\";\n\nconst friends: Friend[] = [\n  { id: \"tobb\", name: \"Tobb\", hero: \"smith\", status: \"on\", groups: [\"Night crew\"], game: { name: \"Night Ferry\", mode: \"Co-op\", players: 2, seats: 4, party: \"ferry\", door: \"open\" } },\n  { id: \"pax\", name: \"Pax\", hero: \"diver\", status: \"on\", note: \"In the menus\" },\n];\n\n<GameFriends\n  className=\"h-dvh\"\n  friends={friends}\n  // Resolve to false if the seat has gone. The row says so and nothing else changes.\n  onJoin={(friend) => party.join(friend.game!.party)}\n  // Resolve to true when they say yes. Their boat rows over to yours.\n  onInvite={(friend) => party.invite(friend.id)}\n  onMessage={(friend, text) => chat.send(friend.id, text)}\n  onStatus={(status, until) => presence.set(status, until)}\n/>",
+    "props": [
+      {
+        "name": "friends",
+        "type": "Friend[]",
+        "description": "Everyone you know. Each has an id, name, hero, status, and optionally a game, a note, groups, messages and an unread count. Friends with the same `game.party` share a boat."
+      },
+      {
+        "name": "requests",
+        "type": "FriendRequest[]",
+        "description": "People asking to be friends, with a line saying where you met. A no can be undone for six seconds before `onRequest` hears it."
+      },
+      {
+        "name": "me",
+        "type": "{ name: string; hero: HeroName }",
+        "description": "You, at the top of the panel and in your own boat."
+      },
+      {
+        "name": "status",
+        "type": "\"around\" | \"quiet\" | \"unseen\"",
+        "description": "How others see you. Leave it out and the panel keeps its own. Your lamp in the scene follows it."
+      },
+      {
+        "name": "onStatus",
+        "type": "(status: OwnStatus, until: StatusLength) => void",
+        "description": "Runs when you change it, with how long it lasts: an hour, tonight, or always."
+      },
+      {
+        "name": "onJoin",
+        "type": "(friend: Friend) => void | boolean | Promise<boolean | void>",
+        "description": "One press on Join or Ask. The row waits for the promise. False means the seat went."
+      },
+      {
+        "name": "onInvite",
+        "type": "(friend: Friend) => void | boolean | Promise<boolean | void>",
+        "description": "One press on Invite. True means they are coming, false means they can't, nothing means still waiting."
+      },
+      {
+        "name": "onLeave",
+        "type": "(friend: Friend) => void",
+        "description": "Runs when you leave a party you joined here."
+      },
+      {
+        "name": "onMessage",
+        "type": "(friend: Friend, text: string) => void | Promise<string | void>",
+        "description": "Sends a line. Return a promise of the answer to show them typing, or push answers through `friends`."
+      },
+      {
+        "name": "onRequest",
+        "type": "(request: FriendRequest, accepted: boolean) => void",
+        "description": "Runs when a request is settled."
+      },
+      {
+        "name": "onAdd",
+        "type": "(tag: string) => void",
+        "description": "Runs when a whole tag, like Pell#4410, is typed into the search and sent."
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "description": "The narrow version, to leave open while playing. Leave it out and the panel keeps its own."
+      },
+      {
+        "name": "onCompactChange",
+        "type": "(compact: boolean) => void",
+        "description": "Runs when the panel shrinks or grows."
+      },
+      {
+        "name": "defaultChat",
+        "type": "string | null",
+        "default": "null",
+        "description": "Whose chat is open first."
+      },
+      {
+        "name": "scene",
+        "type": "boolean",
+        "default": "true",
+        "description": "Paints friends into the world: boats on water, balloons over land, bubbles on the reef."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is in front. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"coast\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:350",
+        "click:@act-tobb",
+        "wait:900",
+        "click:@row-tobb",
+        "wait:350",
+        "type:Seat for me?",
+        "key:Enter",
+        "wait:1700"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "coast"
+      },
+      {
+        "prop": "status",
+        "label": "You are",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "around",
+            "label": "Around"
+          },
+          {
+            "value": "quiet",
+            "label": "Quiet"
+          },
+          {
+            "value": "unseen",
+            "label": "Unseen"
+          }
+        ],
+        "default": "around"
+      },
+      {
+        "prop": "compact",
+        "label": "Compact",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "scene",
+        "label": "Boats",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-graphics-settings",
+    "name": "Graphics Settings",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Graphics settings on a living scene. Drag a line between what you have and what you could have, see what each choice costs, and get the old picture back if it goes wrong.",
+    "tags": [
+      "game ui",
+      "settings menu",
+      "graphics options",
+      "presets",
+      "before and after",
+      "frame rate",
+      "webgl",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameGraphicsSettings, type GraphicsSettings } from \"@/components/design-for-ai/game-graphics-settings\";\n\n<GameGraphicsSettings\n  className=\"h-dvh\"\n  value={running}\n  // Your own measurements, in milliseconds a frame. The numbers on the panel are only as honest as these.\n  cost={(settings) => benchmark.estimate(settings)}\n  refresh={144}\n  onApply={(settings) => renderer.use(settings)}\n  onKeep={(settings) => { save(settings); setRunning(settings); }}\n  onRevert={(settings) => renderer.use(settings)}\n  needsRestart={[\"surfaces\"]}\n  onRestart={() => app.restart()}\n/>",
+    "props": [
+      {
+        "name": "value",
+        "type": "GraphicsSettings",
+        "description": "What the game is running now, on the left of the line. Leave it out and the panel keeps its own."
+      },
+      {
+        "name": "defaultValue",
+        "type": "GraphicsSettings",
+        "description": "What it starts from when `value` is not given. The first preset otherwise."
+      },
+      {
+        "name": "presets",
+        "type": "GraphicsPreset[]",
+        "description": "Ready-made sets, shown as one row. Each has an id, a name and all seven settings."
+      },
+      {
+        "name": "preset",
+        "type": "string",
+        "description": "The id of the preset being tried. Changing it changes the right side of the line."
+      },
+      {
+        "name": "onApply",
+        "type": "(settings: GraphicsSettings) => void",
+        "description": "Runs when the new settings should be used at once. They aren't final yet."
+      },
+      {
+        "name": "onKeep",
+        "type": "(settings: GraphicsSettings) => void",
+        "description": "Runs when they are kept. Save them here."
+      },
+      {
+        "name": "onRevert",
+        "type": "(settings: GraphicsSettings) => void",
+        "description": "Runs with the old settings when time runs out or they go back."
+      },
+      {
+        "name": "onDraft",
+        "type": "(settings: GraphicsSettings) => void",
+        "description": "Runs on every change, before anything is applied."
+      },
+      {
+        "name": "onRestart",
+        "type": "() => void",
+        "description": "Runs when Restart now is pressed."
+      },
+      {
+        "name": "cost",
+        "type": "(settings: GraphicsSettings) => FrameCost",
+        "description": "Milliseconds each setting takes from a frame, plus `base` for what can't be changed. The default is a guess at an ordinary laptop."
+      },
+      {
+        "name": "refresh",
+        "type": "number",
+        "default": "60",
+        "description": "Frames a second the screen can show. It is the line on the bar."
+      },
+      {
+        "name": "revertAfter",
+        "type": "number",
+        "default": "12",
+        "description": "Seconds before the old settings come back by themselves."
+      },
+      {
+        "name": "needsRestart",
+        "type": "(keyof GraphicsSettings)[]",
+        "default": "[\"surfaces\"]",
+        "description": "Settings that wait for a restart. They are marked, and the panel says so."
+      },
+      {
+        "name": "split",
+        "type": "number",
+        "default": "46",
+        "description": "Where the line starts, 0 to 100 across the open part of the scene."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is in front. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"alpine\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@scene:.46,.5",
+        "down",
+        "drag:0.12,0.5",
+        "wait:250",
+        "drag:0.52,0.5",
+        "wait:200",
+        "drag:0.32,0.5",
+        "up",
+        "wait:250",
+        "click:@apply",
+        "wait:1700"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "alpine"
+      },
+      {
+        "prop": "preset",
+        "label": "Trying",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "quick",
+            "label": "Quick"
+          },
+          {
+            "value": "balanced",
+            "label": "Balanced"
+          },
+          {
+            "value": "beautiful",
+            "label": "Beautiful"
+          }
+        ],
+        "default": "beautiful"
+      },
+      {
+        "prop": "split",
+        "label": "Line",
+        "kind": "slider",
+        "min": 10,
+        "max": 90,
+        "step": 1,
+        "default": 46
+      },
+      {
+        "prop": "refresh",
+        "label": "Screen",
+        "kind": "select",
+        "options": [
+          {
+            "value": 60,
+            "label": "60 fps"
+          },
+          {
+            "value": 120,
+            "label": "120 fps"
+          },
+          {
+            "value": 144,
+            "label": "144 fps"
+          }
+        ],
+        "default": 60
       }
     ],
     "added": "2026-12-28"
@@ -37727,6 +38435,476 @@
     "added": "2026-12-28"
   },
   {
+    "slug": "game-save-slots",
+    "name": "Save Slots",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Every save is a small world in a glass float on a line. Load, save over with a hold, copy, delete with undo, and settle a cloud conflict in plain words.",
+    "tags": [
+      "game ui",
+      "save game",
+      "load game",
+      "autosave",
+      "cloud save",
+      "conflict",
+      "undo",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameSaveSlots, type SaveSlot } from \"@/components/design-for-ai/game-save-slots\";\n\nconst slots: SaveSlot[] = [\n  { id: \"a\", title: \"Night Ferry\", place: \"ferry\", doing: \"Looking for whoever took the bell\", saved: \"Today, 21:51\", played: 860, progress: 0.62 },\n  { id: \"b\", title: \"Observatory Hill\", place: \"observatory\", saved: \"Sunday, 16:40\", played: 544, progress: 0.38, damaged: { safeUntil: \"16:29\", lost: \"eleven minutes\" } },\n];\n\n<GameSaveSlots\n  className=\"h-dvh\"\n  slots={slots}\n  // Leave this out on the title screen, and players can only load.\n  now={{ title: \"Night Ferry\", place: \"ferry\", saved: \"Just now\", played: 874, progress: 0.63 }}\n  onLoad={(slot) => game.load(slot.id)}\n  onSave={(slot) => game.write(slot.id)}\n  // Runs when undo is over, so there is nothing to bring back.\n  onDelete={(slot) => game.erase(slot.id)}\n  onSettle={(kept, copy) => cloud.settle(kept, copy)}\n/>",
+    "props": [
+      {
+        "name": "slots",
+        "type": "SaveSlot[]",
+        "description": "The saves, newest first. Each has a title, a drawn `place` or your own `picture`, what they were doing, when, minutes played and progress. `auto`, `damaged` and `cloud` mark the special ones."
+      },
+      {
+        "name": "now",
+        "type": "SaveMoment | null",
+        "description": "Where the game is right now. With it players can save, without it they can only load."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string",
+        "description": "The id of the save that is forward first."
+      },
+      {
+        "name": "onSelect",
+        "type": "(slot: SaveSlot) => void",
+        "description": "Runs when a save comes forward."
+      },
+      {
+        "name": "onLoad",
+        "type": "(slot: SaveSlot) => void | Promise<unknown>",
+        "description": "Runs as the screen goes into the picture. Return a promise and it comes back out when that settles."
+      },
+      {
+        "name": "onSave",
+        "type": "(slot: SaveSlot) => void",
+        "description": "Runs when `now` has been held into a slot."
+      },
+      {
+        "name": "onNew",
+        "type": "(slot: SaveSlot) => void",
+        "description": "Runs when `now` is saved in a new slot."
+      },
+      {
+        "name": "onCopy",
+        "type": "(copy: SaveSlot, from: SaveSlot) => void",
+        "description": "Runs when a save is copied, or an autosave is kept."
+      },
+      {
+        "name": "onDelete",
+        "type": "(slot: SaveSlot) => void",
+        "description": "Runs when undo is no longer offered, not before."
+      },
+      {
+        "name": "onSettle",
+        "type": "(kept: SaveSlot, copy: SaveSlot) => void",
+        "description": "Runs when they choose between this computer and the cloud. The other becomes a copy."
+      },
+      {
+        "name": "hold",
+        "type": "number",
+        "default": "1",
+        "description": "Seconds to hold before a save is written over."
+      },
+      {
+        "name": "undoFor",
+        "type": "number",
+        "default": "6",
+        "description": "Seconds a delete can be undone."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is in front. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"reef\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@slot-glasshouse",
+        "wait:1500",
+        "click:@keep-here",
+        "wait:1100",
+        "click:@slot-stair",
+        "wait:1300"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "reef"
+      },
+      {
+        "prop": "defaultSelected",
+        "label": "Forward",
+        "kind": "select",
+        "options": [
+          {
+            "value": "ferry",
+            "label": "A save"
+          },
+          {
+            "value": "glasshouse",
+            "label": "Two versions"
+          },
+          {
+            "value": "observatory",
+            "label": "Damaged"
+          },
+          {
+            "value": "auto-1",
+            "label": "Autosave"
+          }
+        ],
+        "default": "ferry"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-scoreboard",
+    "name": "Live Scoreboard",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Two teams of five that re-sort as they play, with the gap between them as one living shape. Hold a key to see it, pick a column, mute or report in the row.",
+    "tags": [
+      "game ui",
+      "scoreboard",
+      "leaderboard",
+      "multiplayer",
+      "match stats",
+      "hud",
+      "team score",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameScoreboard, type ScoreTeam } from \"@/components/design-for-ai/game-scoreboard\";\n\nconst teams: [ScoreTeam, ScoreTeam] = [\n  { id: \"kestrels\", name: \"Kestrels\", score: 31, players: [{ id: \"juno\", name: \"Juno Park\", hero: \"pilot\", stats: { points: 2140, caught: 14, helped: 6, fell: 5, ping: 22 } }] },\n  { id: \"herons\", name: \"Herons\", score: 27, players: [{ id: \"orla\", name: \"Orla K\", hero: \"medic\", stats: { points: 1475, caught: 4, helped: 17, fell: 5, ping: 27 }, down: { left: 7, of: 9 } }] },\n];\n\n<GameScoreboard\n  className=\"h-dvh\"\n  // Send new teams whenever something happens. Rows, numbers and the shape travel to match.\n  teams={teams}\n  clock={match.secondsLeft}\n  holdKey=\"Tab\"\n  onMute={(player, muted) => voice.mute(player.id, muted)}\n  onReport={(player, reason) => reports.send(player.id, reason)}\n  active={!menuOpen}\n/>",
+    "props": [
+      {
+        "name": "teams",
+        "type": "[ScoreTeam, ScoreTeam]",
+        "description": "The two sides, each with a name, a score and its players. A player has stats by column key, and optionally `down` with the seconds left, `speaking` and `you`."
+      },
+      {
+        "name": "columns",
+        "type": "ScoreColumn[]",
+        "description": "What is counted. Set `best: \"low\"` where the smallest number is first, as with falls and ping. The first column is the one that sends light into the shape."
+      },
+      {
+        "name": "sort",
+        "type": "string",
+        "description": "The key of the column players are sorted by. Leave it out and the board keeps its own."
+      },
+      {
+        "name": "onSort",
+        "type": "(key: string) => void",
+        "description": "Runs when a column is chosen."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Whether the whole board is showing. Leave it out and the board listens for `holdKey` itself."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Runs when the board is held, let go, pinned or put away."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts with the board showing."
+      },
+      {
+        "name": "holdKey",
+        "type": "string",
+        "default": "\"Tab\"",
+        "description": "Held, it shows the board until it is let go. Tapped, it pins it. A KeyboardEvent.key."
+      },
+      {
+        "name": "clock",
+        "type": "number",
+        "default": "252",
+        "description": "Seconds left in the match."
+      },
+      {
+        "name": "place",
+        "type": "string",
+        "default": "\"Red Stair\"",
+        "description": "The map, read out as the name of the board."
+      },
+      {
+        "name": "rule",
+        "type": "string",
+        "default": "\"First to 40\"",
+        "description": "What it takes to win, under the clock."
+      },
+      {
+        "name": "gaps",
+        "type": "boolean",
+        "default": "true",
+        "description": "Prints the difference between the two players at each rank on the shape."
+      },
+      {
+        "name": "muted",
+        "type": "string[]",
+        "description": "Ids of muted players. Leave it out and the board keeps its own."
+      },
+      {
+        "name": "onMute",
+        "type": "(player: ScorePlayer, muted: boolean) => void",
+        "description": "Runs when someone is muted or heard again."
+      },
+      {
+        "name": "onReport",
+        "type": "(player: ScorePlayer, reason: string) => void",
+        "description": "Runs when a reason is picked."
+      },
+      {
+        "name": "reasons",
+        "type": "string[]",
+        "description": "The reasons offered, in the row itself. Three fit."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is in front. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"canyon\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:1300",
+        "click:@sort-helped",
+        "wait:1400",
+        "click:@player-dune",
+        "wait:500",
+        "click:@mute-dune",
+        "wait:900"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "canyon"
+      },
+      {
+        "prop": "sort",
+        "label": "Sort by",
+        "kind": "select",
+        "options": [
+          {
+            "value": "points",
+            "label": "Points"
+          },
+          {
+            "value": "caught",
+            "label": "Caught"
+          },
+          {
+            "value": "helped",
+            "label": "Helped"
+          },
+          {
+            "value": "fell",
+            "label": "Fell"
+          },
+          {
+            "value": "ping",
+            "label": "Ping"
+          }
+        ],
+        "default": "points"
+      },
+      {
+        "prop": "open",
+        "label": "Board open",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "gaps",
+        "label": "Gaps by rank",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "slug": "game-season-recap",
     "name": "Season Recap",
     "tier": "pro",
@@ -39406,6 +40584,740 @@
     "added": "2026-12-22"
   },
   {
+    "slug": "glass-bottom-sheet",
+    "name": "Glass Sheet",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A sheet of liquid glass with three heights to drag, throw or step through. The page steps back as it fills the screen, and it becomes a side panel on wide ones.",
+    "tags": [
+      "liquid glass",
+      "bottom sheet",
+      "drawer",
+      "side panel",
+      "map",
+      "snap points",
+      "drag",
+      "mobile",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassBottomSheet } from \"@/components/design-for-ai/glass-bottom-sheet\";\n\n<GlassBottomSheet\n  className=\"h-dvh\"\n  backdrop={mapCanvas}\n  page={<MapPins />}\n  title=\"Sandling Sea Pool\"\n  summary=\"17.4° water, open until 8 pm\"\n  onHeightChange={(height) => track(height)}\n>\n  <PlaceDetails />\n</GlassBottomSheet>",
+    "props": [
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "Always in view, at every height. Names the sheet for assistive technology."
+      },
+      {
+        "name": "summary",
+        "type": "ReactNode",
+        "description": "A line or two under the title that make the lowest height worth having."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The rest. It scrolls only at full height."
+      },
+      {
+        "name": "page",
+        "type": "ReactNode",
+        "description": "The page behind, as ordinary elements over the backdrop. It steps back as the sheet fills the screen."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled open state."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "true",
+        "description": "Uncontrolled starting state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Runs when it is closed by dragging, Escape or the button."
+      },
+      {
+        "name": "height",
+        "type": "\"peek\" | \"half\" | \"full\"",
+        "description": "Controlled height. The lowest one is as tall as the title and summary."
+      },
+      {
+        "name": "defaultHeight",
+        "type": "\"peek\" | \"half\" | \"full\"",
+        "default": "\"peek\"",
+        "description": "Uncontrolled starting height."
+      },
+      {
+        "name": "onHeightChange",
+        "type": "(height) => void",
+        "description": "Runs when a height is chosen, before the sheet arrives there."
+      },
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "default": "true",
+        "description": "Allows closing by dragging, Escape and the button."
+      },
+      {
+        "name": "layout",
+        "type": "\"auto\" | \"sheet\" | \"panel\"",
+        "default": "\"auto\"",
+        "description": "\"auto\" is a sheet on narrow stages and a floating side panel from 760px."
+      },
+      {
+        "name": "side",
+        "type": "\"left\" | \"right\"",
+        "default": "\"left\"",
+        "description": "Where the side panel floats."
+      },
+      {
+        "name": "showing",
+        "type": "MotionValue<number>",
+        "description": "Yours to read: how many px of the sheet show, on every frame. Move a map or a player with it."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass by night, or milk glass by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.66",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "default": "\"graphite\"",
+        "description": "Colours of the built-in folded light, used when there is no backdrop."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. It recedes with the page. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, which needs a height."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "height",
+        "label": "Height",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "peek",
+            "label": "Lowest"
+          },
+          {
+            "value": "half",
+            "label": "Half"
+          },
+          {
+            "value": "full",
+            "label": "Full"
+          }
+        ],
+        "default": "peek"
+      },
+      {
+        "prop": "layout",
+        "label": "Shape",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "sheet",
+            "label": "Sheet"
+          },
+          {
+            "value": "panel",
+            "label": "Panel"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "side",
+        "label": "Panel side",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.66
+      },
+      {
+        "prop": "dismissible",
+        "label": "Can be closed",
+        "kind": "toggle",
+        "default": true
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@grip",
+        "wait:1300",
+        "click:@book-530pm",
+        "wait:900",
+        "click:@grip",
+        "wait:1600"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-carousel",
+    "name": "Glass Carousel",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A carousel of glass panes that pass in front of one another. The front pane is always sharp, and its clear rim bends the pictures behind it.",
+    "tags": [
+      "liquid glass",
+      "carousel",
+      "slider",
+      "gallery",
+      "swipe",
+      "coverflow",
+      "autoplay",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassCarousel } from \"@/components/design-for-ai/glass-carousel\";\n\n<GlassCarousel\n  className=\"min-h-[720px] rounded-3xl\"\n  label=\"Walks along the coast\"\n  items={[\n    { id: \"ferry\", label: \"The first boat out\", picture: \"/walks/ferry.jpg\", alt: \"A ferry at sunrise\", content: <h3 className=\"p-8 text-4xl font-semibold text-white\">The first boat out</h3> },\n    { id: \"pines\", label: \"Fog on the pines\", picture: \"/walks/pines.jpg\" },\n    { id: \"dunes\", label: \"Along the high dune\", picture: \"/walks/dunes.jpg\" },\n    { id: \"note\", label: \"Before you go\", content: <Checklist /> },\n  ]}\n  autoplay={6000}\n  onIndexChange={(index) => console.log(index)}\n/>",
+    "props": [
+      {
+        "name": "items",
+        "type": "CarouselItem[]",
+        "required": true,
+        "description": "The panes. Each has an id and a label, and a picture, content of your own, or both. Keep the array stable between renders."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Carousel\"",
+        "description": "Names the carousel for screen readers."
+      },
+      {
+        "name": "index",
+        "type": "number",
+        "description": "Controlled index of the pane in front. Pair it with onIndexChange."
+      },
+      {
+        "name": "defaultIndex",
+        "type": "number",
+        "default": "0",
+        "description": "Pane in front at first when uncontrolled."
+      },
+      {
+        "name": "onIndexChange",
+        "type": "(index: number) => void",
+        "description": "Runs as soon as another pane is on its way to the front, including by itself."
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "default": "true",
+        "description": "Carries on from the last pane to the first. It needs four panes or more and is off with fewer."
+      },
+      {
+        "name": "autoplay",
+        "type": "number",
+        "default": "0",
+        "description": "Milliseconds each pane stays. It waits while someone is pointing at it, focused in it or cannot see it, and stops for good once they move it. 0 is off and hides the button."
+      },
+      {
+        "name": "aspect",
+        "type": "number",
+        "default": "0.776",
+        "description": "Width over height of a pane."
+      },
+      {
+        "name": "maxHeight",
+        "type": "number",
+        "default": "720",
+        "description": "Tallest a pane may be, in px. It shrinks to fit its place."
+      },
+      {
+        "name": "rim",
+        "type": "number",
+        "default": "20",
+        "description": "Width of the clear glass around each picture, in px. At most 15 on a phone."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Night light with white controls, or daylight with dark ones."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Without it, the light follows the picture in front."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own still picture behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Light",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "palette",
+        "label": "Colour",
+        "kind": "select",
+        "options": [
+          {
+            "value": "",
+            "label": "From the picture"
+          },
+          {
+            "value": "ember",
+            "label": "Ember"
+          },
+          {
+            "value": "glacier",
+            "label": "Glacier"
+          },
+          {
+            "value": "meadow",
+            "label": "Meadow"
+          },
+          {
+            "value": "dawn",
+            "label": "Dawn"
+          },
+          {
+            "value": "graphite",
+            "label": "Graphite"
+          }
+        ],
+        "default": ""
+      },
+      {
+        "prop": "aspect",
+        "label": "Shape",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 0.776,
+            "label": "Tall"
+          },
+          {
+            "value": 1,
+            "label": "Square"
+          },
+          {
+            "value": 1.4,
+            "label": "Wide"
+          }
+        ],
+        "default": 0.776
+      },
+      {
+        "prop": "rim",
+        "label": "Rim",
+        "kind": "slider",
+        "min": 10,
+        "max": 36,
+        "step": 1,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "prop": "loop",
+        "label": "Go round",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "autoplay",
+        "label": "Turn by itself",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 0,
+            "label": "Off"
+          },
+          {
+            "value": 3000,
+            "label": "3 s"
+          },
+          {
+            "value": 6000,
+            "label": "6 s"
+          }
+        ],
+        "default": 6000
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@panes:0.5,0.4",
+        "down",
+        "move:0.36,0.41",
+        "up",
+        "wait:900",
+        "down",
+        "move:0.3,0.4",
+        "up",
+        "wait:900",
+        "click:@dot-ferry",
+        "wait:1400"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-chart",
+    "name": "Glass Line Chart",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A line chart read through a real glass lens that enlarges the stretch beneath it. The lens parts in two to measure between any two points.",
+    "tags": [
+      "liquid glass",
+      "line chart",
+      "time series",
+      "data visualisation",
+      "magnifier",
+      "measure",
+      "live data",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassChart } from \"@/components/design-for-ai/glass-chart\";\n\nconst DAY = 24 * 60 * 60 * 1000;\n\n<GlassChart\n  className=\"min-h-[720px] rounded-3xl\"\n  title=\"River level\"\n  unit=\"m\"\n  unitName=\"metres\"\n  series={[{ id: \"bridge\", name: \"Mill Bridge\", points: readings.map((r) => ({ t: Date.parse(r.at), v: r.level })) }]}\n  ranges={[{ id: \"day\", label: \"Day\", span: DAY }, { id: \"week\", label: \"Week\", span: 7 * DAY }]}\n  target={{ value: 2.2, label: \"Flood watch\" }}\n  onMeasure={(measure) => console.log(measure)}\n/>",
+    "props": [
+      {
+        "name": "series",
+        "type": "ChartSeries[]",
+        "required": true,
+        "description": "One or more lines, each with an id, a name and points of { t, v }. Times are in milliseconds and rise. A null value breaks the line."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Readings\"",
+        "description": "Name of the chart, shown above it and read out with it."
+      },
+      {
+        "name": "seriesId",
+        "type": "string",
+        "description": "Controlled line under the lens. Pair it with onSeriesChange."
+      },
+      {
+        "name": "defaultSeriesId",
+        "type": "string",
+        "description": "Line under the lens at first when uncontrolled. Defaults to the first."
+      },
+      {
+        "name": "onSeriesChange",
+        "type": "(id: string) => void",
+        "description": "Runs when another line takes the lens."
+      },
+      {
+        "name": "ranges",
+        "type": "ChartRange[]",
+        "default": "Day, Week, Month, Year",
+        "description": "Windows to switch between. Each has an id, a label and a span in milliseconds; a null span shows everything."
+      },
+      {
+        "name": "range",
+        "type": "string",
+        "description": "Controlled range. Pair it with onRangeChange."
+      },
+      {
+        "name": "defaultRange",
+        "type": "string",
+        "description": "Range at first when uncontrolled. Defaults to the first."
+      },
+      {
+        "name": "onRangeChange",
+        "type": "(id: string) => void",
+        "description": "Runs when the range changes."
+      },
+      {
+        "name": "target",
+        "type": "{ value: number; label: string } | null",
+        "default": "null",
+        "description": "A level that matters. The chosen line is filled in where it goes past."
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Written after figures."
+      },
+      {
+        "name": "unitName",
+        "type": "string",
+        "description": "Spoken in place of the unit."
+      },
+      {
+        "name": "decimals",
+        "type": "number",
+        "default": "2",
+        "description": "Decimal places of a reading. The axis chooses its own."
+      },
+      {
+        "name": "baseline",
+        "type": "\"auto\" | \"zero\"",
+        "default": "\"auto\"",
+        "description": "zero starts the axis at nought and fills the area under the line. auto fits the readings and leaves it empty."
+      },
+      {
+        "name": "live",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the newest reading, with one ripple as each arrives. Add points to the end of a series to feed it."
+      },
+      {
+        "name": "defaultAt",
+        "type": "number",
+        "description": "Where the lens starts, in milliseconds. Defaults to the newest reading, which it then follows."
+      },
+      {
+        "name": "magnify",
+        "type": "number",
+        "default": "2.2",
+        "description": "How much the lens enlarges the line."
+      },
+      {
+        "name": "onRead",
+        "type": "(reading: ChartReading) => void",
+        "description": "Runs as each reading passes under the lens."
+      },
+      {
+        "name": "onMeasure",
+        "type": "(measure: ChartMeasure | null) => void",
+        "description": "Runs with both ends while measuring, earliest first, and with null when cleared."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "BCP 47 locale for dates and figures. Defaults to the reader's own."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "description": "IANA time zone of the axis. Defaults to the reader's own."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass with white ink over night light, or milk glass with dark ink over daylight."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Defaults to river mist."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own still picture behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "range",
+        "label": "Range",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "now",
+            "label": "10 min"
+          },
+          {
+            "value": "day",
+            "label": "Day"
+          },
+          {
+            "value": "week",
+            "label": "Week"
+          },
+          {
+            "value": "month",
+            "label": "Month"
+          },
+          {
+            "value": "year",
+            "label": "Year"
+          }
+        ],
+        "default": "day"
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "magnify",
+        "label": "Magnify",
+        "kind": "slider",
+        "min": 1.4,
+        "max": 4,
+        "step": 0.1,
+        "unit": "×",
+        "default": 2.2
+      },
+      {
+        "prop": "baseline",
+        "label": "Axis from",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Readings"
+          },
+          {
+            "value": "zero",
+            "label": "Zero"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "title",
+        "label": "Title",
+        "kind": "text",
+        "default": "River level, Marrow Valley"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@plot:0.36,0.4",
+        "move:0.62,0.55",
+        "wait:200",
+        "click:@measure",
+        "hover:@plot:0.3,0.5",
+        "down",
+        "move:0.47,0.5",
+        "up",
+        "wait:900",
+        "click:@range-week",
+        "wait:1400"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
     "slug": "glass-command-bar",
     "name": "Glass Command Bar",
     "tier": "pro",
@@ -39625,6 +41537,452 @@
     "added": "2026-12-22"
   },
   {
+    "slug": "glass-context-menu",
+    "name": "Glass Context Menu",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A right-click menu in real glass. A drop lands exactly where you press and spreads into a menu, and submenus bud from its side as one liquid shape.",
+    "tags": [
+      "liquid glass",
+      "context menu",
+      "right click",
+      "submenu",
+      "long press",
+      "menu",
+      "glassmorphism",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassContextMenu, GlassContextMenuStage } from \"@/components/design-for-ai/glass-context-menu\";\n\n<GlassContextMenuStage className=\"min-h-dvh w-full\">\n  <GlassContextMenu\n    label=\"Photo\"\n    items={(target) => [\n      { type: \"checkbox\", label: \"Favourite\", shortcut: \"F\", checked: loved, onCheckedChange: setLoved },\n      { type: \"submenu\", label: \"Add to\", items: albums },\n      { type: \"separator\" },\n      { label: \"Delete\", shortcut: \"Backspace\", onSelect: remove },\n    ]}\n  >\n    <PhotoGrid />\n  </GlassContextMenu>\n</GlassContextMenuStage>",
+    "props": [
+      {
+        "name": "items",
+        "type": "GlassContextMenuItem[] | ((target: HTMLElement) => GlassContextMenuItem[])",
+        "description": "Actions, checkboxes, radio groups, submenus and separators. As a function it is given what was pressed, so one area can serve a whole grid. An empty list leaves the browser's own menu alone."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Actions\"",
+        "description": "Names the menu for screen readers."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "What can be right-clicked."
+      },
+      {
+        "name": "longPress",
+        "type": "\"touch\" | \"any\" | \"none\"",
+        "default": "\"touch\"",
+        "description": "Pressing and holding for half a second opens it by touch. \"any\" lets a mouse do that too."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Leaves right clicks to the browser."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean, target: HTMLElement | null) => void",
+        "description": "Reports every open and close, with what was pressed, so you can mark it."
+      },
+      {
+        "name": "ref",
+        "type": "Ref<GlassContextMenuHandle>",
+        "description": "open(point or element, target?) and close(), for a button that says More."
+      },
+      {
+        "name": "startOpen",
+        "type": "boolean",
+        "default": "true",
+        "description": "Demo only. Opens on the first photo."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "On GlassContextMenuStage. Smoked glass with white ink, or milk glass with dark ink by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.6",
+        "description": "On GlassContextMenuStage. 0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "On GlassContextMenuStage. The light when there is no backdrop."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "On GlassContextMenuStage. Your own media behind the glass, which it really bends. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the area, or for the stage when given to GlassContextMenuStage."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0.2,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.6
+      },
+      {
+        "prop": "startOpen",
+        "label": "Starts open",
+        "kind": "toggle",
+        "default": true,
+        "remount": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@item-look",
+        "wait:350",
+        "click:@item-warmer",
+        "wait:350",
+        "hover:@item-add-to",
+        "wait:550",
+        "key:Escape",
+        "key:Escape",
+        "hover:@sheep:0.25,0.3",
+        "down",
+        "wait:950",
+        "up",
+        "wait:500"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-date-picker",
+    "name": "Glass Calendar",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A date range picker where the stay is one long droplet you pull from either end. Months pour sideways, booked days stop it, and each day can carry a price.",
+    "tags": [
+      "liquid glass",
+      "date picker",
+      "calendar",
+      "date range",
+      "booking",
+      "form",
+      "drag",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassDatePicker } from \"@/components/design-for-ai/glass-date-picker\";\n\n<GlassDatePicker\n  className=\"min-h-[720px] rounded-3xl\"\n  min=\"2027-05-17\"\n  minNights={2}\n  endOnBlocked\n  blocked={house.bookedNights}\n  day={(date) => ({ note: `£${house.priceOn(date)}` })}\n  value={stay}\n  onChange={setStay}\n/>",
+    "props": [
+      {
+        "name": "mode",
+        "type": "\"range\" | \"single\"",
+        "default": "\"range\"",
+        "description": "Pick both ends, or one day. A single day is given back as start and end."
+      },
+      {
+        "name": "value",
+        "type": "{ start: string | null; end: string | null }",
+        "description": "Controlled range, as \"2027-05-20\". Pair it with onChange."
+      },
+      {
+        "name": "defaultValue",
+        "type": "{ start: string | null; end: string | null }",
+        "description": "First range when it keeps its own."
+      },
+      {
+        "name": "onChange",
+        "type": "(value: GlassDateRange) => void",
+        "description": "Runs once both ends are chosen, and as a pulled end crosses each day."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "description": "First day that can be chosen."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "description": "Last day that can be chosen."
+      },
+      {
+        "name": "blocked",
+        "type": "string[] | (date: string) => boolean",
+        "description": "Days that are taken. A range can't run across one."
+      },
+      {
+        "name": "endOnBlocked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Lets a range end on a taken day, as when you leave the morning others arrive."
+      },
+      {
+        "name": "minNights",
+        "type": "number",
+        "default": "1",
+        "description": "Shortest range."
+      },
+      {
+        "name": "maxNights",
+        "type": "number",
+        "default": "730",
+        "description": "Longest range."
+      },
+      {
+        "name": "day",
+        "type": "(date: string) => { note?, dots?, label? } | undefined",
+        "description": "What a day carries: a few characters such as a price, one to three dots, and a label to read out."
+      },
+      {
+        "name": "under",
+        "type": "\"note\" | \"dots\" | \"none\"",
+        "default": "\"note\"",
+        "description": "Which of them to draw."
+      },
+      {
+        "name": "presets",
+        "type": "GlassDatePreset[]",
+        "description": "Ready ranges: { label, start, end }. One that can't be had is struck through."
+      },
+      {
+        "name": "months",
+        "type": "1 | 2 | \"auto\"",
+        "default": "\"auto\"",
+        "description": "Auto shows two from 860px of room."
+      },
+      {
+        "name": "weekStart",
+        "type": "0 to 6",
+        "description": "First day of the week, 0 for Sunday. Without it, the locale decides."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "Month and weekday names, and the order typed dates are read in."
+      },
+      {
+        "name": "today",
+        "type": "string",
+        "description": "The day to mark as today. Defaults to the device's."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "Above the calendar."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode | (value, nights) => ReactNode",
+        "description": "Beneath the calendar, such as a total and a button."
+      },
+      {
+        "name": "text",
+        "type": "Partial<GlassDateText>",
+        "description": "Your own words for the fields, buttons and messages."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over night light, or milk glass over daylight."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.66",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "default": "\"dawn\"",
+        "description": "A named light (ember, glacier, meadow, dawn, graphite) or your own four colours."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "months",
+        "label": "Months",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 1,
+            "label": "One"
+          },
+          {
+            "value": "auto",
+            "label": "Two if wide"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "under",
+        "label": "Under each day",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "note",
+            "label": "Prices"
+          },
+          {
+            "value": "dots",
+            "label": "Dots"
+          },
+          {
+            "value": "none",
+            "label": "Nothing"
+          }
+        ],
+        "default": "note"
+      },
+      {
+        "prop": "locale",
+        "label": "Dates in",
+        "kind": "select",
+        "options": [
+          {
+            "value": "en-GB",
+            "label": "English, UK"
+          },
+          {
+            "value": "en-US",
+            "label": "English, US"
+          },
+          {
+            "value": "fr-FR",
+            "label": "French"
+          },
+          {
+            "value": "de-DE",
+            "label": "German"
+          },
+          {
+            "value": "ja-JP",
+            "label": "Japanese"
+          }
+        ],
+        "default": "en-GB"
+      },
+      {
+        "prop": "mode",
+        "label": "Pick",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "range",
+            "label": "A range"
+          },
+          {
+            "value": "single",
+            "label": "One day"
+          }
+        ],
+        "default": "range"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@day-2027-05-24",
+        "down",
+        "wait:120",
+        "hover:@day-2027-05-27",
+        "wait:200",
+        "up",
+        "wait:400",
+        "click:@next",
+        "wait:700",
+        "click:@day-2027-06-04",
+        "wait:250",
+        "hover:@day-2027-06-09",
+        "wait:250",
+        "click:@day-2027-06-10",
+        "wait:1100"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
     "slug": "glass-daylight-dial",
     "name": "Daylight Dial",
     "tier": "pro",
@@ -39836,6 +42194,599 @@
       ]
     },
     "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-dialog",
+    "name": "Glass Dialog",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A dialog in real glass. The button that asks turns into the pane, the page recedes behind it, and a second question pinches off its foot instead of stacking on top.",
+    "tags": [
+      "liquid glass",
+      "dialog",
+      "modal",
+      "alert dialog",
+      "confirm",
+      "form dialog",
+      "glassmorphism",
+      "refraction",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassDialog, GlassDialogStage } from \"@/components/design-for-ai/glass-dialog\";\n\n<GlassDialogStage className=\"min-h-dvh w-full\">\n  <YourPage />\n  <GlassDialog\n    trigger=\"Delete\"\n    intent=\"destructive\"\n    title=\"Delete this recording?\"\n    description=\"There’s no other copy.\"\n    confirmLabel=\"Delete it\"\n    cancelLabel=\"Keep it\"\n    onConfirm={async () => {\n      const reply = await fetch(`/api/recordings/${id}`, { method: \"DELETE\" });\n      if (!reply.ok) throw new Error(\"It’s still in use by a project. Remove it there first.\");\n    }}\n  />\n</GlassDialogStage>",
+    "props": [
+      {
+        "name": "trigger",
+        "type": "ReactNode",
+        "description": "What the button says. Leave it out and drive open yourself: the pane then comes from whatever had the focus."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The question. It names the dialog for screen readers."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "One or two sentences under the title."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The body. Fields in it reach onConfirm as FormData, and long content scrolls inside the pane."
+      },
+      {
+        "name": "confirmLabel",
+        "type": "string",
+        "default": "\"OK\"",
+        "description": "The answer that goes ahead."
+      },
+      {
+        "name": "cancelLabel",
+        "type": "string",
+        "default": "\"Cancel\"",
+        "description": "The way out."
+      },
+      {
+        "name": "intent",
+        "type": "\"ordinary\" | \"destructive\"",
+        "default": "\"ordinary\"",
+        "description": "Destructive starts on the safe answer, is announced as an alert and doesn't close from outside."
+      },
+      {
+        "name": "onConfirm",
+        "type": "(data: FormData) => void | Promise<void>",
+        "description": "A promise keeps the dialog open while it runs. Reject with an Error whose message says what to do."
+      },
+      {
+        "name": "guard",
+        "type": "GlassQuestion",
+        "description": "{ title, description, confirmLabel, cancelLabel, intent } to ask before changed fields are thrown away."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled open state. Pair it with onOpenChange."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts open when uncontrolled."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Reports every open and close."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "On GlassDialogStage. Smoked glass with white ink, or milk glass with dark ink by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.62",
+        "description": "On GlassDialogStage. 0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "On GlassDialogStage. A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Defaults to first light through trees."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "On GlassDialogStage. Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "On GlassDialogStage. Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0.2,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.62
+      },
+      {
+        "prop": "defaultOpen",
+        "label": "Starts open",
+        "kind": "toggle",
+        "default": true,
+        "remount": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:350",
+        "click:@cancel",
+        "wait:550",
+        "click:@rename",
+        "wait:650",
+        "type:Larks",
+        "click:@cancel",
+        "wait:1100",
+        "click:@ask-no",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-lightbox",
+    "name": "Glass Lightbox",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A photo lifts off the page into full view, where a round glass loupe magnifies it. Pinch, scroll, swipe between photos, or throw one back.",
+    "tags": [
+      "liquid glass",
+      "lightbox",
+      "photo viewer",
+      "gallery",
+      "loupe",
+      "magnifier",
+      "zoom",
+      "shared element"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassLightbox } from \"@/components/design-for-ai/glass-lightbox\";\n\n<GlassLightbox\n  label=\"Found on walks\"\n  columns={3}\n  photos={[\n    { id: \"moth\", title: \"Emperor moth\", caption: \"14 April\", alt: \"A pinned moth\", picture: \"/finds/moth.jpg\", thumbnail: \"/finds/moth-small.jpg\", width: 2400, height: 3000 },\n    { id: \"agate\", title: \"Banded agate\", picture: () => signedUrl(\"agate.jpg\"), thumbnail: \"/finds/agate-small.jpg\", width: 3000, height: 2000 },\n  ]}\n  onOpenChange={(id) => console.log(id)}\n/>",
+    "props": [
+      {
+        "name": "photos",
+        "type": "Photo[]",
+        "required": true,
+        "description": "Each photo has an id, a title, a picture and its width and height, and can have a caption, alt text and a smaller thumbnail. Keep the array stable between renders."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Photos\"",
+        "description": "Names the gallery for screen readers."
+      },
+      {
+        "name": "open",
+        "type": "string | null",
+        "description": "Controlled id of the photo in full view, or null for none. Pair it with onOpenChange."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "string | null",
+        "default": "null",
+        "description": "Photo in full view at first when uncontrolled."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(id: string | null) => void",
+        "description": "Runs with the id as a photo opens or another takes its place, and with null as it closes."
+      },
+      {
+        "name": "columns",
+        "type": "number",
+        "default": "3",
+        "description": "Columns on the page. A phone shows two."
+      },
+      {
+        "name": "crop",
+        "type": "number",
+        "default": "0.8",
+        "description": "Width over height of each photo on the page. The full view shows the whole photo."
+      },
+      {
+        "name": "loupe",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts with the loupe in hand."
+      },
+      {
+        "name": "power",
+        "type": "number",
+        "default": "2.6",
+        "description": "How much the loupe enlarges what is beneath it, on top of any zoom."
+      },
+      {
+        "name": "maxZoom",
+        "type": "number",
+        "default": "6",
+        "description": "Furthest zoom, as a multiple of the fitted size."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a dim room, or milk glass over a bright one."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the photos on the page."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "loupe",
+        "label": "Loupe",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "power",
+        "label": "Power",
+        "kind": "slider",
+        "min": 1.6,
+        "max": 5,
+        "step": 0.2,
+        "unit": "×",
+        "default": 2.6
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@table:0.46,0.32",
+        "move:0.58,0.36",
+        "move:0.63,0.62",
+        "wait:400",
+        "click:@next",
+        "wait:800",
+        "hover:@table:0.52,0.42",
+        "move:0.45,0.5",
+        "wait:300",
+        "click:@close",
+        "wait:800"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-login",
+    "name": "Glass Sign In",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "Sign in by email, passkey, code or password in one pane of liquid glass. The arrow pulls apart into the code's boxes, and they close into the tick.",
+    "tags": [
+      "liquid glass",
+      "sign in",
+      "login form",
+      "one-time code",
+      "otp input",
+      "passkey",
+      "passwordless",
+      "authentication",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassLogin } from \"@/components/design-for-ai/glass-login\";\n\n<GlassLogin\n  className=\"min-h-dvh\"\n  title=\"Sign in to Harbour\"\n  onSendCode={({ email, signal }) => api.sendCode(email, { signal })}\n  onVerifyCode={(code, { email }) => api.verifyCode(email, code)}\n  onPassword={(password, { email }) => api.signIn(email, password)}\n  onPasskey={({ signal }) => signInWithPasskey({ signal })}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Sign in\"",
+        "description": "Heading of the first step."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "description": "One line under the first heading. Says how long the code is unless you write your own."
+      },
+      {
+        "name": "defaultEmail",
+        "type": "string",
+        "default": "\"\"",
+        "description": "An address to start with, such as the last one used on this device."
+      },
+      {
+        "name": "defaultStep",
+        "type": "\"email\" | \"code\" | \"password\" | \"passkey\" | \"done\"",
+        "default": "\"email\"",
+        "description": "Where to begin. The code and password steps need defaultEmail."
+      },
+      {
+        "name": "onSendCode",
+        "type": "({ email, signal }) => Promise<void>",
+        "description": "Send a code. Runs for the first one and for every new one. Reject with an Error to show its message."
+      },
+      {
+        "name": "onVerifyCode",
+        "type": "(code, { email, signal }) => Promise<void>",
+        "description": "Check the code. Runs by itself when the last digit lands. Reject with an Error; add retryAfter in seconds to close the field with a clock."
+      },
+      {
+        "name": "onPassword",
+        "type": "(password, { email, signal }) => Promise<void>",
+        "description": "Check a password. Leave it out to hide the password way in."
+      },
+      {
+        "name": "onPasskey",
+        "type": "({ email, signal }) => Promise<void>",
+        "description": "Call navigator.credentials.get() here and pass the signal on. Leave it out to hide passkeys."
+      },
+      {
+        "name": "onProvider",
+        "type": "(id, { email, signal }) => Promise<void>",
+        "description": "Runs when another account is chosen."
+      },
+      {
+        "name": "providers",
+        "type": "GlassLoginProvider[]",
+        "default": "[]",
+        "description": "Other accounts: { id, name, mark }. The mark is your own one-colour drawing."
+      },
+      {
+        "name": "onForgotPassword",
+        "type": "(email: string) => void",
+        "description": "Adds a link beside the password."
+      },
+      {
+        "name": "onStepChange",
+        "type": "(step: GlassLoginStep) => void",
+        "description": "Reports every step."
+      },
+      {
+        "name": "codeLength",
+        "type": "number",
+        "default": "6",
+        "description": "Digits in the code, 4 to 8."
+      },
+      {
+        "name": "resendAfter",
+        "type": "number",
+        "default": "30",
+        "description": "Seconds before another code can be asked for."
+      },
+      {
+        "name": "doneTitle",
+        "type": "string",
+        "default": "\"You’re in\"",
+        "description": "Heading once they are in."
+      },
+      {
+        "name": "doneText",
+        "type": "string",
+        "description": "One line under it."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass by night, or milk glass by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.62",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "\"celadon\" | \"dawn\" | \"ember\" | \"meadow\" | \"glacier\" | \"graphite\" | GlassPalette",
+        "default": "\"celadon\"",
+        "description": "Colours of the built-in folded light, by name or as your own four."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Anything else on the stage, such as a link to help."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "palette",
+        "label": "Light",
+        "kind": "select",
+        "options": [
+          {
+            "value": "celadon",
+            "label": "Celadon"
+          },
+          {
+            "value": "dawn",
+            "label": "Dawn"
+          },
+          {
+            "value": "ember",
+            "label": "Ember"
+          },
+          {
+            "value": "meadow",
+            "label": "Meadow"
+          },
+          {
+            "value": "glacier",
+            "label": "Glacier"
+          },
+          {
+            "value": "graphite",
+            "label": "Graphite"
+          }
+        ],
+        "default": "celadon"
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.62
+      },
+      {
+        "prop": "defaultStep",
+        "label": "Start at",
+        "kind": "select",
+        "options": [
+          {
+            "value": "email",
+            "label": "Email"
+          },
+          {
+            "value": "code",
+            "label": "Code"
+          },
+          {
+            "value": "password",
+            "label": "Password"
+          },
+          {
+            "value": "done",
+            "label": "Signed in"
+          }
+        ],
+        "default": "email",
+        "remount": true
+      },
+      {
+        "prop": "codeLength",
+        "label": "Code digits",
+        "kind": "slider",
+        "min": 4,
+        "max": 8,
+        "step": 1,
+        "default": 6
+      },
+      {
+        "prop": "title",
+        "label": "Heading",
+        "kind": "text",
+        "default": "Kiln & Co. bookings"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:350",
+        "click:@continue",
+        "wait:1500",
+        "click:@code",
+        "type:246810",
+        "wait:2600"
+      ]
+    },
+    "added": "2026-12-28"
   },
   {
     "slug": "glass-notification-stack",
@@ -40308,6 +43259,1365 @@
     "added": "2026-12-22"
   },
   {
+    "slug": "glass-search",
+    "name": "Glass Search",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A drop of liquid glass that runs out into a search field and fills with grouped results. Filters you type are left behind as drops when the pane slides away.",
+    "tags": [
+      "liquid glass",
+      "search",
+      "autocomplete",
+      "combobox",
+      "filters",
+      "search results",
+      "expanding search",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassSearch } from \"@/components/design-for-ai/glass-search\";\n\n<GlassSearch\n  className=\"h-dvh\"\n  label=\"Search walks\"\n  filters={[{ id: \"coast\", label: \"On the coast\", words: [\"sea\", \"beach\"] }]}\n  recent={recent}\n  onSearch={(query, filters, signal) => api.search({ query, filters }, { signal })}\n  onSelect={(item) => router.push(`/walks/${item.id}`)}\n>\n  <Page />\n</GlassSearch>",
+    "props": [
+      {
+        "name": "onSearch",
+        "type": "(query, filters, signal) => GlassSearchItem[] | Promise<GlassSearchItem[]>",
+        "description": "Returns what matches. Runs after a short pause in typing. The signal aborts when a newer search replaces it. Reject to offer another try."
+      },
+      {
+        "name": "onSelect",
+        "type": "(item: GlassSearchItem) => void",
+        "description": "Runs when a result is chosen, just before the search closes."
+      },
+      {
+        "name": "onResultsChange",
+        "type": "(items: GlassSearchItem[] | null) => void",
+        "description": "Reports what is on show, and null when it closes. Handy for dimming the rest of the page."
+      },
+      {
+        "name": "filters",
+        "type": "GlassSearchFilter[]",
+        "default": "[]",
+        "description": "{ id, label, words }. The label and the extra words bring a filter up while typing."
+      },
+      {
+        "name": "recent",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Earlier searches, newest first."
+      },
+      {
+        "name": "onClearRecent",
+        "type": "() => void",
+        "description": "Adds a button that forgets them."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled open state."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Uncontrolled starting state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Runs when it opens or closes."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Search\"",
+        "description": "Names the button and the field for assistive technology."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Search\"",
+        "description": "Hint in the empty field."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "default": "\"end\"",
+        "description": "Where the drop rests, and grows from."
+      },
+      {
+        "name": "shortcut",
+        "type": "boolean",
+        "default": "true",
+        "description": "Pressing / anywhere on the page opens it."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass by night, or milk glass by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.68",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "default": "\"graphite\"",
+        "description": "Colours of the built-in folded light, used when there is no backdrop."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, which needs a height."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The page beneath."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "align",
+        "label": "Rests",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "start",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Middle"
+          },
+          {
+            "value": "end",
+            "label": "Right"
+          }
+        ],
+        "default": "end"
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.68
+      },
+      {
+        "prop": "defaultOpen",
+        "label": "Start open",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:350",
+        "click:@open",
+        "wait:900",
+        "type:coast",
+        "wait:650",
+        "key:Enter",
+        "wait:1100",
+        "type:light",
+        "wait:900",
+        "key:Enter",
+        "wait:1500"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-segmented",
+    "name": "Glass Segments",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "Segments with a clear lens that slides between labels, swells while held and can be dragged across. Works as tabs or as a radio, and scrolls when short of room.",
+    "tags": [
+      "liquid glass",
+      "segmented control",
+      "tabs",
+      "radio group",
+      "navigation",
+      "drag",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 640,
+    "usage": "import { GlassPane, GlassScene, GlassSegmented, GlassSegmentedPanel } from \"@/components/design-for-ai/glass-segmented\";\n\nconst shelves = [\n  { value: \"reading\", label: \"Reading\", count: 3 },\n  { value: \"next\", label: \"Up next\", count: 5 },\n];\n\n<GlassScene palette=\"glacier\" className=\"rounded-3xl p-8\">\n  <GlassSegmented id=\"shelves\" label=\"Shelves\" options={shelves} value={shelf} onChange={setShelf} />\n  <GlassPane className=\"mt-4 p-7\">\n    <GlassSegmentedPanel id=\"shelves\" value={shelf} order={shelves.map((one) => one.value)}>\n      <Books shelf={shelf} />\n    </GlassSegmentedPanel>\n  </GlassPane>\n</GlassScene>",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is being chosen. It is read out, not shown."
+      },
+      {
+        "name": "options",
+        "type": "GlassSegment[]",
+        "description": "{ value, label, icon, count, disabled } for each segment, in order."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Controlled choice. Use it with onChange."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "First choice when it keeps its own. Without it, the first segment that isn't disabled."
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "description": "Runs when you press, let go of a drag, or use the arrow keys."
+      },
+      {
+        "name": "as",
+        "type": "\"tabs\" | \"radio\"",
+        "default": "\"tabs\"",
+        "description": "Tabs swap what is beneath. Radio picks one setting."
+      },
+      {
+        "name": "surface",
+        "type": "\"bar\" | \"inset\"",
+        "default": "\"bar\"",
+        "description": "A piece of glass of its own, or a groove in a pane it sits on."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\"",
+        "default": "\"md\"",
+        "description": "44 or 62px tall."
+      },
+      {
+        "name": "iconsOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides the words. They are still read out and shown as a tooltip."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked or milk glass."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.55",
+        "description": "How much the bar blurs what is behind it, 0 to 1."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Joins tabs to their GlassSegmentedPanel. Give both the same one."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the bar."
+      },
+      {
+        "name": "order",
+        "type": "string[]",
+        "description": "GlassSegmentedPanel: every value in order, so content arrives from the side it lies on."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "size",
+        "label": "Size",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          }
+        ],
+        "default": "md"
+      },
+      {
+        "prop": "iconsOnly",
+        "label": "Icons only",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "hover:@segment-reading",
+        "down",
+        "wait:200",
+        "hover:@segment-finished",
+        "wait:250",
+        "up",
+        "wait:1000",
+        "click:@segment-spines",
+        "wait:1200"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-select",
+    "name": "Glass Select",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A select in one piece of real glass. The field pours down into its own list, a lens rides the options, and your choice travels back up to its place in the field.",
+    "tags": [
+      "liquid glass",
+      "select",
+      "dropdown",
+      "listbox",
+      "combobox",
+      "multi select",
+      "virtual list",
+      "glassmorphism",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassSelect, GlassSelectStage } from \"@/components/design-for-ai/glass-select\";\n\n<GlassSelectStage className=\"min-h-dvh w-full\">\n  <GlassSelect\n    label=\"Where she is\"\n    options={[\n      { value: \"lisbon\", label: \"Lisbon\", note: \"19:00\", group: \"Europe\" },\n      { value: \"nairobi\", label: \"Nairobi\", note: \"22:00\", group: \"Africa\" },\n    ]}\n    value={city}\n    onValueChange={setCity}\n  />\n</GlassSelectStage>",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Names the field. It is shown inside it."
+      },
+      {
+        "name": "options",
+        "type": "GlassSelectOption[]",
+        "description": "{ value, label, note?, group?, disabled? }. Options that follow each other with the same group share a heading. Thousands are fine: only the rows on screen are drawn."
+      },
+      {
+        "name": "value",
+        "type": "string | string[]",
+        "description": "The chosen value, or a list of them with multiple. Pair it with onValueChange."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | string[]",
+        "description": "What is chosen at first when uncontrolled."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string | string[]) => void",
+        "description": "Reports a choice. With multiple it gives the whole list, in the order of the options."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "Any number of answers. The list stays open while you choose."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Choose one\"",
+        "description": "Shown in the field while nothing is chosen."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Dims the field and stops it opening."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the value with a form."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts open."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Reports every open and close."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "On GlassSelectStage. Smoked glass with white ink, or milk glass with dark ink by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.6",
+        "description": "On GlassSelectStage. 0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "On GlassSelectStage. A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Defaults to a harbour at dusk."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "On GlassSelectStage. Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the field, or for the stage when given to GlassSelectStage."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0.2,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.6
+      },
+      {
+        "prop": "defaultOpen",
+        "label": "Starts open",
+        "kind": "toggle",
+        "default": true,
+        "remount": true
+      },
+      {
+        "prop": "disabled",
+        "label": "Disabled",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@option-pacific-chatham",
+        "wait:650",
+        "click:@zone",
+        "wait:400",
+        "type:lis",
+        "wait:500",
+        "key:Enter",
+        "wait:1200"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-sidebar",
+    "name": "Glass Sidebar",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A sidebar of liquid glass that floats over the page and folds to a rail of droplets in one movement. Hover a droplet and what is inside the section runs out of it.",
+    "tags": [
+      "liquid glass",
+      "sidebar",
+      "navigation",
+      "rail",
+      "collapsible",
+      "resizable",
+      "account switcher",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassSidebar } from \"@/components/design-for-ai/glass-sidebar\";\n\n<GlassSidebar\n  className=\"h-dvh\"\n  title=\"Loud Paper\"\n  storageKey=\"shop-sidebar\"\n  value={page}\n  onValueChange={setPage}\n  items={[\n    { id: \"prints\", label: \"Prints\", icon: <Images />, count: 12, items: [{ id: \"birds\", label: \"Birds\", count: 3 }] },\n    { id: \"saved\", label: \"Saved\", icon: <Bookmark />, count: 3, heading: \"Yours\" },\n  ]}\n  accounts={[{ id: \"flat\", name: \"The flat\", detail: \"Mina and Joss\", initials: \"TF\" }]}\n  backdrop={canvas}\n>\n  <main style={{ paddingLeft: \"var(--sidebar)\" }}>…</main>\n</GlassSidebar>",
+    "props": [
+      {
+        "name": "items",
+        "type": "GlassSidebarItem[]",
+        "description": "What is in it: { id, label, icon, count, href, heading, items }. An item with items inside opens and closes; the ones inside are chosen."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "The id of the page you're on, controlled."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "The page to start on, uncontrolled. The first one if left out."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(id: string) => void",
+        "description": "Runs when an item is chosen. Items with an href are real links as well."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "Shown at the top, beside the button that folds it."
+      },
+      {
+        "name": "folded",
+        "type": "boolean",
+        "description": "Controlled fold."
+      },
+      {
+        "name": "defaultFolded",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts as the rail."
+      },
+      {
+        "name": "onFoldedChange",
+        "type": "(folded: boolean) => void",
+        "description": "Runs on every fold and unfold, and once if a remembered state is restored."
+      },
+      {
+        "name": "defaultWidth",
+        "type": "number",
+        "default": "272",
+        "description": "Starting width in pixels. Double-clicking the edge returns to it."
+      },
+      {
+        "name": "minWidth, maxWidth",
+        "type": "number",
+        "default": "220, 380",
+        "description": "How far the edge can be dragged. Pulled well under the minimum, it folds."
+      },
+      {
+        "name": "onWidthChange",
+        "type": "(width: number) => void",
+        "description": "Runs when the edge is let go or moved by keyboard."
+      },
+      {
+        "name": "accounts",
+        "type": "GlassSidebarAccount[]",
+        "default": "[]",
+        "description": "Accounts to switch between: { id, name, detail, initials, image, colour }."
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "description": "Controlled account. Use defaultAccount to leave it uncontrolled."
+      },
+      {
+        "name": "onAccountChange",
+        "type": "(id: string) => void",
+        "description": "Runs when another account is chosen."
+      },
+      {
+        "name": "storageKey",
+        "type": "string",
+        "description": "Remembers the fold, the width and what is open in this browser, under this name."
+      },
+      {
+        "name": "shortcut",
+        "type": "boolean",
+        "default": "true",
+        "description": "Command B, or Control B, folds and unfolds it."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Main\"",
+        "description": "Names the navigation for assistive technology."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass by night, or milk glass by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.6",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "default": "\"graphite\"",
+        "description": "Colours of the built-in folded light, used when there is no backdrop."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, which needs a height."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The page beneath. var(--sidebar) is the room the sidebar takes, kept up to date as it moves."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "folded",
+        "label": "Folded",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.6
+      },
+      {
+        "prop": "title",
+        "label": "Title",
+        "kind": "text",
+        "default": "Loud Paper"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@fold",
+        "wait:900",
+        "hover:@row-prints",
+        "wait:900",
+        "click:@peek-sea",
+        "wait:900",
+        "click:@fold",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-slider",
+    "name": "Glass Slider",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A slider in real glass. The droplet lengthens with speed, magnifies the track under it and leans into stops. One value or a range, across or upright.",
+    "tags": [
+      "liquid glass",
+      "slider",
+      "range slider",
+      "input",
+      "photo editor",
+      "histogram",
+      "refraction",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassPane, GlassSlider, GlassScene } from \"@/components/design-for-ai/glass-slider\";\n\n<GlassScene source={photo} fuse={12} className=\"min-h-[480px] rounded-3xl p-8\">\n  <GlassPane className=\"w-full max-w-md p-6\">\n    <GlassSlider\n      label=\"Exposure\"\n      min={-2}\n      max={2}\n      step={0.05}\n      origin={0}\n      marks={[-2, -1, 0, 1, 2]}\n      value={exposure}\n      onChange={setExposure}\n    />\n    <GlassSlider label=\"Levels\" max={255} minGap={16} value={levels} onChange={setLevels} />\n  </GlassPane>\n</GlassScene>",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "The slider's name, shown above it and read out."
+      },
+      {
+        "name": "value",
+        "type": "number | [number, number]",
+        "description": "Controlled value. A pair makes a range with two droplets. Use it with onChange."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number | [number, number]",
+        "description": "First value when the slider keeps its own."
+      },
+      {
+        "name": "onChange",
+        "type": "(value) => void",
+        "description": "Runs on every step while the droplet moves."
+      },
+      {
+        "name": "onCommit",
+        "type": "(value) => void",
+        "description": "Runs once when the droplet is let go, or a key or typed value lands. Save here."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "default": "0",
+        "description": "Lowest value."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "100",
+        "description": "Highest value."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "1",
+        "description": "Smallest change. It also sets the decimals shown."
+      },
+      {
+        "name": "marks",
+        "type": "(number | { value, label })[]",
+        "default": "[]",
+        "description": "Stops along the ruler, with a number or your own word under each."
+      },
+      {
+        "name": "snap",
+        "type": "\"pull\" | \"only\" | \"off\"",
+        "default": "\"pull\"",
+        "description": "Lean toward stops, allow nothing between them, or ignore them."
+      },
+      {
+        "name": "origin",
+        "type": "number",
+        "default": "min",
+        "description": "Where the fill starts, such as 0 on a scale that runs both ways."
+      },
+      {
+        "name": "minGap",
+        "type": "number",
+        "default": "0",
+        "description": "The least a range may close to. Past it, one droplet pushes the other."
+      },
+      {
+        "name": "format",
+        "type": "(value: number) => string",
+        "description": "How a value is written, such as a price or a percentage."
+      },
+      {
+        "name": "parse",
+        "type": "(text: string) => number | null",
+        "description": "Reads a typed value. Return null to refuse it."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "description": "Across or upright."
+      },
+      {
+        "name": "length",
+        "type": "number",
+        "default": "280",
+        "description": "Height of an upright slider in px. A horizontal one fills its container."
+      },
+      {
+        "name": "fine",
+        "type": "boolean",
+        "default": "true",
+        "description": "Gears down to a half, a quarter and a tenth as the pointer leaves the track."
+      },
+      {
+        "name": "ruler",
+        "type": "boolean",
+        "default": "true",
+        "description": "Fine ticks between the stops."
+      },
+      {
+        "name": "graph",
+        "type": "ReactNode",
+        "description": "Drawn above the track and exactly as wide as its scale, such as a histogram."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the value but can't be moved."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Ink for smoked or milk glass. Give the pane the same tone."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Submits with a form. A range sends the name twice."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the slider's box."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "orientation",
+        "label": "Direction",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "horizontal",
+            "label": "Across"
+          },
+          {
+            "value": "vertical",
+            "label": "Upright"
+          }
+        ],
+        "default": "horizontal"
+      },
+      {
+        "prop": "snap",
+        "label": "Stops",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "pull",
+            "label": "Lean in"
+          },
+          {
+            "value": "only",
+            "label": "Only these"
+          }
+        ],
+        "default": "pull"
+      },
+      {
+        "prop": "ruler",
+        "label": "Fine ticks",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "disabled",
+        "label": "Disabled",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "hover:@drop-warmth",
+        "down",
+        "wait:150",
+        "hover:@slider-warmth:0.8,0.4",
+        "wait:250",
+        "up",
+        "wait:300",
+        "hover:@drop-exposure",
+        "down",
+        "wait:150",
+        "hover:@slider-exposure:0.62,0.4",
+        "wait:250",
+        "up",
+        "wait:1100"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-stepper",
+    "name": "Glass Stepper",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "Steps joined by a thread of liquid that pours from one to the next. When an answer changes the path, it drains back to the fork and runs the other way.",
+    "tags": [
+      "liquid glass",
+      "stepper",
+      "wizard",
+      "progress",
+      "checkout",
+      "form",
+      "branching",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassStepper } from \"@/components/design-for-ai/glass-stepper\";\n\n<GlassStepper\n  className=\"min-h-[680px] rounded-3xl\"\n  steps={[\n    { id: \"basket\", label: \"Basket\" },\n    { id: \"how\", label: \"Delivery\", next: [\"address\", \"shop\"] },\n    { id: \"address\", label: \"Address\", next: \"pay\" },\n    { id: \"shop\", label: \"Pick a shop\", next: \"pay\" },\n    { id: \"pay\", label: \"Payment\", state: declined ? \"failed\" : undefined },\n  ]}\n  value={step}\n  onChange={setStep}\n  branch={{ how: collect ? \"shop\" : \"address\" }}\n>\n  {(step, moves) => <Fields step={step.id} onDone={moves.next} />}\n</GlassStepper>",
+    "props": [
+      {
+        "name": "steps",
+        "type": "GlassStep[]",
+        "description": "{ id, label, note?, optional?, next?, state?, locked? }, each listed before the steps it leads to. Several ids in next make a fork. state is \"done\", \"busy\", \"failed\" or \"skipped\"."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "The open step, when you control it. Pair it with onChange."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "First open step when it keeps its own. Defaults to the first."
+      },
+      {
+        "name": "onChange",
+        "type": "(id: string) => void",
+        "description": "Runs when another step is opened."
+      },
+      {
+        "name": "branch",
+        "type": "Record<string, string | undefined>",
+        "default": "{}",
+        "description": "The way taken at each fork, such as { how: \"shop\" }. Changing it forgets the steps after the fork."
+      },
+      {
+        "name": "back",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether finished steps can be opened again. A locked step never can."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\" | \"auto\"",
+        "default": "\"auto\"",
+        "description": "Auto runs across when every step has 112px, and down when it hasn't, with the open step's content inside the list."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "Above the steps, beside the position in the path."
+      },
+      {
+        "name": "children",
+        "type": "(step, moves) => ReactNode",
+        "description": "What belongs to the open step. moves has next, back, to, restart, first and last."
+      },
+      {
+        "name": "text",
+        "type": "Partial<GlassStepperText>",
+        "description": "Your own words for the states and the position."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over night light, or milk glass over daylight."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.62",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "default": "\"ember\"",
+        "description": "A named light (ember, glacier, meadow, dawn, graphite) or your own four colours."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "orientation",
+        "label": "Runs",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "To fit"
+          },
+          {
+            "value": "horizontal",
+            "label": "Across"
+          },
+          {
+            "value": "vertical",
+            "label": "Down"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "back",
+        "label": "Can go back",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:350",
+        "click:@age-1",
+        "wait:350",
+        "click:@next",
+        "wait:900",
+        "click:@pay",
+        "wait:1400",
+        "click:@pay",
+        "wait:1700"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-switch",
+    "name": "Glass Switch",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A switch with a lens for a thumb. It stretches across, bends the colour beneath, waits for the server on its new side and springs back if refused.",
+    "tags": [
+      "liquid glass",
+      "switch",
+      "toggle",
+      "settings",
+      "form",
+      "async",
+      "optimistic",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassPane, GlassScene, GlassSwitch, GlassSwitchGroup } from \"@/components/design-for-ai/glass-switch\";\n\n<GlassScene palette=\"meadow\" className=\"rounded-3xl p-8\">\n  <GlassPane className=\"max-w-md p-7\">\n    <GlassSwitch\n      label=\"Record sound\"\n      detail={{ on: \"Voices are kept with each clip.\", off: \"Clips are silent.\" }}\n      checked={camera.sound}\n      onChange={(sound) => camera.save({ sound })}\n    />\n    <GlassSwitchGroup\n      label=\"Tell me about\"\n      items={[{ id: \"people\", label: \"People\" }, { id: \"parcels\", label: \"Parcels\" }]}\n      value={camera.alerts}\n      onChange={(alerts) => camera.save({ alerts })}\n    />\n  </GlassPane>\n</GlassScene>",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What it switches. Pressing the words works too."
+      },
+      {
+        "name": "detail",
+        "type": "string | { on: string; off: string }",
+        "description": "What it does. Give both sides and the line always says what is true now."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "description": "Drawn before the words, 22px."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "description": "Controlled state. Use it with onChange."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": "false",
+        "description": "First state when the switch keeps its own."
+      },
+      {
+        "name": "onChange",
+        "type": "(checked: boolean) => void | Promise<unknown>",
+        "description": "Return a promise and the switch waits for it. Reject with an Error and it springs back and shows the message."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "default": "\"md\"",
+        "description": "54, 68 or 92px wide. The part you press is never under 44px tall."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "\"#c4f26a\"",
+        "description": "The colour under the lens when it is on, as #rrggbb. Milk glass uses #3d9a3b."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Ink for smoked or milk glass. Give the pane the same tone."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows its state but can't be moved."
+      },
+      {
+        "name": "bare",
+        "type": "boolean",
+        "default": "false",
+        "description": "Only the switch. The label is still read out."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Submits \"on\" with a form, like a checkbox."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the row."
+      },
+      {
+        "name": "items",
+        "type": "GlassSwitchItem[]",
+        "description": "GlassSwitchGroup: { id, label, detail, icon, disabled } for each switch under the parent."
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "description": "GlassSwitchGroup: ids that are on. Its onChange also gets the ids that changed."
+      },
+      {
+        "name": "summary",
+        "type": "(on: number, of: number) => string",
+        "description": "GlassSwitchGroup: the line under the parent, such as \"2 of 3 on\"."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "size",
+        "label": "Size",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "md"
+      },
+      {
+        "prop": "accent",
+        "label": "On colour",
+        "kind": "color",
+        "options": [
+          "#c4f26a",
+          "#3d9a3b",
+          "#ffb545",
+          "#5cc8ff",
+          "#ffffff"
+        ],
+        "default": "#c4f26a"
+      },
+      {
+        "prop": "disabled",
+        "label": "Disabled",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@group-tell-me-about",
+        "wait:900",
+        "hover:@switch-light-the-path",
+        "down",
+        "wait:260",
+        "up",
+        "wait:2100"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
     "slug": "glass-time-wheel",
     "name": "Glass Time Wheel",
     "tier": "pro",
@@ -40522,6 +44832,699 @@
       ]
     },
     "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-timer",
+    "name": "Glass Timer",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "Timers as glass vessels of liquid. Pull the ring to set one and watch it drain; timers that run together join like beads of water.",
+    "tags": [
+      "liquid glass",
+      "timer",
+      "countdown",
+      "kitchen timer",
+      "stopwatch",
+      "alarm",
+      "multiple timers",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassTimer, makeTimer } from \"@/components/design-for-ai/glass-timer\";\n\n<GlassTimer\n  className=\"min-h-[680px] rounded-3xl\"\n  defaultTimers={[makeTimer(\"Pasta\", 9), makeTimer(\"Sauce\", 25)]}\n  onFinish={(timer) => { bell.currentTime = 0; bell.play(); }}\n  onQuiet={() => bell.pause()}\n  onTimersChange={(timers) => localStorage.setItem(\"timers\", JSON.stringify(timers))}\n/>",
+    "props": [
+      {
+        "name": "timers",
+        "type": "Timer[]",
+        "description": "Controlled timers. Pair them with onTimersChange. Make new ones with makeTimer(name, minutes)."
+      },
+      {
+        "name": "defaultTimers",
+        "type": "Timer[]",
+        "default": "[]",
+        "description": "Timers at first when uncontrolled. Saved ones carry on from their end times, however long ago they were saved."
+      },
+      {
+        "name": "onTimersChange",
+        "type": "(timers: Timer[]) => void",
+        "description": "Runs whenever a timer is set, started, paused, named, added, removed or finished."
+      },
+      {
+        "name": "onFinish",
+        "type": "(timer: Timer, late: number) => void",
+        "description": "Runs once as a timer ends. Play your sound here. late is how many milliseconds ago it ended, if the computer was asleep."
+      },
+      {
+        "name": "onQuiet",
+        "type": "(timer: Timer) => void",
+        "description": "Runs when a finished timer is stopped or given another minute. Stop your sound here."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "default": "4",
+        "description": "Most timers at once, up to four. The button to add one goes when it is reached."
+      },
+      {
+        "name": "maxMinutes",
+        "type": "number",
+        "default": "600",
+        "description": "Longest time that can be set. Each turn of the ring is an hour."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Timers\"",
+        "description": "Names the group for screen readers."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked vessels over night light, or clear ones over daylight."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Defaults to dusk."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own still picture behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Clear"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "palette",
+        "label": "Light",
+        "kind": "select",
+        "options": [
+          {
+            "value": "",
+            "label": "Dusk"
+          },
+          {
+            "value": "ember",
+            "label": "Ember"
+          },
+          {
+            "value": "glacier",
+            "label": "Glacier"
+          },
+          {
+            "value": "meadow",
+            "label": "Meadow"
+          },
+          {
+            "value": "dawn",
+            "label": "Dawn"
+          },
+          {
+            "value": "graphite",
+            "label": "Graphite"
+          }
+        ],
+        "default": ""
+      },
+      {
+        "prop": "limit",
+        "label": "Most at once",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 3,
+            "label": "Three"
+          },
+          {
+            "value": 4,
+            "label": "Four"
+          }
+        ],
+        "default": 4
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@toggle-bread",
+        "wait:1500",
+        "click:@more-sauce",
+        "wait:1500",
+        "click:@toggle-sauce",
+        "wait:1300"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-toast",
+    "name": "Glass Toast",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "Messages in real glass that bead off the edge of the screen. Older ones shrink into drops that touch the newest, open into a column when you visit, and flick away.",
+    "tags": [
+      "liquid glass",
+      "toast",
+      "notification",
+      "snackbar",
+      "undo",
+      "progress",
+      "glassmorphism",
+      "refraction",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassToastProvider, toast } from \"@/components/design-for-ai/glass-toast\";\n\n// Once, round the whole app\n<GlassToastProvider className=\"min-h-dvh w-full\">\n  <YourPage />\n</GlassToastProvider>\n\n// Then from anywhere\ntoast.success(\"Saved\");\ntoast(\"Moved to archive\", {\n  undo: () => restore(id),\n  onClose: (how) => how !== \"undone\" && reallyArchive(id),\n});\ntoast.promise(upload(files), {\n  loading: \"Adding 24 scans\",\n  success: \"All 24 scans added\",\n  error: \"The scans didn’t upload. Check your connection and try again.\",\n});",
+    "props": [
+      {
+        "name": "edge",
+        "type": "\"bottom\" | \"top\"",
+        "default": "\"bottom\"",
+        "description": "The edge of the window the messages come from."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "default": "4",
+        "description": "The most messages open at once when somebody visits them."
+      },
+      {
+        "name": "hotkey",
+        "type": "string",
+        "default": "\"F8\"",
+        "description": "The key that moves the focus to the messages. Screen readers are told about it."
+      },
+      {
+        "name": "toast()",
+        "type": "(title, options?) => id",
+        "description": "Also toast.success and toast.error. Options: { id, description, duration, undo, undone, action, onClose }."
+      },
+      {
+        "name": "toast.progress()",
+        "type": "(title) => { set, success, error, dismiss }",
+        "description": "A ring you move with set(0 to 1). It finishes into a tick or a warning in the same place."
+      },
+      {
+        "name": "toast.promise()",
+        "type": "(promise, { loading, success, error }) => promise",
+        "description": "Follows a promise from start to finish and gives it back."
+      },
+      {
+        "name": "toast.dismiss()",
+        "type": "(id?) => void",
+        "description": "Puts one message away, or all of them."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass with white ink, or milk glass with dark ink by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.6",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Defaults to a red sky over the sea."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage round your page."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "edge",
+        "label": "Edge",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          },
+          {
+            "value": "top",
+            "label": "Top"
+          }
+        ],
+        "default": "bottom"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0.2,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.6
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@archive",
+        "wait:800",
+        "hover:@toast-0",
+        "wait:700",
+        "hover:@toast-2:0.3,0.5",
+        "drag:0.8,0.62",
+        "wait:500",
+        "click:@undo",
+        "wait:1100"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-toolbar",
+    "name": "Glass Toolbar",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A liquid glass toolbar that changes with the selection. Groups split off as they become useful, and all gather into one drop to be carried to another side.",
+    "tags": [
+      "liquid glass",
+      "toolbar",
+      "contextual toolbar",
+      "editor",
+      "canvas",
+      "overflow menu",
+      "draggable",
+      "dock",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassToolbar } from \"@/components/design-for-ai/glass-toolbar\";\n\n<GlassToolbar\n  className=\"h-dvh\"\n  backdrop={canvas}\n  groups={[\n    { id: \"add\", label: \"Add\", tools: [{ id: \"text\", label: \"Add text\", icon: <Type />, onPress: addText }] },\n    ...(selected ? [{ id: \"letters\", label: \"Letters\", tools: [{ id: \"bold\", label: \"Bold\", icon: <Bold />, kind: \"toggle\", pressed: selected.bold, onPress: toggleBold }] }] : []),\n  ]}\n  menu={[{ id: \"delete\", label: \"Delete\", icon: <Trash2 />, onPress: remove, danger: true }]}\n>\n  <Editor />\n</GlassToolbar>",
+    "props": [
+      {
+        "name": "groups",
+        "type": "GlassToolGroup[]",
+        "description": "The groups that matter now: { id, label, tools, priority }. New ones split off and old ones join again. When room runs out, tools fold away from the lowest priority up."
+      },
+      {
+        "name": "groups[].tools",
+        "type": "GlassTool[]",
+        "description": "A button, a \"toggle\", a \"choice\" shown side by side, or \"options\" that bud off their tool. Each has an id, a label and an icon."
+      },
+      {
+        "name": "menu",
+        "type": "GlassToolbarItem[]",
+        "default": "[]",
+        "description": "Less frequent actions behind one drop at the end. Tools that don't fit fold in with them."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Tools\"",
+        "description": "Names the toolbar for assistive technology."
+      },
+      {
+        "name": "dock",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "description": "Controlled side."
+      },
+      {
+        "name": "defaultDock",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "default": "\"bottom\"",
+        "description": "Uncontrolled starting side."
+      },
+      {
+        "name": "onDockChange",
+        "type": "(dock) => void",
+        "description": "Runs when it is put down on a side."
+      },
+      {
+        "name": "movable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Adds the grip that carries it to another side."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass by night, or milk glass by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.6",
+        "description": "0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "default": "\"graphite\"",
+        "description": "Colours of the built-in folded light, used when there is no backdrop."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Media behind the glass. Your own drawing surface is the best one. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, which needs a height."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The work beneath."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "dock",
+        "label": "Side",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          },
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "top",
+            "label": "Top"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "bottom"
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.6
+      },
+      {
+        "prop": "movable",
+        "label": "Can be moved",
+        "kind": "toggle",
+        "default": true
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@thing-title",
+        "wait:700",
+        "hover:@grip",
+        "down",
+        "drag:0.16,0.6",
+        "drag:0.03,0.5",
+        "up",
+        "wait:800",
+        "click:@thing-table",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-tooltip",
+    "name": "Glass Tooltip",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "One drop of real glass for every tooltip on the page. It rises out of the first control, runs to the next instead of blinking, and grows when there is more to say.",
+    "tags": [
+      "liquid glass",
+      "tooltip",
+      "hint",
+      "keyboard shortcuts",
+      "toolbar",
+      "rich tooltip",
+      "glassmorphism",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 760,
+    "usage": "import { GlassTooltip, GlassTooltipStage } from \"@/components/design-for-ai/glass-tooltip\";\n\n<GlassTooltipStage className=\"min-h-dvh w-full\">\n  <GlassTooltip label=\"Bold\" keys=\"Mod+B\">\n    <button onClick={toggleBold}><BoldIcon /></button>\n  </GlassTooltip>\n  <GlassTooltip label=\"Copy the look\" more=\"Press it, then press another line.\">\n    <button onClick={pickUp}><BrushIcon /></button>\n  </GlassTooltip>\n</GlassTooltipStage>",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactElement",
+        "description": "One control that can take focus. It must pass its ref and aria attributes on."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What the control does. It also names a control that only has an icon."
+      },
+      {
+        "name": "keys",
+        "type": "string",
+        "description": "A shortcut, such as \"Mod+B\". Mod is Command on a Mac and Ctrl elsewhere. Your page does the listening."
+      },
+      {
+        "name": "more",
+        "type": "ReactNode",
+        "description": "More to say. The drop grows to show it when somebody stays for a second."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts shown, until something else is pointed at."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Says nothing."
+      },
+      {
+        "name": "side",
+        "type": "\"top\" | \"bottom\"",
+        "default": "\"top\"",
+        "description": "On GlassTooltipStage. Which side of the control it takes when there is room on both."
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "default": "400",
+        "description": "On GlassTooltipStage. How long the pointer rests before the first one, in milliseconds. The next ones follow at once."
+      },
+      {
+        "name": "gap",
+        "type": "number",
+        "default": "16",
+        "description": "On GlassTooltipStage. How far it stands from the control. From a control in a toolbar it keeps clear of the whole toolbar."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "On GlassTooltipStage. Smoked glass with white ink, or milk glass with dark ink by day."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.55",
+        "description": "On GlassTooltipStage. 0 is clear glass, 1 is fully frosted."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "On GlassTooltipStage. A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Defaults to claret and pewter."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "On GlassTooltipStage. Your own media behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "On GlassTooltipStage. Classes for the stage."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "side",
+        "label": "Side",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "top",
+            "label": "Above"
+          },
+          {
+            "value": "bottom",
+            "label": "Below"
+          }
+        ],
+        "default": "top",
+        "remount": true
+      },
+      {
+        "prop": "frost",
+        "label": "Frost",
+        "kind": "slider",
+        "min": 0.2,
+        "max": 1,
+        "step": 0.02,
+        "default": 0.55
+      },
+      {
+        "prop": "defaultOpen",
+        "label": "Starts open",
+        "kind": "toggle",
+        "default": true,
+        "remount": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:450",
+        "hover:@bold",
+        "wait:300",
+        "hover:@italic",
+        "wait:200",
+        "hover:@centre",
+        "wait:350",
+        "hover:@redo",
+        "wait:350",
+        "hover:@brush",
+        "wait:1500"
+      ]
+    },
+    "added": "2026-12-28"
   },
   {
     "slug": "glass-video-controls",
@@ -41003,6 +46006,177 @@
       ]
     },
     "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-widgets",
+    "name": "Glass Widget Board",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A board of glass widgets to rearrange, resize and stack. Others flow out of the way as you drag. Seven working widgets, saved layout, full keyboard use.",
+    "tags": [
+      "liquid glass",
+      "widgets",
+      "dashboard",
+      "drag and drop",
+      "rearrange",
+      "home screen",
+      "bento grid",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassWidgets, clockWidget, tasksWidget, weatherWidget } from \"@/components/design-for-ai/glass-widgets\";\n\nconst widgets = [\n  clockWidget([{ city: \"London\", zone: \"Europe/London\" }, { city: \"Lagos\", zone: \"Africa/Lagos\" }]),\n  tasksWidget(tasks, saveTasks),\n  weatherWidget(forecast),\n  { kind: \"sales\", name: \"Sales\", icon: Receipt, render: ({ size }) => <Sales size={size} /> },\n];\n\n<GlassWidgets\n  className=\"min-h-dvh\"\n  widgets={widgets}\n  defaultLayout={[{ id: \"a\", size: \"large\", stack: [\"weather\"] }, { id: \"b\", size: \"medium\", stack: [\"clock\", \"tasks\"] }]}\n  storageKey=\"my-board\"\n/>",
+    "props": [
+      {
+        "name": "widgets",
+        "type": "Widget[]",
+        "description": "What can go on the board: { kind, name, icon, sizes, render }. Seven makers are included: clock, weather, tasks, activity, events, battery and note."
+      },
+      {
+        "name": "layout",
+        "type": "BoardTile[]",
+        "description": "Controlled layout in reading order: { id, size, stack, front }. Pair it with onLayoutChange."
+      },
+      {
+        "name": "defaultLayout",
+        "type": "BoardTile[]",
+        "default": "[]",
+        "description": "Layout at first when uncontrolled. Widgets left out wait in the tray."
+      },
+      {
+        "name": "onLayoutChange",
+        "type": "(layout: BoardTile[]) => void",
+        "description": "Runs once something has been moved, resized, stacked, turned over, added or put away."
+      },
+      {
+        "name": "storageKey",
+        "type": "string",
+        "description": "Saves the layout, and what the widgets hold, in this browser under this name."
+      },
+      {
+        "name": "columns",
+        "type": "number",
+        "default": "6",
+        "description": "Most cells across, an even number. Fewer are used when there is no room, down to two on a phone."
+      },
+      {
+        "name": "cell",
+        "type": "number",
+        "default": "172",
+        "description": "Largest cell, in pixels."
+      },
+      {
+        "name": "editing",
+        "type": "boolean",
+        "default": "false",
+        "description": "Opens ready to be rearranged."
+      },
+      {
+        "name": "onEditingChange",
+        "type": "(editing: boolean) => void",
+        "description": "Runs when arranging starts and ends."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Widgets\"",
+        "description": "Names the board for screen readers."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-GB\"",
+        "description": "For the times in the clock and events."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over evening light, or milk glass over daylight."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "A named light (ember, glacier, meadow, dawn, graphite) or your own four colours. Defaults to evening."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own image, video or canvas behind the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "editing",
+        "label": "Arranging",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "columns",
+        "label": "Across",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 4,
+            "label": "Four"
+          },
+          {
+            "value": 6,
+            "label": "Six"
+          }
+        ],
+        "default": 6
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@edit",
+        "wait:300",
+        "hover:@tile-clock:0.55,0.5",
+        "drag:0.2,0.24",
+        "wait:600",
+        "click:@size-activity",
+        "wait:700",
+        "click:@edit",
+        "wait:700"
+      ]
+    },
+    "added": "2026-12-28"
   },
   {
     "slug": "header-island",

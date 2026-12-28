@@ -34,8 +34,6 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-scoreboard` | Live Scoreboard | Two teams that re-sort as they play, with mute, report and a column you choose |
-| `game-friends` | Friends Panel | Who is on and what in, join or invite in one press, and quiet ways to be away |
 | `game-clan-hall` | Clan Hall | Roster, weekly goal everyone fills together, and roles with what each may do |
 | `game-match-timeline` | Match Timeline | Scrub a finished match: gold, fights and objectives on one line with the moment it turned |
 
@@ -43,10 +41,7 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-graphics-settings` | Graphics Settings | Presets and sliders with a split preview and the frame rate each choice costs |
-| `game-save-slots` | Save Slots | Saves with a picture, place and time played, cloud conflicts compared side by side |
 | `game-patch-notes` | Patch Notes | What changed for the characters you play, before and after, then everything else |
-| `game-accessibility` | Play Your Way | Subtitles, colour filters, aim help and hold-or-tap, each shown working as you set it |
 | `game-download-queue` | Download Queue | Speed you can cap, order you can drag, space it needs and play before it is done |
 
 ## Gaming: little games to put in a product
@@ -81,36 +76,16 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `glass-dialog` | Glass Dialog | A pane condenses from the button that asked, holds focus, and falls back into it |
-| `glass-select` | Glass Select | The field stretches into its own list; a lens rides the options |
-| `glass-slider` | Glass Slider | A droplet that squashes as you drag, magnifies the value and snaps to stops |
-| `glass-switch` | Glass Switch | A lens thumb that stretches across and bends the colour beneath |
-| `glass-segmented` | Glass Segments | A clear lens slides between labels and swells while you hold it |
-| `glass-date-picker` | Glass Calendar | Months pour sideways, a range is one long droplet you pull from either end |
-| `glass-toast` | Glass Toast | Messages bead at the edge, merge when they pile up and flick away |
-| `glass-tooltip` | Glass Tooltip | One drop that runs from control to control instead of blinking |
-| `glass-context-menu` | Glass Context Menu | Opens where you press; submenus bud off its side |
-| `glass-sidebar` | Glass Sidebar | Floats, folds to a rail of droplets and shows what is inside on hover |
-| `glass-toolbar` | Glass Toolbar | Groups that split and join as tools become relevant |
-| `glass-search` | Glass Search | An icon that opens to a field, then to results, in one piece of glass |
-| `glass-bottom-sheet` | Glass Sheet | Three heights, a thrown edge and a page that recedes behind it |
-| `glass-login` | Glass Sign In | Email, passkey or code in one pane that never jumps |
 | `glass-upload` | Glass Upload | Files sink into a pool; each bubble fills and settles |
-| `glass-stepper` | Glass Stepper | A liquid thread runs from step to step and branches when the path does |
 | `glass-avatar-stack` | Glass Presence | Faces that bead together, spread on hover and tell you what each is doing |
-| `glass-carousel` | Glass Carousel | Panes that pass in front of one another and refract the one behind |
-| `glass-lightbox` | Glass Lightbox | A photo lifts off the page with a loupe that really magnifies |
 | `glass-dock` | Glass Dock | Icons under a moving lens, folders that open as pools |
-| `glass-chart` | Glass Line Chart | A lens reads the line, and two fingers measure between points |
 | `glass-gauge` | Glass Gauge | A liquid arc with a target, limits and a reading you can trust |
 | `glass-keypad` | Glass Keypad | For codes and amounts, each key a droplet, with paste and undo |
 | `glass-colour-well` | Glass Colour Well | Hue, tint and contrast mixed in one pool, with swatches that keep |
 | `glass-weather` | Glass Weather | The day's light behind the forecast, dragged hour by hour |
-| `glass-widgets` | Glass Widget Board | Small, medium and large tiles to rearrange, resize and stack |
 | `glass-lock-screen` | Glass Lock Screen | Clock, live activity and notifications over any picture |
 | `glass-call` | Glass Call | Faces, captions and controls that thin away when you talk |
 | `glass-map-sheet` | Glass Map Sheet | Places, route and arrival over a drawn map |
-| `glass-timer` | Glass Timer | Pull the ring to set it, watch it drain, start three at once |
 
 ## Glass pages
 
