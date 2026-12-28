@@ -11,49 +11,30 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-compass-strip` | Compass Strip | Bearings slide under a lens; objectives and pings ride along and fold to the edge when behind you |
 | `game-kill-feed` | Event Feed | Knocks, assists and objectives arrive, merge when they repeat and drain away without covering play |
 | `game-objective-tracker` | Objective Tracker | The current goal and its steps, ticking off, with optional goals tucked under and a distance |
 | `game-ammo-counter` | Ammo Counter | Rounds in the magazine drawn one by one, a reload you can time, and reserves that count down |
-| `game-crosshair-studio` | Crosshair Studio | Shape a crosshair over five real backgrounds, test it on moving targets, copy the share code |
-| `game-damage-numbers` | Damage Numbers | Hits, criticals, blocks and heals that stack, merge and fall with weight on a target you can strike |
 | `game-combo-meter` | Combo Meter | A streak that climbs grades from the hits you land, holds its breath, then drains |
 | `game-interact-prompt` | Interact Prompt | A world marker that opens into press, hold or tap-fast as you come near, for keys, pad and touch |
-| `game-dialogue` | Branching Dialogue | Typed lines, replies with consequences, a timer on hard choices, history and a skip that keeps the story |
-| `game-race-hud` | Race Display | Speed, gear shift lights, lap split and gap to the car ahead, all driven by one throttle |
 | `game-loot-toast` | Loot Pickup | Items fly to a stack, group by kind, and a rare one stops the show for a second |
 
 ## Gaming: progress and rewards
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-daily-rewards` | Daily Rewards | A week of sealed drops, today's warm to the touch, a missed day forgiven once |
-| `game-quest-log` | Quest Log | Main, side and daily quests with steps, rewards and a map pin; track up to three |
-| `game-rank-ladder` | Rank Ladder | Your emblem climbs divisions after a match, with points, promotion and demotion shown honestly |
-| `game-season-recap` | Season Recap | Eight full-screen moments of a season, drawn from data, to tap through and share |
-| `game-crafting-bench` | Crafting Bench | Drop parts into sockets, watch the result form, see what is missing and where to find it |
 | `game-mastery-track` | Mastery Track | One character or weapon from first use to master, with challenges and the look each level gives |
 
 ## Gaming: items, shop and identity
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-item-inspect` | Item Inspector | Turn a drawn item in the light, read what it does and compare it with the one you wear |
 | `game-currency-wallet` | Currency Wallet | Balances that roll, expiring credit called out, and a plain ledger of where it went |
-| `game-trade-window` | Trade Window | Two offers side by side; any change unlocks both, with a value check before you shake on it |
-| `game-character-select` | Character Select | A roster you flick through, each with role, difficulty and moves, and what the team still needs |
-| `game-locker` | Cosmetic Locker | Outfits, trails and emotes on a live figure, favourites, sets and a shuffle |
-| `game-nameplate` | Player Card Studio | Layer a banner, emblem, title and three stats into the card others see |
 
 ## Gaming: people and matches
 
 | Slug | Name | The idea |
 | --- | --- | --- |
 | `game-scoreboard` | Live Scoreboard | Two teams that re-sort as they play, with mute, report and a column you choose |
-| `game-map-vote` | Map Vote | Three maps, votes landing as faces, a tie broken in view and a random card |
-| `game-draft-board` | Pick and Ban | Turns, bans and picks against a clock, with a planned team beside it and hover shared with friends |
-| `game-bracket` | Tournament Bracket | Rounds that pan and zoom, live scores, a path to the final and byes that make sense |
-| `game-squad-voice` | Squad Voice | Who is talking, per-person volume, push to talk and a soundcheck, small enough to play over |
 | `game-friends` | Friends Panel | Who is on and what in, join or invite in one press, and quiet ways to be away |
 | `game-clan-hall` | Clan Hall | Roster, weekly goal everyone fills together, and roles with what each may do |
 | `game-match-timeline` | Match Timeline | Scrub a finished match: gold, fights and objectives on one line with the moment it turned |
@@ -64,7 +45,6 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 | --- | --- | --- |
 | `game-graphics-settings` | Graphics Settings | Presets and sliders with a split preview and the frame rate each choice costs |
 | `game-save-slots` | Save Slots | Saves with a picture, place and time played, cloud conflicts compared side by side |
-| `game-photo-mode` | Photo Mode | Focus, exposure, tilt, frames and stickers over a live scene, then keep the shot |
 | `game-patch-notes` | Patch Notes | What changed for the characters you play, before and after, then everything else |
 | `game-accessibility` | Play Your Way | Subtitles, colour filters, aim help and hold-or-tap, each shown working as you set it |
 | `game-download-queue` | Download Queue | Speed you can cap, order you can drag, space it needs and play before it is done |
@@ -73,14 +53,9 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `play-tile-merge` | Tile Merge | Slide and merge glass tiles that flow into one another, with undo and a best score |
-| `play-word-grid` | Daily Word | Six guesses, tiles that turn, a shareable result and a hard mode |
 | `play-memory-cards` | Memory Cards | Pairs in any theme, from six to thirty cards, against yourself or a friend |
-| `play-dice-tray` | Dice Tray | Throw real-feeling dice, keep some, add modifiers and read the odds |
 | `play-card-hand` | Hand of Cards | A fanned hand to sort, peek at and play from by drag, tap or key |
-| `play-marble-run` | Marble Tilt | Tip a glass maze with pointer, arrows or a tilted phone and guide the marble home |
 | `play-reflex-test` | Reflex Test | Wait for the light and react; false starts, five tries and where you stand |
-| `play-spin-wheel` | Prize Wheel | A weighted wheel with published odds, real momentum and an honest result |
 
 ## Gaming: whole screens and pages
 

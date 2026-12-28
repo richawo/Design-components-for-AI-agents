@@ -6792,5 +6792,380 @@
       "input-shortcut-recorder"
     ],
     "updated": "2026-12-28"
+  },
+  "game-bracket": {
+    "useWhen": "Use this for a knockout tournament of 4 to 64 teams that people follow while it is being played.",
+    "avoidWhen": "Avoid it for leagues and groups, where a table says more, or for a single match.",
+    "integration": [
+      "Pass teams in seed order. Byes and match ids come from how many there are, and buildBracket gives you the same ids on your server.",
+      "Send results by match id as they change. When one turns to done, its winner travels to the next match by itself.",
+      "The grand final is one match. If your rules let the lower side force a second one, show that as its own result."
+    ],
+    "related": [
+      "game-leaderboard",
+      "game-match-result",
+      "game-lobby"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-character-select": {
+    "useWhen": "A small team picks who to play from a cast of six to forty, at the same time and against a clock.",
+    "avoidWhen": "There are only two or three to choose from, or a player owns hundreds. Use plain buttons for the first and a collection with search for the second.",
+    "integration": [
+      "Pass the rest of the team as `squad` from your server. Setting a `pick` takes that fighter off the floor for everyone else at once.",
+      "Return false from `onLock` when a teammate got there first, and wait for their `pick` to arrive.",
+      "Give each move a `show` and it plays on the stage: a dome, a ring, a dash, a volley, a beam, healing or a vanishing act."
+    ],
+    "related": [
+      "game-lobby",
+      "game-ability-bar",
+      "game-main-menu"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-compass-strip": {
+    "useWhen": "Players look around in first or third person and need directions without leaving the view.",
+    "avoidWhen": "The camera looks down from above and never turns. A minimap does more there.",
+    "integration": [
+      "Pass your camera's yaw as `heading` in degrees clockwise from north, and new `targets` whenever bearings change. Neither needs React state at 60 frames a second to look smooth.",
+      "Set `landmarks={false}` and pass your game's canvas as `backdrop`.",
+      "Without `heading` it turns by itself and tells you through `onHeading`."
+    ],
+    "related": [
+      "game-minimap",
+      "game-boss-bar",
+      "game-vitals"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-crafting-bench": {
+    "useWhen": "Use Crafting Bench when players make things from parts they have gathered, and need to see what a recipe takes, what they are short of and how it may turn out before they spend anything.",
+    "avoidWhen": "Avoid it for free building, where players place pieces anywhere, and for recipes with more than five kinds of part, which the ring of sockets doesn't hold.",
+    "integration": [
+      "Pass the real chances in each recipe's quality list and make them add up to 100. They are printed as the odds and used for the roll.",
+      "If your server decides the result, hold the count in stock, and return the quality's id from onMake. Return false to stop a held button.",
+      "Write where each part is found as you would tell a friend. The bench shows it as soon as a recipe is short."
+    ],
+    "related": [
+      "game-inventory",
+      "game-loadout",
+      "game-shop"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-crosshair-studio": {
+    "useWhen": "Players aim at something and care about how: shooters, archery, flight, even a photo mode.",
+    "avoidWhen": "The game aims for them. A colour choice in the settings list is enough.",
+    "integration": [
+      "Keep the crosshair in your own settings with `value` and `onChange`, and draw `CrosshairMark` in the game so both look the same to the pixel.",
+      "`crosshairCode` and `readCrosshairCode` work without the studio, so codes can go in chat, a profile or a link.",
+      "Pass a frame of your own game as `backdrop` to test against your real levels."
+    ],
+    "related": [
+      "game-key-bindings",
+      "game-ability-bar",
+      "game-weapon-wheel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-daily-rewards": {
+    "useWhen": "Use Daily Rewards when a game gives a small, known reward each day and you want collecting it to feel good. Every reward is shown from the start, one missed day is forgiven, and pressing and holding is a moment of its own.",
+    "avoidWhen": "Avoid it for rewards with random contents, which need their odds shown before anything is opened, and for streaks that take something away. If a reward is worth nothing on its own, give it on arrival instead.",
+    "integration": [
+      "Work out the day on your server and pass it as today, with the ids already opened. A clock on the player's device can be changed.",
+      "Return false from onOpen when your server refuses a claim. The drop closes again and nothing is lost.",
+      "Tell the player the forgiveness rule wherever you mention the rewards, and keep it at least as generous as forgiven says."
+    ],
+    "related": [
+      "game-pack-opening",
+      "game-battle-pass",
+      "game-shop"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-damage-numbers": {
+    "useWhen": "Players strike things often and need to feel which blows counted.",
+    "avoidWhen": "Fights are slow and turn based. One clear figure beside the health bar says more.",
+    "integration": [
+      "Set `dummy={false}`, pass your game's canvas as `backdrop`, and call `strike` through the ref with a point in px.",
+      "`onGrade` is a good place to change the music or the crowd.",
+      "Turn `merge` off for games where every bullet should be counted."
+    ],
+    "related": [
+      "game-boss-bar",
+      "game-ability-bar",
+      "game-vitals"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-dialogue": {
+    "useWhen": "A character speaks and the player answers, and the answer costs or changes something.",
+    "avoidWhen": "The lines are barks during play that nobody answers. Show those as captions, without stopping the player.",
+    "integration": [
+      "Write the story as beats: lines, then replies that name the next beat. Every reply can carry a cost, a note and a reason it is locked.",
+      "`portrait` takes an image, a canvas or a video, so your own character can stand in the scene and still be bent by the glass.",
+      "Put `timed` and `pace` in your settings menu. Some players read slowly, and a clock should be their choice."
+    ],
+    "related": [
+      "game-main-menu",
+      "game-character-select",
+      "game-boss-bar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-draft-board": {
+    "useWhen": "Use this before a team match where both sides take turns to remove and choose heroes, and one person drafts for your side.",
+    "avoidWhen": "Avoid it when everyone chooses at once or heroes can repeat. A simple hero select is quicker for that.",
+    "integration": [
+      "Keep the draft on your server and pass it back as chosen, one hero for each turn that has passed. The board works out bans, seats and the plan from that list.",
+      "Share onLook with your side and return what they point at in looks, by player id.",
+      "Treat onLock as a request. It also runs when your time is up, with the hero in hand or the next one in the plan."
+    ],
+    "related": [
+      "game-lobby",
+      "game-map-vote",
+      "game-ability-bar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-item-inspect": {
+    "useWhen": "An item is worth stopping for: it has a past, it can be improved, and the player already owns something like it.",
+    "avoidWhen": "Players sort through dozens of items at a time. Use a grid with short cards, and open this from one of them.",
+    "integration": [
+      "Pass `model` a function that returns your own three.js object with its parts and places. It gets the same light, drag, notes and upgrades.",
+      "Every `at` in `history` must be a place your model names, or it won't be shown.",
+      "Return false from `onUpgrade` if your server refuses. Nothing is spent and no part goes on."
+    ],
+    "related": [
+      "game-ability-bar",
+      "game-skill-tree",
+      "three-material-inspector"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-locker": {
+    "useWhen": "Players own things to wear and moves to perform, and choosing between them should be fun by itself.",
+    "avoidWhen": "Clothes change numbers in play. Use an inventory with figures to compare.",
+    "integration": [
+      "An outfit is a few colours and a cut in `items`, so new ones need no art files. Set `long`, `collar`, `hat`, `pattern`, `cape` and `carries`.",
+      "`onWear` runs at once, before the flight ends. Save there, and pass `worn` if your server has the last word.",
+      "Give `words` to each item so search finds it by what it looks like."
+    ],
+    "related": [
+      "game-inventory",
+      "game-lobby",
+      "game-pack-opening"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-map-vote": {
+    "useWhen": "Use this between matches, when a group has a short time to agree on where to play and should see how the choice was made.",
+    "avoidWhen": "Avoid it for more than four maps or for a choice one person makes. A map picker with search suits that better.",
+    "integration": [
+      "Send each vote from onVote to your server and pass the room back through voters. A changed vote moves that person's face from wherever it is.",
+      "Settle ties and the random card on the server, then hand the result to breakTie and drawRandom so every player watches the same outcome.",
+      "Start loading in onDecided and feed progress from 0 to 1. The chosen map stays on screen until your match takes over."
+    ],
+    "related": [
+      "game-lobby",
+      "game-ability-bar",
+      "glass-voice-session"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-nameplate": {
+    "useWhen": "Players collect banners, emblems and titles, and other people will see what they choose.",
+    "avoidWhen": "There is only an avatar to pick, or the card is never shown to anyone else.",
+    "integration": [
+      "Pass `draw` to paint your own banners and emblems by id. Everything else, including the saved picture, uses what you draw.",
+      "Check ownership again on your server in `onUse`, and reject if a part isn't theirs. The studio offers another try.",
+      "Give `card` and `onChange` to hold the draft yourself, or leave them out and only listen to `onUse`."
+    ],
+    "related": [
+      "game-lobby",
+      "game-pack-opening",
+      "three-holo-card"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-photo-mode": {
+    "useWhen": "Use this when players should stop and make a picture of the world, with real depth of field, light and framing they control.",
+    "avoidWhen": "Avoid it for a plain screenshot button, or on devices without WebGL 2, where there is no picture to work on.",
+    "integration": [
+      "Pass your own canvas as backdrop to photograph your game. It carries no distance, so blur then follows height in the frame. The built-in worlds know how far away everything is.",
+      "Take the finished PNG in onSave to upload or share it. Leave onSave out and it downloads.",
+      "Set active to false while a menu is in front, so Space and the arrows go to the menu."
+    ],
+    "related": [
+      "game-pause-menu",
+      "glass-control-panel",
+      "game-lobby"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-quest-log": {
+    "useWhen": "Use Quest Log when a player carries several quests at once and needs to choose what to do next. It puts the list, the steps, the pay and the place on one screen, and keeps up to three marked.",
+    "avoidWhen": "Avoid it for a game with one line of tasks, where a short tracker on the play screen is enough, and for long written journals, which need a page to read from.",
+    "integration": [
+      "Give every step a place from 0 to 1 across and down. The route, the framing and the marks all come from those points.",
+      "Save the three ids you get from onTrack in order, empty places included. The order decides which mark a quest wears here and in the rest of your game.",
+      "Check a turn-in on your server and return false from onTurnIn to refuse it. Set finished on the quest once it has gone through."
+    ],
+    "related": [
+      "game-minimap",
+      "game-achievements",
+      "game-inventory"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-race-hud": {
+    "useWhen": "Someone is driving, flying or riding, and speed is the point: racing games, boat and drone sims, ride playback.",
+    "avoidWhen": "The player walks, or there is a lot to read. Speed and gears need a glance, not a panel of statistics.",
+    "integration": [
+      "Write your car's numbers to a ref and pass it as `telemetry`. The display reads it each frame, and React renders only when the gear, lap or place changes.",
+      "Pass your game's canvas as `backdrop` and the drawn street stays away. The glass and the rev arc bend your picture.",
+      "`onThrottle` and `onBrake` give you the pedals, the keys and the triggers as one signal, so touch players need nothing extra."
+    ],
+    "related": [
+      "game-minimap",
+      "game-ability-bar",
+      "glass-daylight-dial"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-rank-ladder": {
+    "useWhen": "Use Rank Ladder on the screen after a ranked match, when points move a player through named divisions. It shows where the player stands, counts each reason for the change, and gives promotions, protected losses and demotions their own clear endings.",
+    "avoidWhen": "Avoid it for a list of players ordered by score, where a leaderboard says more, or for experience that only ever goes up. It also needs at least three divisions: with fewer there is no ladder to climb.",
+    "integration": [
+      "Send the match, the division and the points together. A new match id plays the count, and changing only the place moves the badge without a story.",
+      "Decide promotions, protection games and landing points on your server. The component works out what happened from the lines and the place you send, and says so in words.",
+      "Put the next action in children and wait for onSettled before starting anything that would leave the screen. Players can skip the count, and it still ends in the same place."
+    ],
+    "related": [
+      "game-match-result",
+      "game-leaderboard",
+      "game-level-up"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-season-recap": {
+    "useWhen": "Use Season Recap when a season, event or year ends and you have real numbers worth looking back on. It tells them as eight full-screen moments, lets the player set the pace, and finishes with a card to keep.",
+    "avoidWhen": "Avoid it for stats a player checks every day, where a profile or a table is quicker. With fewer than three things to say, show one card and leave the story out.",
+    "integration": [
+      "Build the season object on your server and leave out anything you don't have. Each missing part takes its chapter with it, so no screen shows an empty number.",
+      "Pass onSave to share or store the finished PNG. Return a promise, and if it rejects the player is told and can try again.",
+      "Write the lines yourself from facts about that player. They are printed as given, so keep them short and true."
+    ],
+    "related": [
+      "game-match-result",
+      "game-achievements",
+      "game-leaderboard"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-squad-voice": {
+    "useWhen": "Use this for voice chat between two to six people while they play or wait together.",
+    "avoidWhen": "Avoid it for large channels, where a list with search works better, or for a one-to-one call.",
+    "integration": [
+      "Return a level from 0 to 1 for each id. It is read on every frame, so give it the latest number from your analyser instead of setting state.",
+      "Open the microphone in your own voice service, after the player agrees, and send audio while onTransmit is true.",
+      "Mark somebody as reconnecting when they drop out, and they keep their place until they are back."
+    ],
+    "related": [
+      "game-lobby",
+      "glass-voice-session",
+      "game-matchmaking"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-trade-window": {
+    "useWhen": "Two players swap things they own and either of them could be cheated by a change at the last moment.",
+    "avoidWhen": "One side is a shop with fixed prices. A shop needs a price and a button, not an agreement.",
+    "integration": [
+      "Treat your server as the source of `partner`. Send a new `offer` object for each change and the window works out what to say about it.",
+      "Check both offers again on the server when both have agreed, and only then move anything. `onDone` runs after the items have crossed on screen.",
+      "Set `partner.state` to left when they disconnect, and everything goes back to the bag by itself."
+    ],
+    "related": [
+      "game-pack-opening",
+      "game-lobby",
+      "game-ability-bar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "play-dice-tray": {
+    "useWhen": "People roll dice beside your product: a campaign notebook, a virtual tabletop, a rules reference, a break room.",
+    "avoidWhen": "You need a result nobody can tamper with. The throw happens in the player's browser, so anything with a stake should be drawn on a server.",
+    "integration": [
+      "Save rolls from `onRoll` and hand them back in `defaultRolls`, so the list survives a reload.",
+      "Play your own knock from the `knock` cue and use its strength for the volume. A long throw sends dozens, already spaced 35ms apart.",
+      "Set `active` to false while a dialog or a chat box of your own is open, so Space goes where it should."
+    ],
+    "related": [
+      "game-item-inspect",
+      "play-spin-wheel",
+      "game-crafting-bench"
+    ],
+    "updated": "2026-12-28"
+  },
+  "play-marble-run": {
+    "useWhen": "Someone has a minute to spare on your page: a loading or waiting screen, a launch, a 404, a break room.",
+    "avoidWhen": "The page has to work without WebGL at its best, or people arrive to get something done quickly. A game in the way of a task is a nuisance.",
+    "integration": [
+      "Draw your own trays as text and pass them in `levels`. Play each one through before you ship it.",
+      "Save `seconds` from `onFinish` and hand the times back in `bests`.",
+      "Tilting a phone needs HTTPS, and some browsers ask for permission. The button handles both, so don't ask on load yourself."
+    ],
+    "related": [
+      "game-loading-screen",
+      "game-minimap",
+      "play-tile-merge"
+    ],
+    "updated": "2026-12-28"
+  },
+  "play-spin-wheel": {
+    "useWhen": "You give something away and want people to trust it: a launch, a loyalty scheme, a weekly draw, a stand at an event.",
+    "avoidWhen": "Players pay money for a spin, or the prize is something people need. Paid chance games are regulated in many places, and a wheel is the wrong way to hand out support.",
+    "integration": [
+      "Draw on your server and return the prize id from `decide`. The browser then only shows the answer, and a rejected call costs the player nothing.",
+      "`weight` sets the slice and the printed chance together, so change it in one place and the wheel stays honest.",
+      "Use the `tick` cue with its strength for a click that slows with the wheel. Browsers allow sound only after a first tap, which the throw gives you."
+    ],
+    "related": [
+      "game-pack-opening",
+      "game-shop",
+      "game-battle-pass"
+    ],
+    "updated": "2026-12-28"
+  },
+  "play-tile-merge": {
+    "useWhen": "People have a few minutes to spare in your product: a long export, a launch countdown, a break room page or a 404 that would rather be useful.",
+    "avoidWhen": "The wait is under ten seconds. By the time someone has read the board it is over, and a progress bar says more.",
+    "integration": [
+      "Save the object from `onChange` and hand it back as `defaultGame`. It is the whole game, random numbers included, so a reload carries on exactly.",
+      "Set `active` to false while a dialog of yours is open, or the arrow keys will play the game behind it.",
+      "Give everyone the same `seed` for a shared challenge. The same moves then always give the same tiles."
+    ],
+    "related": [
+      "game-loading-screen",
+      "game-leaderboard",
+      "glass-control-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "play-word-grid": {
+    "useWhen": "You want people to come back tomorrow: a newsletter, a news site, a members' area, a break room.",
+    "avoidWhen": "Your readers mostly don't share a language, or the prize is worth cheating for. The answer has to reach the browser.",
+    "integration": [
+      "Pass `day` from your own clock so everyone gets the same word, and save the guesses from `onGuess` to hand back in `defaultGuesses`.",
+      "Give your own `words` and a strict `isWord` for your readers. Without `isWord`, made-up words that look real are allowed.",
+      "Save `stats` from `onFinish` and pass them in from the next day on, not the same one, or today is counted twice."
+    ],
+    "related": [
+      "game-achievements",
+      "game-leaderboard",
+      "play-tile-merge"
+    ],
+    "updated": "2026-12-28"
   }
 }

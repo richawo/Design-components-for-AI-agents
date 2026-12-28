@@ -490,6 +490,14 @@ async function record(browser, slug) {
     // A short tail so the last state lands before the loop restarts.
     await page.evaluate(() => (window.__dfaCursor.dataset.on = "0"));
     await wait(Math.max(350, gallery ? 3000 - (now() - t0) * 1000 : 350));
+    // A take where the graphics gave up is still a smooth video, so ask the page. The fallback look is only expected without a GPU.
+    if (process.env.DFA_NATIVE_GL) {
+      const lost = await page.evaluate(() => [
+        document.querySelector('[data-optics="css"]') && "the glass fell back to CSS",
+        [...document.querySelectorAll("canvas")].some((canvas) => (canvas.getContext("webgl2") ?? canvas.getContext("webgl"))?.isContextLost()) && "a WebGL canvas lost its context",
+      ].filter(Boolean));
+      if (lost.length) problems.push(`${lost.join(" and ")} during the take; keep the last good clip and retry`);
+    }
     const sourceScreenshotEvidence = await sourceScreenshots?.stop();
     const t1 = now();
     const steppedEnd=await stepped?.stop();
