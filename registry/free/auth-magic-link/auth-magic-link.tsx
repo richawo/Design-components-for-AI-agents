@@ -155,7 +155,7 @@ const RESENT_HOLD_MS = 1600;
 const REFOCUS_MS = 60;
 const TICK_MS = 250;
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ml-ink)]";
+const focusRing = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--ml-ink)]";
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                              */
@@ -1206,7 +1206,7 @@ export default function AuthMagicLinkDemo({ expired: forcedExpired, ...overrides
               aria-checked={mode === m.id}
               data-demo={`mode-${m.id}`}
               onClick={() => setMode(m.id)}
-              className={`relative h-9 rounded-full px-4 text-[12.5px] font-medium transition-[color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] ${tone.focus} ${
+              className={`relative h-9 rounded-full px-4 text-[12.5px] font-medium transition-[color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 active:scale-[0.97] ${tone.focus} ${
                 mode === m.id ? tone.on : tone.off
               }`}
             >

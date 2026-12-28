@@ -364,6 +364,7 @@ class OpticsRenderer {
   private retired = false;
   /** Share of full resolution, lowered on graphics chips that can't keep up. */
   private quality = 1;
+  private warned = false;
   private pace = { sum: 0, frames: 0, before: 0, settled: false };
   private sceneSize = [0, 0];
   private uploaded: GlassSource | null = null;
@@ -584,7 +585,11 @@ class OpticsRenderer {
     const zoom = origin.width / width || 1;
     let count = 0;
     for (const { el, options } of this.panels) {
-      if (count === MAX_PANELS) break;
+      if (count === MAX_PANELS) {
+        if (!this.warned) console.warn(`A GlassStage draws ${MAX_PANELS} pieces of glass at once; the rest have none. Put small things on one pane instead.`);
+        this.warned = true;
+        break;
+      }
       const presence = typeof options.presence === "object" ? options.presence.get() : options.presence ?? 1;
       const r = el.getBoundingClientRect();
       if (presence <= 0.002 || r.width < 1 || r.height < 1) continue;
@@ -652,6 +657,30 @@ type GlassStageProps = {
 
 const css = (c: Rgb, alpha = 1) => `rgb(${c.join(" ")} / ${alpha})`;
 
+/** Your backdrop as a plain picture, for as long as the glass can't draw it: before its first frame, without WebGL, or on a machine too slow for it. */
+function PlainBackdrop({ source }: { source: GlassSource }) {
+  const hold = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = hold.current!, pen = canvas.getContext("2d");
+    let frame = 0, last = 0;
+    const draw = (now: number) => {
+      const still = source instanceof HTMLImageElement;
+      frame = requestAnimationFrame(draw);
+      if (now - last < (still ? 250 : 30)) return; // Thirty a second is plenty here, and kind to the machine that needed it.
+      last = now;
+      const [w, h] = source instanceof HTMLVideoElement ? [source.videoWidth, source.videoHeight] : still ? [source.naturalWidth, source.naturalHeight] : [source.width, source.height];
+      const { clientWidth: width, clientHeight: height } = canvas;
+      if (!pen || !w || !h || !width || !height) return;
+      if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+      const scale = Math.max(width / w, height / h);
+      try { pen.drawImage(source, (width - w * scale) / 2, (height - h * scale) / 2, w * scale, h * scale); } catch { /* Not ready yet. */ }
+    };
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [source]);
+  return <canvas ref={hold} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 size-full" />;
+}
+
 /** The scene, and the light that every `useGlass` element inside it bends. */
 function GlassStage({ children, palette = "graphite", day = false, seed = 0, source = null, fuse = 0, dispersion = 0.8, speed = 1, className = "", style }: GlassStageProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -711,6 +740,7 @@ function GlassStage({ children, palette = "graphite", day = false, seed = 0, sou
         className={`relative isolate overflow-hidden ${className}`}
         style={{ background: `radial-gradient(90% 70% at 24% 12%, ${css(colours.light, 0.85)}, transparent 60%), radial-gradient(110% 90% at 80% 95%, ${css(colours.body)}, ${css(colours.deep)} 78%)`, ...style }}
       >
+        {source && !ready && <PlainBackdrop source={source} />}
         <canvas ref={canvas} aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 size-full transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`} />
         {children}
       </div>
@@ -889,7 +919,7 @@ function LightSlider({ label, icon, value, onChange, describe, demo, dimmed, loo
       onPointerMove={move}
       onPointerUp={drop}
       onPointerCancel={drop}
-      className="relative row-span-2 cursor-grab touch-none select-none outline-none focus-visible:ring-2 focus-visible:ring-current active:cursor-grabbing"
+      className="relative row-span-2 cursor-grab touch-none select-none outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-current active:cursor-grabbing"
       style={{ scaleX, scaleY, originY, borderRadius: unit * 0.36 }}
     >
       <div aria-hidden="true">{face}</div>
@@ -926,8 +956,8 @@ function LampButton({ lamp, on, lit, onToggle, look }: { lamp: GlassLamp; on: bo
         aria-pressed={on}
         data-demo={`lamp-${lamp.id}`}
         onClick={onToggle}
-        className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-current [&_svg]:size-7 [&_svg]:stroke-[1.9]"
-        style={{ color: on && lit ? ink.on : ink.text }}
+        className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full outline-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 [&_svg]:size-7 [&_svg]:stroke-[1.9]"
+        style={{ color: on && lit ? ink.on : ink.text, outlineColor: ink.text }}
       >
         {lamp.icon}
         <span className="text-[13px] font-medium leading-none tracking-[-0.01em]">{lamp.label}</span>
@@ -955,7 +985,7 @@ function LensSwitch({ on, onToggle, label, look }: { on: boolean; onToggle: () =
       onPointerDown={() => setHeld(true)}
       onPointerUp={() => setHeld(false)}
       onPointerLeave={() => setHeld(false)}
-      className="relative h-11 w-20 shrink-0 cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-current"
+      className="relative h-11 w-20 shrink-0 cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-current"
     >
       <span ref={track} className="absolute inset-x-0 inset-y-[3px]" />
       <motion.span ref={thumb} className="absolute top-1.5 h-8" initial={false} animate={{ left: on ? 32 : 4, width: 44, scale: held && !reduce ? 1.35 : 1 }} transition={reduce ? { duration: 0 } : PRESS} />
@@ -1009,7 +1039,7 @@ function Thermostat({ target, indoor, onChange, look }: { target: number; indoor
   const cooler = useHold(target > RANGE[0], () => set(target - HALF_DEGREE));
   const warmer = useHold(target < RANGE[1], () => set(target + HALF_DEGREE));
   const running = cooler.held || warmer.held;
-  const button = "grid size-14 cursor-pointer place-items-center rounded-full outline-none transition-[scale,background-color] duration-150 hover:bg-[var(--hover)] focus-visible:ring-2 focus-visible:ring-current active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:active:scale-100";
+  const button = "grid size-14 cursor-pointer place-items-center rounded-full outline-none transition-[scale,background-color] duration-150 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-current active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:active:scale-100";
   return (
     <div ref={pane} role="group" aria-label="Heating" className="col-span-4 flex items-center justify-between px-6" style={{ height: look.unit, "--hover": ink.hover } as CSSProperties}>
       <div>

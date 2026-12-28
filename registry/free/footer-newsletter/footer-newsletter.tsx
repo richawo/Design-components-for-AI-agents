@@ -150,7 +150,7 @@ const TYPOS: Record<string, string> = {
   "iclod.com": "icloud.com",
 };
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--fn-ink)";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--fn-ink)";
 const TEXT_BUTTON = `inline-flex min-h-8 items-center rounded-md px-1 font-medium text-(--fn-ink) underline decoration-(--fn-ink)/25 underline-offset-[3px] transition-[text-decoration-color] duration-150 hover:decoration-(--fn-ink) active:translate-y-px ${FOCUS}`;
 const SOLID_BUTTON = `inline-flex h-11 shrink-0 items-center rounded-full bg-(--fn-ink) text-[14px] font-medium text-(--fn-bg) transition-[background-color,opacity,scale] duration-150 ${FOCUS}`;
 
@@ -733,7 +733,7 @@ function BottomRow({
               href={s.href}
               target={s.external ? "_blank" : undefined}
               rel={s.external ? "noreferrer" : undefined}
-              className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] text-(--fn-ink)/65 transition-[color] duration-150 group-has-[a:hover]/soc:text-(--fn-ink)/65 hover:text-(--fn-ink)! focus-visible:text-(--fn-ink)! focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--fn-ink) active:translate-y-px @4xl:min-h-9"
+              className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] text-(--fn-ink)/65 transition-[color] duration-150 group-has-[a:hover]/soc:text-(--fn-ink)/65 hover:text-(--fn-ink)! focus-visible:text-(--fn-ink)! focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-0 focus-visible:outline-(--fn-ink) active:translate-y-px @4xl:min-h-9"
             >
               {s.label === "RSS" ? <RssIcon /> : null}
               {s.label}
@@ -906,7 +906,7 @@ export default function FooterNewsletterDemo({ theme: forced, ...overrides }: Pa
               role="radio"
               aria-checked={theme === t}
               onClick={() => setTheme(t)}
-              className="relative h-8 rounded-full px-3.5 capitalize transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px"
+              className="relative h-8 rounded-full px-3.5 capitalize transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 active:translate-y-px"
               style={{ opacity: theme === t ? 0.9 : 0.7, outlineColor: ink }}
             >
               {theme === t ? (

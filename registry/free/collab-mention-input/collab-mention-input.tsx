@@ -187,7 +187,7 @@ function enter(play: boolean, delay: number, reduce: boolean) {
   };
 }
 
-const FOCUS_RING = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mi-ink)]";
+const FOCUS_RING = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--mi-ink)]";
 
 const PERSON_CLASS =
   "mx-px inline whitespace-nowrap rounded-[5px] bg-[color-mix(in_srgb,var(--mi-accent)_16%,transparent)] px-1 py-px align-baseline font-medium text-[var(--mi-ink)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--mi-accent)_28%,transparent)]";

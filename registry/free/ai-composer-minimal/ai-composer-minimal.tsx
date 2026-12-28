@@ -541,7 +541,7 @@ export function AiComposerMinimal({
             aria-label={busy ? "Stop generating" : "Send message"}
             aria-disabled={!sendReady || undefined}
             onClick={busy ? stop : submit}
-            className={`group relative grid size-9 shrink-0 place-items-center rounded-[11px] transition-[background-color,box-shadow,color,transform] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 ${SEND_HIT_INSET} ${sendTone}`}
+            className={`group relative grid size-9 shrink-0 place-items-center rounded-[11px] transition-[background-color,box-shadow,color,transform] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 ${SEND_HIT_INSET} ${sendTone}`}
             style={{ outlineColor: "var(--cc-ink)", boxShadow: busy ? "inset 0 0 0 1px var(--cc-line-strong)" : undefined }}
           >
             <AnimatePresence initial={false} mode="popLayout">

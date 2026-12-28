@@ -149,7 +149,7 @@ const INK = {
 } as const;
 const HAIRLINE = "border-[color-mix(in_srgb,var(--dt-ink)_7%,transparent)]";
 const FOCUS_RING =
-  "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color-mix(in_srgb,var(--dt-ink)_85%,transparent)]";
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-[color-mix(in_srgb,var(--dt-ink)_85%,transparent)]";
 
 /* ------------------------------------------------------------------ */
 /* Demo data: a studio's last 90 days of invoices                      */
@@ -1543,7 +1543,7 @@ function SortableTableWithColumns({
                 key={a.id}
                 type="button"
                 onClick={() => onBulkAction?.(a.id, selectedRows.map((r) => r.id))}
-                className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 h-9 shrink-0 rounded-[9px] px-3 text-[13px] font-medium text-[color-mix(in_srgb,var(--dt-bar-ink)_85%,transparent)] transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--dt-bar-ink)_8%,transparent)] hover:text-[var(--dt-bar-ink)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--dt-bar-ink)] ${
+                className={`[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 h-9 shrink-0 rounded-[9px] px-3 text-[13px] font-medium text-[color-mix(in_srgb,var(--dt-bar-ink)_85%,transparent)] transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--dt-bar-ink)_8%,transparent)] hover:text-[var(--dt-bar-ink)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--dt-bar-ink)] ${
                   i > 0 ? "@max-[520px]:hidden" : "@max-[420px]:hidden"
                 }`}
               >
@@ -1554,7 +1554,7 @@ function SortableTableWithColumns({
               type="button"
               aria-label="Clear selection"
               onClick={() => commit(new Set())}
-              className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 grid size-9 shrink-0 place-items-center rounded-[9px] text-[color-mix(in_srgb,var(--dt-bar-ink)_65%,transparent)] transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--dt-bar-ink)_8%,transparent)] hover:text-[var(--dt-bar-ink)] active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--dt-bar-ink)]"
+              className="[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 grid size-9 shrink-0 place-items-center rounded-[9px] text-[color-mix(in_srgb,var(--dt-bar-ink)_65%,transparent)] transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--dt-bar-ink)_8%,transparent)] hover:text-[var(--dt-bar-ink)] active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--dt-bar-ink)]"
             >
               <X className="size-4" strokeWidth={2} />
             </button>

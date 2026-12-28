@@ -176,7 +176,7 @@ const FIELD_RADIUS = 11;
 
 const PROVIDER_LABEL: Record<SsoProvider, string> = { google: "Google", github: "GitHub", apple: "Apple" };
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--si-ink)]";
+const focusRing = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--si-ink)]";
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                              */
@@ -1195,7 +1195,7 @@ function Checkbox({ id, checked, onChange, disabled, label, reduce }: { id: stri
       <input id={id} type="checkbox" name="remember" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
       <span
         aria-hidden="true"
-        className={`relative flex size-[18px] shrink-0 items-center justify-center rounded-[5px] text-[var(--si-on-accent)] transition-[background-color,box-shadow,transform] duration-150 ${disabled ? "" : "group-active/cb:scale-[0.92]"} peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--si-ink)] ${
+        className={`relative flex size-[18px] shrink-0 items-center justify-center rounded-[5px] text-[var(--si-on-accent)] transition-[background-color,box-shadow,transform] duration-150 ${disabled ? "" : "group-active/cb:scale-[0.92]"} peer-focus-visible:outline-2 peer-focus-visible:outline-solid peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--si-ink)] ${
           checked
             ? "bg-[var(--si-accent)] shadow-[inset_0_0_0_1px_var(--si-accent)]"
             : `bg-[var(--si-field)] shadow-[inset_0_0_0_1px_var(--si-line-hover)] ${disabled ? "" : "group-hover/cb:shadow-[inset_0_0_0_1px_var(--si-focus)]"}`
@@ -1485,7 +1485,7 @@ export default function AuthSignInDemo(overrides: Partial<AuthSignInProps> = {})
                 setSignedIn(false);
                 setRun((r) => r + 1);
               }}
-              className={`inline-flex h-9 items-center rounded-full px-4 transition-[background-color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] ${
+              className={`inline-flex h-9 items-center rounded-full px-4 transition-[background-color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 active:scale-[0.97] ${
                 light
                   ? "text-[#3f3f46] shadow-[inset_0_0_0_1px_rgba(24,24,27,0.2)] hover:bg-black/[0.05] focus-visible:outline-[#18181b]"
                   : "text-[#cfcfd4] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] hover:bg-white/[0.05] focus-visible:outline-[#ededef]"

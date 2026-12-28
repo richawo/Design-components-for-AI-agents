@@ -476,7 +476,7 @@ export function EnvVars({
                   setEnvironment(ENVS[next]);
                   environmentButtons.current[next]?.focus();
                 }}
-                className={`relative inline-flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-2 text-[12.5px] whitespace-nowrap transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @lg:flex-none @lg:px-3 @2xl:h-8 ${active ? "text-(--ev-ink)" : "text-(--ev-muted) hover:text-(--ev-ink)"}`}
+                className={`relative inline-flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-2 text-[12.5px] whitespace-nowrap transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @lg:flex-none @lg:px-3 @2xl:h-8 ${active ? "text-(--ev-ink)" : "text-(--ev-muted) hover:text-(--ev-ink)"}`}
               >
                 {active && (
                   <motion.span
@@ -498,7 +498,7 @@ export function EnvVars({
           data-demo="import"
           aria-expanded={importOpen}
           onClick={() => setImportOpen((open) => !open)}
-          className="inline-flex h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-3 text-[13px] whitespace-nowrap transition-[color,transform] duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @2xl:h-8 @2xl:w-auto"
+          className="inline-flex h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-3 text-[13px] whitespace-nowrap transition-[color,transform] duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @2xl:h-8 @2xl:w-auto"
           style={{ background: "var(--ev-raised)", boxShadow: "inset 0 0 0 1px var(--ev-line)", color: importOpen ? "var(--ev-ink)" : "var(--ev-muted)" }}
         >
           <PasteIcon />
@@ -539,7 +539,7 @@ export function EnvVars({
                   autoCorrect="off"
                   rows={3}
                   placeholder={"STRIPE_SECRET_KEY=sk_live_…\nLOG_LEVEL=debug"}
-                  className="w-full resize-none bg-transparent font-mono text-[12.5px] leading-[1.55] text-(--ev-ink) outline-none placeholder:text-(--ev-faint) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ev-ink) pointer-coarse:text-base"
+                  className="w-full resize-none bg-transparent font-mono text-[12.5px] leading-[1.55] text-(--ev-ink) outline-none placeholder:text-(--ev-faint) focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-(--ev-ink) pointer-coarse:text-base"
                 />
                 <AnimatePresence initial={false}>
                   {parsed.length > 0 && (
@@ -574,7 +574,7 @@ export function EnvVars({
                         setImportText("");
                         setImportOpen(false);
                       }}
-                      className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-[9px] px-3 text-[13px] text-(--ev-muted) transition-[color,transform] duration-150 hover:text-(--ev-ink) active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @lg:h-8 @lg:flex-none"
+                      className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-[9px] px-3 text-[13px] text-(--ev-muted) transition-[color,transform] duration-150 hover:text-(--ev-ink) active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @lg:h-8 @lg:flex-none"
                     >
                       Discard
                     </button>
@@ -582,7 +582,7 @@ export function EnvVars({
                       type="button"
                       onClick={applyImport}
                       disabled={added === 0}
-                      className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-[9px] px-3.5 text-[13px] font-medium transition-transform duration-100 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 @lg:h-8 @lg:flex-none"
+                      className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-[9px] px-3.5 text-[13px] font-medium transition-transform duration-100 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 @lg:h-8 @lg:flex-none"
                       style={{ background: "var(--ev-ink)", color: "var(--ev-surface)" }}
                     >
                       {added ? `Add ${added}` : "Add"}
@@ -674,7 +674,7 @@ export function EnvVars({
                   data-demo="redeploy"
                   onClick={redeploy}
                   disabled={phase === "deploying"}
-                  className="inline-flex h-11 min-w-[7.5rem] cursor-pointer items-center justify-center gap-2 rounded-[10px] px-3.5 text-[13px] font-medium transition-transform duration-100 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) disabled:cursor-default disabled:active:scale-100 @lg:h-8"
+                  className="inline-flex h-11 min-w-[7.5rem] cursor-pointer items-center justify-center gap-2 rounded-[10px] px-3.5 text-[13px] font-medium transition-transform duration-100 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) disabled:cursor-default disabled:active:scale-100 @lg:h-8"
                   style={{ background: "var(--ev-ink)", color: "var(--ev-surface)" }}
                 >
                   {phase === "deploying" ? <Spinner /> : "Redeploy"}
@@ -755,7 +755,7 @@ function Row({
               aria-pressed={revealed}
               aria-label={revealed ? `Hide ${variable.key}` : `Reveal ${variable.key}`}
               onClick={onToggleReveal}
-              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-[9px] text-(--ev-muted) transition-[color,transform,background-color] duration-150 hover:bg-(--ev-raised) hover:text-(--ev-ink) active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @lg:size-8"
+              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-[9px] text-(--ev-muted) transition-[color,transform,background-color] duration-150 hover:bg-(--ev-raised) hover:text-(--ev-ink) active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @lg:size-8"
             >
               <EyeIcon off={revealed} />
             </button>
@@ -772,7 +772,7 @@ function Row({
                 aria-pressed={on}
                 aria-label={`${ENV_LABEL[env]} ${on ? "on" : "off"} for ${variable.key}`}
                 onClick={() => onToggleScope(variable.key, env)}
-                className={`inline-flex h-11 cursor-pointer items-center justify-center rounded-[8px] px-2 text-[12px] whitespace-nowrap transition-[color,transform,background-color] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @lg:h-8 @lg:px-2.5 ${on ? "text-(--ev-ink)" : "text-(--ev-faint) hover:text-(--ev-muted)"}`}
+                className={`inline-flex h-11 cursor-pointer items-center justify-center rounded-[8px] px-2 text-[12px] whitespace-nowrap transition-[color,transform,background-color] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ev-ink) @lg:h-8 @lg:px-2.5 ${on ? "text-(--ev-ink)" : "text-(--ev-faint) hover:text-(--ev-muted)"}`}
                 style={on ? { background: "var(--ev-raised)", boxShadow: "inset 0 0 0 1px var(--ev-line-strong)" } : undefined}
               >
                 {ENV_SHORT[env]}

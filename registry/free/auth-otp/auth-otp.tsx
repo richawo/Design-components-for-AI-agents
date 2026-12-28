@@ -149,7 +149,7 @@ const TICK_MS = 250;
 const PILL = { width: 188, height: 48 } as const;
 const CELL_RADIUS = 12;
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--otp-ink)]";
+const focusRing = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--otp-ink)]";
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                              */
@@ -1402,8 +1402,8 @@ export default function AuthOtpDemo(overrides: Partial<AuthOtpProps> = {}) {
   };
 
   const chip = light
-    ? "inline-flex h-9 items-center rounded-full px-3.5 uppercase text-[#3f3f46] shadow-[inset_0_0_0_1px_rgba(24,24,27,0.22)] transition-[background-color,transform] duration-150 hover:bg-black/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181b] active:scale-[0.97]"
-    : "inline-flex h-9 items-center rounded-full px-3.5 uppercase text-[#cfcfd4] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] transition-[background-color,transform] duration-150 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ededef] active:scale-[0.97]";
+    ? "inline-flex h-9 items-center rounded-full px-3.5 uppercase text-[#3f3f46] shadow-[inset_0_0_0_1px_rgba(24,24,27,0.22)] transition-[background-color,transform] duration-150 hover:bg-black/[0.05] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[#18181b] active:scale-[0.97]"
+    : "inline-flex h-9 items-center rounded-full px-3.5 uppercase text-[#cfcfd4] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] transition-[background-color,transform] duration-150 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[#ededef] active:scale-[0.97]";
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:py-16" style={{ background: light ? "#e9e9ec" : STAGE }}>

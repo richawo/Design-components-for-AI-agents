@@ -41,15 +41,6 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `screen-game-launcher` | Game Launcher | Library, continue playing, friends, downloads and store in one glass app |
-| `screen-game-companion` | Player Hub | Matches, build guides, stats by map and a coach's three things to fix |
-| `screen-live-ops` | Live Operations Desk | Players online, events calendar, offers, crashes and a kill switch for a studio |
-| `screen-tournament-desk` | Tournament Desk | Check-in, seeding, stations, disputes and a public bracket for organisers |
-| `screen-player-support` | Player Safety Desk | Reports with chat and replay evidence, fair penalties and appeals |
-| `landing-game-launch` | Game Launch Page | Trailer, wishlist, editions, system check and press kit for a new game |
-| `landing-esports-event` | Tournament Page | Schedule, teams, tickets and a live now-playing bar |
-| `stream-overlay-kit` | Stream Overlay | Alerts, goals, chat and a now-playing strip that stay out of the game's way |
-| `stream-watch-page` | Watch Party | Live video, chat that keeps its place, drops, predictions and clips |
 | `mobile-app-puzzle` | Puzzle Game App | A full React Native puzzle: map of levels, play, boosters, win and lives |
 | `mobile-app-card-battler` | Card Battler App | Deck, duel and collection as a native app, phone and tablet |
 | `mobile-app-game-companion` | Companion App | Party, voice, loadouts and drops on a phone while the console is on |
@@ -71,16 +62,11 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `health-appointment-finder` | Appointment Finder | Clinician, reason, place and time in one view, with the next free time always on top |
 | `health-symptom-check` | Symptom Check | Plain questions, a body to point at and clear advice on where to go |
-| `health-medication-plan` | Medication Plan | Today's doses, what a missed one means and when to reorder |
-| `health-lab-results` | Lab Results | Each result against its range and your past ones, in words first |
 | `health-patient-chart` | Patient Summary | Problems, allergies, medicines and the last visit on one page |
-| `health-vitals-monitor` | Vitals Monitor | Live traces, limits and alarms with who has seen them |
 | `health-care-timeline` | Care Timeline | Years of visits, tests and letters you can zoom through |
 | `health-intake-form` | Patient Intake | A long form made short: skips what is known and saves as you go |
 | `health-video-visit` | Video Visit | Waiting, meeting and what happens next, in one place |
-| `health-sleep-report` | Sleep Report | A night in stages, what helped and a week of nights behind it |
 | `health-meal-log` | Meal Log | Find, scan or repeat a meal and see the day balance |
 | `screen-clinic-desk` | Clinic Desk | The day's rooms, arrivals, notes and bills for a front desk |
 
@@ -88,14 +74,9 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `travel-flight-search` | Flight Search | Fares by day, stops and times on one line each, with what the price leaves out |
-| `travel-seat-map` | Seat Map | A real cabin with legroom, wings and groups kept together |
-| `travel-boarding-pass` | Boarding Pass | A pass that turns over, updates its gate and works offline |
 | `travel-stay-card` | Stay Card | Photos you flick, the full price, and what guests keep mentioning |
 | `travel-stay-gallery` | Stay Gallery | Rooms grouped on a floor plan rather than a pile of photos |
 | `travel-trip-planner` | Trip Planner | Days as columns, travel time between plans and a map that follows |
-| `travel-fare-calendar` | Fare Calendar | Two months of prices with the cheap weekend found for you |
-| `travel-disruption` | Disruption Helper | Your flight is cancelled: three ways on, held while you choose |
 | `travel-guest-picker` | Guests and Rooms | Adults, children with ages, rooms and rules that explain themselves |
 | `travel-map-explorer` | Map Explorer | Results and pins in step, clusters that open and search as you move |
 
@@ -103,40 +84,25 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `property-listing` | Property Listing | Photos, plan, costs each month and the street in one card that opens |
-| `property-floor-plan` | Floor Plan | Walk room to room, measure and place your sofa |
-| `property-mortgage` | Mortgage Calculator | What you can borrow, what it costs and what a rise would do |
 | `property-viewing-scheduler` | Viewing Scheduler | Slots for several people, travel between homes and reminders |
-| `property-compare` | Compare Homes | Three homes against what matters to you, weighted by you |
 | `property-tenant-portal` | Tenant Portal | Rent, repairs and documents with what happens next |
 | `property-maintenance` | Repair Request | Show it, say when and follow it to fixed |
-| `property-area-guide` | Area Guide | Schools, trains, noise and shops around one address |
 
 ## Learning
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `learn-lesson-player` | Lesson Player | Video, notes and quick checks on one line you can return to |
-| `learn-quiz` | Quiz | Six question kinds, hints, and an explanation that helps either way |
-| `learn-flashcards` | Flashcards | Turn, sort and see each card again when you are about to forget it |
-| `learn-course-path` | Course Path | Where you are, what is next and what you can skip |
 | `learn-code-exercise` | Code Exercise | Instructions, editor, tests and a hint that does not give it away |
 | `learn-gradebook` | Gradebook | Marks, missing work and comments, fast to fill by keyboard |
 | `learn-streak` | Learning Streak | Days kept, rests allowed and a goal that fits the week |
 | `learn-certificate` | Certificate | Earned, checked and shared, with a page anyone can verify |
-| `learn-language-drill` | Language Drill | Listen, order words, speak and hear the difference |
 | `learn-classroom` | Live Classroom | Stage, hands, groups and a board the class shares |
 
 ## Food and going out
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `food-menu` | Restaurant Menu | Dishes with diets and allergens that filter without hiding the rest |
-| `food-order-builder` | Build Your Order | Choices, extras and halves with the price and energy as you go |
-| `food-order-tracker` | Order Tracker | Kitchen, courier and door with a time that explains itself |
-| `food-recipe` | Recipe Cook Mode | Steps, timers and amounts that scale, readable from across the kitchen |
 | `food-table-booking` | Table Booking | Party, time and which table, with what to do when it is full |
-| `food-kitchen-display` | Kitchen Display | Tickets by station, times that warn and a bump that undoes |
 | `food-floor-plan` | Table Floor Plan | Tables that seat, join and turn, for a host stand |
 | `food-event-tickets` | Event Tickets | Sections, seats and fees shown from the start |
 
@@ -144,11 +110,6 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `ship-tracking` | Parcel Tracking | Where it is, when it comes and what you can change |
-| `ship-route-planner` | Route Planner | Stops you drag, time windows and what each change costs |
-| `ship-fleet-map` | Fleet Map | Vehicles, who is late and why, with the one to call first |
-| `ship-dock-schedule` | Dock Schedule | Doors by hour, trucks that slip and a plan that recovers |
-| `ship-warehouse-pick` | Pick List | The shortest walk, scan, short and swap |
 | `ship-label-maker` | Label Maker | Address, parcel and price to a printed label |
 | `ship-customs-form` | Customs Form | What, worth and where from, checked before it leaves |
 | `screen-dispatch` | Dispatch Desk | Jobs, drivers and the map, with the day replanned in one drag |
@@ -157,14 +118,6 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `card-hover-reveal` | Reveal Card | A picture and a line, with the detail that slides from under it |
-| `card-stack-swipe` | Card Stack | A deck to flick through with real throw and a way back |
-| `card-metric-story` | Story Metric | One number, why it moved and what to do about it |
-| `card-pricing-flip` | Two-sided Card | Front for the offer, back for the small print |
-| `button-split-action` | Split Button | A main action and its variants, remembering what you use |
-| `button-status-morph` | Button That Reports | Idle, working, done and failed in one shape |
-| `button-copy-field` | Copy Field | A value, a copy that confirms and formats to choose |
-| `button-group-fab` | Floating Actions | One button that opens into the five things you do here |
 | `overlay-popover-form` | Popover Form | Edit in place without losing what is behind |
 | `overlay-side-panel` | Side Panel | Stacks two deep, resizes and remembers |
 | `overlay-tour` | Guided Tour | Points at real things, waits for you to do them, and leaves when told |
@@ -183,9 +136,3 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 | `map-area-draw` | Draw an Area | Sketch a shape, move its points and read what is inside |
 | `timeline-company-story` | Company Timeline | Years you scroll, with the moments that mattered larger |
 | `profile-creator-page` | Creator Page | Links, shop, posts and tips on one page |
-| `ai-agent-builder` | Agent Builder | Goal, tools, limits and a test run beside it |
-| `ai-prompt-library` | Prompt Library | Saved prompts with blanks to fill and versions |
-| `ai-memory-manager` | Memory Manager | What the assistant remembers, where from, and forget |
-| `ai-video-generation` | Video Generation | Shots, takes and a timeline while they render |
-| `ai-usage-explain` | Usage Explained | What a run cost, step by step, and how to spend less |
-| `ai-eval-board` | Evaluation Board | Cases, scores and what got worse between two versions |

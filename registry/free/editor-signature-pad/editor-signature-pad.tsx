@@ -81,7 +81,7 @@ const PALETTE = {
   },
 } as const;
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--esp-ink)";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--esp-ink)";
 const PRESS = "active:scale-[0.97] active:duration-100 motion-reduce:active:scale-100";
 
 const VW = 640;

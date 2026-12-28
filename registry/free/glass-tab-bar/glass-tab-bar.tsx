@@ -359,6 +359,7 @@ class OpticsRenderer {
   private retired = false;
   /** Share of full resolution, lowered on graphics chips that can't keep up. */
   private quality = 1;
+  private warned = false;
   private pace = { sum: 0, frames: 0, before: 0, settled: false };
   private sceneSize = [0, 0];
   private uploaded: GlassSource | null = null;
@@ -579,7 +580,11 @@ class OpticsRenderer {
     const zoom = origin.width / width || 1;
     let count = 0;
     for (const { el, options } of this.panels) {
-      if (count === MAX_PANELS) break;
+      if (count === MAX_PANELS) {
+        if (!this.warned) console.warn(`A GlassStage draws ${MAX_PANELS} pieces of glass at once; the rest have none. Put small things on one pane instead.`);
+        this.warned = true;
+        break;
+      }
       const presence = typeof options.presence === "object" ? options.presence.get() : options.presence ?? 1;
       const r = el.getBoundingClientRect();
       if (presence <= 0.002 || r.width < 1 || r.height < 1) continue;
@@ -647,6 +652,30 @@ type GlassStageProps = {
 
 const css = (c: Rgb, alpha = 1) => `rgb(${c.join(" ")} / ${alpha})`;
 
+/** Your backdrop as a plain picture, for as long as the glass can't draw it: before its first frame, without WebGL, or on a machine too slow for it. */
+function PlainBackdrop({ source }: { source: GlassSource }) {
+  const hold = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = hold.current!, pen = canvas.getContext("2d");
+    let frame = 0, last = 0;
+    const draw = (now: number) => {
+      const still = source instanceof HTMLImageElement;
+      frame = requestAnimationFrame(draw);
+      if (now - last < (still ? 250 : 30)) return; // Thirty a second is plenty here, and kind to the machine that needed it.
+      last = now;
+      const [w, h] = source instanceof HTMLVideoElement ? [source.videoWidth, source.videoHeight] : still ? [source.naturalWidth, source.naturalHeight] : [source.width, source.height];
+      const { clientWidth: width, clientHeight: height } = canvas;
+      if (!pen || !w || !h || !width || !height) return;
+      if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+      const scale = Math.max(width / w, height / h);
+      try { pen.drawImage(source, (width - w * scale) / 2, (height - h * scale) / 2, w * scale, h * scale); } catch { /* Not ready yet. */ }
+    };
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [source]);
+  return <canvas ref={hold} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 size-full" />;
+}
+
 /** The scene, and the light that every `useGlass` element inside it bends. */
 function GlassStage({ children, palette = "graphite", day = false, seed = 0, source = null, fuse = 0, dispersion = 0.8, speed = 1, className = "", style }: GlassStageProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -706,6 +735,7 @@ function GlassStage({ children, palette = "graphite", day = false, seed = 0, sou
         className={`relative isolate overflow-hidden ${className}`}
         style={{ background: `radial-gradient(90% 70% at 24% 12%, ${css(colours.light, 0.85)}, transparent 60%), radial-gradient(110% 90% at 80% 95%, ${css(colours.body)}, ${css(colours.deep)} 78%)`, ...style }}
       >
+        {source && !ready && <PlainBackdrop source={source} />}
         <canvas ref={canvas} aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 size-full transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`} />
         {children}
       </div>

@@ -429,7 +429,7 @@ function StatusGlyph({ state, variants }: { state: GlyphState; variants: ReturnT
 
 const MICRO_TYPE = "font-mono text-[10.5px] uppercase tracking-[0.18em]";
 const MICRO = `${MICRO_TYPE} text-(--ac-faint)`;
-const FOCUS = "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ac-ink)";
+const FOCUS = "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ac-ink)";
 /** A horizontally scrolling block fades its right edge until the reader reaches the end, so cut text reads as more, not as a clip. */
 const FADE_RIGHT: CSSProperties = {
   maskImage: "linear-gradient(to right, #000 calc(100% - 24px), transparent)",

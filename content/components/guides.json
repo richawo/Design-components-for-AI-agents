@@ -7158,7 +7158,7 @@
     "avoidWhen": "Your readers mostly don't share a language, or the prize is worth cheating for. The answer has to reach the browser.",
     "integration": [
       "Pass `day` from your own clock so everyone gets the same word, and save the guesses from `onGuess` to hand back in `defaultGuesses`.",
-      "Give your own `words` and a strict `isWord` for your readers. Without `isWord`, made-up words that look real are allowed.",
+      "Give your own `words` for your readers. Guesses are checked against them and a built-in list of about 6,200 English words. For another language, pass `isWord` too.",
       "Save `stats` from `onFinish` and pass them in from the next day on, not the same one, or today is counted twice."
     ],
     "related": [
@@ -8066,6 +8066,801 @@
       "game-loading-screen",
       "game-save-slots",
       "game-shop"
+    ],
+    "updated": "2026-12-28"
+  },
+  "food-recipe": {
+    "useWhen": "People cook from the screen: recipe apps, meal kits and cookery courses. It suits recipes where two things cook at once and households that aren't the size the recipe was written for.",
+    "avoidWhen": "Readers are browsing or planning a shop. Give them the whole recipe on one page and open this when they start cooking.",
+    "integration": [
+      "Write ingredient ids into the step text, {eggs} for the amount and the name. Give things that are counted a weight, so that half of one can be weighed.",
+      "Save the step and the timers from onStepChange and onTimersChange. Timers carry the time they end, so they are right after a reload.",
+      "Browsers only allow sound after a press, and a page in the background may be slowed. Send a notification as well if a missed timer matters."
+    ],
+    "related": [
+      "glass-timer",
+      "glass-stepper",
+      "food-order-builder"
+    ],
+    "updated": "2026-12-28"
+  },
+  "food-menu": {
+    "useWhen": "Guests choose at the table or before they come, and some can't eat everything. It suits short menus where the kitchen is willing to change a dish.",
+    "avoidWhen": "The menu has sixty dishes, or the kitchen changes nothing. Use a plain list with the allergens written out.",
+    "integration": [
+      "Break each dish into the parts the kitchen really plates, with allergens for each. Mark a part as optional only if the kitchen has agreed to leave it off.",
+      "Pass soldOut from the kitchen as it happens. A dish that somebody had already chosen is pointed out on the card for the waiter.",
+      "Write your own promise about traces with whoever is responsible for food safety. The menu never says that a dish is free from something."
+    ],
+    "related": [
+      "food-order-builder",
+      "food-recipe",
+      "cart-drawer"
+    ],
+    "updated": "2026-12-28"
+  },
+  "food-order-builder": {
+    "useWhen": "People put together one thing from many choices and should see it change: pizza, and with your own drawings bowls, burgers or cakes. Strong where halves, sizes and stock change the price.",
+    "avoidWhen": "Each item is ordered as it stands, or there are only one or two options. A menu with a short sheet of choices is quicker.",
+    "integration": [
+      "Pass soldOut from live stock. It can change while somebody is choosing, and the order waits until they have picked something else.",
+      "Give each size a rate for toppings and set halves to false where the kitchen can’t split it. Prices are worked out half by half and rounded to the penny.",
+      "Return a promise from onOrder and reject it when payment or the kitchen refuses. Check the price again on your server."
+    ],
+    "related": [
+      "cart-drawer",
+      "glass-pay-sheet",
+      "glass-stepper"
+    ],
+    "updated": "2026-12-28"
+  },
+  "food-order-tracker": {
+    "useWhen": "People wait for one delivery within the hour and want to know when, and why it changed: takeaways, groceries, flowers. It is at its best when things go wrong.",
+    "avoidWhen": "A parcel takes days, or people follow many orders at once. Use a list with dates, or a map when the exact place matters.",
+    "integration": [
+      "Keep promisedAt as it was when the order was placed. Change arrivesAt and pass a delay with its reason, and the street and the time follow.",
+      "Say where the time was lost, kitchen or road. For the road, pass when the courier reaches that point. Write why as one full sentence.",
+      "Return promises from onHandover, onCancel and onNote. Reject them when they fail, so that nobody thinks the courier knows."
+    ],
+    "related": [
+      "glass-map-sheet",
+      "food-order-builder",
+      "food-recipe"
+    ],
+    "updated": "2026-12-28"
+  },
+  "food-kitchen-display": {
+    "useWhen": "A kitchen works from screens: restaurants with a line, dark kitchens and canteens. It is built for touch, a bump bar and being read from two metres away.",
+    "avoidWhen": "A small café makes one thing at a time, or guests are meant to see it. A printed ticket or a simple ready board is enough.",
+    "integration": [
+      "Give every item its station and honest cooking time, and every ticket the moment it is wanted. The starting times follow from that.",
+      "Keep progress on your server and pass it to every screen, so that a line bumped on the grill shows as ready at the pass.",
+      "When a table changes something, set changedAt and mark the items. Leave removed items in the list as gone, so that a cook who has started them is told to stop."
+    ],
+    "related": [
+      "food-order-tracker",
+      "food-menu",
+      "food-recipe"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-lab-results": {
+    "useWhen": "Use this where people read their own test results: a patient portal, a clinic's app or a health check service.",
+    "avoidWhen": "Avoid it for a laboratory's own worklist, where staff scan hundreds of samples by number.",
+    "integration": [
+      "Keep every value in one unit and describe the others with a factor and an offset. Marks then stay put when the units change.",
+      "Pass null for a test that couldn't be run, with the reason and the times for a new sample.",
+      "Have a clinician agree the words in means and in the note before they are shown, and set urgent to the number that works where your readers live."
+    ],
+    "related": [
+      "chart-box-distribution",
+      "saas-customer-health",
+      "glass-gauge"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-medication-plan": {
+    "useWhen": "Use this in a patient, pharmacy or carer's app, for somebody who takes several medicines at set hours.",
+    "avoidWhen": "Avoid it for hospital rounds, where a nurse checks many patients against a chart.",
+    "integration": [
+      "Let a pharmacist set late, apart, beforeFood and the limits. The piece follows the rules it is given and never makes its own.",
+      "Give taken for the last 24 hours, not only today, so the rolling limit counts last night's tablets.",
+      "Set urgent and pharmacist.closed for the reader's country."
+    ],
+    "related": [
+      "health-lab-results",
+      "glass-switch",
+      "ship-route-planner"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-vitals-monitor": {
+    "useWhen": "Use this for a nurses' station, a virtual ward or a training screen, where several people's readings are watched at once and somebody has to go.",
+    "avoidWhen": "Avoid it as the only alarm at a bedside. It is a view of your certified monitors, not a replacement for them.",
+    "integration": [
+      "Send new readings through beds as they arrive, and give read to draw your own signal instead of the modelled one.",
+      "Store what onSeen, onHelp and onLimits report, so every other screen on the ward shows the same names.",
+      "Set each bed's limits and holdOff from the patient's own plan before the board is shown."
+    ],
+    "related": [
+      "devtools-incident-timeline",
+      "glass-gauge",
+      "saas-customer-health"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-sleep-report": {
+    "useWhen": "Use this in a sleep, wellbeing or wearable app, where somebody looks at last night in the morning and wonders what helped.",
+    "avoidWhen": "Avoid it for a sleep clinic's own readings, which need every channel and an expert's marks.",
+    "integration": [
+      "Send each night as stages with minutes, and set lost when the recording ends early. The piece leaves those nights out of every average that needs the whole night.",
+      "Save what onGotUp reports apart from what was measured, so the two are never mixed.",
+      "Write yes and no for each habit as the end of a sentence, in the reader's language."
+    ],
+    "related": [
+      "glass-gauge",
+      "chart-streamgraph",
+      "health-lab-results"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-appointment-finder": {
+    "useWhen": "Use this for a surgery, clinic, dentist or physio, where people care about who, where and how soon.",
+    "avoidWhen": "Avoid it where every appointment needs a referral or a phone assessment first.",
+    "integration": [
+      "Mark a reason urgent and give it the words your clinicians agreed. It then replaces every free time.",
+      "Reject onBook when a time has gone. The finder says so and offers the next one.",
+      "When a time comes free for the waiting list, add it to slots and pass its id as offer."
+    ],
+    "related": [
+      "health-medication-plan",
+      "date-range-calendar",
+      "health-lab-results"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-flashcards": {
+    "useWhen": "Use this when people have facts to keep for months, such as words, names, signs or doses.",
+    "avoidWhen": "Avoid it for teaching something for the first time, or for skills that need doing and not recalling.",
+    "integration": [
+      "Store the memory that onReview gives you with each card, and pass it back next time. The schedule is FSRS-6 and needs nothing else.",
+      "Pass now from your server, so a wrong clock on someone’s device can’t move their cards.",
+      "Keep one fact on a card. If a card is forgotten again and again, split it in two."
+    ],
+    "related": [
+      "learn-quiz",
+      "learn-language-drill",
+      "learn-lesson-player"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-quiz": {
+    "useWhen": "Use this after a lesson, when the reasons matter as much as the score.",
+    "avoidWhen": "Avoid it for an exam that counts. The answers are in the page, so anyone who looks can find them.",
+    "integration": [
+      "Write why for someone who got it wrong. It’s shown either way, and it’s the part people learn from.",
+      "Give a number question two margins: within counts as right and near as nearly. Match them to how well it can be known.",
+      "Save onCheck as each answer is marked, so someone who leaves half way keeps what they did."
+    ],
+    "related": [
+      "learn-lesson-player",
+      "learn-flashcards",
+      "learn-course-path"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-course-path": {
+    "useWhen": "Use this for a course where people can choose their order, skip parts, or show they know something already.",
+    "avoidWhen": "Avoid it for a course with one fixed order. A plain list is quicker to read.",
+    "integration": [
+      "Put only real needs in needs. Use from for a line that suggests an order without closing anything.",
+      "Leave out at and tall, and each stop finds its own place. The coast grows round whatever you pass.",
+      "Add two or three questions as check wherever people may know the lesson already."
+    ],
+    "related": [
+      "learn-lesson-player",
+      "learn-quiz",
+      "learn-flashcards"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-lesson-player": {
+    "useWhen": "Use this for a lesson of a few minutes that people stop, leave and come back to.",
+    "avoidWhen": "Avoid it for live classes, and for films people watch for pleasure without taking notes.",
+    "integration": [
+      "Pass video for a film, or scene to draw the lesson yourself. A scene is given a time and draws that moment, so it can be moved to any point.",
+      "Save the time from onProgress and give it back as resume with its date. It goes on from the start of the sentence.",
+      "Write cues for every sentence. They are the captions, the transcript and the places to begin again."
+    ],
+    "related": [
+      "learn-quiz",
+      "learn-course-path",
+      "learn-flashcards"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-language-drill": {
+    "useWhen": "Use this for short practice in a real situation, with listening, word order and speaking together.",
+    "avoidWhen": "Avoid it where speech has to be scored. It never grades an accent, because a browser can’t measure one.",
+    "integration": [
+      "List every order a native speaker would accept in right. One that is missing tells someone they are wrong when they aren’t.",
+      "Pass audio with clips by a native speaker. The browser’s own voice is a good second, and some devices have none.",
+      "Recordings stay in the page and are never sent. If you add an upload, say so before the button is pressed."
+    ],
+    "related": [
+      "learn-flashcards",
+      "learn-quiz",
+      "learn-lesson-player"
+    ],
+    "updated": "2026-12-28"
+  },
+  "stream-overlay-kit": {
+    "useWhen": "Use this as a browser source in broadcast software, or over a video player that you control.",
+    "avoidWhen": "Avoid it for the page people watch on. Viewers need chat they can scroll and reply to, which an overlay is not.",
+    "integration": [
+      "Add to the end of alerts and messages as they arrive, and keep ids stable. Each alert is shown once.",
+      "Pass the goal with every gift already counted. The kit holds back what an alert adds until its coin lands.",
+      "Leave controls off in the broadcast. Open the same page with controls on to arrange it, and save what onLayout gives you."
+    ],
+    "related": [
+      "game-vitals",
+      "game-friends",
+      "screen-team-chat"
+    ],
+    "updated": "2026-12-28"
+  },
+  "stream-watch-page": {
+    "useWhen": "Use this for live events where people talk while they watch, such as a race, a match or a launch.",
+    "avoidWhen": "Avoid it for recorded video on its own. Without anything live, the chat and predictions have nothing to do.",
+    "integration": [
+      "Pass a video URL that allows cross-origin reading. The glass and the clip strip both need its frames.",
+      "Return promises from onSend, onPredict, onClaim and onClip. Each one shows what happened if it fails, and takes nothing.",
+      "Count watched minutes on your server. The page only shows them."
+    ],
+    "related": [
+      "stream-overlay-kit",
+      "screen-team-chat",
+      "game-bracket"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ship-tracking": {
+    "useWhen": "Customers follow one parcel and may change the day or the place, and you want an honest page when it is late.",
+    "avoidWhen": "Staff follow many parcels at once, or there is nothing to change. Use a table for that.",
+    "integration": [
+      "Give scans and times in the parcel's own time zone. The stuck state follows from now and quietAfter, you don't set it.",
+      "Connect onChange to your carrier and shop: resend and refund are promises to the customer, so only offer the component where you can keep them.",
+      "Names of neighbours are personal data. Show only those the customer has entered."
+    ],
+    "related": [
+      "ship-route-planner",
+      "ship-fleet-map",
+      "food-order-builder"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ship-route-planner": {
+    "useWhen": "Someone plans or repairs a van's day by hand: deliveries, engineers, home visits, up to about twenty stops.",
+    "avoidWhen": "You need hundreds of stops shared out over many vans. Let a routing service do that, and use this to adjust one van's result.",
+    "integration": [
+      "Give map your own junctions and roads. For real streets, take the legs from your routing service and keep the same shape: junctions with distances and speeds.",
+      "The working day and break rules are props. The ones in the demo are examples, so set those that apply to your drivers.",
+      "onAsk may be asynchronous. Send the customer a message, then return true or false when they answer."
+    ],
+    "related": [
+      "glass-map-sheet",
+      "saas-report-scheduler",
+      "commerce-backorder-allocation"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ship-fleet-map": {
+    "useWhen": "A dispatcher watches up to about twenty vehicles with promised times and has to decide which one needs a person first.",
+    "avoidWhen": "You only need dots on a street map, or you follow hundreds of vehicles. Use a map library with clustering for those.",
+    "integration": [
+      "Give each vehicle the stretch of road it last reported from, as two neighbouring junctions and a part between 0 and 1, and the minute it was seen. Send new vehicles with a new key when you want to start from fresh positions.",
+      "The calls, messages and hand-overs are yours to carry out: connect onAct to your phone system and planning. The card records what the dispatcher says happened.",
+      "Set quietAfter to your own rule for people who work alone, and connect the alarm event to your real procedure."
+    ],
+    "related": [
+      "ship-route-planner",
+      "glass-map-sheet",
+      "devtools-incident-timeline"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ship-dock-schedule": {
+    "useWhen": "A warehouse books trucks onto doors by the hour, and someone has to repair the day when one is late or a door fails.",
+    "avoidWhen": "You only show bookings and nobody changes them, or you plan by the week. A plain table or calendar is quicker to read there.",
+    "integration": [
+      "Keep now up to date from your own clock. Loads that have started stay where they are.",
+      "When a truck's expected time changes, send a new ready time in loads: the panel then opens with plans on its own.",
+      "The rules are yours: set clear, teams, opening hours and the waiting fee. dockRefusal and dockOptions are exported, so a server can check the same plan."
+    ],
+    "related": [
+      "ship-route-planner",
+      "ship-fleet-map",
+      "screen-calendar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ship-warehouse-pick": {
+    "useWhen": "Pickers walk a hall with a handheld or a trolley tablet and fill one or more totes.",
+    "avoidWhen": "Goods come to the picker, or a voice system leads the round. The walk and the plan have no job there.",
+    "integration": [
+      "Places are written as aisle, bay and level, like B-07-3. Give the floor in metres so the walk is right.",
+      "A scanner that types its code and ends with Enter works at once. For a camera or a native scanner, call the same check by sending those keys, or open it with defaultScan.",
+      "Connect onRecount to your stock count list, and onPick to the order. Send fresh shelves before a round starts, because the ways on depend on them."
+    ],
+    "related": [
+      "mobile-code-scanner",
+      "ship-dock-schedule",
+      "ship-route-planner"
+    ],
+    "updated": "2026-12-28"
+  },
+  "screen-game-launcher": {
+    "useWhen": "Use this for the app that sits in front of your games, whether that is a studio's own launcher or a front end for a shared library.",
+    "avoidWhen": "Avoid it for the menu inside a single game. A main menu is quicker to read and easier to steer.",
+    "integration": [
+      "Hold the library, the download queue and the free space yourself, and pass them in. The launcher asks through callbacks and never moves a download on its own.",
+      "Return a promise from onPlay. The launcher waits until it resolves, and shows your error message if it fails.",
+      "Set cover to use your own art. Keep art as well, because its world fills the room behind the glass."
+    ],
+    "related": [
+      "game-main-menu",
+      "game-friends",
+      "game-download-queue"
+    ],
+    "updated": "2026-12-28"
+  },
+  "landing-game-launch": {
+    "useWhen": "Use this for the page that announces a game, from the first trailer to launch day, when the look of the world is the main thing you have to show.",
+    "avoidWhen": "Avoid it for a shop with many games, or for updates to one that is already out. A list or patch notes serve those better.",
+    "integration": [
+      "Pass the address of your film as trailer and give each scene its at time. The page then plays it behind everything, with sound and the same controls.",
+      "Return a promise from onWish, onReserve and onRemind. If one fails, the page puts things back and says so.",
+      "Replace the letters with something visitors can decide in your own game, or set letters to null. Set the levels in system from your real test machines."
+    ],
+    "related": [
+      "landing-glass-commerce",
+      "game-main-menu",
+      "game-patch-notes"
+    ],
+    "updated": "2026-12-28"
+  },
+  "landing-esports-event": {
+    "useWhen": "Use this for an event with matches at set times that people will watch from more than one country.",
+    "avoidWhen": "Avoid it for a season that runs for months. The schedule is drawn for a few evenings, not a calendar.",
+    "integration": [
+      "Give every match an ISO start with an offset, and the hall an IANA time zone. The page works out everybody else's time.",
+      "Update score, state and note on a match as it is played. The bar, the schedule and the big screen all follow.",
+      "Return a promise from onTickets and check the total on your server. The page shows a held ticket only once it resolves."
+    ],
+    "related": [
+      "game-bracket",
+      "stream-watch-page",
+      "landing-game-launch"
+    ],
+    "updated": "2026-12-28"
+  },
+  "screen-game-companion": {
+    "useWhen": "Use this for the app that goes with a game: seeing who is around, sorting out tonight and changing kit from the sofa.",
+    "avoidWhen": "Avoid it inside the game itself. A clan hall or a lobby is quicker there, and nobody wants a second menu.",
+    "integration": [
+      "Give each person the times they are free, as ISO ranges. Who can come, who could stand in and what the raid is short of are all worked out from those.",
+      "Return a promise from onSuggest, then change the raid prop when the leader agrees. Until then the app says it hasn’t moved.",
+      "onBuy only runs after six seconds, once the player can no longer undo it. Take the price from the purse there."
+    ],
+    "related": [
+      "game-clan-hall",
+      "game-friends",
+      "game-shop"
+    ],
+    "updated": "2026-12-28"
+  },
+  "screen-live-ops": {
+    "useWhen": "Use this for a live game with events in several regions, on the screen of whoever is on duty.",
+    "avoidWhen": "Avoid it as a general server dashboard. It is about one event and whether people can get in.",
+    "integration": [
+      "Send one entry a minute for each region with how many tried to get in and how many did. The red gap is the difference.",
+      "Give a fault’s fix honest minutes. The hatched bar and the warning that a start is too soon are both worked out from them.",
+      "Have your translators write the draft function. The screen fills in the times, in each region’s own time zone."
+    ],
+    "related": [
+      "devtools-incident-timeline",
+      "screen-agent-operations",
+      "diagram-region-failover"
+    ],
+    "updated": "2026-12-28"
+  },
+  "screen-tournament-desk": {
+    "useWhen": "Use this to run a tournament in a room, on the laptop at the desk or a tablet in hand.",
+    "avoidWhen": "Avoid it for people watching. They want the bracket and a stream, not the queue.",
+    "integration": [
+      "Point a seat at another match with winnerOf and the names, the queue and the time of the final fill themselves in.",
+      "Send the two pictures of a disputed game with what each one shows: which game, when, and the score. The differences are found for you.",
+      "Keep left up to date while a match is played. The time of the final is only as good as that number."
+    ],
+    "related": [
+      "screen-live-ops",
+      "landing-esports-event",
+      "screen-calendar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "screen-player-support": {
+    "useWhen": "Use this where a person decides what happens after a player reports another, and both have to hear about it.",
+    "avoidWhen": "Avoid it for spam and bots that a rule can remove. It is slow on purpose.",
+    "integration": [
+      "Send the lines around the report as well as the ones in it, and mark the ones in it with sent. The screen works out what was left out.",
+      "Write a cover for anything ugly before it gets here, in words that are safe to read. Without one, a line is shown.",
+      "Choose the past decisions by what the person did, not by who they are. The dots are only as fair as that choice."
+    ],
+    "related": [
+      "screen-shared-inbox",
+      "stream-watch-page",
+      "screen-tournament-desk"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ai-agent-builder": {
+    "useWhen": "People set up their own agents and have to decide what one may use, spend and do alone. It works best when you keep the steps of a test run, with what each one cost and needed.",
+    "avoidWhen": "The agent is yours and its limits are fixed, or nobody will run a test. A page of settings is simpler, and there is nothing to compare with.",
+    "integration": [
+      "Store every test step with its cost in whole thousandths, its time, the steps it needs and any step it owes. The replay is worked out from those four.",
+      "Enforce the same rules on your server. The component shows what a limit would have done, and your runner is what stops the agent.",
+      "Give each tool the words a goal would use for it, so that somebody who asks for refunds with refunds switched off is told before the test."
+    ],
+    "related": [
+      "agents-budget-guard",
+      "agent-run-trace",
+      "agent-approval-gate"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ai-prompt-library": {
+    "useWhen": "A team writes the same kinds of prompt again and again, changes them over time and needs to know which wording works. It suits support desks, agencies and shops as much as developers.",
+    "avoidWhen": "Prompts live in your code and are reviewed there, or everybody writes something new each time. A list of suggestions in the composer is enough.",
+    "integration": [
+      "Save the whole library from onChange. Versions are only ever added, so an older client can't wipe out a newer wording.",
+      "Send the version id along with onUse, count how often the answer is kept, and pass both numbers back. The comparison stays quiet until there are enough uses.",
+      "Name blanks the way people speak. The name is the field's label, its hint while it is empty, and what the sentence says is missing."
+    ],
+    "related": [
+      "ai-composer-minimal",
+      "editor-version-restore",
+      "input-ai-prompt"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ai-memory-manager": {
+    "useWhen": "An assistant remembers people between conversations, and they should be able to see, correct and remove what it holds. It suits a few dozen memories that each read as a sentence.",
+    "avoidWhen": "You store hundreds of records or raw facts from other systems. That needs a table with search, and a data export.",
+    "integration": [
+      "Store the quote and the conversation with every memory when it is made. They can't be found again afterwards, and they are what makes a guess easy to judge.",
+      "Log what a memory changed in an answer, in one sentence, and pass it as did. Keep the plain uses as dates only.",
+      "Let onForget reject when your server can't delete, and set backupDays to what your backups really do. The page repeats both to the person."
+    ],
+    "related": [
+      "ai-context-budget",
+      "ai-side-panel",
+      "ai-citations-inline"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ai-video-generation": {
+    "useWhen": "People build a short film or an advert out of several generated clips, and rendering takes minutes and costs money. It works best with three to eight shots.",
+    "avoidWhen": "You generate one clip at a time, or people need to cut inside clips, add sound or layer tracks. The first needs a simpler page, the second a video editor.",
+    "integration": [
+      "Keep the shots on your server and pass a new list as rendering moves on. A page that is closed and opened again then shows the same film.",
+      "Give every finished take a src and about four frames for the timeline. For the shots that are missing, pass sketch, or they stay black.",
+      "Fill in seen for each take from your own check, with a word and a colour. Without it the lanes stay empty and nothing is compared."
+    ],
+    "related": [
+      "ai-image-generation",
+      "glass-video-controls",
+      "ai-answer-compare"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ai-usage-explain": {
+    "useWhen": "People pay for what an AI run uses and ask why it cost that much. It suits one run or one task with up to about fifteen steps.",
+    "avoidWhen": "You bill a flat price, or people need trends over weeks and teams. Show a limit or a chart over time.",
+    "integration": [
+      "Pass counts and rates, not amounts. The page does the sums in whole numbers, so parts and totals always agree.",
+      "Write each saving as a function on one part. They run in the order you list them, and overlaps work themselves out.",
+      "Tell reading again apart from reading new when you record usage. Most providers report cached and uncached tokens, but repeats without a cache you have to count yourself."
+    ],
+    "related": [
+      "usage-meter-tokens",
+      "ai-context-budget",
+      "agents-budget-guard"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ai-eval-board": {
+    "useWhen": "Somebody has to decide whether a new prompt or model goes out, and you run the same questions through both. It reads best with 15 to 60 cases in up to five groups.",
+    "avoidWhen": "You compare more than two versions, or run thousands of cases. Show a table of versions first, and open this for the two that matter.",
+    "integration": [
+      "Ask every question at least three times with each version and pass all the scores. With one run a case can't be told from chance, and its arrow stays grey.",
+      "Mark the groups that mustn't get worse as guarded. They decide the headline before the average does.",
+      "The ranges assume that your cases are a fair sample of real questions. Pick them from real use, and say so where people see the board."
+    ],
+    "related": [
+      "ai-answer-compare",
+      "devtools-release-compare",
+      "agent-run-trace"
+    ],
+    "updated": "2026-12-28"
+  },
+  "property-floor-plan": {
+    "useWhen": "Someone is deciding on a home and wants to know more than its floor area: how the rooms join up, when the sun comes in, and whether what they own will fit and get in. Property sites, new developments, lettings, removals and furniture shops.",
+    "avoidWhen": "You only have a picture of a plan. The component needs the rooms, doors and windows as measurements. For planning a whole room of furniture, use a room planner.",
+    "integration": [
+      "Give each room its size from plaster to plaster in centimetres, and each door the width that is left when it stands open. That second figure decides whether a sofa gets in.",
+      "Pass the latitude and which way north is on the plan, or the sun will be wrong. Give windows the height of their sill and head.",
+      "Listen to onVerdict to keep what people tried. A sofa that didn't fit is worth a word from the agent before the viewing."
+    ],
+    "related": [
+      "glass-map-sheet",
+      "game-minimap",
+      "glass-gauge"
+    ],
+    "updated": "2026-12-28"
+  },
+  "property-listing": {
+    "useWhen": "You're selling or letting single homes and want one card that answers what's inside, how it fits together, what it costs each month and what's next door.",
+    "avoidWhen": "You have a long list of homes to skim. Use compact rows there and open this card from one of them.",
+    "integration": [
+      "Pass prices oldest first with their dates. The card works out the cut and what it takes off each month.",
+      "Give each room its place behind the front, from 0 to 1, and its place on the plan in metres. Pass photos by room id when you have them.",
+      "Change loan and costs to figures that hold where you are, and keep calling them an example."
+    ],
+    "related": [
+      "property-floor-plan",
+      "property-mortgage",
+      "property-compare"
+    ],
+    "updated": "2026-12-28"
+  },
+  "property-mortgage": {
+    "useWhen": "People are looking at a home and need to know whether they can have it: listings, estate agents, lenders, brokers and first home guides.",
+    "avoidWhen": "You need a formal quote or an application. This shows what the figures would mean under rules you give it. It doesn't check credit or outgoings.",
+    "integration": [
+      "Pass your own rules with current rates, and say in the note where they came from and on what day. The ones in the file are examples.",
+      "Keep the figures from onChange with the home somebody is looking at, so that a listing can show their month and not an average one.",
+      "repayment, mortgageYears and purchaseTax are exported. Use them for the monthly cost anywhere else, so that two pages never disagree."
+    ],
+    "related": [
+      "property-floor-plan",
+      "pricing-usage-calculator",
+      "billing-plan-change"
+    ],
+    "updated": "2026-12-28"
+  },
+  "property-compare": {
+    "useWhen": "Somebody has a shortlist and can't decide. Homes first, but the same table suits any choice of two to four things that people weigh differently, such as schools, venues or cars.",
+    "avoidWhen": "There are more than four things to compare, or only one fact decides it. Use a list that sorts by that fact.",
+    "integration": [
+      "You decide how good a fact is, from 0 to 1, because only you know what 34 minutes is worth in your town. Keep that rule in one place and show the fact itself in words.",
+      "Pass null when you don't know. Don't pass 0.5. The range is what tells people to ask.",
+      "Send onAsk to the agent and put the reply back in as a fact. Keep the weights from onChange with the account, so the next home joins the same table."
+    ],
+    "related": [
+      "property-mortgage",
+      "property-floor-plan",
+      "features-compare-lenses"
+    ],
+    "updated": "2026-12-28"
+  },
+  "property-area-guide": {
+    "useWhen": "Someone is choosing a home and needs to know what the area is like at the hours they haven't visited: early, late, at the school run.",
+    "avoidWhen": "You need a street map with directions, or you only have one fact about the area. Use a line of text for that.",
+    "integration": [
+      "Pass noise, trains, schools and shops from your own data. Each noise needs its distance in metres and its loudness 10 metres away.",
+      "Describe the model in town: streets as lines, named buildings as blocks. Houses are placed along the streets for you.",
+      "Keep hour and view in your own state if you want a link to open at 6:00. Change the note so that it says how your figures were made."
+    ],
+    "related": [
+      "property-floor-plan",
+      "property-compare",
+      "property-mortgage"
+    ],
+    "updated": "2026-12-28"
+  },
+  "travel-seat-map": {
+    "useWhen": "People choose seats together: a flight, a coach, a ferry or a train, with groups, children, exits and different legroom.",
+    "avoidWhen": "Seats are numbered in a hall with thousands of places, or everyone is given a seat anyway. A list of zones is quicker there.",
+    "integration": [
+      "Describe the cabin once: letters split at the aisles, each row with its real pitch in centimetres, its kind, and whether it is an exit row. The drawing, the legroom and the suggestions all come from it.",
+      "Keep `taken` live from your seat service. When it includes a seat your group had chosen, the component asks that person to move and offers the smallest move that keeps children beside a grown-up.",
+      "Return a promise from `onConfirm` and reject with a message in plain words if a seat can't be held. Pass your airline's own ages and reasons in `rules`: the defaults are examples."
+    ],
+    "related": [
+      "glass-map-sheet",
+      "map-price-split",
+      "pricing-seat-simulator"
+    ],
+    "updated": "2026-12-28"
+  },
+  "travel-boarding-pass": {
+    "useWhen": "Somebody has a ticket to be scanned and a place to reach in time: a flight, a night train, a ferry or a large venue with numbered doors.",
+    "avoidWhen": "The ticket is only kept for later. A list or a wallet stack is better until the day of travel.",
+    "integration": [
+      "Pass `code` exactly as your airline or operator issues it. It is drawn as a real Aztec symbol, so test it once on your own readers before you go live.",
+      "Give `places` in metres along the building and keep `position` fresh from your indoor positioning. Leave `position` out if you don't have it: the gate and the closing time still show, and no walking time is promised.",
+      "Set `offline` and `updated` from your own connection state, and keep the pass in local storage. The code never needs a signal, but the gate does, and the pass says how old it is."
+    ],
+    "related": [
+      "travel-seat-map",
+      "mobile-wallet-stack",
+      "cards-event-ticket"
+    ],
+    "updated": "2026-12-28"
+  },
+  "travel-flight-search": {
+    "useWhen": "People compare journeys that cross time zones and whose prices leave things out: flights, long-distance trains or ferries with cabins.",
+    "avoidWhen": "Every option leaves and lands on the same day in one time zone and costs the same whatever you bring. A short list of times is quicker to read.",
+    "integration": [
+      "Say what each extra costs in `adds`: 0 when it is in the fare, an amount when it can be bought, and null when it can't be had. The order, the sum and the line about what is left out all come from it.",
+      "Pass ISO times with their offsets and an IANA time zone for each place. The two strips of sky, the weekday it lands and how late it will feel are worked out from those.",
+      "Check the price again in `onChoose`. If it has moved, resolve with the new fare: the difference is shown and nothing is taken until they agree."
+    ],
+    "related": [
+      "travel-fare-calendar",
+      "travel-seat-map",
+      "date-timezone-overlap"
+    ],
+    "updated": "2026-12-28"
+  },
+  "travel-fare-calendar": {
+    "useWhen": "People can move their days and the price depends on them: flights, ferries, sleeper trains or cabins, where the return also changes what the way out costs.",
+    "avoidWhen": "The days are fixed, or the price is the same whatever the day. A plain date range picker is faster.",
+    "integration": [
+      "Give `outFare` and `backFare` as plain lookups into fares you have already fetched. They are asked for every day on every change, so they must answer at once and must keep the same identity between renders.",
+      "Pass the other day through: `outFare(day, back)` is where a return that changes the way out comes from. Return null for days when nothing flies.",
+      "Change `shapes` to the trips your customers take, each with the weekdays it may start on and how many nights."
+    ],
+    "related": [
+      "travel-flight-search",
+      "date-range-calendar",
+      "calendar-week-canvas"
+    ],
+    "updated": "2026-12-28"
+  },
+  "travel-disruption": {
+    "useWhen": "A journey can't go ahead and people need a way on: a cancelled flight, a missed connection, a train that stops short, a ferry that won't sail.",
+    "avoidWhen": "The delay is short and nobody has to choose anything. A line in the trip itself is calmer than a whole page.",
+    "integration": [
+      "Hold the ways on in your own system before you show the page, and pass the real end of that hold in `heldUntil`. The promise on the screen is only as good as the hold behind it.",
+      "Give every step an ISO time with its offset and the time zone of the place. The sky in each picture, the day changes and how long before `needBy` it arrives are all worked out from those.",
+      "Write `rights` yourself for the country the journey starts in, and have it checked. The component states no entitlement and the text in the demo is only a sample."
+    ],
+    "related": [
+      "travel-boarding-pass",
+      "mobile-trip-itinerary",
+      "date-timezone-overlap"
+    ],
+    "updated": "2026-12-28"
+  },
+  "button-split-action": {
+    "useWhen": "Use this when one action has a few close variants, such as send, send and archive or send on Monday, and each person tends to have a favourite.",
+    "avoidWhen": "Avoid it when the choices are unrelated or equally likely. Separate buttons or a plain menu are easier to read.",
+    "integration": [
+      "Set storageKey to a name for this place, so the favourite survives a reload without following people to other screens.",
+      "Set leads to false on anything that can't be undone. It stays in the menu and never becomes the main action.",
+      "Return a promise from onRun. The button waits for it, and shows the message of an Error you throw."
+    ],
+    "related": [
+      "button-shimmer-track",
+      "glass-action-menu",
+      "button-hold-confirm"
+    ],
+    "updated": "2026-12-28"
+  },
+  "button-status-morph": {
+    "useWhen": "Use this for work that takes from half a second to a few minutes and belongs to one press, such as publishing, uploading or exporting.",
+    "avoidWhen": "Avoid it when people will leave the page before it ends, or start several at once. A list of jobs or a message at the edge serves them better.",
+    "integration": [
+      "Report a number only when you have one. Without it the bar walks to and fro and makes no promise.",
+      "Read from in onPress to carry on where the last attempt stopped, if your upload can resume.",
+      "List every other phrase you will report in reserve. The button is then wide enough from the start."
+    ],
+    "related": [
+      "button-shimmer-track",
+      "button-hold-confirm",
+      "glass-toast"
+    ],
+    "updated": "2026-12-28"
+  },
+  "button-copy-field": {
+    "useWhen": "Use this wherever people carry a value somewhere else: keys, webhook addresses, share links, bank details or an address that is needed in several forms.",
+    "avoidWhen": "Avoid it for long documents or code with many lines. A code block with its own copy button reads better there.",
+    "integration": [
+      "Put the exact text in each format's value, line breaks included. The menu shows it the way it will be pasted.",
+      "Pass write in a desktop shell or web view, and reject when it fails. The field then selects the text and explains the keys.",
+      "Use onCopied and not a click handler to count copies. It runs only when the text has really been taken."
+    ],
+    "related": [
+      "button-split-action",
+      "glass-toast",
+      "button-status-morph"
+    ],
+    "updated": "2026-12-28"
+  },
+  "button-group-fab": {
+    "useWhen": "Use this on a screen where people add the same few things many times a day, often on a phone with one hand.",
+    "avoidWhen": "Avoid it when there is a single action, which deserves a labelled button, or when the page already has a bar at the bottom.",
+    "integration": [
+      "Put the most used action first. It opens nearest the button.",
+      "Give each action the colour its kind has in your content, or leave colours out altogether.",
+      "Set storageKey so that left-handed people only have to move it once."
+    ],
+    "related": [
+      "glass-action-menu",
+      "button-split-action",
+      "glass-toolbar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "card-hover-reveal": {
+    "useWhen": "Use this for places, products or people that sell themselves with a picture, where a few facts and one action help somebody choose.",
+    "avoidWhen": "Avoid it when people must compare the facts side by side. Keep those in sight, or use a table.",
+    "integration": [
+      "Give the card a height with className. It keeps that size open or shut, so the page never moves.",
+      "Choose pictures with a dark, quiet lower third, or change ink, because the words stand on them.",
+      "Control open yourself if only one card in a row should be open at a time, as the demo does."
+    ],
+    "related": [
+      "cards-event-ticket",
+      "cards-prismatic-folder",
+      "card-stack-swipe"
+    ],
+    "updated": "2026-12-28"
+  },
+  "card-stack-swipe": {
+    "useWhen": "Use this when people go through a pile of things one at a time and sort them in two, such as samples, applications or photographs.",
+    "avoidWhen": "Avoid it when they need to compare things with each other from the start. A grid shows them all at once.",
+    "integration": [
+      "Give the stack a height with className. The cards fit themselves to it.",
+      "Save on onThrow and undo on onBack, so that leaving halfway loses nothing.",
+      "Name both sides with left and right. The words are used on the buttons, on the piles and by screen readers."
+    ],
+    "related": [
+      "card-hover-reveal",
+      "mobile-swipe-list",
+      "mobile-wallet-stack"
+    ],
+    "updated": "2026-12-28"
+  },
+  "card-metric-story": {
+    "useWhen": "Use this for the one number a person is responsible for, when you know what moved it and there is something they can do about it.",
+    "avoidWhen": "Avoid it when the reasons are guesses, or when many numbers matter equally. A row of plain figures is more honest there.",
+    "integration": [
+      "Give each cause its amount for every day. The card adds them up, so check that they come to your own total.",
+      "Write because as something that happened, in one line, and without as the end of a sentence that starts with the number.",
+      "Call your own code in onAct and take it back in onUndo. The card shows it as done straight away."
+    ],
+    "related": [
+      "chart-waterfall-bridge",
+      "dashboard-kpi-cards",
+      "card-pricing-flip"
+    ],
+    "updated": "2026-12-28"
+  },
+  "card-pricing-flip": {
+    "useWhen": "Use this for one to three offers whose conditions matter, such as passes, memberships, tickets and warranties.",
+    "avoidWhen": "Avoid it when people have to compare many features across plans. A table keeps them all in sight.",
+    "integration": [
+      "Give the card a height with className. The small print scrolls if it is longer.",
+      "Number every condition on the front with note and perNote. Each number leads to the clause in that place.",
+      "Use one colour for edge and picture, so that the card reads as one object."
+    ],
+    "related": [
+      "card-hover-reveal",
+      "card-metric-story",
+      "cards-event-ticket"
     ],
     "updated": "2026-12-28"
   }

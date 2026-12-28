@@ -357,7 +357,7 @@ function ActivityPanel({ id, state, tone, heading, agent, summary, command, acti
               onClick={() => onAction(a)}
               className={[
                 "relative h-8 rounded-[8px] px-3 text-[12.5px] font-medium tracking-[-0.01em] outline-none transition-[background-color,transform] duration-150",
-                "active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--asp-ink)]",
+                "active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--asp-ink)]",
                 "before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-['']",
                 a.primary ? "hover:opacity-90" : "hover:bg-[var(--asp-surface-hover)]",
               ].join(" ")}
@@ -535,7 +535,7 @@ export function AgentStatusPill({
         className={[
           "group/asp relative inline-flex shrink-0 cursor-pointer select-none rounded-full outline-none [-webkit-tap-highlight-color:transparent]",
           "transition-[translate] duration-100 active:translate-y-px",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--asp-ink)]",
+          "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--asp-ink)]",
           // Keeps a 44px touch target without making the pill itself tall.
           "before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-['']",
         ].join(" ")}

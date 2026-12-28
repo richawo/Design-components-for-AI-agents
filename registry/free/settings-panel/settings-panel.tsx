@@ -276,7 +276,7 @@ function enter(play: boolean, delay: number, reduce: boolean) {
   };
 }
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sp-ink)]";
+const focusRing = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--sp-ink)]";
 const fieldCls =
   "h-10 pointer-coarse:h-11 w-full rounded-lg border border-[var(--sp-fieldLine)] bg-[var(--sp-field)] px-3 text-[14px] pointer-coarse:text-base text-[var(--sp-ink)] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--sp-faint)] hover:border-[var(--sp-ink)] focus:border-[var(--sp-ink)] focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--sp-ink)_10%,transparent)]";
 
@@ -665,7 +665,7 @@ function SectionTabs({ sections, value, dirty, onChange, uid }: { sections: Sett
             tabIndex={on ? 0 : -1}
             data-demo={`tab-${s.id}`}
             onClick={() => onChange(s.id)}
-            className={`relative flex h-11 shrink-0 items-center gap-1.5 text-[14px] transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--sp-ink)] ${
+            className={`relative flex h-11 shrink-0 items-center gap-1.5 text-[14px] transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-[var(--sp-ink)] ${
               on ? "text-[var(--sp-ink)]" : "text-[var(--sp-faint)] hover:text-[var(--sp-ink)]"
             }`}
           >

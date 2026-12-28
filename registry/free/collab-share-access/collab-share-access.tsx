@@ -185,7 +185,7 @@ function enter(play: boolean, delay: number, reduce: boolean) {
   };
 }
 
-const FOCUS_RING = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sa-ink)]";
+const FOCUS_RING = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--sa-ink)]";
 
 function linkCopy(access: LinkAccess, orgName: string) {
   if (access === "restricted") return { label: "Restricted", hint: "Only people added above can open it", Icon: Lock };

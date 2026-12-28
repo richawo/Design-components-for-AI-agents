@@ -96,7 +96,7 @@ const LAND: Variants = {
 /** Reduced motion keeps only a short fade. */
 const FADE: Variants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.15 } } };
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--cp-ink)";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--cp-ink)";
 
 /* ------------------------------------------------------------------ */
 /* Component                                                           */

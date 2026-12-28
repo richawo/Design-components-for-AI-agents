@@ -356,7 +356,7 @@ function FollowButton({
       }}
       whileTap={reduce ? undefined : { scale: 0.97 }}
       transition={{ duration: 0.09 }}
-      className={`group relative isolate grid h-11 touch-manipulation select-none place-items-center rounded-[12px] px-5 font-sans text-[14px] font-medium tracking-[-0.01em] outline-none transition-[background-color,box-shadow,color] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pc-ink)] w-full`}
+      className={`group relative isolate grid h-11 touch-manipulation select-none place-items-center rounded-[12px] px-5 font-sans text-[14px] font-medium tracking-[-0.01em] outline-none transition-[background-color,box-shadow,color] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--pc-ink)] w-full`}
       style={{
         background: followed ? "color-mix(in srgb, var(--pc-ink) 5%, transparent)" : "var(--pc-ink)",
         color: face === "unfollow" ? "var(--pc-danger)" : followed ? "var(--pc-ink)" : "var(--pc-on-ink)",
@@ -419,7 +419,7 @@ function MessageButton({ name, onMessage, reduce }: { name: string; onMessage?: 
       onClick={onMessage}
       whileTap={reduce ? undefined : { scale: 0.96 }}
       transition={{ duration: 0.09 }}
-      className="group grid size-11 shrink-0 touch-manipulation place-items-center rounded-[12px] outline-none transition-[background-color,box-shadow] duration-150 ease-out hover:bg-[color-mix(in_srgb,var(--pc-ink)_7%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pc-ink)]"
+      className="group grid size-11 shrink-0 touch-manipulation place-items-center rounded-[12px] outline-none transition-[background-color,box-shadow] duration-150 ease-out hover:bg-[color-mix(in_srgb,var(--pc-ink)_7%,transparent)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--pc-ink)]"
       style={{ boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--pc-ink) 12%, transparent)" }}
     >
       <MessageCircle

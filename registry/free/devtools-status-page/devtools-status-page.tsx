@@ -459,13 +459,13 @@ export function StatusPage({
                 setEmail(event.target.value);
                 if (hint) setHint("");
               }}
-              className="h-11 w-full min-w-0 rounded-[9px] bg-transparent px-3 text-[13.5px] text-(--sp-ink) shadow-[inset_0_0_0_1px_var(--sp-line-strong)] transition-shadow duration-150 outline-none placeholder:text-(--sp-faint) hover:shadow-[inset_0_0_0_1px_var(--sp-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sp-ink) disabled:opacity-60 @lg:h-9 pointer-coarse:text-base"
+              className="h-11 w-full min-w-0 rounded-[9px] bg-transparent px-3 text-[13.5px] text-(--sp-ink) shadow-[inset_0_0_0_1px_var(--sp-line-strong)] transition-shadow duration-150 outline-none placeholder:text-(--sp-faint) hover:shadow-[inset_0_0_0_1px_var(--sp-ink)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--sp-ink) disabled:opacity-60 @lg:h-9 pointer-coarse:text-base"
             />
             <button
               type="submit"
               data-demo="subscribe"
               disabled={subscribed}
-              className="inline-flex h-11 w-[7.5rem] shrink-0 cursor-pointer items-center justify-center rounded-[9px] bg-(--sp-ink) text-[13px] font-medium text-(--sp-surface) transition-[transform,background-color] duration-150 hover:bg-(--sp-ink-hover) active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sp-ink) disabled:cursor-default disabled:bg-(--sp-ink) disabled:active:scale-100 @lg:h-9 @lg:w-32"
+              className="inline-flex h-11 w-[7.5rem] shrink-0 cursor-pointer items-center justify-center rounded-[9px] bg-(--sp-ink) text-[13px] font-medium text-(--sp-surface) transition-[transform,background-color] duration-150 hover:bg-(--sp-ink-hover) active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--sp-ink) disabled:cursor-default disabled:bg-(--sp-ink) disabled:active:scale-100 @lg:h-9 @lg:w-32"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {subscribed ? (
@@ -617,7 +617,7 @@ function Track({
             onPick(DAYS - 1);
           }
         }}
-        className="w-full cursor-pointer touch-pan-y px-3.5 py-3 text-left outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--sp-ink) @lg:px-4 @lg:py-2.5"
+        className="w-full cursor-pointer touch-pan-y px-3.5 py-3 text-left outline-none select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-(--sp-ink) @lg:px-4 @lg:py-2.5"
       >
         <span className="flex items-center justify-between gap-3">
           <span className="flex min-w-0 items-center gap-2">

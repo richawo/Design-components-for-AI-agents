@@ -206,6 +206,19 @@ if (controls.length) {
       // in between, such as a meter filling, changes once and stays.
       if (apart(before, after) && apart(after, await look())) { alive = true; break; }
     }
+    // This page is dark, so a piece that opens light by itself is already dark here and "dark" looks
+    // like nothing. Naming the default outright settles whether the control works.
+    if (!alive && c.default !== undefined) {
+      const seen = [];
+      for (const value of [c.default, first, c.default]) {
+        await send({ [c.prop]: value }, !!c.remount);
+        await page.waitForTimeout(c.remount ? 2600 : SETTLE);
+        seen.push(await look());
+      }
+      await send({}, !!c.remount);
+      await page.waitForTimeout(c.remount ? 2600 : SETTLE);
+      alive = apart(seen[0], seen[1]) && apart(seen[1], seen[2]);
+    }
     if (!alive) quiet.push(`${c.prop} → ${tries.map((value) => JSON.stringify(value)).join(", ")}`);
   }
   note(!quiet.length, `controls change the preview (${controls.length})`);

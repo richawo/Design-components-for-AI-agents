@@ -64,6 +64,7 @@ const CATEGORIES = [
   "buttons", "inputs", "selects", "date-time", "forms",
   "overlays", "feedback", "progress", "cards", "primitives",
   "navigation", "onboarding", "app", "devtools", "billing", "collaboration", "editors", "data", "charts",
+  "health", "travel", "property", "learning", "food", "logistics",
   "mobile",
 ];
 const REQUIRED_PROMPT_KEYS = [
@@ -258,7 +259,7 @@ function writeJson(p, data) {
 function acquireLock() {
   const lock = path.join(outDir, ".build.lock");
   fs.mkdirSync(outDir, { recursive: true });
-  const deadline = Date.now() + 90_000;
+  const deadline = Date.now() + 600_000;
   const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
   for (;;) {
     try {
@@ -280,12 +281,13 @@ function acquireLock() {
         } catch {
           alive = false;
         }
-        stale = age > 120_000 || (pid > 0 && !alive);
+        // A slow build on a busy machine still owns its lock: only a dead owner, or fifteen minutes, gives it up.
+        stale = pid > 0 ? !alive || age > 900_000 : age > 120_000;
       } catch {
         stale = Date.now() - (fs.statSync(lock, { throwIfNoEntry: false })?.mtimeMs ?? 0) > 5_000;
       }
       if (stale) fs.rmSync(lock, { recursive: true, force: true });
-      else if (Date.now() > deadline) throw new Error(`registry build lock ${lock} held for 90s; remove it if no build is running`);
+      else if (Date.now() > deadline) throw new Error(`registry build lock ${lock} held for 10 minutes; remove it if no build is running`);
       else sleep(100);
     }
   }

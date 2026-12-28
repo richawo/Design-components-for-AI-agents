@@ -1291,7 +1291,7 @@ export function DropdownMenuNested({
           onPointerMove={() => setKeyboard(false)}
           onClick={() => (open ? closeAll(false) : show("menu"))}
           onKeyDown={onTriggerKey}
-          className={`group flex h-10 max-w-[min(320px,calc(100vw-32px))] items-center gap-2.5 rounded-[10px] bg-(--dm-trigger) pl-3 pr-2.5 text-[14px] font-medium ring-1 ring-inset transition-[background-color,box-shadow,scale] duration-150 ease-out hover:bg-(--dm-trigger-hover) active:scale-[0.98] active:duration-[90ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--dm-ink)/60 motion-reduce:active:scale-100 [@media(pointer:coarse)]:h-11 ${
+          className={`group flex h-10 max-w-[min(320px,calc(100vw-32px))] items-center gap-2.5 rounded-[10px] bg-(--dm-trigger) pl-3 pr-2.5 text-[14px] font-medium ring-1 ring-inset transition-[background-color,box-shadow,scale] duration-150 ease-out hover:bg-(--dm-trigger-hover) active:scale-[0.98] active:duration-[90ms] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--dm-ink)/60 motion-reduce:active:scale-100 [@media(pointer:coarse)]:h-11 ${
             open ? "ring-(--dm-ink)/20" : "ring-(--dm-line)"
           }`}
         >

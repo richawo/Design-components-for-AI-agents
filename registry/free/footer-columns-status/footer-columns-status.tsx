@@ -134,7 +134,7 @@ const fade: Variants = {
   show: { opacity: 1, transition: { duration: 0.15 } },
 };
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--fcs-ink)/70";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--fcs-ink)/70";
 const HAIRLINE = "pointer-events-none absolute bg-(--fcs-ink)/[0.09]";
 const PILL =
   "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fcs-ink)_9%,transparent)] transition-[background-color,color,box-shadow,scale] duration-150 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fcs-ink)_14%,transparent)] active:scale-[0.98]";
@@ -606,7 +606,7 @@ function LinkColumn({
             aria-expanded={open}
             aria-controls={listId}
             onClick={onToggle}
-            className="group flex h-14 w-full items-center justify-between text-left font-mono text-[12px] uppercase tracking-[0.14em] text-(--fcs-ink)/70 transition-[color,scale] duration-100 hover:text-(--fcs-ink) focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--fcs-ink)/70 active:scale-[0.99]"
+            className="group flex h-14 w-full items-center justify-between text-left font-mono text-[12px] uppercase tracking-[0.14em] text-(--fcs-ink)/70 transition-[color,scale] duration-100 hover:text-(--fcs-ink) focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-(--fcs-ink)/70 active:scale-[0.99]"
           >
             {column.title}
             <span aria-hidden="true" className="relative flex size-5 items-center justify-center">
@@ -840,7 +840,7 @@ function ThemeSwitch({ value, onChange, compact }: { value: FooterTheme; onChang
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(t.value)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`relative flex items-center justify-center rounded-full transition-[color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--fcs-ink)/70 active:scale-[0.94] ${
+            className={`relative flex items-center justify-center rounded-full transition-[color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-(--fcs-ink)/70 active:scale-[0.94] ${
               compact ? "size-11" : "size-[30px]"
             } ${on ? "text-(--fcs-ink)" : "text-(--fcs-ink)/65 hover:text-(--fcs-ink)/85"}`}
           >
@@ -1055,7 +1055,7 @@ export default function FooterColumnsStatusDemo({ status: forcedStatus, theme: f
                 data-demo={`status-${s}`}
                 aria-pressed={status === s}
                 onClick={() => setStatus(s)}
-                className={`relative h-8 rounded-full px-3 uppercase tracking-[0.14em] transition-[color] duration-150 focus-visible:outline-2 focus-visible:outline-(--fcs-ink)/60 active:translate-y-px ${
+                className={`relative h-8 rounded-full px-3 uppercase tracking-[0.14em] transition-[color] duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--fcs-ink)/60 active:translate-y-px ${
                   status === s ? "text-(--fcs-ink)/85" : "hover:text-(--fcs-ink)/70"
                 }`}
               >

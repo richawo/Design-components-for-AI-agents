@@ -564,7 +564,7 @@ export function DialogConfirmTyped({
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={() => changeOpen(true)}
-          className="mt-5 inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[11px] px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[var(--dcf-tone-ink)] shadow-[inset_0_0_0_1px_var(--dcf-tone-line)] transition-[background-color,scale] duration-150 ease-out hover:bg-[var(--dcf-wash)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-tone-ink)] active:scale-[0.97] @md:mt-0"
+          className="mt-5 inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[11px] px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[var(--dcf-tone-ink)] shadow-[inset_0_0_0_1px_var(--dcf-tone-line)] transition-[background-color,scale] duration-150 ease-out hover:bg-[var(--dcf-wash)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-tone-ink)] active:scale-[0.97] @md:mt-0"
         >
           {triggerLabel}
         </button>
@@ -662,7 +662,7 @@ export function DialogConfirmTyped({
                 autoComplete="off"
                 spellCheck={false}
                 aria-describedby={bodyId}
-                className="h-11 w-full rounded-[11px] bg-[var(--dcf-field)] px-3.5 pr-10 font-mono text-[14px] text-[var(--dcf-ink)] shadow-[inset_0_0_0_1px_var(--dcf-line)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-focus)] pointer-coarse:text-base"
+                className="h-11 w-full rounded-[11px] bg-[var(--dcf-field)] px-3.5 pr-10 font-mono text-[14px] text-[var(--dcf-ink)] shadow-[inset_0_0_0_1px_var(--dcf-line)] outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-focus)] pointer-coarse:text-base"
               />
               <AnimatePresence initial={false}>
                 {matches ? (
@@ -693,7 +693,7 @@ export function DialogConfirmTyped({
               type="button"
               onClick={dismiss}
               disabled={busy}
-              className="inline-flex h-11 cursor-pointer items-center justify-center rounded-[11px] px-4 text-[14px] text-[var(--dcf-body)] shadow-[inset_0_0_0_1px_var(--dcf-line)] transition-[background-color,scale] duration-150 ease-out hover:bg-[var(--dcf-wash)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-ink)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-11 cursor-pointer items-center justify-center rounded-[11px] px-4 text-[14px] text-[var(--dcf-body)] shadow-[inset_0_0_0_1px_var(--dcf-line)] transition-[background-color,scale] duration-150 ease-out hover:bg-[var(--dcf-wash)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-ink)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {words.cancel}
             </button>
@@ -706,7 +706,7 @@ export function DialogConfirmTyped({
               disabled={!matches}
               aria-disabled={busy || undefined}
               aria-busy={status === "pending" || undefined}
-              className={`grid h-11 place-items-center rounded-[11px] bg-[var(--dcf-fill)] px-5 text-[14px] font-medium tracking-[-0.01em] text-[var(--dcf-on-fill)] transition-[background-color,opacity,scale] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-fill)] disabled:cursor-not-allowed disabled:opacity-40 @[17.5rem]:flex-1 @[25rem]:min-w-[168px] @[25rem]:flex-none ${
+              className={`grid h-11 place-items-center rounded-[11px] bg-[var(--dcf-fill)] px-5 text-[14px] font-medium tracking-[-0.01em] text-[var(--dcf-on-fill)] transition-[background-color,opacity,scale] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-fill)] disabled:cursor-not-allowed disabled:opacity-40 @[17.5rem]:flex-1 @[25rem]:min-w-[168px] @[25rem]:flex-none ${
                 status === "pending" ? "cursor-progress" : busy ? "cursor-default" : matches ? "cursor-pointer hover:bg-[var(--dcf-fill-hover)] active:scale-[0.98]" : ""
               }`}
             >
@@ -718,7 +718,7 @@ export function DialogConfirmTyped({
               type="button"
               onClick={archive}
               disabled={busy}
-              className="inline-flex h-11 cursor-pointer items-center justify-center rounded-[11px] px-3 text-[14px] text-[var(--dcf-muted)] transition-[background-color,color,scale] duration-150 ease-out hover:bg-[var(--dcf-wash)] hover:text-[var(--dcf-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-ink)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 @[25rem]:-ml-3"
+              className="inline-flex h-11 cursor-pointer items-center justify-center rounded-[11px] px-3 text-[14px] text-[var(--dcf-muted)] transition-[background-color,color,scale] duration-150 ease-out hover:bg-[var(--dcf-wash)] hover:text-[var(--dcf-ink)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--dcf-ink)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 @[25rem]:-ml-3"
             >
               {words.archive}
             </button>

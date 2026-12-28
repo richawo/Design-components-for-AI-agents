@@ -54,6 +54,13 @@ export const CATEGORIES = {
   editors: { label: "Editors & canvases", noun: "editor", blurb: "Places people make things: rich text, node graphs, whiteboards and signature pads." },
   data: { label: "Tables & lists", noun: "table and list", blurb: "Data tables, editable grids, file trees, kanban boards, inbox lists." },
   charts: { label: "Charts & maps", noun: "chart", blurb: "Financial-grade charts, heatmaps, funnels, sankeys and dot maps, with motion that explains the data." },
+  // Industries
+  health: { label: "Health & care", noun: "healthcare interface", blurb: "Appointments, results, medicines, monitoring and clinic desks that say what they mean and stay calm." },
+  travel: { label: "Travel & places", noun: "travel interface", blurb: "Fares, seats, stays, trips and what to do when a flight is cancelled, with the whole price shown." },
+  property: { label: "Homes & buildings", noun: "property interface", blurb: "Listings, floor plans, mortgages, viewings, tenants and repairs, from first look to moving in." },
+  learning: { label: "Learning", noun: "learning interface", blurb: "Lessons, quizzes, flashcards, language drills and classrooms that help you remember, not only finish." },
+  food: { label: "Food & going out", noun: "food and hospitality interface", blurb: "Menus, orders, recipes, bookings, kitchens and event tickets, on both sides of the counter." },
+  logistics: { label: "Deliveries & logistics", noun: "logistics interface", blurb: "Parcels, routes, fleets, docks and warehouses, with who is late, why and what to do first." },
   // Platforms
   mobile: { label: "Mobile", noun: "React Native screen", blurb: "React Native screens, parts and whole apps for phones and tablets, on iOS and Android, previewed live on the web." },
 } as const;

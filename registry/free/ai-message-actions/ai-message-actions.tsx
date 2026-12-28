@@ -140,7 +140,7 @@ const DEFAULT_REASONS: FeedbackReason[] = [
 /** A chosen rating: filled in the accent, outlined a step darker so it holds 3:1 on either surface. */
 const RATED_STYLE: CSSProperties = { fill: "var(--ma-accent)", stroke: "color-mix(in srgb, var(--ma-accent) 62%, var(--ma-ink))" };
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ma-ink)]";
+const focusRing = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--ma-ink)]";
 
 /* ------------------------------------------------------------------ */
 /* Hooks                                                                */

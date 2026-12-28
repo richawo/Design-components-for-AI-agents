@@ -11,6 +11,7 @@ export const CATEGORY_GROUPS: { label: string; categories: Category[] }[] = [
   { label: "Controls", categories: ["buttons", "inputs", "selects", "date-time", "forms"] },
   { label: "Surfaces & feedback", categories: ["overlays", "feedback", "progress", "cards", "primitives"] },
   { label: "App UI", categories: ["navigation", "onboarding", "app", "devtools", "billing", "collaboration", "editors", "data", "charts"] },
+  { label: "Industries", categories: ["health", "travel", "property", "learning", "food", "logistics"] },
   { label: "Platforms", categories: ["mobile"] },
 ];
 

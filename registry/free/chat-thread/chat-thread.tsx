@@ -257,7 +257,7 @@ function enter(play: boolean, delay: number, reduce: boolean, rise: number = MOT
   };
 }
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ct-ink)]";
+const focusRing = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[var(--ct-ink)]";
 const iconButton = `flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--ct-muted)] transition-[background-color,color,transform] duration-150 hover:bg-[var(--ct-hover)] hover:text-[var(--ct-ink)] active:scale-90 ${focusRing}`;
 
 const clock = () => {
