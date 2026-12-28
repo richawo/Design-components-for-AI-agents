@@ -57,7 +57,7 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://design.yaps.ai").
 
 // Gallery order; keep in sync with CATEGORIES in lib/registry-types.ts.
 const CATEGORIES = [
-  "glass", "hero", "ai", "agents",
+  "glass", "hero", "gaming", "ai", "agents",
   "backgrounds", "features", "diagrams", "pricing", "social-proof", "cta", "headers", "footers", "content", "media", "portfolio", "commerce", "auth",
   "text", "three-d", "pixel", "effects",
   "buttons", "inputs", "selects", "date-time", "forms",
@@ -444,10 +444,7 @@ function sourceTotals() {
 const writeIfChanged = writeAtomic;
 writeJson(path.join(outDir, "index.json"), entries);
 writeJson(path.join(outDir, "totals.json"), sourceTotals());
-prune(path.join(outDir, "sources"), new Set([...free, ...pro].map((c) => `${c.meta.slug}.json`)));
 fs.mkdirSync(path.join(outDir, "source-packs"), { recursive: true });
-prune(path.join(outDir, "source-packs"), new Set([...free, ...pro].map((c) => `${c.meta.slug}.json`)));
-prune(path.join(outDir, "r-pro"), new Set(pro.map((c) => `${c.meta.slug}.json`)));
 
 for (const c of [...free, ...pro]) {
   const source = componentSources.get(c.meta.slug);
@@ -534,6 +531,9 @@ const stylePreviews = stylePreviewManifest(root, { glass: publishedStyles.glass 
 // Hover videos recorded by scripts/record-demos.mjs from meta.demo.
 const videos = previewFiles.filter((f) => f.endsWith(".mp4") || f.endsWith(".webm"));
 const conveyorVideos = conveyorVideoManifest(root, showcaseCollections.flatMap(c => c.slugs));
+// Pro source already ships in sources/. Keep only the registry envelope here;
+// readProItem fills its single component file from that same source at runtime.
+for (const c of pro) writeJson(path.join(outDir, "r-pro", `${c.meta.slug}.json`), registryItem({ ...c, code: "" }));
 const sourceLoaders = [...free, ...pro]
   .map((c) => `  ${JSON.stringify(c.meta.slug)}: () => import(${JSON.stringify(`./source-packs/${c.meta.slug}.json`)}),`)
   .join("\n");
@@ -568,13 +568,15 @@ export const videos: ReadonlySet<string> = new Set(${JSON.stringify(videos)});
 export const conveyorVideos: Readonly<Record<string, string>> = ${JSON.stringify(conveyorVideos)};
 `,
 );
+// A running dev server reads the loaders at any moment, so every file they name is there before they are
+// written, and files they no longer name go only afterwards. Stopping half way must never leave a dead import.
+prune(path.join(outDir, "sources"), new Set([...free, ...pro].map((c) => `${c.meta.slug}.json`)));
+prune(path.join(outDir, "source-packs"), new Set([...free, ...pro].map((c) => `${c.meta.slug}.json`)));
+prune(path.join(outDir, "r-pro"), new Set(pro.map((c) => `${c.meta.slug}.json`)));
 
 // shadcn registry: free items are public files, Pro items are served by the API.
 prune(publicR, new Set([...free.map((c) => `${c.meta.slug}.json`), "theme.json", "registry.json"]));
 for (const c of free) writeJson(path.join(publicR, `${c.meta.slug}.json`), registryItem(c));
-// Pro source already ships in sources/. Keep only the registry envelope here;
-// readProItem fills its single component file from that same source at runtime.
-for (const c of pro) writeJson(path.join(outDir, "r-pro", `${c.meta.slug}.json`), registryItem({ ...c, code: "" }));
 writeJson(path.join(publicR, "theme.json"), THEME_ITEM);
 writeJson(path.join(publicR, "registry.json"), {
   $schema: "https://ui.shadcn.com/schema/registry.json",

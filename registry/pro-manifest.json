@@ -30203,6 +30203,4801 @@
     ]
   },
   {
+    "slug": "game-ability-bar",
+    "name": "Ability Bar",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A game ability bar in glass with sweeping cooldowns, charges, energy and an ultimate you hold and release. Works with keys, a controller or touch.",
+    "tags": [
+      "game ui",
+      "hud",
+      "cooldown",
+      "abilities",
+      "skill bar",
+      "action bar",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 640,
+    "usage": "import { GameAbilityBar } from \"@/components/design-for-ai/game-ability-bar\";\n\n<GameAbilityBar\n  className=\"min-h-[640px] rounded-3xl\"\n  abilities={[\n    { id: \"dash\", name: \"Slipstream\", description: \"Dash a short way.\", icon: \"dash\", cooldown: 5, charges: 2, cost: 10, key: \"1\", pad: \"south\" },\n    { id: \"bolt\", name: \"Cold Bolt\", description: \"A fast shard that slows.\", icon: \"bolt\", cooldown: 3, cost: 15, key: \"2\", pad: \"west\" },\n  ]}\n  ultimate={{ id: \"storm\", name: \"Whiteout\", description: \"Hold, then let it go.\", icon: \"storm\", key: \"q\", pad: \"r2\" }}\n  // Your game's own picture. Leave it out for one of the six living worlds.\n  backdrop={gameCanvas}\n  // Return false to refuse a cast. Nothing is spent.\n  onCast={(ability) => game.cast(ability.id)}\n  active={!menuOpen}\n/>",
+    "props": [
+      {
+        "name": "abilities",
+        "type": "Ability[]",
+        "description": "The slots, in order. Each has an id, name, description, icon, cooldown in seconds, a key and a pad button, and optionally charges and an energy cost."
+      },
+      {
+        "name": "ultimate",
+        "type": "Ultimate | null",
+        "description": "The large slot. It is held for `hold` seconds, then released. Null leaves it out."
+      },
+      {
+        "name": "ultimateCharge",
+        "type": "number",
+        "description": "Controlled charge, 0 to 1. Leave it out and each cast adds some."
+      },
+      {
+        "name": "defaultUltimateCharge",
+        "type": "number",
+        "default": "0",
+        "description": "Where the bar's own charge starts."
+      },
+      {
+        "name": "onUltimateChargeChange",
+        "type": "(charge: number) => void",
+        "description": "Runs when the bar changes the charge."
+      },
+      {
+        "name": "energy",
+        "type": "number",
+        "description": "Controlled energy. Leave it out and the bar spends and refills its own."
+      },
+      {
+        "name": "maxEnergy",
+        "type": "number",
+        "default": "100",
+        "description": "A full bar of energy."
+      },
+      {
+        "name": "regeneration",
+        "type": "number",
+        "default": "8",
+        "description": "Energy regained each second when the bar keeps its own."
+      },
+      {
+        "name": "onEnergyChange",
+        "type": "(energy: number) => void",
+        "description": "Runs when a cast spends energy."
+      },
+      {
+        "name": "onCast",
+        "type": "(ability: Ability | Ultimate) => void | boolean",
+        "description": "Runs when something is used. Return false to refuse it, and nothing is spent."
+      },
+      {
+        "name": "buffer",
+        "type": "number",
+        "default": "0.4",
+        "description": "A press this many seconds before an ability is ready waits, then fires by itself."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while a menu is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw under the slots. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"alpine\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@bolt",
+        "wait:350",
+        "click:@dash",
+        "wait:300",
+        "click:@ward",
+        "wait:700",
+        "hover:@ultimate",
+        "down",
+        "wait:1050",
+        "up",
+        "wait:900"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "alpine"
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "defaultUltimateCharge",
+        "label": "Ultimate",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "default": 0.82,
+        "remount": true
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-achievements",
+    "name": "Achievement Cabinet",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A glass cabinet of medals that lean towards the pointer and catch the light. Lift one out, turn it over, and watch a new one struck and put in its place.",
+    "tags": [
+      "game ui",
+      "achievements",
+      "medals",
+      "trophies",
+      "badges",
+      "3d tilt",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 760,
+    "usage": "import { GameAchievements } from \"@/components/design-for-ai/game-achievements\";\n\n<GameAchievements\n  className=\"h-[760px] rounded-3xl\"\n  achievements={player.achievements}\n  // Earned since they last looked. Each is struck in front of them.\n  fresh={player.unseen}\n  onSeen={(id) => api.markSeen(id)}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The heading.",
+        "default": "\"Medals\""
+      },
+      {
+        "name": "achievements",
+        "type": "Achievement[]",
+        "description": "Name, description, icon, rarity, share of players, and either the day it was earned or how far along it is. `secret` hides everything about one until it is earned."
+      },
+      {
+        "name": "fresh",
+        "type": "string[]",
+        "description": "Earned since the player last looked. Each is struck in front of them, then put in its place.",
+        "default": "[]"
+      },
+      {
+        "name": "unlock",
+        "type": "string | null",
+        "description": "Marks one earned today and plays the moment.",
+        "default": "null"
+      },
+      {
+        "name": "sort",
+        "type": "\"rarity\" | \"recent\" | \"nearly\"",
+        "description": "Controlled order."
+      },
+      {
+        "name": "defaultSort",
+        "type": "\"rarity\" | \"recent\" | \"nearly\"",
+        "description": "Starting order when uncontrolled.",
+        "default": "\"rarity\""
+      },
+      {
+        "name": "defaultFilter",
+        "type": "\"all\" | \"earned\" | \"locked\"",
+        "description": "What is shown to begin with.",
+        "default": "\"all\""
+      },
+      {
+        "name": "onSortChange",
+        "type": "(sort) => void",
+        "description": "Runs when the order changes."
+      },
+      {
+        "name": "onOpen",
+        "type": "(id | null) => void",
+        "description": "Runs when a medal is lifted out, and with null when it goes back."
+      },
+      {
+        "name": "onSeen",
+        "type": "(id) => void",
+        "description": "Runs once a new medal has reached its place."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller across the page. Turn it off while another menu is open."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which button marks to show. Auto follows what the player last used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Night or day glass."
+      },
+      {
+        "name": "world",
+        "type": "WorldName",
+        "default": "\"reef\"",
+        "description": "The scene behind the glass."
+      },
+      {
+        "name": "backdrop",
+        "type": "GlassSource | null",
+        "description": "Your own image, video or canvas behind the glass."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the outer box. Give it a height."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@sort-nearly",
+        "wait:900",
+        "click:@slot-lamplighter",
+        "wait:4300"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "reef"
+      },
+      {
+        "prop": "defaultSort",
+        "label": "Order",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "rarity",
+            "label": "Rarity"
+          },
+          {
+            "value": "recent",
+            "label": "Recent"
+          },
+          {
+            "value": "nearly",
+            "label": "Nearly"
+          }
+        ],
+        "default": "rarity",
+        "remount": true
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "unlock",
+        "label": "Unlock",
+        "kind": "action",
+        "options": [
+          {
+            "value": "every-fathom",
+            "label": "Every Fathom"
+          },
+          {
+            "value": "secret-one",
+            "label": "A secret"
+          }
+        ]
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-battle-pass",
+    "name": "Season Pass",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A season pass in glass: throw a long track of tiers, see the reward in focus inside a drop, claim one or sweep them all, and see exactly what premium gives.",
+    "tags": [
+      "game ui",
+      "battle pass",
+      "season pass",
+      "rewards track",
+      "progression",
+      "drag carousel",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 760,
+    "usage": "import { GameBattlePass } from \"@/components/design-for-ai/game-battle-pass\";\n\n<GameBattlePass\n  className=\"min-h-[760px] rounded-3xl\"\n  season={{ number: 7, name: \"Low Tide\", daysLeft: 23, ends: \"20 January\" }}\n  tiers={season.tiers}\n  tier={player.tier}\n  xp={player.xp}\n  xpPerTier={1000}\n  premium={player.premium}\n  price={950}\n  balance={player.shells}\n  currency=\"shells\"\n  claimed={player.claimed}\n  // One call for a claim or a whole sweep. Return false, or reject, to put them back.\n  onClaim={(claims) => api.claim(claims.map((c) => c.reward.id))}\n  onUnlock={(price) => api.buyPremium(price)}\n/>",
+    "props": [
+      {
+        "name": "season",
+        "type": "PassSeason",
+        "description": "Number, name, whole days left and the date it ends."
+      },
+      {
+        "name": "tiers",
+        "type": "PassTier[]",
+        "description": "The track in order, each with an optional `free` and `premium` reward: id, name, kind, rarity, art, and optionally an amount and a note."
+      },
+      {
+        "name": "tier",
+        "type": "number",
+        "default": "1",
+        "description": "Tiers reached. When it changes, progress pours along the track."
+      },
+      {
+        "name": "xp",
+        "type": "number",
+        "default": "0",
+        "description": "Experience towards the next tier."
+      },
+      {
+        "name": "xpPerTier",
+        "type": "number",
+        "default": "1000",
+        "description": "Experience one tier takes."
+      },
+      {
+        "name": "premium",
+        "type": "boolean",
+        "description": "Controlled. Whether premium is owned."
+      },
+      {
+        "name": "defaultPremium",
+        "type": "boolean",
+        "default": "false",
+        "description": "Where it starts when the pass keeps its own state."
+      },
+      {
+        "name": "price",
+        "type": "number",
+        "default": "950",
+        "description": "What premium costs. Shown before anything is bought."
+      },
+      {
+        "name": "balance",
+        "type": "number",
+        "default": "0",
+        "description": "What the player holds. Below the price, the offer says how much is missing and can't be confirmed."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"shells\"",
+        "description": "Plural name of your currency."
+      },
+      {
+        "name": "claimed",
+        "type": "string[]",
+        "description": "Controlled ids of rewards already taken."
+      },
+      {
+        "name": "defaultClaimed",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Ids taken to begin with when the pass keeps its own state."
+      },
+      {
+        "name": "onClaim",
+        "type": "(claims: PassClaim[]) => void | boolean | Promise<void | boolean>",
+        "description": "Runs once per claim with every reward in it. Return false or reject and they go back, with a reason on screen."
+      },
+      {
+        "name": "onUnlock",
+        "type": "(price: number) => void | boolean | Promise<void | boolean>",
+        "description": "Runs when the player confirms the price. Return false or reject and premium stays locked."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while another menu is open."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"coast\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@track:0.62,0.9",
+        "drag:0.25,0.8",
+        "wait:700",
+        "click:@claim-all",
+        "wait:2700"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "coast"
+      },
+      {
+        "prop": "tier",
+        "label": "Tier reached",
+        "kind": "slider",
+        "min": 1,
+        "max": 40,
+        "step": 1,
+        "default": 22
+      },
+      {
+        "prop": "defaultPremium",
+        "label": "Premium",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      },
+      {
+        "prop": "balance",
+        "label": "Shells held",
+        "kind": "slider",
+        "min": 0,
+        "max": 3000,
+        "step": 10,
+        "default": 1240
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-boss-bar",
+    "name": "Boss Bar",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A boss the size of a mountain and the bar that goes with it: phases that shatter off, a late trail of damage, armour, a stagger that opens a countdown, and a proper end.",
+    "tags": [
+      "game ui",
+      "boss health bar",
+      "boss fight",
+      "phases",
+      "stagger meter",
+      "enrage timer",
+      "hud",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameBossBar } from \"@/components/design-for-ai/game-boss-bar\";\n\n<GameBossBar\n  className=\"h-dvh\"\n  name=\"The Hollow Peak\"\n  title=\"Keeper of the pass\"\n  present={boss.awake}\n  health={boss.health}\n  maxHealth={4800}\n  phases={[0.66, 0.33]}\n  armour={boss.armour}\n  maxArmour={600}\n  stagger={boss.stagger}\n  staggerLeft={boss.staggerLeft}\n  staggerFor={6}\n  timeLeft={boss.enrageIn}\n  // A new id for each hit throws the number, the rock and the knock.\n  hit={{ id: hits, amount: 184, x: 0.5, y: 0.55 }}\n  onDefeated={() => openTheGate()}\n  backdrop={gameCanvas}\n/>",
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "default": "\"The Hollow Peak\"",
+        "description": "The boss's name."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Keeper of the pass\"",
+        "description": "A line under the name."
+      },
+      {
+        "name": "epitaph",
+        "type": "string",
+        "default": "\"The pass is open\"",
+        "description": "What that line says once it has fallen."
+      },
+      {
+        "name": "health",
+        "type": "number",
+        "default": "1000",
+        "description": "Health now. At 0 it falls."
+      },
+      {
+        "name": "maxHealth",
+        "type": "number",
+        "default": "1000",
+        "description": "Health when full."
+      },
+      {
+        "name": "phases",
+        "type": "number[]",
+        "default": "[0.66, 0.33]",
+        "description": "Shares of health where one phase ends and the next begins. Up to three."
+      },
+      {
+        "name": "armour",
+        "type": "number",
+        "default": "0",
+        "description": "Armour now, drawn as plates over the bar."
+      },
+      {
+        "name": "maxArmour",
+        "type": "number",
+        "default": "0",
+        "description": "Armour when full."
+      },
+      {
+        "name": "stagger",
+        "type": "number",
+        "default": "0",
+        "description": "How close it is to being staggered, 0 to 1."
+      },
+      {
+        "name": "staggerLeft",
+        "type": "number",
+        "default": "0",
+        "description": "Seconds left of the stagger. Above 0 the meter opens into a countdown."
+      },
+      {
+        "name": "staggerFor",
+        "type": "number",
+        "default": "6",
+        "description": "How long a stagger lasts, in seconds."
+      },
+      {
+        "name": "timeLeft",
+        "type": "number",
+        "description": "Seconds until it enrages. 0 is enraged. Leave it out for no timer."
+      },
+      {
+        "name": "hit",
+        "type": "BossHit | null",
+        "description": "The last hit: `id`, `amount`, where it landed as shares of the box, and whether it was `weak`."
+      },
+      {
+        "name": "present",
+        "type": "boolean",
+        "default": "true",
+        "description": "Turning it true plays the entrance."
+      },
+      {
+        "name": "trailDelay",
+        "type": "number",
+        "default": "0.6",
+        "description": "Seconds the pale trail waits after a hit before it drains."
+      },
+      {
+        "name": "blood",
+        "type": "string",
+        "default": "\"#ff7d3b\"",
+        "description": "Colour of what runs in the bar and in the cracks, as six figure hex."
+      },
+      {
+        "name": "giant",
+        "type": "boolean",
+        "description": "Draws the stone giant. On unless you pass a `backdrop`."
+      },
+      {
+        "name": "onAim",
+        "type": "(at: { x: number; y: number }) => void",
+        "description": "Called with where the scene was pressed, as shares of the box."
+      },
+      {
+        "name": "onDefeated",
+        "type": "() => void",
+        "description": "Called when the defeat has played out."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"alpine\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Anything to lay over the bottom of the scene."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Classes for the outer box. Give it a height."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:1500",
+        "click:@heavy",
+        "wait:450",
+        "click:@strike",
+        "wait:800",
+        "click:@heavy",
+        "wait:350",
+        "click:@heavy",
+        "wait:900"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "alpine"
+      },
+      {
+        "prop": "health",
+        "label": "Health",
+        "kind": "slider",
+        "min": 100,
+        "max": 4800,
+        "step": 100,
+        "default": 3560
+      },
+      {
+        "prop": "armour",
+        "label": "Armour",
+        "kind": "slider",
+        "min": 0,
+        "max": 600,
+        "step": 20,
+        "default": 380
+      },
+      {
+        "prop": "timeLeft",
+        "label": "Enrages in",
+        "kind": "slider",
+        "min": 0,
+        "max": 180,
+        "step": 1,
+        "default": 84
+      },
+      {
+        "prop": "blood",
+        "label": "Blood",
+        "kind": "color",
+        "default": "#ff7d3b"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-inventory",
+    "name": "Inventory Grid",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A game inventory in glass where items take one to six cells. Pick up, turn, swap, stack, split and sort them with a mouse, touch, keys or a controller.",
+    "tags": [
+      "game ui",
+      "inventory",
+      "grid inventory",
+      "drag and drop",
+      "item sorting",
+      "loot",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameInventory } from \"@/components/design-for-ai/game-inventory\";\n\n<GameInventory\n  className=\"min-h-[720px] rounded-3xl\"\n  title=\"Saddlebag\"\n  columns={8}\n  rows={6}\n  capacity={45}\n  items={[\n    { id: \"axe\", name: \"Cornice Axe\", kind: \"Tool\", rarity: \"rare\", description: \"Made for ice.\", art: \"axe\", size: [2, 3], at: [0, 0], weight: 4.8 },\n    { id: \"ore\", name: \"Ochre Ore\", kind: \"Material\", rarity: \"common\", description: \"Heavy and red.\", art: \"ore\", size: [1, 1], at: [3, 0], weight: 0.9, count: 14, most: 30 },\n  ]}\n  quick={[\"ore\", null, null, null, null]}\n  onChange={(items, quick) => save({ items, quick })}\n  onDrop={(item) => game.spawnOnGround(item)}\n  active={bagOpen}\n/>",
+    "props": [
+      {
+        "name": "items",
+        "type": "InventoryItem[]",
+        "description": "What is in the bag. Each has an id, name, kind, rarity, description, art, size in cells, the cell it sits at and a weight, and optionally a count, the most one stack holds and a few facts. Pass a new list to replace it."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Saddlebag\"",
+        "description": "The name of the bag."
+      },
+      {
+        "name": "columns",
+        "type": "number",
+        "default": "8",
+        "description": "Cells across. Eight is the most that keeps 44px targets on a phone."
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "default": "6",
+        "description": "Cells down."
+      },
+      {
+        "name": "capacity",
+        "type": "number",
+        "default": "45",
+        "description": "Kilograms before the bag is too heavy. Nothing is refused. The meter turns and the note shows."
+      },
+      {
+        "name": "heavyNote",
+        "type": "string",
+        "default": "\"Too heavy to run\"",
+        "description": "What being over the limit means in your game."
+      },
+      {
+        "name": "quick",
+        "type": "(string | null)[]",
+        "description": "Item ids on the quick bar, in order. Its length is the number of slots."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string",
+        "description": "The id picked out to begin with."
+      },
+      {
+        "name": "onChange",
+        "type": "(items: InventoryItem[], quick: (string | null)[]) => void",
+        "description": "Runs after anything is put down, turned, split, sorted, dropped, assigned or undone."
+      },
+      {
+        "name": "onDrop",
+        "type": "(item: InventoryItem) => void",
+        "description": "Runs when something leaves the bag. Undo brings it back through `onChange`."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while another menu is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"canyon\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@axe:0.5,0.5",
+        "down",
+        "hover:@lantern:0.9,0.7",
+        "key:r",
+        "wait:350",
+        "up",
+        "wait:650",
+        "click:@sort",
+        "wait:1500"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "canyon"
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "capacity",
+        "label": "Weight limit",
+        "kind": "slider",
+        "min": 30,
+        "max": 80,
+        "step": 1,
+        "unit": " kg",
+        "default": 45
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-key-bindings",
+    "name": "Key Bindings",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A key binding screen for games. Pick an action and press any key, mouse button or controller button. Drawn boards show what is taken, and clashes offer a swap.",
+    "tags": [
+      "game ui",
+      "key bindings",
+      "controls",
+      "remapping",
+      "keyboard",
+      "gamepad",
+      "accessibility",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameKeyBindings, type BindingMap } from \"@/components/design-for-ai/game-key-bindings\";\n\nconst [keys, setKeys] = useState<BindingMap>(saved);\n\n<GameKeyBindings\n  className=\"h-dvh\"\n  actions={[\n    { id: \"jump\", label: \"Jump\", group: \"Moving\", bindings: [\"Space\", \"Pad:south\"] },\n    { id: \"sprint\", label: \"Sprint\", group: \"Moving\", bindings: [\"ShiftLeft\", \"Pad:l3\"], mode: \"hold\" },\n  ]}\n  value={keys}\n  // { jump: { bindings: [\"KeyF\", \"Pad:south\"] }, sprint: { bindings: [...], mode: \"toggle\" } }\n  onChange={(next) => { setKeys(next); save(next); }}\n  // Keys nobody can take, and why.\n  reserved={{ Escape: \"always opens the pause menu\" }}\n  onClose={() => router.back()}\n/>\n\n// In your game, compare with event.code, so the keys stay in place on any keyboard layout:\nif (keys.jump.bindings.includes(event.code)) player.jump();",
+    "props": [
+      {
+        "name": "actions",
+        "type": "GameAction[]",
+        "description": "What can be bound: id, label, group, two starting bindings, and “hold” or “toggle” where the player may choose."
+      },
+      {
+        "name": "value",
+        "type": "BindingMap",
+        "description": "Holds the bindings yourself."
+      },
+      {
+        "name": "defaultValue",
+        "type": "BindingMap",
+        "description": "Starting bindings when it keeps its own. Anything missing uses what the action came with."
+      },
+      {
+        "name": "onChange",
+        "type": "(value: BindingMap) => void",
+        "description": "Runs after every change, undo and reset with the whole map. It is plain JSON, ready to save."
+      },
+      {
+        "name": "reserved",
+        "type": "Record<string, string>",
+        "description": "Buttons that cannot be taken, each with a reason that follows its name: “always opens the pause menu”."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Key bindings\"",
+        "description": "The heading."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "description": "Runs on Escape, or the controller’s right button, when nothing is waiting for a press."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw in the hints. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"city\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game’s canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@slot-jump-0",
+        "wait:900",
+        "key:f",
+        "wait:1100",
+        "click:@talk-swap",
+        "wait:1700"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "city"
+      },
+      {
+        "prop": "title",
+        "label": "Title",
+        "kind": "text",
+        "default": "Key bindings"
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-leaderboard",
+    "name": "Leaderboard",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "The top three on steps of glass and five hundred behind them. Ranks climb as scores come in, and your own row stays in sight wherever you scroll.",
+    "tags": [
+      "game ui",
+      "leaderboard",
+      "ranking",
+      "podium",
+      "scoreboard",
+      "virtual list",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameLeaderboard } from \"@/components/design-for-ai/game-leaderboard\";\n\n<GameLeaderboard\n  className=\"min-h-[720px]\"\n  players={board.players}    // any order: it sorts by score\n  you={me.id}\n  regions={[{ id: \"all\", name: \"Everywhere\" }, { id: \"eu\", name: \"Europe\" }]}\n  seasons={board.seasons}\n  onSeasonChange={(id) => board.load(id)}\n  onProfile={(player) => router.push(`/players/${player.id}`)}\n/>",
+    "props": [
+      {
+        "name": "players",
+        "type": "LeaderPlayer[]",
+        "description": "Everyone, in any order: id, name, hero, score, region, and if you have them friend, moved, winRate, best and form. Change a score and the board moves."
+      },
+      {
+        "name": "you",
+        "type": "string",
+        "default": "\"you\"",
+        "description": "Your id in `players`. Your row is solid and stays at the edge when you scroll away."
+      },
+      {
+        "name": "scope",
+        "type": "\"everyone\" | \"friends\"",
+        "description": "Who is shown, controlled, with `onScopeChange`."
+      },
+      {
+        "name": "defaultScope",
+        "type": "\"everyone\" | \"friends\"",
+        "default": "\"everyone\"",
+        "description": "Who is shown first."
+      },
+      {
+        "name": "regions",
+        "type": "LeaderChoice[]",
+        "description": "Regions to choose from. The first stands for everywhere."
+      },
+      {
+        "name": "region",
+        "type": "string",
+        "description": "The chosen region, controlled, with `onRegionChange`."
+      },
+      {
+        "name": "defaultRegion",
+        "type": "string",
+        "default": "the first",
+        "description": "The region shown first."
+      },
+      {
+        "name": "seasons",
+        "type": "LeaderChoice[]",
+        "description": "Seasons to choose from, each with a short note."
+      },
+      {
+        "name": "season",
+        "type": "string",
+        "description": "The chosen season, controlled."
+      },
+      {
+        "name": "defaultSeason",
+        "type": "string",
+        "default": "the first",
+        "description": "The season shown first."
+      },
+      {
+        "name": "onSeasonChange",
+        "type": "(id: string) => void",
+        "description": "Runs when a season is chosen. Pass that season's `players`."
+      },
+      {
+        "name": "onProfile",
+        "type": "(player: LeaderPlayer) => void",
+        "description": "Runs from the button in a player's short profile. Leave it out and there is no button."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"arena\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:1500",
+        "click:@find",
+        "wait:1900",
+        "click:@you",
+        "wait:2000"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "arena"
+      },
+      {
+        "prop": "defaultScope",
+        "label": "Show",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "everyone",
+            "label": "Everyone"
+          },
+          {
+            "value": "friends",
+            "label": "Friends"
+          }
+        ],
+        "default": "everyone",
+        "remount": true
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-level-up",
+    "name": "Level Up",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A level up that respects your time: the bar overfills, the number turns over, rewards are dealt face up, one perk is chosen, and it folds into a chip.",
+    "tags": [
+      "game ui",
+      "level up",
+      "rewards",
+      "experience bar",
+      "perk choice",
+      "celebration",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 760,
+    "usage": "import { GameLevelUp } from \"@/components/design-for-ai/game-level-up\";\n\n<GameLevelUp\n  className=\"h-[760px] rounded-3xl\"\n  from={{ level: before.level, xp: before.xp }}\n  gained={match.xp}\n  xpFor={(level) => 1200 + level * 80}\n  rewardsFor={(level) => rewards[level]}\n  perksFor={(level) => perks[level] ?? null}\n  onPick={({ level, perk }) => api.takePerk(level, perk)}\n  onFold={(waiting) => setBadge(waiting)}\n/>",
+    "props": [
+      {
+        "name": "from",
+        "type": "{ level: number; xp: number }",
+        "description": "Where the player stood before.",
+        "default": "{ level: 1, xp: 0 }"
+      },
+      {
+        "name": "gained",
+        "type": "number",
+        "description": "Experience just earned. Enough for several levels is fine. A new value plays it again.",
+        "default": "0"
+      },
+      {
+        "name": "xpFor",
+        "type": "(level) => number",
+        "description": "Experience needed to finish a level."
+      },
+      {
+        "name": "rewardsFor",
+        "type": "(level) => LevelReward[]",
+        "description": "What reaching a level gives. The same id from two levels is added together."
+      },
+      {
+        "name": "perksFor",
+        "type": "(level) => [LevelPerk, LevelPerk] | null",
+        "description": "The two perks to choose between on reaching a level, or nothing."
+      },
+      {
+        "name": "onPick",
+        "type": "({ level, perk }) => void",
+        "description": "Runs each time a perk is chosen."
+      },
+      {
+        "name": "onFold",
+        "type": "(waiting) => void",
+        "description": "Runs once it has folded away, with how many choices were left for later."
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "description": "Milliseconds before it starts.",
+        "default": "250"
+      },
+      {
+        "name": "play",
+        "type": "boolean",
+        "description": "Set it to false to hold everything at the old level until you are ready.",
+        "default": "true"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller across the page. Turn it off while another menu is open."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which button marks to show. Auto follows what the player last used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Night or day glass."
+      },
+      {
+        "name": "world",
+        "type": "WorldName",
+        "default": "\"canyon\"",
+        "description": "The scene behind the glass."
+      },
+      {
+        "name": "backdrop",
+        "type": "GlassSource | null",
+        "description": "Your own image, video or canvas behind the glass."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the outer box. Give it a height."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@earn",
+        "wait:2750",
+        "click:@perk-0",
+        "wait:2300"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "canyon"
+      },
+      {
+        "prop": "gained",
+        "label": "XP gained",
+        "kind": "slider",
+        "min": 200,
+        "max": 16000,
+        "step": 20,
+        "default": 1480
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "$replay",
+        "label": "Play again",
+        "kind": "action",
+        "value": "replay"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-loading-screen",
+    "name": "Loading Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A loading screen for games. The place comes into focus as each stage finishes, tips can be turned, the party arrives, and the bar becomes a start button.",
+    "tags": [
+      "game ui",
+      "loading",
+      "progress",
+      "tips",
+      "party",
+      "lore",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameLoadingScreen, type LoadStage } from \"@/components/design-for-ai/game-loading-screen\";\n\nconst [stages, setStages] = useState<LoadStage[]>([\n  { id: \"land\", label: \"Raising the mountains\", progress: 0, weight: 3 },\n  { id: \"trees\", label: \"Planting the forest\", progress: 0, weight: 2 },\n  // Null while it runs but cannot be measured. It counts once it reaches 1.\n  { id: \"server\", label: \"Finding the others\", progress: null },\n]);\nconst report = (id: string, change: Partial<LoadStage>) =>\n  setStages((all) => all.map((one) => (one.id === id ? { ...one, ...change } : one)));\n\nuseEffect(() => {\n  game.load(\"land\", (part) => report(\"land\", { progress: part }))\n    .catch(() => report(\"land\", { error: \"The mountains didn’t arrive\" }));\n}, []);\n\n<GameLoadingScreen\n  className=\"h-dvh\"\n  stages={stages}\n  place=\"Hollin Pass\"\n  region=\"The Upper Reaches\"\n  lore=\"Shepherds ring a bell here before they cross.\"\n  tips={tips}\n  party={[{ name: \"Isolde\", hero: \"ranger\", you: true }, ...friends]}\n  onReady={() => room.send(\"ready\")}\n  // Everyone is ready, and the screen has begun to clear.\n  onStart={() => game.start()}\n  onRetry={(id) => { report(id, { error: undefined }); game.load(id); }}\n/>",
+    "props": [
+      {
+        "name": "stages",
+        "type": "LoadStage[]",
+        "description": "What is being loaded, in order: id, label, progress from 0 to 1, a weight, and an error if it failed. The bar moves only when these do."
+      },
+      {
+        "name": "place",
+        "type": "string",
+        "default": "\"Hollin Pass\"",
+        "description": "The name of the place, set large."
+      },
+      {
+        "name": "region",
+        "type": "string",
+        "description": "Where that is."
+      },
+      {
+        "name": "lore",
+        "type": "string",
+        "description": "A sentence or two about it."
+      },
+      {
+        "name": "tips",
+        "type": "string[]",
+        "description": "Shown one at a time after 0.8 seconds. They turn every nine seconds until the player turns one."
+      },
+      {
+        "name": "party",
+        "type": "Traveller[]",
+        "description": "Everyone travelling: name, portrait, whether they have joined, how far they have loaded and whether they are ready. Mark the player with `you`."
+      },
+      {
+        "name": "pressToStart",
+        "type": "boolean",
+        "default": "true",
+        "description": "Waits for a press when loading is done. Off goes straight in once everyone is ready."
+      },
+      {
+        "name": "onReady",
+        "type": "() => void",
+        "description": "Runs when this player presses to start. Tell the others."
+      },
+      {
+        "name": "onStart",
+        "type": "() => void",
+        "description": "Runs once, when everyone is ready and the screen begins to clear."
+      },
+      {
+        "name": "onRetry",
+        "type": "(stage: string) => void",
+        "description": "Runs when the player tries a failed stage again. Without it there is no button."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"alpine\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture of the place. It comes into focus as the game loads."
+      },
+      {
+        "name": "seconds",
+        "type": "number",
+        "default": "5.5",
+        "description": "Only in this preview: how long the pretend game takes to load. In yours, `stages` decides."
+      },
+      {
+        "name": "trouble",
+        "type": "boolean",
+        "default": "false",
+        "description": "Only in this preview: the second stage fails until somebody tries again. In yours, set `error` on a stage."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:1700",
+        "click:@tip-next",
+        "wait:1900",
+        "click:@start",
+        "wait:2600"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "alpine"
+      },
+      {
+        "prop": "seconds",
+        "label": "Seconds to load",
+        "kind": "slider",
+        "min": 2,
+        "max": 40,
+        "step": 0.5,
+        "default": 5.5,
+        "remount": true
+      },
+      {
+        "prop": "trouble",
+        "label": "Lose connection",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-loadout",
+    "name": "Loadout Editor",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A game loadout screen in glass: slots around a character, a picker that shows gains and losses before you commit, set bonuses and saved loadouts that fly on.",
+    "tags": [
+      "game ui",
+      "loadout",
+      "equipment",
+      "character screen",
+      "gear",
+      "stat comparison",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameLoadout } from \"@/components/design-for-ai/game-loadout\";\n\n<GameLoadout\n  className=\"min-h-[720px] rounded-3xl\"\n  character=\"pilot\"\n  slots={[{ id: \"head\", name: \"Head\", side: \"left\", ghost: \"helm\" }, { id: \"main\", name: \"Main\", side: \"right\", ghost: \"staff\" }]}\n  stats={[{ id: \"guard\", name: \"Guard\", most: 100 }, { id: \"strike\", name: \"Strike\", most: 100 }]}\n  items={[\n    { id: \"signal\", name: \"Signal Helm\", slot: \"head\", art: \"helm\", rarity: \"epic\", power: 172, set: \"tram\", stats: { guard: 18 } },\n    { id: \"staff\", name: \"Catenary Staff\", slot: \"main\", art: \"staff\", rarity: \"epic\", power: 188, stats: { strike: 38 } },\n  ]}\n  sets={[{ id: \"tram\", name: \"Last Tram\", needs: 4, bonus: \"Dashes come back 20% sooner.\" }]}\n  loadouts={[{ id: \"a\", name: \"Night shift\", worn: { head: \"signal\", main: \"staff\" } }]}\n  onChange={(loadouts) => save(loadouts)}\n  onSwitch={(loadout) => game.dress(loadout.worn)}\n/>",
+    "props": [
+      {
+        "name": "slots",
+        "type": "LoadoutSlot[]",
+        "description": "The places round the character: an id, a name, the side it sits on and the drawing shown while it is empty. Four a side fits best."
+      },
+      {
+        "name": "items",
+        "type": "LoadoutItem[]",
+        "description": "Everything owned. Each has a slot, art, rarity, power, points for each stat and optionally the set it belongs to."
+      },
+      {
+        "name": "stats",
+        "type": "LoadoutStat[]",
+        "description": "The bars, in order, with the points that fill each one."
+      },
+      {
+        "name": "sets",
+        "type": "LoadoutSet[]",
+        "description": "Set bonuses: how many pieces, what it does, and the points and power it adds."
+      },
+      {
+        "name": "loadouts",
+        "type": "Loadout[]",
+        "description": "The saved loadouts. Each has an id, a name and a map from slot to item. Pass a new list to replace them."
+      },
+      {
+        "name": "defaultLoadout",
+        "type": "string",
+        "description": "The id worn to begin with. The first one if left out."
+      },
+      {
+        "name": "defaultSlot",
+        "type": "string",
+        "description": "The slot picked out to begin with."
+      },
+      {
+        "name": "character",
+        "type": "HeroName | ReactNode",
+        "default": "\"pilot\"",
+        "description": "One of eight drawn characters, or your own picture or 3D view."
+      },
+      {
+        "name": "onChange",
+        "type": "(loadouts: Loadout[]) => void",
+        "description": "Runs after something is put on or taken off, and after a rename."
+      },
+      {
+        "name": "onSwitch",
+        "type": "(loadout: Loadout) => void",
+        "description": "Runs when another saved loadout is put on."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while another menu is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"city\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@item-foundry",
+        "wait:900",
+        "click:@item-foundry",
+        "wait:700",
+        "click:@loadout-2",
+        "wait:1700"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "city"
+      },
+      {
+        "prop": "character",
+        "label": "Character",
+        "kind": "select",
+        "options": [
+          {
+            "value": "pilot",
+            "label": "Pilot"
+          },
+          {
+            "value": "ranger",
+            "label": "Ranger"
+          },
+          {
+            "value": "warden",
+            "label": "Warden"
+          },
+          {
+            "value": "mystic",
+            "label": "Mystic"
+          },
+          {
+            "value": "diver",
+            "label": "Diver"
+          },
+          {
+            "value": "medic",
+            "label": "Medic"
+          },
+          {
+            "value": "smith",
+            "label": "Smith"
+          },
+          {
+            "value": "shade",
+            "label": "Shade"
+          }
+        ],
+        "default": "pilot"
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-lobby",
+    "name": "Party Lobby",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A game lobby where friends stand side by side on glass. Ready up, invite into an empty seat, pick a map, and launch together on a countdown anyone can stop.",
+    "tags": [
+      "game ui",
+      "lobby",
+      "party",
+      "ready up",
+      "matchmaking",
+      "invite friends",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameLobby } from \"@/components/design-for-ai/game-lobby\";\n\n<GameLobby\n  className=\"min-h-[720px]\"\n  you={me.id}\n  members={party.members}   // name, hero, rank, state, progress, ping, leader\n  friends={friends}\n  seats={4}\n  onReadyChange={(ready) => party.setReady(ready)}\n  // Resolve false when they decline. They take the seat once they appear in `members`.\n  onInvite={(friend) => party.invite(friend.id)}\n  onMapChange={(map) => party.setMap(map)}\n  onModeChange={(mode) => party.setMode(mode)}\n  onLaunch={({ mode, map }) => party.launch(mode, map)}\n/>",
+    "props": [
+      {
+        "name": "members",
+        "type": "LobbyMember[]",
+        "description": "Everyone in the party, in seat order: id, name, hero, rank, state (ready, waiting or loading), progress while loading, ping and leader."
+      },
+      {
+        "name": "you",
+        "type": "string",
+        "default": "\"wren\"",
+        "description": "Your own id in `members`. Your ready state comes from `ready`, not from the list."
+      },
+      {
+        "name": "seats",
+        "type": "number",
+        "default": "4",
+        "description": "How many the party holds. Two to five read best."
+      },
+      {
+        "name": "friends",
+        "type": "LobbyFriend[]",
+        "description": "Who can be asked into an empty seat, what they are doing, and whether they are free."
+      },
+      {
+        "name": "onInvite",
+        "type": "(friend: LobbyFriend) => void | Promise<boolean | void>",
+        "description": "Asks a friend. Resolve false or reject when they decline. The seat waits up to 20 seconds."
+      },
+      {
+        "name": "onWithdraw",
+        "type": "(friend: LobbyFriend) => void",
+        "description": "Runs when an invitation is taken back."
+      },
+      {
+        "name": "ready",
+        "type": "boolean",
+        "description": "Whether you are ready, controlled. Leave it out and the lobby keeps it."
+      },
+      {
+        "name": "defaultReady",
+        "type": "boolean",
+        "default": "false",
+        "description": "Where the lobby's own ready state starts."
+      },
+      {
+        "name": "onReadyChange",
+        "type": "(ready: boolean) => void",
+        "description": "Runs when you ready up or back out."
+      },
+      {
+        "name": "modes",
+        "type": "LobbyMode[]",
+        "description": "The modes on offer. Three or four fit."
+      },
+      {
+        "name": "mode",
+        "type": "string",
+        "description": "The chosen mode, controlled. `defaultMode` and `onModeChange` go with it."
+      },
+      {
+        "name": "maps",
+        "type": "LobbyMap[]",
+        "description": "The maps to step through. One with a `world` takes the lobby there."
+      },
+      {
+        "name": "map",
+        "type": "string",
+        "description": "The chosen map, controlled. `defaultMap` and `onMapChange` go with it."
+      },
+      {
+        "name": "countdown",
+        "type": "number",
+        "default": "5",
+        "description": "Seconds from everyone being ready to the launch. It stops if anyone backs out, leaves or drops to loading."
+      },
+      {
+        "name": "onLaunch",
+        "type": "(choice: { mode: string; map: string }) => void",
+        "description": "Runs when the countdown reaches zero."
+      },
+      {
+        "name": "slowAt",
+        "type": "number",
+        "default": "150",
+        "description": "Ping in ms from which a line is called slow."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"city\"",
+        "description": "Where the lobby is until a map with a world of its own is chosen."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@seat-4",
+        "wait:300",
+        "click:@ask-pax",
+        "wait:150",
+        "click:@ready",
+        "wait:4300"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "city"
+      },
+      {
+        "prop": "seats",
+        "label": "Seats",
+        "kind": "slider",
+        "min": 3,
+        "max": 5,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "prop": "slowAt",
+        "label": "Slow line from",
+        "kind": "slider",
+        "min": 100,
+        "max": 300,
+        "step": 10,
+        "unit": "ms",
+        "default": 150
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-main-menu",
+    "name": "Main Menu",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A game title screen over a living world. Press any button, and one glass lens slides between the rows while the camera turns to meet each one.",
+    "tags": [
+      "game ui",
+      "title screen",
+      "main menu",
+      "start screen",
+      "gamepad",
+      "liquid glass",
+      "save game",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameMainMenu } from \"@/components/design-for-ai/game-main-menu\";\n\n<GameMainMenu\n  className=\"h-dvh\"\n  title=\"Evensea\"\n  tagline=\"Every light on this coast has gone out but yours.\"\n  // Newest first. Continue shows the first one, and is left out when there are none.\n  saves={saves}\n  news={{ title: \"The Winter Crossing\", text: \"Free on 9 January.\", action: \"Read more\" }}\n  account={{ name: player.name, status: \"Signed in\", hero: \"ranger\" }}\n  version=\"1.8.2\"\n  // Your game's own picture. Leave it out for one of the six living worlds.\n  backdrop={gameCanvas}\n  onSelect={(id, save) => (id === \"continue\" || id === \"load\" ? game.load(save) : router.push(id))}\n  onQuit={() => app.exit()}\n  onMove={() => sounds.tick()}\n  defaultOpen={cameFromGame}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Evensea\"",
+        "description": "The name of the game, set in type. It starts large in the middle and travels to sit above the menu."
+      },
+      {
+        "name": "logo",
+        "type": "ReactNode",
+        "description": "Your own lettering in place of the title. Size it in em and it scales with the screen."
+      },
+      {
+        "name": "tagline",
+        "type": "string",
+        "description": "One line under the title, gone once the menu opens."
+      },
+      {
+        "name": "items",
+        "type": "MenuItem[]",
+        "description": "The rows. Each has an id, a label, what it opens (\"game\", \"saves\", \"quit\" or \"stay\") and optionally where the camera looks."
+      },
+      {
+        "name": "saves",
+        "type": "GameSave[]",
+        "description": "Saved games, newest first: place, time played, and when it was saved. The first is shown under Continue."
+      },
+      {
+        "name": "news",
+        "type": "GameNews | null",
+        "description": "A headline, a sentence and a button in the corner. Null leaves it out."
+      },
+      {
+        "name": "account",
+        "type": "GameAccount | null",
+        "description": "Who is signed in, with a drawn portrait or your own. Null leaves it out."
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "default": "\"1.8.2\"",
+        "description": "Shown under the menu."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Skips “press any button”, for a player coming back from the game."
+      },
+      {
+        "name": "onSelect",
+        "type": "(id: string, save?: GameSave) => void",
+        "description": "Runs the moment a row is chosen. Start loading here while the screen clears."
+      },
+      {
+        "name": "onQuit",
+        "type": "() => void",
+        "description": "Runs when quitting is confirmed."
+      },
+      {
+        "name": "onNews",
+        "type": "() => void",
+        "description": "Runs when the news button is chosen."
+      },
+      {
+        "name": "onAccount",
+        "type": "() => void",
+        "description": "Runs when the account is chosen."
+      },
+      {
+        "name": "onMove",
+        "type": "(id: string) => void",
+        "description": "Runs each time the lens moves, for a sound."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is on top."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"coast\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the menu, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:700",
+        "click:@start",
+        "wait:1200",
+        "key:ArrowDown",
+        "wait:380",
+        "key:ArrowDown",
+        "wait:650",
+        "key:ArrowUp",
+        "key:ArrowUp",
+        "wait:900"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "coast"
+      },
+      {
+        "prop": "title",
+        "label": "Title",
+        "kind": "text",
+        "default": "Evensea"
+      },
+      {
+        "prop": "defaultOpen",
+        "label": "Start on the menu",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-match-result",
+    "name": "Match Result",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Victory, defeat or a draw, each told in its own way. Honours dealt from one piece of glass, what changed for you counted in order, and another game together.",
+    "tags": [
+      "game ui",
+      "match result",
+      "victory",
+      "post-match",
+      "scoreboard",
+      "rank points",
+      "commend",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameMatchResult } from \"@/components/design-for-ai/game-match-result\";\n\n<GameMatchResult\n  className=\"min-h-[720px]\"\n  match={match.id}\n  outcome={match.outcome}      // \"victory\" | \"defeat\" | \"draw\"\n  score={match.score}          // your side first\n  note={match.note}            // one true, kind sentence\n  players={match.players}\n  you={me.id}\n  honours={match.honours}\n  rank={match.rank}\n  level={match.level}\n  challenges={match.challenges}\n  party={party.members}\n  onCommend={(id) => match.commend(id)}\n  onAgain={(again) => party.playAgain(again)}\n  onLeave={() => router.push(\"/\")}\n/>",
+    "props": [
+      {
+        "name": "match",
+        "type": "string | number",
+        "description": "Which match this is. Change it and the next result opens from the start."
+      },
+      {
+        "name": "outcome",
+        "type": "\"victory\" | \"defeat\" | \"draw\"",
+        "default": "\"victory\"",
+        "description": "Sets the words, the pace, the bounce and where the camera goes."
+      },
+      {
+        "name": "score",
+        "type": "[number, number]",
+        "description": "Your side first."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The large words. Victory, Not this time and All square unless you say otherwise."
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "description": "One sentence about the match, shown while it opens. Keep it true and kind."
+      },
+      {
+        "name": "map",
+        "type": "string",
+        "default": "\"Saltholm\"",
+        "description": "Where it was played, in the bar."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "1694",
+        "description": "How long it took, in seconds."
+      },
+      {
+        "name": "players",
+        "type": "ResultPlayer[]",
+        "description": "Everyone: id, name, hero, side, and stats keyed by column id."
+      },
+      {
+        "name": "you",
+        "type": "string",
+        "default": "\"wren\"",
+        "description": "Your id in `players`."
+      },
+      {
+        "name": "honours",
+        "type": "Honour[]",
+        "description": "Three players, what each did well, and the number behind it. The middle one stands tallest."
+      },
+      {
+        "name": "rank",
+        "type": "RankChange",
+        "description": "Rank name and metal, and points before, after and needed. Counted first."
+      },
+      {
+        "name": "level",
+        "type": "LevelChange",
+        "description": "Level, and experience gained, before, after and needed. Counted second."
+      },
+      {
+        "name": "challenges",
+        "type": "ChallengeChange[]",
+        "description": "Up to two challenges that moved. Counted last."
+      },
+      {
+        "name": "columns",
+        "type": "StatColumn[]",
+        "description": "Every column the team table can show."
+      },
+      {
+        "name": "shown",
+        "type": "string[]",
+        "description": "The columns shown, controlled, with `onShownChange`."
+      },
+      {
+        "name": "defaultShown",
+        "type": "string[]",
+        "default": "the first four",
+        "description": "The columns shown first."
+      },
+      {
+        "name": "commended",
+        "type": "string | null",
+        "description": "Who you commended, controlled."
+      },
+      {
+        "name": "onCommend",
+        "type": "(playerId: string | null) => void",
+        "description": "Runs when you commend a teammate, or take it back."
+      },
+      {
+        "name": "party",
+        "type": "PartyMember[]",
+        "description": "Your party without you, and whether each is deciding, in, or has left."
+      },
+      {
+        "name": "onAgain",
+        "type": "(again: boolean) => void",
+        "description": "Runs when you ask for another game, and with false when you take it back."
+      },
+      {
+        "name": "onLeave",
+        "type": "() => void",
+        "description": "Runs from Leave. Leave it out and there is no button."
+      },
+      {
+        "name": "view",
+        "type": "\"honours\" | \"team\"",
+        "description": "Which view is shown, controlled, with `onViewChange`."
+      },
+      {
+        "name": "defaultView",
+        "type": "\"honours\" | \"team\"",
+        "default": "\"honours\"",
+        "description": "Which view is shown first."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"coast\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the last frame of the match."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "click:@again",
+        "wait:3000",
+        "wait:3700"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "outcome",
+        "label": "Result",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "victory",
+            "label": "Victory"
+          },
+          {
+            "value": "defeat",
+            "label": "Defeat"
+          },
+          {
+            "value": "draw",
+            "label": "Draw"
+          }
+        ],
+        "default": "victory",
+        "remount": true
+      },
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "coast"
+      },
+      {
+        "prop": "defaultView",
+        "label": "Opens on",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "honours",
+            "label": "Honours"
+          },
+          {
+            "value": "team",
+            "label": "Team"
+          }
+        ],
+        "default": "honours",
+        "remount": true
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-matchmaking",
+    "name": "Matchmaking",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A match search that explains itself: an honest estimate, a net you can widen for a sooner match, and a ring where every face lights up as they accept.",
+    "tags": [
+      "game ui",
+      "matchmaking",
+      "queue",
+      "search",
+      "accept match",
+      "ranked",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameMatchmaking } from \"@/components/design-for-ai/game-matchmaking\";\n\n<GameMatchmaking\n  className=\"min-h-[720px]\"\n  points={me.points}\n  pool={queue.nearby}        // others searching, as a distance from you\n  // Say what your matchmaker really does. The net is drawn from this.\n  range={(elapsed, closeness) => queue.rangeAt(elapsed, closeness)}\n  estimate={(closeness) => queue.usualWait(closeness)}\n  onClosenessChange={(closeness) => queue.setCloseness(closeness)}\n  match={queue.match}        // null while searching\n  you={me.id}\n  onAccept={(match) => queue.accept(match.id)}\n  onDecline={(match) => queue.decline(match.id)}\n  onCancel={() => queue.leave()}\n/>",
+    "props": [
+      {
+        "name": "pool",
+        "type": "Searcher[]",
+        "description": "Others searching near you: id, hero, rank points above or below yours, and ping. Those inside the range are drawn as found."
+      },
+      {
+        "name": "needed",
+        "type": "number",
+        "default": "7",
+        "description": "How many others a match takes."
+      },
+      {
+        "name": "points",
+        "type": "number",
+        "default": "1840",
+        "description": "Your own rank points, printed under the field."
+      },
+      {
+        "name": "range",
+        "type": "(elapsed: number, closeness: number) => SearchRange",
+        "description": "How far the search looks at this moment, one sentence on why, and when it widens next."
+      },
+      {
+        "name": "estimate",
+        "type": "(closeness: number) => [number, number]",
+        "description": "The usual total wait, shortest and longest, in seconds. Past the longest it says so."
+      },
+      {
+        "name": "closeness",
+        "type": "number",
+        "description": "1 waits for an even match, 0 takes the first. Controlled, with `onClosenessChange`."
+      },
+      {
+        "name": "defaultCloseness",
+        "type": "number",
+        "default": "0.7",
+        "description": "Where the component's own slider starts."
+      },
+      {
+        "name": "elapsed",
+        "type": "number",
+        "description": "Seconds searched, controlled. Leave it out and it counts for itself from `defaultElapsed`."
+      },
+      {
+        "name": "defaultElapsed",
+        "type": "number",
+        "default": "0",
+        "description": "Seconds already searched when it appears."
+      },
+      {
+        "name": "onCaught",
+        "type": "(ids: string[]) => void",
+        "description": "Runs once when enough people are inside the range."
+      },
+      {
+        "name": "match",
+        "type": "FoundMatch | null",
+        "description": "Set it when a match is found, with everyone in it and whether they have accepted. Clear it when it falls through."
+      },
+      {
+        "name": "you",
+        "type": "string",
+        "default": "\"you\"",
+        "description": "Your id in `match.players`."
+      },
+      {
+        "name": "yourHero",
+        "type": "HeroName",
+        "default": "\"ranger\"",
+        "description": "Your face in the pill and in the middle of the field."
+      },
+      {
+        "name": "acceptIn",
+        "type": "number",
+        "default": "12",
+        "description": "Seconds everyone has to accept."
+      },
+      {
+        "name": "onAccept",
+        "type": "(match: FoundMatch) => void",
+        "description": "Runs when you accept."
+      },
+      {
+        "name": "onDecline",
+        "type": "(match: FoundMatch, late: boolean) => void",
+        "description": "Runs when you turn it down, or with `late` when the time runs out."
+      },
+      {
+        "name": "searching",
+        "type": "boolean",
+        "description": "Whether a search is on, controlled. `defaultSearching`, `onSearch` and `onCancel` go with it."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Whether the pill is open, controlled, with `onOpenChange`."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts open rather than as a pill."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"alpine\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "hover:@trade:0.26,0.5",
+        "down",
+        "move:0.62,0.72",
+        "up",
+        "wait:1000",
+        "click:@accept",
+        "wait:2300"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "alpine"
+      },
+      {
+        "prop": "defaultOpen",
+        "label": "Open",
+        "kind": "toggle",
+        "default": true,
+        "remount": true
+      },
+      {
+        "prop": "defaultCloseness",
+        "label": "Closeness",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "default": 0.78,
+        "remount": true
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-minimap",
+    "name": "Minimap",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A round map under clear glass that turns with the player, pins whatever is out of range to its rim, takes pings, and opens into the whole map in one move.",
+    "tags": [
+      "game ui",
+      "hud",
+      "minimap",
+      "world map",
+      "compass",
+      "ping wheel",
+      "waypoints",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameMinimap } from \"@/components/design-for-ai/game-minimap\";\n\n// Refs your game writes to every frame. Nothing in React renders as people move.\nconst player = useRef({ x: 420, y: 610, heading: 0.4 });\nconst ode = useRef({ x: 512, y: 500, heading: 0 });\n\n<GameMinimap\n  className=\"h-dvh\"\n  corner=\"top-right\"\n  size={260}\n  player={player}\n  marks={[\n    { id: \"beacon\", name: \"Relight the beacon\", kind: \"objective\", at: { x: 905, y: 300 } },\n    { id: \"ode\", name: \"Ode\", kind: \"party\", hero: \"mystic\", at: ode },\n  ]}\n  tracked=\"beacon\"\n  // A square picture of your own world, north at the top.\n  map={mapImage}\n  mapSize={2400}\n  onPing={(ping) => party.send(ping)}\n/>",
+    "props": [
+      {
+        "name": "player",
+        "type": "Live<MapPose>",
+        "required": true,
+        "description": "Where the player is in metres from the north west corner, and their heading in radians clockwise from north. Pass a ref to move them without rendering."
+      },
+      {
+        "name": "marks",
+        "type": "MapMark[]",
+        "default": "[]",
+        "description": "Party members, objectives and anything else, each with an `id`, `name`, `kind` and `at`."
+      },
+      {
+        "name": "tracked",
+        "type": "string",
+        "description": "The id of the mark that the line under the map follows, with its distance and direction."
+      },
+      {
+        "name": "places",
+        "type": "MapPlace[]",
+        "description": "Names printed on the open map."
+      },
+      {
+        "name": "map",
+        "type": "HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | null",
+        "description": "Your own square map with north at the top. Left out, a drawn island is used."
+      },
+      {
+        "name": "mapSize",
+        "type": "number",
+        "default": "1000",
+        "description": "Width of the map in metres."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "340",
+        "description": "Diameter of the small map in px. It shrinks to fit."
+      },
+      {
+        "name": "corner",
+        "type": "\"centre\" | \"top-left\" | \"top-right\" | \"bottom-left\" | \"bottom-right\"",
+        "default": "\"top-right\"",
+        "description": "Where the small map sits."
+      },
+      {
+        "name": "facing",
+        "type": "\"player\" | \"north\"",
+        "default": "\"player\"",
+        "description": "Whether the map starts turned with the player or with north at the top. The player can change it."
+      },
+      {
+        "name": "range",
+        "type": "number",
+        "default": "130",
+        "description": "Metres from the player to the rim."
+      },
+      {
+        "name": "pings",
+        "type": "MapPing[]",
+        "default": "[]",
+        "description": "Pings from other players. Each rings the map when it first appears."
+      },
+      {
+        "name": "onPing",
+        "type": "(ping: MapPing) => void",
+        "description": "Called when the player marks somewhere, with the kind and the point."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Called when the whole map opens or closes."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether it listens to the keyboard and a controller. Turn it off behind a menu."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "A map and glass for night, or for day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"coast\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Classes for the outer box. Give it a height."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@map:0.3,0.62",
+        "wait:750",
+        "click:@open",
+        "wait:1050",
+        "click:@open",
+        "wait:700"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "coast"
+      },
+      {
+        "prop": "facing",
+        "label": "Map",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "player",
+            "label": "Turns"
+          },
+          {
+            "value": "north",
+            "label": "North up"
+          }
+        ],
+        "default": "player"
+      },
+      {
+        "prop": "range",
+        "label": "Range",
+        "kind": "slider",
+        "min": 60,
+        "max": 360,
+        "step": 10,
+        "default": 130
+      },
+      {
+        "prop": "size",
+        "label": "Size",
+        "kind": "slider",
+        "min": 200,
+        "max": 520,
+        "step": 10,
+        "default": 400
+      },
+      {
+        "prop": "corner",
+        "label": "Corner",
+        "kind": "select",
+        "options": [
+          {
+            "value": "centre",
+            "label": "Centre"
+          },
+          {
+            "value": "top-left",
+            "label": "Top left"
+          },
+          {
+            "value": "top-right",
+            "label": "Top right"
+          },
+          {
+            "value": "bottom-left",
+            "label": "Bottom left"
+          },
+          {
+            "value": "bottom-right",
+            "label": "Bottom right"
+          }
+        ],
+        "default": "centre"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-pack-opening",
+    "name": "Pack Opening",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A card pack you tear open by dragging across the foil. Cards turn in glass cases, the best one last, duplicates become dust, and the odds are shown first.",
+    "tags": [
+      "game ui",
+      "card pack",
+      "pack opening",
+      "reveal animation",
+      "collectible cards",
+      "odds table",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GamePackOpening } from \"@/components/design-for-ai/game-pack-opening\";\n\n<GamePackOpening\n  className=\"h-[720px] rounded-3xl\"\n  title=\"Ringside\"\n  packs={player.packs}\n  dust={player.dust}\n  pool={cards}\n  odds={[\n    { cards: \"Cards 1 to 4\", count: 4, chance: { common: 55, uncommon: 28, rare: 12, epic: 4, legendary: 1 } },\n    { cards: \"Card 5\", count: 1, chance: { rare: 80, epic: 16, legendary: 4 } },\n  ]}\n  onOpen={() => server.openPack()}\n  onResult={({ fresh, dust }) => collection.add(fresh, dust)}\n  onDone={() => router.back()}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Ringside\"",
+        "description": "The name printed on the pack."
+      },
+      {
+        "name": "pool",
+        "type": "PackCard[]",
+        "description": "Every card that can be inside: a name, kind, rarity, art and how many the player already has. All of them are listed beside the odds."
+      },
+      {
+        "name": "odds",
+        "type": "PackOdds[]",
+        "description": "The chances out of 100, for each group of cards in the pack. Show exactly what your server uses. The counts add up to the cards in a pack."
+      },
+      {
+        "name": "packs",
+        "type": "number",
+        "default": "3",
+        "description": "How many packs the player has. This component opens packs and never sells them."
+      },
+      {
+        "name": "dust",
+        "type": "number",
+        "default": "240",
+        "description": "The player's dust before opening."
+      },
+      {
+        "name": "dustFor",
+        "type": "Record<Rarity, number>",
+        "description": "What a duplicate of each rarity turns into."
+      },
+      {
+        "name": "onOpen",
+        "type": "(opened: number) => string[] | Promise<string[]>",
+        "description": "Returns the ids inside the pack. It runs once per pack, when the foil starts to tear. Without it, cards are drawn by the odds."
+      },
+      {
+        "name": "onResult",
+        "type": "(result: PackResult) => void",
+        "description": "Runs when every card is turned, with the new cards, the duplicates and the dust."
+      },
+      {
+        "name": "onDone",
+        "type": "() => void",
+        "description": "Adds a Done button after the last pack."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while another menu is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"arena\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:350",
+        "hover:@pack:0.04,0.13",
+        "down",
+        "hover:@pack:0.97,0.13",
+        "up",
+        "wait:1000",
+        "click:@turn-all",
+        "wait:4000"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "arena"
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "prop": "title",
+        "label": "Pack name",
+        "kind": "text",
+        "default": "Ringside"
+      },
+      {
+        "prop": "packs",
+        "label": "Packs",
+        "kind": "slider",
+        "min": 1,
+        "max": 9,
+        "step": 1,
+        "default": 3
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-pause-menu",
+    "name": "Pause Menu",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A pause menu for games. The world falls out of focus, glass grows from the pause button into a panel, and a count brings you back in when you resume.",
+    "tags": [
+      "game ui",
+      "pause menu",
+      "settings",
+      "objective",
+      "party",
+      "countdown",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GamePauseMenu } from \"@/components/design-for-ai/game-pause-menu\";\n\n<GamePauseMenu\n  className=\"h-dvh\"\n  // Your game's own canvas. It is held on one frame while the menu is open.\n  backdrop={gameCanvas}\n  // False only once the count is over, so stop and start the game here.\n  onPausedChange={(paused) => (paused ? game.stop() : game.start())}\n  place=\"The Red Stair\"\n  objective={quest}\n  party={party}\n  savedAt={save.time}\n  // One line for each thing that would be gone. An empty list says everything is saved.\n  unsaved={changesSince(save)}\n  // Reject to keep the player in the game and say why.\n  onSave={() => game.save()}\n  onLeave={() => router.push(\"/title\")}\n  defaultOptions={{ music: 0.6, effects: 0.85, subtitles: true, shake: true }}\n  onOptionsChange={(options) => game.apply(options)}\n  countdown={player.countsBackIn}\n  onCountdownChange={(on) => player.set(\"countsBackIn\", on)}\n/>",
+    "props": [
+      {
+        "name": "paused",
+        "type": "boolean",
+        "description": "Set it to hold the state yourself. Setting it to false goes straight back to play, with no count."
+      },
+      {
+        "name": "defaultPaused",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts paused."
+      },
+      {
+        "name": "onPausedChange",
+        "type": "(paused: boolean) => void",
+        "description": "True as the game stops. False when the count is over or skipped."
+      },
+      {
+        "name": "place",
+        "type": "string",
+        "default": "\"The Red Stair\"",
+        "description": "Where the player is, under the heading."
+      },
+      {
+        "name": "objective",
+        "type": "Objective | null",
+        "description": "What they were doing: a title, where, and steps with the finished ones marked. Null leaves it out."
+      },
+      {
+        "name": "party",
+        "type": "PartyMember[]",
+        "description": "Name, portrait, health from 0 to 1, and what each one is doing."
+      },
+      {
+        "name": "savedAt",
+        "type": "Date | number",
+        "description": "When the game last saved. Shown as “6 minutes ago” and kept up to date."
+      },
+      {
+        "name": "unsaved",
+        "type": "string[]",
+        "description": "What would be lost by leaving now, one line each."
+      },
+      {
+        "name": "onSave",
+        "type": "() => void | Promise<void>",
+        "description": "Saves before leaving. If it rejects, the reason is shown and nobody leaves."
+      },
+      {
+        "name": "onLeave",
+        "type": "(saved: boolean) => void",
+        "description": "Runs once the player has left, with whether it was saved."
+      },
+      {
+        "name": "defaultOptions",
+        "type": "PauseOptions",
+        "description": "Music and effects from 0 to 1, subtitles and camera shake."
+      },
+      {
+        "name": "onOptionsChange",
+        "type": "(options: PauseOptions) => void",
+        "description": "Runs as each option changes."
+      },
+      {
+        "name": "sections",
+        "type": "PauseSection[]",
+        "description": "Your own sections, between Options and Leave."
+      },
+      {
+        "name": "countdown",
+        "type": "boolean",
+        "default": "true",
+        "description": "Counts 3, 2, 1 before play. The player can also turn it off in Options."
+      },
+      {
+        "name": "onCountdownChange",
+        "type": "(on: boolean) => void",
+        "description": "Runs when the player turns the count on or off."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for Escape, P and the controller’s menu button."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"canyon\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the menu, such as the game’s canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@pause",
+        "wait:1500",
+        "click:@resume",
+        "wait:3000"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "canyon"
+      },
+      {
+        "prop": "defaultPaused",
+        "label": "Start paused",
+        "kind": "toggle",
+        "default": false,
+        "remount": true
+      },
+      {
+        "prop": "countdown",
+        "label": "Count back in",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-shop",
+    "name": "Item Shop",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A game item shop with a fitting room: pieces fly from the shelf onto a character, bundles charge only for what you lack, and a held purchase can be undone.",
+    "tags": [
+      "game ui",
+      "item shop",
+      "try on",
+      "cosmetics",
+      "bundle pricing",
+      "hold to buy",
+      "wishlist",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameShop } from \"@/components/design-for-ai/game-shop\";\n\n<GameShop\n  className=\"min-h-[720px] rounded-3xl\"\n  title=\"The Quay\"\n  balance={player.pearls}\n  currency=\"pearls\"\n  items={items}\n  bundles={[{ id: \"watch\", name: \"Deck Watch\", rarity: \"rare\", items: [\"cap\", \"glasses\", \"scarf\"], off: 20, description: \"Everything for standing very still in the rain.\" }]}\n  shelves={[{ featured: \"hood\", items: [\"cap\", \"glasses\", \"scarf\", \"pearls\"], bundle: \"watch\" }]}\n  changesIn={secondsUntilMidnight}\n  onBuy={({ items, price }) => server.buy(items, price)}\n  onUndo={({ items }) => server.refund(items)}\n  onWish={(id, wished) => server.wish(id, wished)}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"The Quay\"",
+        "description": "The name of the shop."
+      },
+      {
+        "name": "items",
+        "type": "ShopItem[]",
+        "description": "Everything you sell. Each has a name, kind, rarity, price, the place it is worn and its drawing on the character's 120 by 132 grid."
+      },
+      {
+        "name": "bundles",
+        "type": "ShopBundle[]",
+        "description": "Groups of items with a discount. The price is worked out from the pieces the player doesn't have yet."
+      },
+      {
+        "name": "shelves",
+        "type": "ShopShelf[]",
+        "description": "What is out each time, by id: a featured item, four others and a bundle. They come round in order."
+      },
+      {
+        "name": "shelf",
+        "type": "number",
+        "default": "0",
+        "description": "Which shelf is out. Change it and the tiles turn over."
+      },
+      {
+        "name": "changesIn",
+        "type": "number",
+        "default": "51600",
+        "description": "Seconds until the shelf changes. Shown as hours and minutes, with seconds only in the last minute."
+      },
+      {
+        "name": "every",
+        "type": "number",
+        "default": "86400",
+        "description": "Seconds each shelf stays out after that."
+      },
+      {
+        "name": "balance",
+        "type": "number",
+        "default": "1240",
+        "description": "What the player has to spend."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"pearls\"",
+        "description": "The name of your in-game currency."
+      },
+      {
+        "name": "earn",
+        "type": "{ label: string; amount: string }[]",
+        "description": "Ways to earn more, shown when the balance is short."
+      },
+      {
+        "name": "characters",
+        "type": "HeroName[]",
+        "description": "The characters to try things on. Three fit best."
+      },
+      {
+        "name": "undoFor",
+        "type": "number",
+        "default": "60",
+        "description": "Seconds a purchase can be undone."
+      },
+      {
+        "name": "onBuy",
+        "type": "(purchase: ShopPurchase) => void | Promise<void>",
+        "description": "Runs when the hold completes, with the items and the price. If it throws, nothing is spent and the player is told."
+      },
+      {
+        "name": "onUndo",
+        "type": "(purchase: ShopPurchase) => void",
+        "description": "Runs when a purchase is undone."
+      },
+      {
+        "name": "onWish",
+        "type": "(id: string, wished: boolean) => void",
+        "description": "Runs when something goes on or off the wishlist."
+      },
+      {
+        "name": "onShelf",
+        "type": "(shelf: number) => void",
+        "description": "Runs when the clock changes the shelf."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while another menu is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"coast\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:350",
+        "click:@item-pearls",
+        "wait:650",
+        "click:@item-cap",
+        "wait:700",
+        "click:@item-hood",
+        "wait:500",
+        "hover:@buy",
+        "down",
+        "wait:1050",
+        "up",
+        "wait:1200"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "coast"
+      },
+      {
+        "prop": "shelf",
+        "label": "Shelf",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": 0,
+            "label": "Today"
+          },
+          {
+            "value": 1,
+            "label": "Tomorrow"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "prop": "balance",
+        "label": "Balance",
+        "kind": "slider",
+        "min": 0,
+        "max": 2000,
+        "step": 10,
+        "default": 1240
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-skill-tree",
+    "name": "Skill Tree",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A constellation you pan and zoom. Spend a point and light pours down the path into the next drop of glass, or take a branch back.",
+    "tags": [
+      "game ui",
+      "skill tree",
+      "talent tree",
+      "constellation",
+      "pan and zoom",
+      "progression",
+      "gamepad",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 760,
+    "usage": "import { GameSkillTree } from \"@/components/design-for-ai/game-skill-tree\";\n\n<GameSkillTree\n  className=\"h-[760px] rounded-3xl\"\n  name=\"Warden of the Pass\"\n  points={player.pointsEarned}\n  ranks={player.build}\n  // Return false to refuse a change and leave the tree as it was.\n  onChange={(ranks, left) => saveBuild(ranks)}\n/>",
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "default": "\"Warden of the Pass\"",
+        "description": "The tree's name, set at the top of the pane."
+      },
+      {
+        "name": "branches",
+        "type": "SkillBranch[]",
+        "description": "Each branch has a name, a light for night and day, how its paths run and how its nodes are cut."
+      },
+      {
+        "name": "nodes",
+        "type": "SkillNode[]",
+        "description": "Position, what it hangs from, gate, ranks, cost and what each rank adds. Any number: only the nodes in play are drawn as glass."
+      },
+      {
+        "name": "stats",
+        "type": "SkillStat[]",
+        "description": "The numbers the tree changes, with a starting value and the most the bar shows."
+      },
+      {
+        "name": "points",
+        "type": "number",
+        "default": "10",
+        "description": "Every point earned so far, spent or not."
+      },
+      {
+        "name": "ranks",
+        "type": "Record<string, number>",
+        "description": "Controlled ranks by node id."
+      },
+      {
+        "name": "defaultRanks",
+        "type": "Record<string, number>",
+        "default": "{}",
+        "description": "Starting ranks when uncontrolled."
+      },
+      {
+        "name": "onChange",
+        "type": "(ranks, left) => void | boolean",
+        "description": "Runs for every spend and refund. Return false to refuse it."
+      },
+      {
+        "name": "hero",
+        "type": "HeroName",
+        "default": "\"ranger\"",
+        "description": "Who stands in the middle."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller across the page. Turn it off while another menu is open."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which button marks to show. Auto follows what the player last used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Night or day glass."
+      },
+      {
+        "name": "world",
+        "type": "WorldName",
+        "default": "\"alpine\"",
+        "description": "The scene behind the glass."
+      },
+      {
+        "name": "backdrop",
+        "type": "GlassSource | null",
+        "description": "Your own image, video or canvas behind the glass."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the outer box. Give it a height."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "click:@node-k4",
+        "wait:900",
+        "click:@node-k7",
+        "wait:900",
+        "click:@node-k9",
+        "wait:1500"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "alpine"
+      },
+      {
+        "prop": "points",
+        "label": "Points earned",
+        "kind": "slider",
+        "min": 14,
+        "max": 60,
+        "step": 1,
+        "default": 18
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-vitals",
+    "name": "Vitals",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Health, shield and stamina as liquid in glass tubes that sloshes with every hit and turn. The shield is a shell that cracks, and low health changes the whole view.",
+    "tags": [
+      "game ui",
+      "hud",
+      "health bar",
+      "shield",
+      "stamina",
+      "fluid simulation",
+      "liquid glass",
+      "character status"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 640,
+    "usage": "import { GameVitals } from \"@/components/design-for-ai/game-vitals\";\n\n<GameVitals\n  className=\"min-h-[640px] rounded-3xl\"\n  name=\"Ansa Vale\"\n  role=\"Warden, level 34\"\n  hero=\"warden\"\n  // Pass the numbers your game already has. Hits, healing and the shield breaking all follow from them.\n  health={player.health}\n  maxHealth={900}\n  shield={player.shield}\n  maxShield={300}\n  stamina={player.stamina}\n  // A motion value with your camera's heading. Turning it makes the liquid slosh.\n  heading={cameraHeading}\n  backdrop={gameCanvas}\n/>",
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "default": "\"Ansa Vale\"",
+        "description": "Who this is."
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "default": "\"Warden, level 34\"",
+        "description": "A short line under the name. A warning takes its place when health is low."
+      },
+      {
+        "name": "hero",
+        "type": "HeroName | ReactNode",
+        "default": "\"warden\"",
+        "description": "One of eight drawn people, or your own portrait. It is cropped to a circle."
+      },
+      {
+        "name": "health",
+        "type": "number",
+        "default": "740",
+        "description": "Health now. A fall leaves a pale trail, a rise comes with bubbles."
+      },
+      {
+        "name": "maxHealth",
+        "type": "number",
+        "default": "900",
+        "description": "A full tube. One mark is etched for every 100."
+      },
+      {
+        "name": "shield",
+        "type": "number",
+        "default": "240",
+        "description": "Shield now. Reaching 0 cracks the shell. Going above 0 again puts it back."
+      },
+      {
+        "name": "maxShield",
+        "type": "number",
+        "default": "300",
+        "description": "A full shell."
+      },
+      {
+        "name": "stamina",
+        "type": "number",
+        "default": "100",
+        "description": "Stamina now."
+      },
+      {
+        "name": "maxStamina",
+        "type": "number",
+        "default": "100",
+        "description": "A full stamina tube."
+      },
+      {
+        "name": "lowAt",
+        "type": "number",
+        "default": "0.3",
+        "description": "Share of full health below which the reading changes: words, colour, a slow pulse and a paler world."
+      },
+      {
+        "name": "trailDelay",
+        "type": "number",
+        "default": "0.55",
+        "description": "Seconds the pale trail holds after a hit before it drains."
+      },
+      {
+        "name": "heading",
+        "type": "MotionValue<number>",
+        "description": "Your camera's heading, in widths of the view. Left out, the pointer turns the camera."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"canyon\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Drawn under the vitals on the same stage, so it can use the same glass."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Classes for the outer box. Give it a height."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "click:@hit",
+        "wait:450",
+        "click:@hit",
+        "wait:1100",
+        "click:@heal",
+        "wait:1300"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "canyon"
+      },
+      {
+        "prop": "health",
+        "label": "Health",
+        "kind": "slider",
+        "min": 0,
+        "max": 900,
+        "step": 10,
+        "default": 740
+      },
+      {
+        "prop": "shield",
+        "label": "Shield",
+        "kind": "slider",
+        "min": 0,
+        "max": 300,
+        "step": 10,
+        "default": 240
+      },
+      {
+        "prop": "lowAt",
+        "label": "Low below",
+        "kind": "slider",
+        "min": 0.1,
+        "max": 0.9,
+        "step": 0.05,
+        "default": 0.3
+      },
+      {
+        "prop": "hero",
+        "label": "Hero",
+        "kind": "select",
+        "options": [
+          {
+            "value": "warden",
+            "label": "Warden"
+          },
+          {
+            "value": "ranger",
+            "label": "Ranger"
+          },
+          {
+            "value": "mystic",
+            "label": "Mystic"
+          },
+          {
+            "value": "smith",
+            "label": "Smith"
+          },
+          {
+            "value": "diver",
+            "label": "Diver"
+          },
+          {
+            "value": "pilot",
+            "label": "Pilot"
+          },
+          {
+            "value": "shade",
+            "label": "Shade"
+          },
+          {
+            "value": "medic",
+            "label": "Medic"
+          }
+        ],
+        "default": "warden"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-weapon-wheel",
+    "name": "Weapon Wheel",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Hold a key and flick. Eight slots in a ring of cut glass, where the pointed slice swells into a lens, the middle compares it with what you hold, and the world slows.",
+    "tags": [
+      "game ui",
+      "weapon wheel",
+      "radial menu",
+      "loadout",
+      "quick select",
+      "controller",
+      "slow motion",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameWeaponWheel } from \"@/components/design-for-ai/game-weapon-wheel\";\n\n<GameWeaponWheel\n  className=\"h-dvh\"\n  // Clockwise from the top. More than one in a slot can be swapped with scroll or the d-pad.\n  slots={[\n    [{ id: \"low-tide\", name: \"Low Tide\", kind: \"blade\", item: \"blade\", rarity: \"epic\", stats: { Power: 64, Reach: 38, Speed: 72 } }],\n    [{ id: \"kestrel\", name: \"Kestrel\", kind: \"bow\", item: \"bow\", rarity: \"rare\", ammo: 40, most: 40, stats: { Power: 46, Reach: 80, Speed: 66 } }],\n    // up to eight\n  ]}\n  held={player.held}\n  onEquip={(arm) => player.equip(arm.id)}\n  onOpenChange={(open) => game.setTimeScale(open ? 0.06 : 1)}\n  backdrop={gameCanvas}\n/>",
+    "props": [
+      {
+        "name": "slots",
+        "type": "Arm[][]",
+        "description": "Up to eight slots, clockwise from the top, each with one or more arms. An arm has an `id`, `name`, `kind`, `item`, `rarity`, `stats` and, if it runs out, `ammo` and `most`."
+      },
+      {
+        "name": "held",
+        "type": "string",
+        "description": "The id of the arm in hand."
+      },
+      {
+        "name": "defaultHeld",
+        "type": "string",
+        "description": "The arm in hand at first, when `held` is not given."
+      },
+      {
+        "name": "onEquip",
+        "type": "(arm: Arm, slot: number) => void",
+        "description": "Called when the player lets go on something new."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Called as it opens and closes. Slow your game here."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts open, waiting for a click or a key."
+      },
+      {
+        "name": "slow",
+        "type": "number",
+        "default": "0.06",
+        "description": "How fast the built in world runs while the wheel is open, from 0 to 1."
+      },
+      {
+        "name": "rain",
+        "type": "boolean",
+        "default": "true",
+        "description": "Rain over the built in world. It hangs in the air while the wheel is open."
+      },
+      {
+        "name": "openKey",
+        "type": "string",
+        "default": "\"q\"",
+        "description": "The key to hold. On a controller it is the left bumper."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether it listens to the keyboard and a controller. Turn it off behind a menu."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"city\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Classes for the outer box. Give it a height."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:200",
+        "hover:@slot-2",
+        "wait:250",
+        "click:@slot-3",
+        "wait:500",
+        "hover:@hold",
+        "down",
+        "move:0.56,0.84",
+        "wait:300",
+        "move:0.5,0.76",
+        "wait:350",
+        "up",
+        "wait:700"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "city"
+      },
+      {
+        "prop": "defaultOpen",
+        "label": "Open",
+        "kind": "toggle",
+        "default": true,
+        "remount": true
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "slug": "glass-agent-island",
     "name": "Agent Island",
     "tier": "pro",

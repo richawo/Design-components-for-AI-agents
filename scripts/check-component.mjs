@@ -16,6 +16,7 @@
 // video replaces public/previews/<slug>.mp4 atomically, and the only shared
 // files (registry/__generated__/*) are rebuilt under build-registry's lock,
 // only when this slug is missing from them.
+import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -117,7 +118,7 @@ if (controls.length) {
   const controlHost = `${base}/__dfa_control_host__`;
   await page.route(controlHost, route => route.fulfill({
     contentType: "text/html",
-    body: '<!doctype html><html lang="en"><head><title>Preview controls</title></head><body></body></html>',
+    body: '<!doctype html><html lang="en" data-theme="dark"><head><title>Preview controls</title></head><body></body></html>',
   }));
   await page.goto(controlHost, { waitUntil: "load" });
   await page.evaluate((src) => {
@@ -143,6 +144,9 @@ if (controls.length) {
   // Counted, not a set: a change can reuse markup found elsewhere on the stage.
   const sequence = (html) => html
     .replace(/_[rR]_[0-9a-z]*_|«[rR][0-9a-z]*»|:[rR][0-9a-z]*:|\b[rR][0-9a-z]{0,3}(?=-)/g, "ID")
+    // Where something is in a move, or how faded, says nothing about a control: a
+    // spring still settling would let a dead one pass. The picture judges those.
+    .replace(/\b(transform|translate|scale|rotate|opacity|filter|clip-path|stroke-dashoffset|stroke-dasharray): ?[^;"]*/g, "$1:~")
     .split(/(?=<)|>|\s+/)
     .filter(Boolean);
   const tokens = (html) => {
@@ -155,14 +159,23 @@ if (controls.length) {
     for (const k of new Set([...a.keys(), ...b.keys()])) if (!ignore.has(k) && a.get(k) !== b.get(k)) return true;
     return false;
   };
+  // A control may change only what a canvas draws, which markup can't show.
+  // The picture is shrunk to a small grid, so weather and drifting light count
+  // for little, and a change has to beat the most the stage moves by itself.
+  const picture = async () => sharp(await page.screenshot({ type: "png" })).removeAlpha().resize(48, 30, { fit: "fill" }).raw().toBuffer();
+  const shift = (a, b) => { let sum = 0; for (let i = 0; i < a.length; i++) sum += Math.abs(a[i] - b[i]); return sum / a.length; };
+  let ambient = 0;
   await send({}, true);
   await page.waitForTimeout(2600);
+  let last = await picture();
   const noise = new Set();
   const baselineHtml = [await snap()];
   let prev = tokens(baselineHtml[0]);
   for (let i = 0; i < 3; i++) {
     await page.waitForTimeout(SETTLE);
-    const html = await snap();
+    const html = await snap(), still = await picture();
+    ambient = Math.max(ambient, shift(last, still));
+    last = still;
     baselineHtml.push(html);
     const next = tokens(html);
     for (const k of new Set([...next.keys(), ...prev.keys()])) if (next.get(k) !== prev.get(k)) noise.add(k);
@@ -172,18 +185,28 @@ if (controls.length) {
   // Only use order if the settled baseline itself has no ambient reorder.
   const stableOrder = baselineHtml.every(html => ordered(html, noise) === ordered(baselineHtml[0], noise));
   const quiet = [];
+  const look = async () => { const html = await snap(); return { html, tokens: tokens(html), picture: await picture() }; };
+  const apart = (a, b) => differs(a.tokens, b.tokens, noise)
+    || (stableOrder && ordered(a.html, noise) !== ordered(b.html, noise))
+    || shift(a.picture, b.picture) >= Math.max(2, ambient * 3);
   for (const c of controls) {
-    const alt = alternative(c);
-    if (alt === undefined) continue;
-    const beforeHtml = await snap();
-    const before = tokens(beforeHtml);
-    await send({ [c.prop]: alt }, !!c.remount);
-    await page.waitForTimeout(c.remount ? 2600 : SETTLE);
-    const afterHtml = await snap();
-    const after = tokens(afterHtml);
-    if (!differs(before, after, noise) && (!stableOrder || ordered(beforeHtml, noise) === ordered(afterHtml, noise))) quiet.push(`${c.prop} → ${JSON.stringify(alt)}`);
-    await send({}, !!c.remount);
-    await page.waitForTimeout(c.remount ? 2600 : SETTLE);
+    const first = alternative(c);
+    if (first === undefined) continue;
+    // One option can look like the default ("auto" on a keyboard is "keys"), so the rest get their turn.
+    const tries = [first, ...(c.options ?? []).map(optionOf).map((o) => o.value).filter((v) => v !== first && v !== c.default)];
+    let alive = false;
+    for (const value of tries) {
+      const before = await look();
+      await send({ [c.prop]: value }, !!c.remount);
+      await page.waitForTimeout(c.remount ? 2600 : SETTLE);
+      const after = await look();
+      await send({}, !!c.remount);
+      await page.waitForTimeout(c.remount ? 2600 : SETTLE);
+      // It has to change, and change back. Something that only happened to finish
+      // in between, such as a meter filling, changes once and stays.
+      if (apart(before, after) && apart(after, await look())) { alive = true; break; }
+    }
+    if (!alive) quiet.push(`${c.prop} → ${tries.map((value) => JSON.stringify(value)).join(", ")}`);
   }
   note(!quiet.length, `controls change the preview (${controls.length})`);
   for (const q of quiet) problems.push(`control ${q} changed nothing in the preview: does the default export spread its overrides onto the component?`);

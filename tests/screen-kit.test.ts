@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { expect, it as test } from "vitest";
-import { APP_KIT_FILE, embedScreenKit, hasScreenKit, screenParts } from "../scripts/lib/screen-kit.mjs";
+import { APP_KIT_FILE, GAME_KIT_FILE, embedScreenKit, hasScreenKit, screenParts } from "../scripts/lib/screen-kit.mjs";
 
 /** The kit is private. A public checkout has nothing to compare. */
 const it = test.runIf(hasScreenKit());
@@ -37,7 +37,7 @@ it("carries the named parts and what they need, and nothing else", () => {
 });
 
 it("only depends on parts that exist", () => {
-  for (const source of [undefined, fs.readFileSync(path.join(root, APP_KIT_FILE), "utf8")]) {
+  for (const source of [undefined, ...[APP_KIT_FILE, GAME_KIT_FILE].map((file) => fs.readFileSync(path.join(root, file), "utf8"))]) {
     const parts = screenParts(source) as Map<string, { needs: string[] }>;
     expect(parts.size).toBeGreaterThan(5);
     for (const [name, part] of parts) for (const need of part.needs) expect(parts.has(need), `${name} needs ${need}`).toBe(true);

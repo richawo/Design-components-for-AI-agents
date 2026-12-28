@@ -1,5 +1,6 @@
 // The parts full screens share, and how a screen carries only the ones it names.
-// Web screens use screen-kit.tsx between `@screen-kit` markers; native apps use app-kit.tsx between `@app-kit` ones.
+// Web screens use screen-kit.tsx between `@screen-kit` markers, native apps use app-kit.tsx between `@app-kit` ones,
+// and the gaming set uses game-kit.tsx between `@game-kit` ones.
 import fs from "node:fs";
 import path from "node:path";
 import { root } from "./controls-kit.mjs";
@@ -9,8 +10,10 @@ export const KIT_FILE = "registry/pro/_kit/screen-kit.tsx";
 export const hasScreenKit = () => fs.existsSync(path.join(root, KIT_FILE));
 
 export const APP_KIT_FILE = "registry/pro/_kit/app-kit.tsx";
-const START = /\/\* @(screen|app)-kit ([\w ]+) \*\//;
-const BLOCK = /\/\* @(screen|app)-kit ([\w ]+) \*\/[\s\S]*?\/\* @\1-kit end \*\//;
+export const GAME_KIT_FILE = "registry/pro/_kit/game-kit.tsx";
+const KITS = { screen: KIT_FILE, app: APP_KIT_FILE, game: GAME_KIT_FILE };
+const START = /\/\* @(screen|app|game)-kit ([\w ]+) \*\//;
+const BLOCK = /\/\* @(screen|app|game)-kit ([\w ]+) \*\/[\s\S]*?\/\* @\1-kit end \*\//;
 
 /** Every part in the kit, in order, with what it needs. */
 export function screenParts(source = fs.readFileSync(path.join(root, KIT_FILE), "utf8")) {
@@ -26,7 +29,7 @@ export function screenParts(source = fs.readFileSync(path.join(root, KIT_FILE), 
 export function embedScreenKit(text, parts) {
   const [, kit, listed = ""] = START.exec(text) ?? [], names = listed.trim();
   if (!names || names === "end") return null;
-  const file = kit === "app" ? APP_KIT_FILE : KIT_FILE;
+  const file = KITS[kit];
   parts ??= screenParts(fs.readFileSync(path.join(root, file), "utf8"));
   const wanted = new Set();
   const add = (name) => {

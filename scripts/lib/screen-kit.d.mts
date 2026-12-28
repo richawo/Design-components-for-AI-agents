@@ -4,3 +4,4 @@ export function embedScreenKit(text: string, parts?: Map<string, ScreenPart>): s
 export const KIT_FILE: string;
 export function hasScreenKit(): boolean;
 export const APP_KIT_FILE: string;
+export const GAME_KIT_FILE: string;

@@ -6477,5 +6477,320 @@
       "mobile-attachment-tray"
     ],
     "updated": "2026-12-26"
+  },
+  "game-ability-bar": {
+    "useWhen": "People act many times a minute with a few abilities: a game in the browser, a companion app, a training simulator.",
+    "avoidWhen": "There are more than about eight actions, or they are used rarely. A weapon wheel or a plain toolbar is easier to learn.",
+    "integration": [
+      "Pass your game's canvas as `backdrop` and the glass bends the live picture.",
+      "Return false from `onCast` when your game refuses, and the bar spends nothing.",
+      "Set `active={false}` while a menu is open so keys reach the menu."
+    ],
+    "related": [
+      "glass-control-panel",
+      "input-shortcut-recorder",
+      "glass-action-menu"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-achievements": {
+    "useWhen": "People collect something over months and like to look at it: achievements in a game, badges in a course, milestones in an app.",
+    "avoidWhen": "There are fewer than eight to collect, or they are only a list to tick off. A plain checklist is quicker to read.",
+    "integration": [
+      "Pass each achievement with either the day it was `earned` or its `progress`. `icon` takes any React node.",
+      "Put what was earned since the last visit in `fresh`. Each is struck in turn, and `onSeen` tells you when to stop sending it.",
+      "Mark one `secret` and its name, rarity, share and progress stay hidden until it is earned."
+    ],
+    "related": [
+      "game-battle-pass",
+      "game-level-up",
+      "progress-milestones"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-battle-pass": {
+    "useWhen": "Players earn a long run of rewards over weeks: a season track, a reading challenge, a loyalty scheme with a free line and a paid one.",
+    "avoidWhen": "There are fewer than about eight steps, or no choice of what to look at. A checklist or a progress bar says it faster.",
+    "integration": [
+      "Send your own `claimed` ids and return false from `onClaim` when the server refuses. The rewards go back and the player is told why.",
+      "`onClaim` runs once with every reward in a sweep, so one request covers it.",
+      "Pass whole days in `season.daysLeft`. It is stated once and never counts down on screen."
+    ],
+    "related": [
+      "game-ability-bar",
+      "progress-milestones",
+      "onboarding-setup-checklist"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-boss-bar": {
+    "useWhen": "One enemy matters more than the rest and the fight has stages: boss fights, raids, and finales.",
+    "avoidWhen": "There are several enemies at once, or the fight lasts seconds. A small bar over each head is quicker to read.",
+    "integration": [
+      "Keep the fight in your game and pass numbers down: `health`, `armour`, `stagger`, `staggerLeft` and `timeLeft`. The bar works out phases, the trail and what breaks.",
+      "Send a `hit` with a new `id` each time, and where it landed as shares of the box. That is what throws the number, the rock and the knock.",
+      "Pass your game's canvas as `backdrop` and the giant stays away, so your own boss is the one on screen."
+    ],
+    "related": [
+      "game-ability-bar",
+      "glass-control-panel",
+      "glass-daylight-dial"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-inventory": {
+    "useWhen": "Players manage things that differ in size: a survival or role-playing game, an extraction shooter, a crafting game in the browser, or a kit planner outside games.",
+    "avoidWhen": "Every item takes the same space, or people only need to find one quickly. A plain list with search is faster to read.",
+    "integration": [
+      "Give each item its size in cells and the cell it sits at. The component checks placement, swaps and stacking, and hands the whole list back through `onChange`.",
+      "Use `onDrop` to put the item into your world. Undo returns it through `onChange`, so remove it from the world when its id comes back.",
+      "Set `active={false}` while the bag is closed so its letter keys reach your game."
+    ],
+    "related": [
+      "glass-action-menu",
+      "glass-control-panel",
+      "input-shortcut-recorder"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-key-bindings": {
+    "useWhen": "Players need to choose their own keys, mouse buttons or controller buttons, and should see what is taken before they press.",
+    "avoidWhen": "An app has only a few shortcuts, where one recorder in a settings row is enough, or the shortcuts cannot be changed and only need listing.",
+    "integration": [
+      "Save what `onChange` gives you as it is. It is plain JSON, keyed by your action ids.",
+      "Compare bindings with `event.code`, not `event.key`, so movement keys stay under the same fingers on every layout.",
+      "List the keys your game or the browser keeps in `reserved`, with the reason, and players are told why instead of nothing happening."
+    ],
+    "related": [
+      "input-shortcut-recorder",
+      "primitives-shortcut-reference",
+      "settings-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-leaderboard": {
+    "useWhen": "Players compare themselves with many others and the order changes while they look: ranked seasons, weekly scores, events.",
+    "avoidWhen": "There are fewer than about ten people, or the order never changes. A plain table is quicker to read.",
+    "integration": [
+      "Pass `players` in any order and update a score when a match ends. The board sorts, counts and moves rows for you.",
+      "For boards of many thousands, send the top of the board and the stretch around the player, and load more as they filter.",
+      "Load a season's `players` in `onSeasonChange`, and send `onProfile` to your own player page."
+    ],
+    "related": [
+      "game-ability-bar",
+      "glass-voice-session",
+      "glass-control-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-level-up": {
+    "useWhen": "Someone reaches a new level or grade and gets something for it, with perhaps a choice to make: the end of a match, a course, a loyalty tier.",
+    "avoidWhen": "It happens every few minutes, or nothing is given. A short note in the corner is kinder.",
+    "integration": [
+      "Pass where the player stood in `from` and what they earned in `gained`. Several levels at once are worked out for you.",
+      "`xpFor`, `rewardsFor` and `perksFor` take a level, so they can read straight from your tables.",
+      "`onFold` tells you how many perks were left for later. The chip opens the choice again."
+    ],
+    "related": [
+      "game-battle-pass",
+      "game-skill-tree",
+      "progress-milestones"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-loading-screen": {
+    "useWhen": "A game or a heavy 3D scene takes more than a second or two to load, and you can report how far each part has got.",
+    "avoidWhen": "Only a panel or a list is loading, where a placeholder in its own shape is quieter, or you have no real progress to report.",
+    "integration": [
+      "Report each part through `stages`, from 0 to 1, and give the slow ones more `weight`. Use null for a part you cannot measure.",
+      "Send `ready` to the others in `onReady`, and pass their state back through `party`. `onStart` runs only when everyone is in.",
+      "Set `error` on a stage when it fails and load it again in `onRetry`."
+    ],
+    "related": [
+      "progress-milestones",
+      "feedback-morph-loader",
+      "glass-agent-island"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-loadout": {
+    "useWhen": "Players choose what to wear or carry and each choice moves several numbers: a role-playing game, a looter, a kart garage, or a class builder in the browser.",
+    "avoidWhen": "There are only one or two things to choose, or choices have no numbers behind them. A simple row of options is quicker.",
+    "integration": [
+      "Pass the slots, items and stats from your game. Power, stat totals and set bonuses are added up for you, including the change shown while trying.",
+      "Save the list that `onChange` hands back, and dress your character from `onSwitch`.",
+      "Give `character` your own 3D view or picture. It sits behind the clear lens and keeps its transparent background."
+    ],
+    "related": [
+      "glass-control-panel",
+      "glass-action-menu",
+      "input-shortcut-recorder"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-lobby": {
+    "useWhen": "Two to five people gather before a match and need to see each other: who is here, who is ready, who is still loading, and where they are going.",
+    "avoidWhen": "Dozens of people share one room. Use a list with search, and keep this for the party inside it.",
+    "integration": [
+      "Keep the party on your server and pass it as `members`. A friend you ask takes the seat once they appear there.",
+      "Resolve `onInvite` with false when someone declines and the seat says so, then empties.",
+      "Give a map its own `world`, or change `backdrop` when `onMapChange` runs, so the lobby goes where the party is going."
+    ],
+    "related": [
+      "game-ability-bar",
+      "glass-voice-session",
+      "glass-control-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-main-menu": {
+    "useWhen": "A browser game, a launcher or an interactive story needs an opening that people remember, with a menu that works from a sofa as well as a desk.",
+    "avoidWhen": "The menu opens over a game already being played, which is a pause menu, or the choices need search or more than about eight rows.",
+    "integration": [
+      "Start loading in `onSelect`. It runs at once, and the screen takes about a second and a half to clear.",
+      "Pass `defaultOpen` when a player comes back from the game, so they are not asked to press a button again.",
+      "Give `backdrop` your own canvas or video. It needs CORS headers if it comes from another address."
+    ],
+    "related": [
+      "glass-command-bar",
+      "glass-video-controls",
+      "glass-action-menu"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-match-result": {
+    "useWhen": "A match has just ended and players want to know how it went, who helped, and what they gained, before they play again or leave.",
+    "avoidWhen": "Rounds are seconds long and restart by themselves. Show the score in play and keep this for the end.",
+    "integration": [
+      "Write `note` from the match itself, and in a defeat choose something true that went well. A made-up kindness is easy to spot.",
+      "Pick `honours` from different kinds of play, not the three highest scores, so support and defence are seen.",
+      "Keep `party` in step with your server after `onAgain`, and start the next lobby once everyone is in."
+    ],
+    "related": [
+      "game-ability-bar",
+      "glass-voice-session",
+      "glass-control-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-matchmaking": {
+    "useWhen": "Players wait in a queue for other people, and you can say honestly how long it usually takes and how far the search is looking.",
+    "avoidWhen": "Matches are found in a few seconds. Go straight to the accept ring by passing `match`, or skip it.",
+    "integration": [
+      "Return what your matchmaker really does from `range` and `estimate`. The net, the count and the wait are all drawn from them.",
+      "Set `match` when your server finds one, update each player's `state` as answers arrive, and clear it if someone turns it down. The player's time is kept.",
+      "Leave the pill mounted over your menus with `backdrop` set to the game's canvas, so people can keep playing while they wait."
+    ],
+    "related": [
+      "game-ability-bar",
+      "glass-voice-session",
+      "glass-control-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-minimap": {
+    "useWhen": "Players cross a world bigger than the screen and need to know which way to turn: open worlds, party games, extraction and exploration.",
+    "avoidWhen": "Levels are small or linear. An arrow to the next goal is quicker to read, and a map invites players to watch it in place of the world.",
+    "integration": [
+      "Pass refs for `player` and for each moving mark, and write positions to them from your game loop. React does not render as they move.",
+      "Give `map` a square picture of your world with north at the top, and `mapSize` its width in metres.",
+      "Send what `onPing` gives you to the rest of the party, and hand theirs back through `pings`."
+    ],
+    "related": [
+      "game-ability-bar",
+      "glass-action-menu",
+      "glass-control-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-pack-opening": {
+    "useWhen": "Players open something they already own and the contents are a surprise: card packs, mystery rewards at the end of a match, or a sticker album.",
+    "avoidWhen": "You want to sell packs from the same screen, or you can’t publish the odds. For a known reward, show it straight away instead.",
+    "integration": [
+      "Return the card ids from `onOpen`, which can be a call to your server. It runs once per pack, and if it fails the player keeps the pack and can try again.",
+      "Pass the same `odds` your server uses. They are printed as given and also decide the cards when `onOpen` is left out.",
+      "Save new cards and dust from `onResult`."
+    ],
+    "related": [
+      "glass-action-menu",
+      "glass-control-panel",
+      "input-shortcut-recorder"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-pause-menu": {
+    "useWhen": "A game in the browser can be stopped part way through, and players need to see where they were, change a setting or leave without losing anything.",
+    "avoidWhen": "The game cannot be stopped, such as an online match. Use a settings panel that leaves play visible, or the title screen’s menu.",
+    "integration": [
+      "Stop and start your loop in `onPausedChange`. It reports false only when the count has finished or been skipped.",
+      "Give `backdrop` the game’s own canvas. The menu keeps the last frame, so your game can stop drawing.",
+      "Return a promise from `onSave`. The menu waits for it, and stays open with the reason if it fails."
+    ],
+    "related": [
+      "glass-control-panel",
+      "glass-video-controls",
+      "settings-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-shop": {
+    "useWhen": "Players spend in-game currency on things their character wears, and want to see them on before deciding.",
+    "avoidWhen": "You take real money on this screen, or sell things that can’t be worn or shown. For a random reward, use Pack Opening.",
+    "integration": [
+      "Draw each item on a 120 by 132 grid and pass the SVG shapes as `look`. The eight pieces that come with it show where a head, face, neck and back sit.",
+      "Spend on your server in `onBuy` and return its promise. If it fails, nothing is spent and the player is told. Refund in `onUndo`.",
+      "Set `changesIn` from your server’s clock and list the coming shelves in `shelves`."
+    ],
+    "related": [
+      "glass-action-menu",
+      "glass-control-panel",
+      "input-shortcut-recorder"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-skill-tree": {
+    "useWhen": "Choices build on each other and people plan ahead: a skill or talent tree, a research tree, a learning path with prerequisites.",
+    "avoidWhen": "There are only a handful of upgrades, or they don't depend on each other. A list with prices is quicker to read.",
+    "integration": [
+      "Pass `points` as everything earned so far. The tree works out what is left from the ranks.",
+      "Save in `onChange`, which gets the whole build after a spend or a refund. Return false to refuse it.",
+      "Give the outer box a height. Lay nodes out in pixels from the middle, at least 90px apart."
+    ],
+    "related": [
+      "game-ability-bar",
+      "game-battle-pass",
+      "game-inventory"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-vitals": {
+    "useWhen": "One character's condition matters every second and deserves room: an action game, a boss fight, a companion screen, a character page.",
+    "avoidWhen": "You are showing a whole party or a crowd of enemies. Thin plain bars read faster in numbers, and each of these runs its own liquid.",
+    "integration": [
+      "Pass `health`, `shield` and `stamina` as they change. Hits, healing and the shield breaking are worked out from the numbers.",
+      "Give `heading` a motion value with your camera's heading, so the liquid leans when the player turns.",
+      "Hand your game's canvas to `backdrop`. The liquid is drawn over it and the glass bends both."
+    ],
+    "related": [
+      "game-ability-bar",
+      "glass-now-playing",
+      "glass-daylight-dial"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-weapon-wheel": {
+    "useWhen": "Players carry several tools and change them mid-action: action adventures, survival, stealth and co-op, on a controller above all.",
+    "avoidWhen": "There are only two or three things to switch between, where one key each is quicker, or the game can't slow down and the wheel would hide a threat.",
+    "integration": [
+      "Slow your own game in `onOpenChange`. The built in world slows by itself, yours will not.",
+      "Keep `held` and each arm's `ammo` in your game state and pass them back, so the wheel and the pane at the bottom always agree.",
+      "Pass the game's canvas as `backdrop`. The slices bend and frost whatever it draws."
+    ],
+    "related": [
+      "game-ability-bar",
+      "glass-action-menu",
+      "input-shortcut-recorder"
+    ],
+    "updated": "2026-12-28"
   }
 }

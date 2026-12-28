@@ -594,8 +594,10 @@ class OpticsRenderer {
     gl.uniform2f(glass.at("size"), width, height);
     gl.uniform1f(glass.at("ratio"), ratio);
     gl.uniform1f(glass.at("fuse"), settings.fuse);
-    const deep = settings.source ? [0, 0, 0] : (this.colours ?? [0, 0, 0]).map((value) => value / 255);
-    gl.uniform3f(glass.at("dusk"), ...duskOf(deep));
+    // Over a picture the day's shadow is the palette's own colour, held down so white glass still lifts off a pale sky.
+    const deep = settings.source ? settings.palette.deep.map((value) => value / 255) : (this.colours ?? [0, 0, 0]).map((value) => value / 255);
+    const [dr, dg, db] = duskOf(deep), hold = settings.source ? 0.62 : 1;
+    gl.uniform3f(glass.at("dusk"), dr * hold, dg * hold, db * hold);
     gl.uniform1f(glass.at("dispersion"), settings.dispersion);
     gl.uniform2f(glass.at("lamp"), -0.55 + this.pointer.x * 0.5, 0.85 + this.pointer.y * 0.25);
     gl.uniform1i(glass.at("count"), count);
@@ -733,20 +735,22 @@ function useGlass<T extends HTMLElement = HTMLDivElement>(options: GlassOptions 
     if (!el) return;
     el.style.borderRadius = `${radius}px`;
     el.style.setProperty("--glass-frost", String(frost)); // for anything drawn on the pane that should follow it
-    if (ink) {
-      // A mark that is off, or on its way, has to look it here too.
-      const shown = latest.current.presence, { rgb, alpha = 1 } = latest.current.ink!;
-      const paint = () => { el.style.backgroundColor = ready ? "" : css(rgb, alpha * Math.max(0, Math.min(1, typeof shown === "object" ? shown.get() : shown ?? 1))); };
-      paint();
-      return ready || typeof shown !== "object" ? undefined : shown.on?.("change", paint);
-    }
     // Until the first WebGL frame, and without WebGL at all, the browser's own blur stands in.
     // The CSS light is already smooth, so blurring it would cost frames and change nothing.
-    el.style.backdropFilter = ready || !pictured ? "" : `blur(${Math.round(4 + frost * 26)}px) saturate(1.5)`;
-    el.style.backgroundColor = ready ? "" : css(TONES[tone].rgb, tint);
-    el.style.backgroundImage = ready || pictured ? "" : "linear-gradient(165deg, rgb(255 255 255 / .2), rgb(255 255 255 / .03) 45%, rgb(255 255 255 / .08))";
-    el.style.boxShadow = ready ? "" : "inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .14), 0 18px 40px -16px rgb(0 0 0 / .5)";
-  }, [el, ready, pictured, tone, tint, frost, radius, ink]);
+    const shown = latest.current.presence;
+    const paint = () => {
+      // Glass that is off, or on its way, has to look it here too.
+      const here = ready ? 0 : Math.max(0, Math.min(1, typeof shown === "object" ? shown.get() : shown ?? 1)), white = (alpha: number) => `rgb(255 255 255 / ${(alpha * here).toFixed(3)})`;
+      if (ink) { const { rgb, alpha = 1 } = latest.current.ink!; el.style.backgroundColor = here ? css(rgb, alpha * here) : ""; return; }
+      el.style.backdropFilter = here && pictured ? `blur(${Math.round((4 + frost * 26) * here)}px) saturate(${1 + 0.5 * here})` : "";
+      el.style.backgroundColor = here ? css(TONES[tone].rgb, tint * here) : "";
+      el.style.backgroundImage = here && !pictured ? `linear-gradient(165deg, ${white(0.2)}, ${white(0.03)} 45%, ${white(0.08)})` : "";
+      el.style.boxShadow = here ? `inset 0 1px 0 ${white(0.35)}, inset 0 0 0 1px ${white(0.14)}, 0 18px 40px -16px rgb(0 0 0 / ${(0.5 * here).toFixed(3)})` : "";
+    };
+    paint();
+    // Stay subscribed once the canvas has taken over: Motion stops an animation when its last listener leaves.
+    return typeof shown !== "object" ? undefined : shown.on?.("change", paint);
+  }, [el, ready, pictured, tone, tint, frost, radius, ink, options.presence]);
 
   return setEl;
 }
