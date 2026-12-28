@@ -26271,6 +26271,155 @@
     "added": "2026-10-13"
   },
   {
+    "slug": "faq-glass-accordion",
+    "name": "Glass Questions",
+    "tier": "pro",
+    "platform": "web",
+    "category": "content",
+    "description": "Answers swell open like filling drops over the strings of a grand piano, and the strings shake. With search, links to one question and a person to ask.",
+    "tags": [
+      "faq",
+      "accordion",
+      "liquid glass",
+      "search",
+      "help",
+      "structured data",
+      "refraction",
+      "landing page"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 800,
+    "usage": "import { FaqGlassAccordion } from \"@/components/design-for-ai/faq-glass-accordion\";\n\n<FaqGlassAccordion\n  className=\"min-h-dvh\"\n  title=\"Before the piano arrives\"\n  questions={[\n    { id: \"stairs\", question: \"Will it fit up my stairs?\", answer: \"Nearly always. An upright needs 62 cm of width.\" },\n    { id: \"tuning\", question: \"Who tunes it?\", answer: \"We do, every spring and autumn.\" },\n  ]}\n  helper={{ name: \"Marit Solheim\", note: \"In the shop from 9 to 5.\", email: \"marit@keyfold.example\" }}\n  onFeedback={(id, helped) => track(\"faq\", { id, helped })}\n  structuredData\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The section's h2."
+      },
+      {
+        "name": "questions",
+        "type": "GlassQuestion[]",
+        "description": "id, question, answer in plain words, and an optional link. The id is also the address: /help#stairs opens that question."
+      },
+      {
+        "name": "intro",
+        "type": "string",
+        "description": "A sentence under the title."
+      },
+      {
+        "name": "open",
+        "type": "string | null",
+        "description": "The open question's id, when you hold the state."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "string | null",
+        "default": "null",
+        "description": "The question that is open at first."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(id: string | null) => void",
+        "description": "Runs when a question opens or closes."
+      },
+      {
+        "name": "helper",
+        "type": "{ name; note; email?; phone? }",
+        "description": "The person to turn to when an answer falls short. Their email opens with the question as its subject."
+      },
+      {
+        "name": "onFeedback",
+        "type": "(id: string, helped: boolean) => void",
+        "description": "Runs when someone says whether an answer helped."
+      },
+      {
+        "name": "structuredData",
+        "type": "boolean",
+        "default": "false",
+        "description": "Adds schema.org FAQPage data. Turn it on where these questions live, and only there."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Black lacquer and brass, or ivory and pale maple."
+      },
+      {
+        "name": "backdrop",
+        "type": "GlassSource | null",
+        "default": "null",
+        "description": "Your own image, video or canvas under the glass, in place of the piano."
+      },
+      {
+        "name": "searchLabel",
+        "type": "string",
+        "default": "\"Search the answers\"",
+        "description": "Names the search field."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the section, such as its height."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Piano",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Black"
+          },
+          {
+            "value": "light",
+            "label": "Ivory"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "open",
+        "label": "Open",
+        "kind": "action",
+        "options": [
+          {
+            "value": "neighbours",
+            "label": "Neighbours"
+          },
+          {
+            "value": "buy",
+            "label": "Buying"
+          },
+          {
+            "value": "damage",
+            "label": "Damage"
+          }
+        ]
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:200",
+        "hover:@q-tuning:0.4,0.5",
+        "click",
+        "wait:900",
+        "hover:@search",
+        "click",
+        "type:month",
+        "wait:1300"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
     "slug": "fashion-assortment-planner",
     "name": "Store Assortment Planner",
     "tier": "pro",
@@ -29976,6 +30125,145 @@
     ]
   },
   {
+    "slug": "footer-glass-horizon",
+    "name": "Glass Horizon Footer",
+    "tier": "pro",
+    "platform": "web",
+    "category": "footers",
+    "description": "Links stand on the horizon at dusk or dawn and shimmer upside down in the water. The sun follows the pointer, and a glass letter box floats on its light.",
+    "tags": [
+      "footer",
+      "newsletter",
+      "liquid glass",
+      "language switcher",
+      "theme switcher",
+      "sitemap",
+      "refraction",
+      "landing page"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 800,
+    "usage": "import { FooterGlassHorizon } from \"@/components/design-for-ai/footer-glass-horizon\";\n\n<FooterGlassHorizon\n  className=\"min-h-dvh\"\n  heading=\"The last boat back leaves at 21:40\"\n  columns={[{ title: \"Crossing\", links: [{ label: \"Timetable\", href: \"/timetable\" }] }]}\n  letter={{ title: \"The tide letter\", body: \"Every Sunday: tides and changed sailings.\" }}\n  onSubscribe={async (email) => {\n    const answer = await fetch(\"/api/letter\", { method: \"POST\", body: JSON.stringify({ email }) });\n    if (answer.status === 409) return \"already\";\n    if (!answer.ok) throw new Error(\"not added\");\n  }}\n  languages={[{ code: \"en\", label: \"English\" }, { code: \"nb\", label: \"Norsk\" }]}\n  theme=\"auto\"\n  legal=\"© 2026 Skerry Ferries\"\n/>",
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "description": "One line over the water, the footer's h2."
+      },
+      {
+        "name": "columns",
+        "type": "GlassFooterColumn[]",
+        "description": "Titled groups of links. Uneven lengths look best, since they make the skyline."
+      },
+      {
+        "name": "legal",
+        "type": "ReactNode",
+        "description": "The line on the sand."
+      },
+      {
+        "name": "action",
+        "type": "{ label: string; href: string }",
+        "description": "A link beside the heading."
+      },
+      {
+        "name": "letter",
+        "type": "GlassFooterLetter | null",
+        "description": "Title, body, placeholder, button and thanks for the newsletter. Leave it out for a footer without one."
+      },
+      {
+        "name": "onSubscribe",
+        "type": "(email: string) => Promise<\"already\" | void>",
+        "description": "Adds the address. Return \"already\" if it was on the list, and throw if it could not be added."
+      },
+      {
+        "name": "languages",
+        "type": "{ code: string; label: string }[]",
+        "description": "Two or more show the language pill."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "description": "The code in use, when you hold the state."
+      },
+      {
+        "name": "onLanguageChange",
+        "type": "(code: string) => void",
+        "description": "Runs when another language is picked."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Dusk or dawn, when there is no choice of light."
+      },
+      {
+        "name": "theme",
+        "type": "\"auto\" | \"light\" | \"dark\"",
+        "description": "Shows the choice of light and sets where it starts. Auto follows the visitor's screen."
+      },
+      {
+        "name": "onThemeChange",
+        "type": "(theme: \"auto\" | \"light\" | \"dark\") => void",
+        "description": "Runs when the light is changed, so the rest of the page can follow."
+      },
+      {
+        "name": "themeLabels",
+        "type": "[string, string, string]",
+        "default": "[\"Auto\", \"Light\", \"Dark\"]",
+        "description": "Names for the three choices."
+      },
+      {
+        "name": "answer",
+        "type": "\"joins\" | \"already\" | \"fails\"",
+        "default": "\"joins\"",
+        "description": "Demo only: how the sample sign-up answers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the footer, such as its height."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Hour",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dusk"
+          },
+          {
+            "value": "light",
+            "label": "Dawn"
+          }
+        ],
+        "default": "dark"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:200",
+        "move:0.3,0.62",
+        "wait:500",
+        "hover:@email",
+        "click",
+        "type:ada@lerwick.test",
+        "hover:@send",
+        "click",
+        "wait:2100"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
     "slug": "footer-sitemap-atlas",
     "name": "Sitemap Atlas",
     "tier": "pro",
@@ -32295,6 +32583,471 @@
     "added": "2026-12-28"
   },
   {
+    "slug": "game-clan-hall",
+    "name": "Clan Hall",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A cutaway timber hall that gains a room as the clan grows. Everyone feeds one fire, newcomers knock with a lantern, and leaving is handled kindly.",
+    "tags": [
+      "game ui",
+      "clan",
+      "guild",
+      "roster",
+      "roles",
+      "weekly goal",
+      "notice board",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameClanHall, type HallMember } from \"@/components/design-for-ai/game-clan-hall\";\n\nconst members: HallMember[] = [\n  { id: \"you\", name: \"You\", role: \"warden\", look: { skin: \"#b9805a\", hair: \"#2c1a18\", coat: \"#d9862f\", hat: \"beanie\" }, on: true, doing: \"By the woodpile\", gave: 180 },\n  { id: \"ama\", name: \"Ama\", role: \"keeper\", look: { skin: \"#6b432f\", hair: \"#1c1218\", coat: \"#a83246\", long: true }, on: true, doing: \"Telling the one about the goat\", gave: 410 },\n];\n\n<GameClanHall\n  className=\"h-dvh\"\n  clan=\"The Long Lamp\"\n  members={members}\n  you=\"you\"\n  onRequest={(request, letIn) => clan.answer(request.id, letIn)}\n  onGive={(logs) => clan.give(logs)}\n  onRole={(member, role) => clan.setRole(member.id, role)}\n  onLeave={(note) => clan.leave({ note })}\n/>",
+    "props": [
+      {
+        "name": "clan",
+        "type": "string",
+        "default": "\"The Long Lamp\"",
+        "description": "The clan's name."
+      },
+      {
+        "name": "members",
+        "type": "HallMember[]",
+        "description": "Everyone who lives here: name, role, how they're drawn, whether they're on, what they're doing and what they gave this week."
+      },
+      {
+        "name": "you",
+        "type": "string",
+        "default": "\"you\"",
+        "description": "The id of the player among the members. Their role decides what they can do here."
+      },
+      {
+        "name": "requests",
+        "type": "HallRequest[]",
+        "description": "People at the door, first come first. Each has a name, a look and one line."
+      },
+      {
+        "name": "goal",
+        "type": "HallGoal",
+        "description": "The week's shared goal: what it is, how much, until when, what one press gives and how much the player is carrying."
+      },
+      {
+        "name": "notices",
+        "type": "HallNotice[]",
+        "description": "What is pinned to the board. Give `coming` and people can say they'll come."
+      },
+      {
+        "name": "powers",
+        "type": "HallPower[]",
+        "description": "What can be done in the hall and which roles may do it."
+      },
+      {
+        "name": "people",
+        "type": "number",
+        "description": "Only the first so many members. Rooms go up at 3, 6, 9 and 13. For replays and previews."
+      },
+      {
+        "name": "onRequest",
+        "type": "(request: HallRequest, letIn: boolean) => void",
+        "description": "Runs when someone at the door is answered."
+      },
+      {
+        "name": "onGive",
+        "type": "(amount: number) => void",
+        "description": "Runs each time the player puts something on the fire."
+      },
+      {
+        "name": "onRole",
+        "type": "(member: HallMember, role: HallRole) => void",
+        "description": "Runs when a keeper changes someone's role."
+      },
+      {
+        "name": "onPin",
+        "type": "(text: string) => void",
+        "description": "Runs when the player pins a notice."
+      },
+      {
+        "name": "onLeave",
+        "type": "(note: string) => void",
+        "description": "Runs once the player has left, with the note they wrote or an empty string."
+      },
+      {
+        "name": "onReturn",
+        "type": "() => void",
+        "description": "Runs when they come back in."
+      },
+      {
+        "name": "view",
+        "type": "\"week\" | \"people\" | \"board\"",
+        "default": "\"week\"",
+        "description": "Which page is open. Leave it out and the hall keeps its own."
+      },
+      {
+        "name": "onViewChange",
+        "type": "(view: \"week\" | \"people\" | \"board\") => void",
+        "description": "Runs when the page changes."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"alpine\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Sizes the stage. It fills whatever box it is given."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:900",
+        "click:@let-in",
+        "wait:2300",
+        "click:@give",
+        "wait:350",
+        "click:@give",
+        "wait:1500"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "alpine"
+      },
+      {
+        "prop": "people",
+        "label": "People",
+        "kind": "slider",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 12
+      },
+      {
+        "prop": "view",
+        "label": "Page",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "week",
+            "label": "This week"
+          },
+          {
+            "value": "people",
+            "label": "People"
+          },
+          {
+            "value": "board",
+            "label": "Board"
+          }
+        ],
+        "default": "week"
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-combo-meter",
+    "name": "Combo Meter",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A streak you keep alive on one held breath. The bubble drains, the ring turns from driftwood to pearl, and an octopus at four drums gives it a beat to follow.",
+    "tags": [
+      "game ui",
+      "combo meter",
+      "streak",
+      "rhythm game",
+      "hud",
+      "score",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameComboMeter, type ComboHandle } from \"@/components/design-for-ai/game-combo-meter\";\n\n// const combo = useRef<ComboHandle>(null), then from your own game:\n// combo.current?.hit(), .miss() or .drop()\n\n<GameComboMeter\n  className=\"h-[720px] rounded-3xl\"\n  handle={combo}\n  drums={false}\n  backdrop={gameCanvas}\n  best={player.bestStreak}\n  onBest={(count) => api.saveStreak(count)}\n  onCue={(cue, drum) => sounds.play(cue, drum)}\n/>",
+    "props": [
+      {
+        "name": "handle",
+        "type": "Ref<ComboHandle>",
+        "description": "Drives the meter from your own game with hit(), miss() and drop()."
+      },
+      {
+        "name": "drums",
+        "type": "boolean",
+        "default": "true",
+        "description": "Draws the octopus and its four drums. Turn it off to keep only the meter over your own picture."
+      },
+      {
+        "name": "auto",
+        "type": "boolean",
+        "default": "false",
+        "description": "Plays by itself until somebody strikes a drum. Good for a title screen."
+      },
+      {
+        "name": "start",
+        "type": "number",
+        "default": "0",
+        "description": "Hits already in the streak."
+      },
+      {
+        "name": "hold",
+        "type": "number",
+        "default": "1.1",
+        "description": "Seconds the breath is held after a hit."
+      },
+      {
+        "name": "drain",
+        "type": "number",
+        "default": "2.4",
+        "description": "Seconds it then takes to run out."
+      },
+      {
+        "name": "tempo",
+        "type": "number",
+        "default": "112",
+        "description": "Beats a minute at the start. It quickens a little each time round the tune."
+      },
+      {
+        "name": "best",
+        "type": "number",
+        "default": "0",
+        "description": "The longest streak so far."
+      },
+      {
+        "name": "onBest",
+        "type": "(count: number) => void",
+        "description": "Runs when a streak that beat the best comes to an end."
+      },
+      {
+        "name": "onGrade",
+        "type": "(grade: ComboGrade, count: number) => void",
+        "description": "Runs when the streak reaches copper, silver, gold or pearl."
+      },
+      {
+        "name": "onDrop",
+        "type": "(count: number) => void",
+        "description": "Runs when the breath runs out."
+      },
+      {
+        "name": "onCue",
+        "type": "(cue: ComboCue, drum?: number) => void",
+        "description": "For your own sound: hit, stray, missed, grade, saved, dropped and best. A hit says which drum. Nothing plays by itself."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Turn it off to stop the clock and let go of the keys, such as while a menu is open."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Deep water and smoked glass, or a sunlit reef and milk glass."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"reef\"",
+        "description": "The place behind it."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own game, as a canvas, a video or an image."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "hover:@meter",
+        "wait:5900"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "start",
+        "label": "Streak",
+        "kind": "slider",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "default": 37,
+        "remount": true
+      },
+      {
+        "prop": "drain",
+        "label": "Breath",
+        "kind": "slider",
+        "min": 0.6,
+        "max": 5,
+        "step": 0.2,
+        "unit": "s",
+        "default": 2.4
+      },
+      {
+        "prop": "tempo",
+        "label": "Tempo",
+        "kind": "slider",
+        "min": 70,
+        "max": 180,
+        "step": 2,
+        "default": 112
+      },
+      {
+        "prop": "drums",
+        "label": "Drums",
+        "kind": "toggle",
+        "default": true
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "reef"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "slug": "game-compass-strip",
     "name": "Compass Strip",
     "tier": "pro",
@@ -32954,6 +33707,227 @@
     "added": "2026-12-28"
   },
   {
+    "slug": "game-currency-wallet",
+    "name": "Currency Wallet",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Three currencies as jars of real pieces that pour and settle. A ledger you can filter, an exchange whose cut goes to a gull, and real money kept on paper.",
+    "tags": [
+      "game ui",
+      "wallet",
+      "currency",
+      "exchange",
+      "ledger",
+      "spending limit",
+      "coins",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameCurrencyWallet, type Currency } from \"@/components/design-for-ai/game-currency-wallet\";\n\nconst currencies: Currency[] = [\n  { id: \"brass\", name: \"Brass\", kind: \"coin\", balance: 2475, from: \"Earned by playing\", piece: 45 },\n  { id: \"glass\", name: \"Sea glass\", kind: \"glass\", balance: 350, from: \"Bought with real money\", bought: true, piece: 12 },\n  { id: \"chits\", name: \"Ferry chits\", kind: \"chit\", balance: 200, from: \"From the winter fair\", piece: 10, expiring: { amount: 120, when: \"Thursday at 23:59\" } },\n];\n\n<GameCurrencyWallet\n  className=\"h-dvh\"\n  currencies={currencies}\n  rates={[{ from: \"chits\", to: \"brass\", rate: 4, keeps: 0.1 }]}\n  spending={{ spent: 8.5, limit: 20, sign: \"£\", period: \"December\" }}\n  // Return false to refuse, and the pieces go back.\n  onExchange={(e) => bank.exchange(e.from, e.to, e.give)}\n  onLimit={(limit, from) => account.setLimit(limit, from)}\n/>",
+    "props": [
+      {
+        "name": "currencies",
+        "type": "Currency[]",
+        "description": "Up to three kinds of play money: a name, a drawn kind (coin, glass or chit), a balance, where it comes from, what one drawn piece stands for, and any credit that runs out."
+      },
+      {
+        "name": "balance",
+        "type": "number",
+        "description": "Balance of the first currency, over its own figure. For replays and previews."
+      },
+      {
+        "name": "ledger",
+        "type": "LedgerEntry[]",
+        "description": "Every movement, newest first: how much, what for, who with and when."
+      },
+      {
+        "name": "rates",
+        "type": "ExchangeRate[]",
+        "description": "What can be changed into what, at which rate, and the part the exchange keeps. Each goes one way."
+      },
+      {
+        "name": "spending",
+        "type": "RealSpending | null",
+        "description": "Real money spent this period and the player's own limit. Null leaves the paper slip out."
+      },
+      {
+        "name": "onExchange",
+        "type": "(exchange: Exchange) => void | boolean | Promise<boolean | void>",
+        "description": "Runs when the hold is over. Return false to refuse, and everything goes back."
+      },
+      {
+        "name": "onLimit",
+        "type": "(limit: number, from: \"now\" | \"tomorrow\") => void",
+        "description": "Runs when the player moves their limit. Down counts now, up counts tomorrow."
+      },
+      {
+        "name": "view",
+        "type": "\"ledger\" | \"exchange\"",
+        "default": "\"ledger\"",
+        "description": "Which page is open. Leave it out and the wallet keeps its own."
+      },
+      {
+        "name": "onViewChange",
+        "type": "(view: \"ledger\" | \"exchange\") => void",
+        "description": "Runs when the player turns to the other page."
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "description": "A few words at the corner of the slip, such as “Sample amounts”."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"city\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Sizes the stage. It fills whatever box it is given."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@use-soon",
+        "wait:900",
+        "hover:@trade",
+        "down",
+        "wait:900",
+        "up",
+        "wait:2600"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "city"
+      },
+      {
+        "prop": "view",
+        "label": "Page",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "ledger",
+            "label": "Ledger"
+          },
+          {
+            "value": "exchange",
+            "label": "Exchange"
+          }
+        ],
+        "default": "ledger"
+      },
+      {
+        "prop": "balance",
+        "label": "Brass",
+        "kind": "slider",
+        "min": 0,
+        "max": 3200,
+        "step": 45,
+        "default": 2475
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "slug": "game-daily-rewards",
     "name": "Daily Rewards",
     "tier": "pro",
@@ -33550,6 +34524,240 @@
           }
         ],
         "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-download-queue",
+    "name": "Download Queue",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Games arrive by ship and a crane stacks them on a rack that is your disk, crate for crate. What won't fit is left standing over the water until you make room.",
+    "tags": [
+      "game ui",
+      "downloads",
+      "queue",
+      "storage",
+      "launcher",
+      "drag to reorder",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameDownloadQueue } from \"@/components/design-for-ai/game-download-queue\";\n\n<GameDownloadQueue\n  className=\"h-[720px] rounded-3xl\"\n  downloads={queue}\n  installed={library}\n  capacity={500}\n  speed={line.megabytesPerSecond}\n  network={line.kind}\n  onOrder={(ids) => api.reorder(ids)}\n  onPause={(id, paused) => api.pause(id, paused)}\n  onPlay={(id) => launcher.start(id)}\n  onRemove={(id) => api.uninstall(id)}\n  onRules={(rules) => api.saveRules(rules)}\n/>",
+    "props": [
+      {
+        "name": "downloads",
+        "type": "Download[]",
+        "description": "What is on its way, in GB, with a colour and a stencil for its crates. playFrom is how much has to be here before it can be started."
+      },
+      {
+        "name": "installed",
+        "type": "Installed[]",
+        "description": "What is on the disk already, and when each was last played."
+      },
+      {
+        "name": "capacity",
+        "type": "number",
+        "default": "500",
+        "description": "Everything the disk can hold, in GB. The rack has a place for every 5."
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "default": "62",
+        "description": "What the line manages now, in MB a second, before any limit."
+      },
+      {
+        "name": "simulate",
+        "type": "number",
+        "default": "0",
+        "description": "Runs the queue by itself, this many times faster than life. At 0 it draws the done you pass in."
+      },
+      {
+        "name": "clock",
+        "type": "number",
+        "description": "Minutes after midnight that a simulation begins from."
+      },
+      {
+        "name": "network",
+        "type": "\"wifi\" | \"mobile\" | \"offline\"",
+        "default": "\"wifi\"",
+        "description": "On mobile data the ships wait, unless the player has allowed it."
+      },
+      {
+        "name": "rules",
+        "type": "Partial<DownloadRules>",
+        "description": "Speed limit in MB a second or null, Wi-Fi only, and updates overnight."
+      },
+      {
+        "name": "onRules",
+        "type": "(rules: DownloadRules) => void",
+        "description": "Runs when a limit is changed."
+      },
+      {
+        "name": "onOrder",
+        "type": "(ids: string[]) => void",
+        "description": "Runs when something is dropped in a new place."
+      },
+      {
+        "name": "onPause",
+        "type": "(id: string, paused: boolean) => void",
+        "description": "Runs when one download is paused or resumed."
+      },
+      {
+        "name": "onPlay",
+        "type": "(id: string) => void",
+        "description": "Runs when Play is pressed, finished or not."
+      },
+      {
+        "name": "onRemove",
+        "type": "(id: string) => void",
+        "description": "Runs once the eight seconds to put it back have gone."
+      },
+      {
+        "name": "onCue",
+        "type": "(cue: DownloadCue) => void",
+        "description": "For your own sound: landed, ready, playable, damaged, removed and moved. Nothing plays by itself."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Turn it off to let go of the keys and the controller."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Dusk and smoked glass, or morning and milk glass."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"coast\"",
+        "description": "The place behind it."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own image, video or canvas."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:900",
+        "click:@tab-installed",
+        "wait:300",
+        "click:@remove-saltmarsh",
+        "wait:2600"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "network",
+        "label": "Connection",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "wifi",
+            "label": "Wi-Fi"
+          },
+          {
+            "value": "mobile",
+            "label": "Mobile"
+          },
+          {
+            "value": "offline",
+            "label": "None"
+          }
+        ],
+        "default": "wifi"
+      },
+      {
+        "prop": "speed",
+        "label": "Line speed",
+        "kind": "slider",
+        "min": 5,
+        "max": 200,
+        "step": 1,
+        "unit": " MB/s",
+        "default": 62
+      },
+      {
+        "prop": "capacity",
+        "label": "Disk",
+        "kind": "slider",
+        "min": 400,
+        "max": 700,
+        "step": 25,
+        "unit": " GB",
+        "default": 500
+      },
+      {
+        "prop": "simulate",
+        "label": "Time lapse",
+        "kind": "slider",
+        "min": 5,
+        "max": 200,
+        "step": 5,
+        "unit": "x",
+        "default": 60
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "coast"
       }
     ],
     "added": "2026-12-28"
@@ -37260,6 +38468,216 @@
     "added": "2026-12-28"
   },
   {
+    "slug": "game-mastery-track",
+    "name": "Mastery Track",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Mastery as a kite on a line. Finished challenges let line out, each level changes how the kite looks, and the last step cuts it free. Compare two kites in the air.",
+    "tags": [
+      "game ui",
+      "mastery",
+      "progression",
+      "challenges",
+      "unlocks",
+      "compare",
+      "kite",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameMasteryTrack, type MasteryKite } from \"@/components/design-for-ai/game-mastery-track\";\n\nconst kites: MasteryKite[] = [\n  {\n    id: \"harrier\", name: \"Harrier\", shape: \"hawk\", dye: \"#e0532f\", line: 584,\n    reached: [\"2 August\", \"9 August\", \"24 August\", \"17 September\", \"3 October\"],\n    challenges: [{ id: \"letters\", text: \"Drop letters on the post office roof\", done: 3, of: 3, metres: 45 }],\n    last: { text: \"Cross the Long Gap at night.\", tries: [0.22, 0.41, 0.82], bestOn: \"19 December\" },\n    hours: 41, flights: 126, longest: 38,\n  },\n];\n\n<GameMasteryTrack\n  className=\"h-dvh\"\n  kites={kites}\n  // The line is let out at once. Save it here.\n  onClaim={(kite, challenge) => game.claim(kite.id, challenge.id)}\n  onLevel={(kite, level) => game.toast(`${kite.name}, level ${level}`)}\n  onFree={(kite) => game.free(kite.id)}\n/>",
+    "props": [
+      {
+        "name": "kites",
+        "type": "MasteryKite[]",
+        "description": "What can be mastered. Each has a drawn shape, a dye, metres of line, the dates levels were reached, challenges, the last step and a few figures to compare."
+      },
+      {
+        "name": "levels",
+        "type": "MasteryLevel[]",
+        "description": "Up to eight levels: a name, the metres it takes and what it changes. The eight drawn looks belong to them in order."
+      },
+      {
+        "name": "defaultKite",
+        "type": "string",
+        "description": "The id of the kite that is up first."
+      },
+      {
+        "name": "line",
+        "type": "number",
+        "description": "Metres of line for the first kite, over its own figure. For replays and previews. At the last level it counts the last step as done."
+      },
+      {
+        "name": "onKite",
+        "type": "(kite: MasteryKite) => void",
+        "description": "Runs when another kite is brought up."
+      },
+      {
+        "name": "onClaim",
+        "type": "(kite: MasteryKite, challenge: MasteryChallenge) => void",
+        "description": "Runs when a finished challenge lets its line out."
+      },
+      {
+        "name": "onLevel",
+        "type": "(kite: MasteryKite, level: number) => void",
+        "description": "Runs once a new level is reached."
+      },
+      {
+        "name": "onFree",
+        "type": "(kite: MasteryKite) => void",
+        "description": "Runs when the line is cut, after the last step."
+      },
+      {
+        "name": "compare",
+        "type": "boolean",
+        "default": "false",
+        "description": "Two kites up at once, with their figures side by side."
+      },
+      {
+        "name": "onCompareChange",
+        "type": "(compare: boolean) => void",
+        "description": "Runs when the player turns comparing on or off."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"canyon\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Sizes the stage. It fills whatever box it is given."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:700",
+        "click:@claim-letters",
+        "wait:1500",
+        "hover:@line:0.55,0.8",
+        "drag:0.7,0.5",
+        "wait:1000"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "canyon"
+      },
+      {
+        "prop": "line",
+        "label": "Line out",
+        "kind": "slider",
+        "min": 0,
+        "max": 1200,
+        "step": 20,
+        "unit": "m",
+        "default": 580
+      },
+      {
+        "prop": "compare",
+        "label": "Compare",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "slug": "game-match-result",
     "name": "Match Result",
     "tier": "pro",
@@ -37547,6 +38965,241 @@
           {
             "value": "keys",
             "label": "Keys"
+          }
+        ],
+        "default": "auto"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-match-timeline",
+    "name": "Match Timeline",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A finished match on one line, with the lead as an eel that swims wherever you scrub. It finds the moment things turned, and a brass porthole map follows along.",
+    "tags": [
+      "game ui",
+      "match history",
+      "replay",
+      "timeline",
+      "scrubber",
+      "highlights",
+      "minimap",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GameMatchTimeline, type FinishedMatch } from \"@/components/design-for-ai/game-match-timeline\";\n\nconst match: FinishedMatch = {\n  us: \"Kelp Street\", them: \"The Drowned Bells\", length: 1870, won: true, unit: \"pearls\",\n  lead: leadEveryThirtySeconds, // below zero means they were ahead\n  players: [{ id: \"you\", name: \"You\" }, { id: \"ode\", name: \"Ode\" }],\n  moments: [\n    { id: \"stairs\", at: 1300, kind: \"fight\", side: \"us\", title: \"Ode holds the stairs\", text: \"One against four for eleven seconds.\", who: [\"ode\", \"you\"], place: [0.32, 0.62], clip: 31 },\n  ],\n};\n\n<GameMatchTimeline\n  className=\"h-dvh\"\n  match={match}\n  you=\"you\"\n  onMoment={(moment) => replay.seek(moment.at)}\n  onKeep={(moment, kept) => clips.set(moment.id, kept)}\n  onShare={(moment, note) => squad.post({ moment, note })}\n/>",
+    "props": [
+      {
+        "name": "match",
+        "type": "FinishedMatch",
+        "description": "Both sides, the length in seconds, the lead at even steps, the players on your side and the moments worth stopping at."
+      },
+      {
+        "name": "you",
+        "type": "string",
+        "default": "\"you\"",
+        "description": "The id of the player whose moments are called Yours, and who is ringed on the map."
+      },
+      {
+        "name": "at",
+        "type": "number",
+        "default": "1010",
+        "description": "Where it opens, in seconds from the start."
+      },
+      {
+        "name": "whose",
+        "type": "string",
+        "default": "\"all\"",
+        "description": "Whose moments are on the line: a player's id, or \"all\". Leave it out and the line keeps its own."
+      },
+      {
+        "name": "onWhoseChange",
+        "type": "(whose: string) => void",
+        "description": "Runs when the player picks someone else's moments."
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "default": "60",
+        "description": "Seconds of match for each second of replay. It slows down by itself near a moment."
+      },
+      {
+        "name": "onMoment",
+        "type": "(moment: MatchMoment) => void",
+        "description": "Runs when a moment is reached, by scrubbing, playing or pressing it."
+      },
+      {
+        "name": "onKeep",
+        "type": "(moment: MatchMoment, kept: boolean) => void",
+        "description": "Runs when a clip is kept or let go."
+      },
+      {
+        "name": "onShare",
+        "type": "(moment: MatchMoment, note: string) => void",
+        "description": "Runs when a moment is shared, with a few words if there were any."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"reef\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Sizes the stage. It fills whatever box it is given."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@turn",
+        "wait:1300",
+        "click:@keep",
+        "wait:350",
+        "click:@play",
+        "wait:2500"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "reef"
+      },
+      {
+        "prop": "at",
+        "label": "Time",
+        "kind": "slider",
+        "min": 0,
+        "max": 1870,
+        "step": 10,
+        "unit": "s",
+        "default": 1010
+      },
+      {
+        "prop": "whose",
+        "label": "Moments",
+        "kind": "select",
+        "options": [
+          {
+            "value": "all",
+            "label": "Everyone"
+          },
+          {
+            "value": "you",
+            "label": "Yours"
+          },
+          {
+            "value": "moss",
+            "label": "Moss"
+          },
+          {
+            "value": "ferrin",
+            "label": "Ferrin"
+          },
+          {
+            "value": "ode",
+            "label": "Ode"
+          },
+          {
+            "value": "pike",
+            "label": "Pike"
+          }
+        ],
+        "default": "all"
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
           }
         ],
         "default": "auto"
@@ -38671,6 +40324,244 @@
         "max": 9,
         "step": 1,
         "default": 3
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "game-patch-notes",
+    "name": "Patch Notes",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Patch notes that show the change: the same move on two rooftops, before and now, in step. Yours come first, with a reason for each and what players think.",
+    "tags": [
+      "game ui",
+      "patch notes",
+      "changelog",
+      "release notes",
+      "balance",
+      "before and after",
+      "comparison",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { GamePatchNotes, type PatchCharacter } from \"@/components/design-for-ai/game-patch-notes\";\n\nconst characters: PatchCharacter[] = [\n  {\n    id: \"kestrel\", name: \"Kestrel\", hours: 84,\n    look: { skin: \"#b9805a\", hair: \"#2a1a1c\", coat: \"#e2643a\", cape: \"#f0b04a\", hat: \"cap\" },\n    opinion: { better: 1840, same: 420, worse: 260 },\n    changes: [\n      { id: \"throw\", kind: \"range\", name: \"Long throw\", before: 18, now: 23, unit: \"m\", why: \"She was landing in the street. Now it reaches.\" },\n      { id: \"bird\", kind: \"cost\", name: \"Paper bird\", before: 34, now: 25, unit: \"of 100\", why: \"Four is a flock.\" },\n    ],\n  },\n];\n\n<GamePatchNotes\n  className=\"h-dvh\"\n  title=\"Patch 8, The Long Roof\"\n  characters={characters}\n  read={player.readNotes}\n  onRead={(ids) => player.save({ readNotes: ids })}\n  onVerdict={(id, verdict) => feedback.send({ id, verdict })}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "\"Patch 8, The Long Roof\"",
+        "description": "What this patch is called."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "\"28 December\"",
+        "description": "When it came out, already in words."
+      },
+      {
+        "name": "characters",
+        "type": "PatchCharacter[]",
+        "description": "Who changed, how they look, the hours this player has with them, each change with its two figures and its reason, and what players said."
+      },
+      {
+        "name": "items",
+        "type": "PatchItem[]",
+        "description": "Everything else, grouped by its kind: places, things, repairs."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "string",
+        "description": "The id of the note that is open first. Without it, the most played character is."
+      },
+      {
+        "name": "read",
+        "type": "string[]",
+        "description": "Ids this player has already read."
+      },
+      {
+        "name": "onRead",
+        "type": "(ids: string[]) => void",
+        "description": "Runs with every read id once a note has been open for a moment, or when all are marked."
+      },
+      {
+        "name": "onVerdict",
+        "type": "(id: string, verdict: PatchVerdict | null) => void",
+        "description": "Runs when the player says better, same or worse, or takes it back."
+      },
+      {
+        "name": "pace",
+        "type": "number",
+        "default": "1",
+        "description": "How fast the demonstrations run. 1 is as in the game."
+      },
+      {
+        "name": "plain",
+        "type": "boolean",
+        "default": "false",
+        "description": "Everything as text, to read, copy or listen to."
+      },
+      {
+        "name": "onPlainChange",
+        "type": "(plain: boolean) => void",
+        "description": "Runs when the player changes between the roofs and the text."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is open. Text fields are always left alone."
+      },
+      {
+        "name": "input",
+        "type": "\"auto\" | \"keys\" | \"pad\" | \"touch\"",
+        "default": "\"auto\"",
+        "description": "Which buttons to draw. Auto follows the last thing used."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a world at night, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"city\"",
+        "description": "The living backdrop, used when `backdrop` is not given."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the glass, such as the game's canvas."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Sizes the stage. It fills whatever box it is given."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "click:@open-bolt",
+        "wait:3650",
+        "click:@open-kestrel",
+        "wait:2500"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "city"
+      },
+      {
+        "prop": "defaultOpen",
+        "label": "Open",
+        "kind": "select",
+        "options": [
+          {
+            "value": "kestrel",
+            "label": "Kestrel"
+          },
+          {
+            "value": "bolt",
+            "label": "Old Bolt"
+          },
+          {
+            "value": "mags",
+            "label": "Mags"
+          },
+          {
+            "value": "dumpling",
+            "label": "Dumpling"
+          },
+          {
+            "value": "quill",
+            "label": "Sister Quill"
+          },
+          {
+            "value": "market",
+            "label": "Fishmarket"
+          }
+        ],
+        "default": "kestrel"
+      },
+      {
+        "prop": "plain",
+        "label": "Plain text",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "input",
+        "label": "Buttons",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "keys",
+            "label": "Keys"
+          },
+          {
+            "value": "pad",
+            "label": "Pad"
+          }
+        ],
+        "default": "auto"
       }
     ],
     "added": "2026-12-28"
@@ -41965,6 +43856,217 @@
     "added": "2026-12-22"
   },
   {
+    "slug": "glass-avatar-stack",
+    "name": "Glass People",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "Who is here, as faces in drops of glass that run together. They part when you come near, open into a card or a list, and somebody new buds off as they arrive.",
+    "tags": [
+      "liquid glass",
+      "avatar stack",
+      "avatar group",
+      "presence",
+      "collaboration",
+      "facepile",
+      "invite",
+      "typing",
+      "multiplayer",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassPeople } from \"@/components/design-for-ai/glass-avatar-stack\";\n\n// Fill your page, and put it inside as children.\n<GlassPeople\n  className=\"h-dvh\"\n  people={online.map((one) => ({ id: one.id, name: one.name, picture: one.photo, typing: one.typing, away: one.idle, doing: one.idle ? \"Away\" : one.section, role: one.role, me: one.id === user.id }))}\n  roles={[{ id: \"edit\", name: \"Edit\", about: \"Change anything\" }, { id: \"read\", name: \"Read\", about: \"Look only\" }]}\n  onFollow={(id) => scrollTo(cursors[id])}\n  onInvite={(email, role) => api.invite(email, role)}\n  onRoleChange={(id, role) => api.setRole(id, role)}\n>\n  <Editor />\n</GlassPeople>",
+    "props": [
+      {
+        "name": "people",
+        "type": "Person[]",
+        "description": "Everybody here, most important first. Each has an id and a name, and may have a picture, typing, away, what they are doing, a role, and me for yourself. Change the list and they arrive or leave."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "5",
+        "description": "Most faces shown before the rest become a number. Fewer are shown where there is no room."
+      },
+      {
+        "name": "size",
+        "type": "\"small\" | \"medium\" | \"large\"",
+        "default": "\"medium\"",
+        "description": "44, 54 or 70 px drops."
+      },
+      {
+        "name": "align",
+        "type": "\"left\" | \"right\"",
+        "default": "\"right\"",
+        "description": "The corner they gather in."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Keeps the faces apart with their names, instead of parting on hover, focus or tap."
+      },
+      {
+        "name": "onFollow",
+        "type": "(id: string) => void",
+        "description": "Adds a button to a person's card, and to the list, that takes you to where they are."
+      },
+      {
+        "name": "onInvite",
+        "type": "(email: string, role: string) => void | Promise<void>",
+        "description": "Adds the plus. Return a promise to show it being sent, and reject with an Error to show its message."
+      },
+      {
+        "name": "roles",
+        "type": "PeopleRole[]",
+        "default": "[]",
+        "description": "What people may do. Each has an id, a name and a short explanation."
+      },
+      {
+        "name": "onRoleChange",
+        "type": "(id: string, role: string) => void",
+        "description": "Lets roles be changed in the list."
+      },
+      {
+        "name": "inset",
+        "type": "number",
+        "default": "32",
+        "description": "Space from the top and the side, in px. At most 14 on phones."
+      },
+      {
+        "name": "scene",
+        "type": "(pen, stage) => void",
+        "description": "Paints what stands behind the glass on a 2D canvas. Keep it outside your component, or memoised."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | null",
+        "default": "null",
+        "description": "Your own picture behind the glass."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "The light behind the glass when there is no scene."
+      },
+      {
+        "name": "words",
+        "type": "Partial<PeopleWords>",
+        "description": "Every phrase it says, for another language."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass, or milk glass for a light page."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Your page. Its words step out from under an open pane."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "size",
+        "label": "Size",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ],
+        "default": "medium"
+      },
+      {
+        "prop": "max",
+        "label": "Faces shown",
+        "kind": "slider",
+        "min": 2,
+        "max": 8,
+        "step": 1,
+        "default": 5
+      },
+      {
+        "prop": "align",
+        "label": "Corner",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "right"
+      },
+      {
+        "prop": "open",
+        "label": "Keep them apart",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:400",
+        "hover:@people",
+        "wait:900",
+        "click:@face-tomas",
+        "wait:1300",
+        "click:@follow",
+        "wait:700",
+        "click:@rest",
+        "wait:1500"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
     "slug": "glass-bottom-sheet",
     "name": "Glass Sheet",
     "tier": "pro",
@@ -44299,6 +46401,259 @@
     "added": "2026-12-28"
   },
   {
+    "slug": "glass-gauge",
+    "name": "Glass Gauge",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A reading held in liquid, as a round dial, a tall tube or a small drop in a sentence. It settles with weight, leaves a tide line, and brims over when there is too much.",
+    "tags": [
+      "liquid glass",
+      "gauge",
+      "meter",
+      "level",
+      "tank",
+      "temperature",
+      "monitoring",
+      "dashboard",
+      "iot",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassGauge, GlassGaugeGroup, GlassGaugeStage } from \"@/components/design-for-ai/glass-gauge\";\n\n<GlassGaugeStage className=\"min-h-[640px] rounded-3xl p-10\">\n  <GlassGaugeGroup label=\"Tanks\" piped>\n    <GlassGauge shape=\"tube\" label=\"Fermenter\" value={31.4} max={40} unit=\"hl\" decimals={1} fizz={0.7} />\n    <GlassGauge shape=\"tube\" label=\"Bright tank\" value={6.2} max={40} unit=\"hl\" decimals={1} fizz={0.7} />\n  </GlassGaugeGroup>\n  <GlassGauge\n    label=\"Beer temperature\" value={reading.value} ago={reading.minutesAgo} min={8} max={26} unit=\"°C\" decimals={1}\n    zones={[{ name: \"Too cold\", from: 8, color: \"#4fa3d8\" }, { name: \"Just right\", from: 16, color: \"#e0a02c\" }, { name: \"Too warm\", from: 21, color: \"#e0552f\" }]}\n    target={target} onTargetChange={setTarget} step={0.5} history={lastHour}\n  />\n</GlassGaugeStage>",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is measured. Always spoken, and shown on a dial and a tube."
+      },
+      {
+        "name": "value",
+        "type": "number | null",
+        "description": "The reading, or null when there is none. It may lie outside min and max: it brims over, or leaves a puddle, and says by how much."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "default": "0",
+        "description": "The bottom of the scale."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "100",
+        "description": "The top of the scale."
+      },
+      {
+        "name": "shape",
+        "type": "\"dial\" | \"tube\" | \"drop\"",
+        "default": "\"dial\"",
+        "description": "A round dial, a tall tube, or a small drop that stands in a line of text."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "description": "Across a dial, or the height of a tube or a drop, in px. 280, 340 and 36 unless you say."
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Written after the number, such as \"hl\" or \"°C\"."
+      },
+      {
+        "name": "decimals",
+        "type": "number",
+        "default": "0",
+        "description": "Places after the point."
+      },
+      {
+        "name": "format",
+        "type": "(value: number) => string",
+        "description": "Writes a value yourself, unit and all."
+      },
+      {
+        "name": "zones",
+        "type": "GaugeZone[]",
+        "description": "Named stretches from the lowest up, each with the value it begins at and a colour if the liquid should change."
+      },
+      {
+        "name": "target",
+        "type": "number",
+        "description": "Where it ought to be. A drop of glass clings to the gauge there."
+      },
+      {
+        "name": "onTargetChange",
+        "type": "(target: number) => void",
+        "description": "Lets the target be dragged, and moved with the arrow keys."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "description": "Smallest move of the target. One unit of the last decimal place unless you say."
+      },
+      {
+        "name": "history",
+        "type": "number[]",
+        "description": "Readings of the last hour, in any order. The highest leaves a tide line and the lowest a mark in the liquid."
+      },
+      {
+        "name": "ago",
+        "type": "number",
+        "default": "0",
+        "description": "Minutes since the reading was taken."
+      },
+      {
+        "name": "staleAfter",
+        "type": "number",
+        "default": "5",
+        "description": "From how many minutes on a reading counts as old. The liquid goes flat and grey, and its age is written out."
+      },
+      {
+        "name": "liquid",
+        "type": "string",
+        "default": "\"#d98a1e\"",
+        "description": "Colour of the liquid where its zone gives none, as #rrggbb."
+      },
+      {
+        "name": "fizz",
+        "type": "number",
+        "default": "0",
+        "description": "Bubbles and a head of foam in a tube, from 0 to 1."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "Language and region for numbers and ages. Defaults to the browser's own."
+      },
+      {
+        "name": "words",
+        "type": "Partial<GaugeWords>",
+        "description": "Every phrase it says, for another language."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the gauge."
+      },
+      {
+        "name": "style",
+        "type": "CSSProperties",
+        "description": "Inline styles for the gauge."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "For GlassGaugeStage: smoked plates with white words, or milk ones with dark words. The stage also takes palette, backdrop, className, and scene, a function that paints what stands behind the glass."
+      },
+      {
+        "name": "piped",
+        "type": "boolean",
+        "default": "false",
+        "description": "For GlassGaugeGroup: lays a pipe between neighbouring tubes. Liquid runs through it while one falls and the next one rises."
+      },
+      {
+        "name": "reading",
+        "type": "\"live\" | \"over\" | \"under\" | \"old\" | \"none\"",
+        "default": "\"live\"",
+        "description": "For the demo only: puts the fermenter in each of its states."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "reading",
+        "label": "Fermenter",
+        "kind": "select",
+        "options": [
+          {
+            "value": "live",
+            "label": "As it is"
+          },
+          {
+            "value": "over",
+            "label": "Over the top"
+          },
+          {
+            "value": "under",
+            "label": "Below the bottom"
+          },
+          {
+            "value": "old",
+            "label": "Out of date"
+          },
+          {
+            "value": "none",
+            "label": "No reading"
+          }
+        ],
+        "default": "live"
+      },
+      {
+        "prop": "target",
+        "label": "Target",
+        "kind": "slider",
+        "min": 8,
+        "max": 26,
+        "step": 0.5,
+        "default": 18
+      },
+      {
+        "prop": "fizz",
+        "label": "Fizz",
+        "kind": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.1,
+        "default": 0.7
+      },
+      {
+        "prop": "liquid",
+        "label": "Beer",
+        "kind": "color",
+        "default": "#d98a1e"
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:900",
+        "click:@valve",
+        "wait:2600",
+        "hover:@target",
+        "drag:0.93,0.2",
+        "wait:1600"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
     "slug": "glass-keypad",
     "name": "Glass Keypad",
     "tier": "pro",
@@ -44689,6 +47044,251 @@
     "added": "2026-12-28"
   },
   {
+    "slug": "glass-lock-screen",
+    "name": "Glass Lock Screen",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A resting screen for a kiosk, a tablet or a dashboard. The time stands in a koi pond as clear glass, notes part when pulled, and a swipe up asks for the code.",
+    "tags": [
+      "liquid glass",
+      "lock screen",
+      "clock",
+      "kiosk",
+      "idle screen",
+      "notifications",
+      "keypad",
+      "passcode",
+      "now playing",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassLockScreen } from \"@/components/design-for-ai/glass-lock-screen\";\n\n<GlassLockScreen\n  className=\"h-dvh\"\n  locale=\"en-GB\"\n  locked={idle}\n  onLockedChange={setIdle}\n  onUnlock={(code) => api.checkCode(code)}\n  notes={messages.map((one) => ({ id: one.id, from: one.sender, text: one.body, at: one.time, answer: true }))}\n  onAnswer={(id, text) => api.reply(id, text)}\n  onClear={(ids) => api.markRead(ids)}\n  live={[{ id: \"song\", kind: \"player\", title: track.title, by: track.artist, art: <img src={track.cover} alt=\"\" />, length: track.length, at: position, playing }]}\n  onLive={(id, act) => player.handle(act)}\n>\n  <Dashboard />\n</GlassLockScreen>",
+    "props": [
+      {
+        "name": "now",
+        "type": "Date",
+        "description": "The time it shows. Without one it keeps time itself, to the minute."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "Sets the clock, the date and the numerals: \"en-GB\", \"en-US\", \"ar-EG\". The visitor's own, unless you say."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "description": "A time zone such as \"Europe/Lisbon\", for a screen that shows another place."
+      },
+      {
+        "name": "hour12",
+        "type": "boolean",
+        "description": "12 or 24 hours. The locale decides, unless you say."
+      },
+      {
+        "name": "notes",
+        "type": "LockNote[]",
+        "default": "[]",
+        "description": "Newest first. Each has an id, who it is from and the text, and may have a time, a picture and answer: true."
+      },
+      {
+        "name": "discreet",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows who the notes are from, but not what they say, until it is open."
+      },
+      {
+        "name": "onClear",
+        "type": "(ids: string[]) => void",
+        "description": "Runs when notes are swiped away, cleared or answered. Remove them from notes."
+      },
+      {
+        "name": "onAnswer",
+        "type": "(id: string, text: string) => void",
+        "description": "Runs with the answer. Without it, notes can only be cleared."
+      },
+      {
+        "name": "live",
+        "type": "LockLive[]",
+        "default": "[]",
+        "description": "What is going on now: a player, a timer or a delivery. They share one pill, and a timer that is ready takes it."
+      },
+      {
+        "name": "defaultLive",
+        "type": "string",
+        "description": "The id of the one that has the pill at first."
+      },
+      {
+        "name": "onLive",
+        "type": "(id: string, act: LockAct) => void",
+        "description": "Runs when a button in the pill is pressed: play, next, pause, more, stop or see."
+      },
+      {
+        "name": "locked",
+        "type": "boolean",
+        "description": "Controlled: whether it is locked."
+      },
+      {
+        "name": "defaultLocked",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether it starts locked when uncontrolled."
+      },
+      {
+        "name": "onLockedChange",
+        "type": "(locked: boolean) => void",
+        "description": "Runs when it opens."
+      },
+      {
+        "name": "onUnlock",
+        "type": "(code: string) => boolean | Promise<boolean>",
+        "description": "Checks the code. Without it, swiping up is enough. Check on your server: this screen is not security by itself."
+      },
+      {
+        "name": "codeLength",
+        "type": "number",
+        "default": "4",
+        "description": "How many digits the code has."
+      },
+      {
+        "name": "words",
+        "type": "Partial<LockWords>",
+        "description": "Every phrase it says, for another language."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over the pond at night, or milk glass over it by day."
+      },
+      {
+        "name": "palette",
+        "type": "GlassPaletteName | GlassPalette",
+        "description": "The colours of the water."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | null",
+        "default": "null",
+        "description": "Your own picture in place of the pond."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Lock screen\"",
+        "description": "Names the screen for screen readers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "What it opens onto."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Pond",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "locale",
+        "label": "Clock",
+        "kind": "select",
+        "options": [
+          {
+            "value": "en-GB",
+            "label": "English, 24 hours"
+          },
+          {
+            "value": "en-US",
+            "label": "English, 12 hours"
+          },
+          {
+            "value": "de-DE",
+            "label": "German"
+          },
+          {
+            "value": "ar-EG",
+            "label": "Arabic"
+          },
+          {
+            "value": "hi-IN-u-nu-deva",
+            "label": "Hindi"
+          }
+        ],
+        "default": "en-GB"
+      },
+      {
+        "prop": "defaultLive",
+        "label": "In the pill",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "song",
+            "label": "Song"
+          },
+          {
+            "value": "rice",
+            "label": "Timer"
+          },
+          {
+            "value": "basil",
+            "label": "Parcel"
+          }
+        ],
+        "default": "song",
+        "remount": true
+      },
+      {
+        "prop": "discreet",
+        "label": "Hide what notes say",
+        "kind": "toggle",
+        "default": false
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:900",
+        "click:@live-rice",
+        "wait:900",
+        "click:@spread",
+        "wait:1200",
+        "click:@open",
+        "wait:700",
+        "click:@key-2",
+        "wait:900"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
     "slug": "glass-login",
     "name": "Glass Sign In",
     "tier": "pro",
@@ -44948,6 +47548,193 @@
         "wait:1500",
         "click:@code",
         "type:246810",
+        "wait:2600"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "glass-map-sheet",
+    "name": "Glass Map",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A map whose places are drops of glass. Crowded drops run into one and part as you zoom, a drop opens into a card, and the way there pours along the streets.",
+    "tags": [
+      "liquid glass",
+      "map",
+      "store locator",
+      "clusters",
+      "route",
+      "places",
+      "search",
+      "travel",
+      "pan and zoom",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassMap, mercator, tiles } from \"@/components/design-for-ai/glass-map-sheet\";\nimport { Coffee } from \"lucide-react\";\n\n// Your own map tiles. Make the painter once, outside your component.\nconst streets = tiles(\"https://tiles.example.com/{z}/{x}/{y}.png\");\n\n<GlassMap\n  className=\"h-[640px] rounded-3xl\"\n  paint={streets}\n  project={mercator}\n  view={{ center: [-2.59, 51.454], scale: 8192 }}\n  kinds={[{ id: \"coffee\", name: \"Coffee\", icon: Coffee }]}\n  places={shops.map((s) => ({ id: s.id, name: s.name, kind: \"coffee\", at: [s.longitude, s.latitude], hours: s.hours, address: s.address, note: s.note, picture: <img src={s.photo} alt=\"\" /> }))}\n  here={position}\n  route={walkingRoute}\n  credit=\"© Your map service\"\n  cooperative\n/>",
+    "props": [
+      {
+        "name": "places",
+        "type": "MapPlace[]",
+        "description": "Each has an id, a name, the id of its kind and where it is. Hours, an address, a note and a picture fill the card and the list."
+      },
+      {
+        "name": "kinds",
+        "type": "MapKind[]",
+        "description": "The kinds of place, each with an id, a name and an icon. They are the filters too."
+      },
+      {
+        "name": "paint",
+        "type": "PaintMap",
+        "description": "Draws the map under the glass on a 2D canvas. Use tiles(address) for map tiles, or your own function: it gets the pen and a view with toCanvas, scale, edges, day and again. Without it, the drawn town of the demo."
+      },
+      {
+        "name": "project",
+        "type": "(point: MapPoint) => MapPoint",
+        "description": "Turns a point into the flat measure the map is drawn in. Use mercator for longitude and latitude."
+      },
+      {
+        "name": "view",
+        "type": "{ center: MapPoint; scale: number }",
+        "description": "What is shown first: the middle, and px for each unit of the flat map. With mercator the world is 256 units wide, so zoom 13 is a scale of 8192."
+      },
+      {
+        "name": "minScale",
+        "type": "number",
+        "description": "Furthest out. A quarter of the first scale unless you say."
+      },
+      {
+        "name": "maxScale",
+        "type": "number",
+        "description": "Closest in. Eight times the first scale unless you say."
+      },
+      {
+        "name": "bounds",
+        "type": "[MapPoint, MapPoint]",
+        "description": "Two corners the middle of the view stays within."
+      },
+      {
+        "name": "here",
+        "type": "MapPoint",
+        "description": "Where the visitor is. Adds the dot, the button that goes to it, and the way to a place."
+      },
+      {
+        "name": "route",
+        "type": "(from, to) => MapRoute | null | Promise<MapRoute | null>",
+        "description": "Finds the way on foot. Return the points along the streets and the minutes, or null when there is none."
+      },
+      {
+        "name": "selected",
+        "type": "string | null",
+        "description": "Controlled place, by id."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string | null",
+        "default": "null",
+        "description": "The place open at first when uncontrolled."
+      },
+      {
+        "name": "onSelect",
+        "type": "(id: string | null) => void",
+        "description": "Runs when a place is opened or closed."
+      },
+      {
+        "name": "cooperative",
+        "type": "boolean",
+        "default": "false",
+        "description": "For a map inside a long page: one finger scrolls the page and two move the map, and the wheel needs Ctrl or ⌘."
+      },
+      {
+        "name": "credit",
+        "type": "ReactNode",
+        "description": "Who made the map. Many map services ask for this to be shown."
+      },
+      {
+        "name": "words",
+        "type": "Partial<MapWords>",
+        "description": "Every phrase it says, for another language."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass over a town at night, or milk glass over the same town by day."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Map\"",
+        "description": "Names the map for screen readers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "defaultSelected",
+        "label": "Open at",
+        "kind": "select",
+        "options": [
+          {
+            "value": "",
+            "label": "The whole town"
+          },
+          {
+            "value": "castle",
+            "label": "Linnet Castle"
+          },
+          {
+            "value": "paperbark",
+            "label": "Paperbark Books"
+          },
+          {
+            "value": "station",
+            "label": "The station"
+          }
+        ],
+        "default": "",
+        "remount": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@place-castle",
+        "wait:1300",
+        "click:@way",
         "wait:2600"
       ]
     },
@@ -48358,6 +51145,197 @@
       ]
     },
     "added": "2026-12-22"
+  },
+  {
+    "slug": "glass-weather",
+    "name": "Glass Weather",
+    "tier": "pro",
+    "platform": "web",
+    "category": "glass",
+    "description": "A forecast as a window. Scrub the day and the sky, light, rain and wind follow the hour, while rain runs down the glass and frost creeps in from its edge.",
+    "tags": [
+      "liquid glass",
+      "weather",
+      "forecast",
+      "hourly forecast",
+      "rain on glass",
+      "temperature",
+      "widget",
+      "travel",
+      "webgl"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "previewHeight": 800,
+    "usage": "import { GlassWeather } from \"@/components/design-for-ai/glass-weather\";\n\n<GlassWeather\n  className=\"min-h-[720px] rounded-3xl\"\n  places={[{\n    id: \"harbour\",\n    name: \"Skerrow Point\",\n    scene: \"coast\",\n    timeZone: \"Europe/London\",\n    windFrom: \"westerly\",\n    days: forecast.days, // { date, sunrise, sunset, hours: 24 × { temp, feels, sky, chance, wind } }\n    warnings: forecast.warnings,\n  }]}\n  defaultUnits=\"uk\"\n  locale=\"en-GB\"\n/>",
+    "props": [
+      {
+        "name": "places",
+        "type": "WeatherPlace[]",
+        "description": "Each has an id, a name, a landscape (coast, fells or town), its days from today with 24 hours each, and any warnings. Give °C and km/h whatever you show. A timeZone tells it what time it is there."
+      },
+      {
+        "name": "place",
+        "type": "string",
+        "description": "Controlled place, by id. Without it the component keeps its own."
+      },
+      {
+        "name": "defaultPlace",
+        "type": "string",
+        "description": "The first place shown when uncontrolled. Defaults to the first in the list."
+      },
+      {
+        "name": "onPlaceChange",
+        "type": "(id: string) => void",
+        "description": "Runs when another place is chosen."
+      },
+      {
+        "name": "units",
+        "type": "\"metric\" | \"imperial\" | \"uk\"",
+        "description": "Controlled units: °C and km/h, °F and mph, or °C and mph."
+      },
+      {
+        "name": "defaultUnits",
+        "type": "\"metric\" | \"imperial\" | \"uk\"",
+        "default": "\"metric\"",
+        "description": "Units at first when uncontrolled."
+      },
+      {
+        "name": "onUnitsChange",
+        "type": "(units: WeatherUnits) => void",
+        "description": "Runs when somebody changes between °C and °F."
+      },
+      {
+        "name": "onMoment",
+        "type": "(moment: WeatherMoment) => void",
+        "description": "Runs as the day is scrubbed, with the place, the day and the hour."
+      },
+      {
+        "name": "now",
+        "type": "number",
+        "description": "The time in the place, in hours after midnight. Without it, the clock of the device in the place's time zone."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "Language and region for times, days and numbers. Defaults to the browser's own."
+      },
+      {
+        "name": "words",
+        "type": "Partial<WeatherWords>",
+        "description": "Every phrase it says, for another language or another voice."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass with white words, or milk glass with dark ones."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null",
+        "default": "null",
+        "description": "Your own picture instead of the drawn landscape. Rain and frost still come to the glass. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Weather\"",
+        "description": "Names the whole for screen readers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the stage, such as its height and radius."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Smoked"
+          },
+          {
+            "value": "light",
+            "label": "Milk"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "defaultPlace",
+        "label": "Place",
+        "kind": "select",
+        "options": [
+          {
+            "value": "skerrow",
+            "label": "Skerrow Point"
+          },
+          {
+            "value": "tarn",
+            "label": "Upper Tarn"
+          },
+          {
+            "value": "marlby",
+            "label": "Marlby"
+          }
+        ],
+        "default": "skerrow",
+        "remount": true
+      },
+      {
+        "prop": "now",
+        "label": "Time there",
+        "kind": "slider",
+        "min": 0,
+        "max": 23.5,
+        "step": 0.5,
+        "default": 16
+      },
+      {
+        "prop": "defaultUnits",
+        "label": "Units",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "metric",
+            "label": "°C"
+          },
+          {
+            "value": "imperial",
+            "label": "°F"
+          }
+        ],
+        "default": "metric",
+        "remount": true
+      },
+      {
+        "prop": "$replay",
+        "label": "Replay",
+        "kind": "action"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:600",
+        "hover:@lens",
+        "drag:0.69,0.85",
+        "wait:900",
+        "drag:0.735,0.85",
+        "wait:900",
+        "click:@place-tarn",
+        "wait:1800"
+      ]
+    },
+    "added": "2026-12-28"
   },
   {
     "slug": "glass-widgets",
@@ -53460,6 +56438,316 @@
       ],
       "loop": false
     }
+  },
+  {
+    "slug": "landing-glass-commerce",
+    "kind": "block",
+    "blockType": "landing-page",
+    "name": "Glass Shop Page",
+    "tier": "pro",
+    "platform": "web",
+    "category": "hero",
+    "description": "A whole page that sells one blown-glass lamp. Visitors turn it, dim it and change its glass while the page scrolls, and a glass buy bar gathers below.",
+    "tags": [
+      "landing page",
+      "e-commerce",
+      "product page",
+      "glass",
+      "webgl",
+      "configurator",
+      "buy bar",
+      "add to basket",
+      "3d",
+      "hero"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 900,
+    "usage": "import { LandingGlassCommerce } from \"@/components/design-for-ai/landing-glass-commerce\";\n\n<LandingGlassCommerce\n  brand=\"Mossop Glass\"\n  product=\"Lull\"\n  title=\"A lamp for the last hour\"\n  lead=\"Bright enough to read by, down to about one candle.\"\n  price={240}\n  currency=\"EUR\"\n  chooseTitle=\"Which one is yours?\"\n  shapes={{ label: \"Shade\", options: [{ id: \"globe\", label: \"Globe\" }, { id: \"pill\", label: \"Pill\", extra: 20 }] }}\n  colours={{ label: \"Glass\", options: [{ id: \"amber\", label: \"Amber\" }, { id: \"sea\", label: \"Sea\" }] }}\n  feet={{ label: \"Foot\", options: [{ id: \"oak\", label: \"Oak\" }, { id: \"marble\", label: \"Marble\", extra: 30 }] }}\n  onAdd={(choice, price) => addToBasket(choice, price)}\n  onUndo={(choice) => takeOut(choice)}\n  reviews={null}\n/>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "description": "Your shop's name, top left."
+      },
+      {
+        "name": "product",
+        "type": "string",
+        "description": "What it is called in the basket and the buy bar."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The page's h1."
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "description": "The sentence under it."
+      },
+      {
+        "name": "links",
+        "type": "ShopLink[]",
+        "description": "Links at the top. #choose, #details, #box, #reviews and #delivery are on the page."
+      },
+      {
+        "name": "price",
+        "type": "number",
+        "description": "The starting price in whole units. Options can add to it with extra."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "\"EUR\"",
+        "description": "An ISO currency code."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en-IE\"",
+        "description": "How prices are written."
+      },
+      {
+        "name": "chooseTitle",
+        "type": "string",
+        "description": "The h2 over the choices."
+      },
+      {
+        "name": "shapes",
+        "type": "{ label; options: ShopOption[] }",
+        "description": "Shades: globe, pebble and pill."
+      },
+      {
+        "name": "colours",
+        "type": "{ label; options: ShopOption[] }",
+        "description": "Glass: amber, sea, smoke and clear. The colour changes the light as well as the lamp."
+      },
+      {
+        "name": "feet",
+        "type": "{ label; options: ShopOption[] }",
+        "description": "Feet: marble, oak and slate."
+      },
+      {
+        "name": "choice",
+        "type": "ShopChoice",
+        "description": "The choice, when you hold it."
+      },
+      {
+        "name": "defaultChoice",
+        "type": "ShopChoice",
+        "description": "The first choice, when the page holds it."
+      },
+      {
+        "name": "onChoice",
+        "type": "(choice: ShopChoice) => void",
+        "description": "Runs when something is chosen."
+      },
+      {
+        "name": "onAdd",
+        "type": "(choice, price) => void | Promise",
+        "description": "Runs when it goes in the basket. The buttons wait for a promise, and say so if it fails."
+      },
+      {
+        "name": "onUndo",
+        "type": "(choice: ShopChoice) => void",
+        "description": "Runs when someone takes it straight out again."
+      },
+      {
+        "name": "basketHref",
+        "type": "string",
+        "default": "\"#basket\"",
+        "description": "Where the basket is."
+      },
+      {
+        "name": "inBasket",
+        "type": "number",
+        "default": "0",
+        "description": "How many things are in the basket already."
+      },
+      {
+        "name": "details",
+        "type": "{ title; items: ShopDetail[] } | null",
+        "default": "null",
+        "description": "Details that open. look moves the view in on the shade, knob, bulb or cord."
+      },
+      {
+        "name": "box",
+        "type": "{ title; note?; items } | null",
+        "default": "null",
+        "description": "What is in the box. thing picks a drawing, and the shade and foot follow the choice."
+      },
+      {
+        "name": "reviews",
+        "type": "{ title; sample?; items } | null",
+        "default": "null",
+        "description": "Reviews. With sample, the page says that they are samples, so invented ones can't ship by accident."
+      },
+      {
+        "name": "delivery",
+        "type": "{ title; facts } | null",
+        "default": "null",
+        "description": "Short facts about delivery and returns."
+      },
+      {
+        "name": "closing",
+        "type": "{ title; text } | null",
+        "default": "null",
+        "description": "The last screen. The lamp stands there once more and goes down as the page runs out."
+      },
+      {
+        "name": "footer",
+        "type": "{ note; links } | null",
+        "default": "null",
+        "description": "The closing line."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Late evening, or morning sun through a window."
+      },
+      {
+        "name": "light",
+        "type": "number",
+        "default": "0.72",
+        "description": "How bright the lamp is at first, from 0 to 1."
+      },
+      {
+        "name": "picture",
+        "type": "GlassSource | ((choice) => GlassSource) | null",
+        "default": "null",
+        "description": "Your own product photograph, film or canvas in place of the lamp. A function follows the choice."
+      },
+      {
+        "name": "shape",
+        "type": "\"globe\" | \"pebble\" | \"pill\"",
+        "default": "\"globe\"",
+        "description": "Demo only: the shade chosen at first."
+      },
+      {
+        "name": "colour",
+        "type": "\"amber\" | \"sea\" | \"smoke\" | \"clear\"",
+        "default": "\"amber\"",
+        "description": "Demo only: the glass chosen at first."
+      },
+      {
+        "name": "foot",
+        "type": "\"marble\" | \"oak\" | \"slate\"",
+        "default": "\"oak\"",
+        "description": "Demo only: the foot chosen at first."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the page."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Time",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Evening"
+          },
+          {
+            "value": "light",
+            "label": "Morning"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "shape",
+        "label": "Shade",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "globe",
+            "label": "Globe"
+          },
+          {
+            "value": "pebble",
+            "label": "Pebble"
+          },
+          {
+            "value": "pill",
+            "label": "Pill"
+          }
+        ],
+        "default": "globe"
+      },
+      {
+        "prop": "colour",
+        "label": "Glass",
+        "kind": "select",
+        "options": [
+          {
+            "value": "amber",
+            "label": "Amber"
+          },
+          {
+            "value": "sea",
+            "label": "Sea"
+          },
+          {
+            "value": "smoke",
+            "label": "Smoke"
+          },
+          {
+            "value": "clear",
+            "label": "Clear"
+          }
+        ],
+        "default": "amber"
+      },
+      {
+        "prop": "foot",
+        "label": "Foot",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "marble",
+            "label": "Marble"
+          },
+          {
+            "value": "oak",
+            "label": "Oak"
+          },
+          {
+            "value": "slate",
+            "label": "Slate"
+          }
+        ],
+        "default": "oak"
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:200",
+        "hover:@dimmer:0.72,0.5",
+        "down",
+        "drag:0.622,0.922",
+        "wait:250",
+        "drag:0.735,0.922",
+        "up",
+        "wait:150",
+        "scroll:890",
+        "wait:500",
+        "click:@pick-pebble",
+        "wait:450",
+        "click:@pick-sea",
+        "wait:1000"
+      ]
+    },
+    "added": "2026-12-28"
   },
   {
     "slug": "landing-mobile-app",
@@ -66526,6 +69814,181 @@
     ]
   },
   {
+    "slug": "navbar-glass-morph",
+    "name": "Glass Navigation",
+    "tier": "pro",
+    "platform": "web",
+    "category": "headers",
+    "description": "A glass bar that pours a panel out from under each section. The panel flows from item to item, and the bar gathers into a droplet as the page scrolls away.",
+    "tags": [
+      "navbar",
+      "header",
+      "mega menu",
+      "liquid glass",
+      "sticky header",
+      "mobile menu",
+      "refraction",
+      "navigation"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 800,
+    "usage": "import { NavbarGlassMorph } from \"@/components/design-for-ai/navbar-glass-morph\";\n\n<NavbarGlassMorph\n  brand={{ name: \"Furlong & Rye\", href: \"/\" }}\n  current=\"/seed\"\n  items={[\n    { label: \"Seed\", href: \"/seed\", panel: { columns: 2, links: [{ label: \"For chalk\", href: \"/seed/chalk\", note: \"Poppy, scabious, sainfoin\" }] } },\n    { label: \"Trade\", href: \"/trade\" },\n  ]}\n  action={{ label: \"Basket, 2\", href: \"/basket\" }}\n  backdrop={photo}\n>\n  <section>\n    <h1 data-print=\"\">Sow by Sunday, poppies by June</h1>\n  </section>\n</NavbarGlassMorph>",
+    "props": [
+      {
+        "name": "brand",
+        "type": "{ name: string; href: string; mark?: ReactNode }",
+        "description": "Your name and mark. The mark is what the droplet holds, so it should read at 30px."
+      },
+      {
+        "name": "items",
+        "type": "GlassNavItem[]",
+        "description": "Label, href and an optional panel of links in one or two columns, with room beside them for anything of yours."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The page under the bar."
+      },
+      {
+        "name": "current",
+        "type": "string",
+        "description": "The address of the page being read. Its item, or the item that holds it, is marked."
+      },
+      {
+        "name": "action",
+        "type": "{ label: string; href: string }",
+        "description": "The solid link at the end of the bar."
+      },
+      {
+        "name": "backdrop",
+        "type": "GlassPage | null",
+        "default": "null",
+        "description": "An image, video, canvas or drawing function behind the page. The glass bends it, and any words marked data-print. Without it the browser frosts whatever is under the bar."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Dark glass with white words, or pale glass with dark ones."
+      },
+      {
+        "name": "shrink",
+        "type": "boolean",
+        "default": "true",
+        "description": "Gather into a droplet while the page is scrolled down."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Main\"",
+        "description": "The landmark's name."
+      },
+      {
+        "name": "skipLabel",
+        "type": "string",
+        "default": "\"Skip to the page\"",
+        "description": "The link that keyboard users meet first."
+      },
+      {
+        "name": "menuLabel",
+        "type": "string",
+        "default": "\"Menu\"",
+        "description": "Opens the phone menu."
+      },
+      {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "\"Close\"",
+        "description": "Closes the phone menu."
+      },
+      {
+        "name": "backLabel",
+        "type": "string",
+        "default": "\"Back\"",
+        "description": "Returns from a section of the phone menu."
+      },
+      {
+        "name": "meadow",
+        "type": "boolean",
+        "default": "true",
+        "description": "Demo only: the drawn meadow behind the sample page, or a plain page frosted by the browser."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the wrapper round the page."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Hour",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Morning"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "current",
+        "label": "You are on",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "#seed",
+            "label": "Seed"
+          },
+          {
+            "value": "#weeks",
+            "label": "Growing"
+          },
+          {
+            "value": "#trade",
+            "label": "Trade"
+          }
+        ],
+        "default": "#seed"
+      },
+      {
+        "prop": "meadow",
+        "label": "Drawn page",
+        "kind": "toggle",
+        "default": true
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:200",
+        "hover:@nav-0",
+        "wait:900",
+        "hover:@nav-1",
+        "wait:700",
+        "hover:@nav-2",
+        "wait:700",
+        "move:0.5,0.8",
+        "wait:300",
+        "scroll:760",
+        "wait:700",
+        "scroll:-300",
+        "wait:500"
+      ]
+    },
+    "added": "2026-12-28"
+  },
+  {
     "slug": "navigation-context-rail",
     "name": "Context Rail",
     "tier": "pro",
@@ -67840,6 +71303,201 @@
     "added": "2026-10-13"
   },
   {
+    "slug": "play-card-hand",
+    "name": "Hand of Cards",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A whole card game against a drawn owl that thinks and reacts. Fan, sort, peek, drag or tap your cards, and an illegal play springs back and says why.",
+    "tags": [
+      "mini game",
+      "card game",
+      "hand of cards",
+      "drag and drop",
+      "browser game",
+      "opponent",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { PlayCardHand } from \"@/components/design-for-ai/play-card-hand\";\n\n<PlayCardHand\n  className=\"h-[720px] rounded-3xl\"\n  opponent=\"Mabel\"\n  level=\"fair\"\n  rounds={3}\n  onRound={(won, score) => save({ won, score })}\n  onFinish={(won) => won && unlock(\"beat-mabel\")}\n  onCue={(cue) => sounds.play(cue)}\n  active={!menuOpen}\n/>",
+    "props": [
+      {
+        "name": "opponent",
+        "type": "string",
+        "default": "\"Mabel\"",
+        "description": "The owl's name."
+      },
+      {
+        "name": "you",
+        "type": "string",
+        "default": "\"You\"",
+        "description": "The player's name beside the score."
+      },
+      {
+        "name": "level",
+        "type": "\"easy\" | \"fair\" | \"sharp\"",
+        "default": "\"fair\"",
+        "description": "Easy plays any card that fits. Fair keeps its moons and thins its longest suit. Sharp imagines hands you could be holding and plays them out. None of them can see your cards."
+      },
+      {
+        "name": "rounds",
+        "type": "number",
+        "default": "3",
+        "description": "Rounds needed to win."
+      },
+      {
+        "name": "deal",
+        "type": "number",
+        "default": "6",
+        "description": "Cards each at the start of a round. Changing it starts a new game."
+      },
+      {
+        "name": "thinking",
+        "type": "number",
+        "default": "1.1",
+        "description": "About how many seconds the owl takes. It is slower when it has more to choose from."
+      },
+      {
+        "name": "seed",
+        "type": "number",
+        "description": "The same number always shuffles the same way."
+      },
+      {
+        "name": "onRound",
+        "type": "(won: boolean, score: [number, number]) => void",
+        "description": "Runs at the end of each round."
+      },
+      {
+        "name": "onFinish",
+        "type": "(won: boolean, score: [number, number]) => void",
+        "description": "Runs when somebody has won enough rounds."
+      },
+      {
+        "name": "onCue",
+        "type": "(cue: HandCue) => void",
+        "description": "For your own sound: deal, pick, play, land, draw, refuse, moon, sort, win and lose. Nothing plays by itself."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is open."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "By lantern at night, or by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"alpine\"",
+        "description": "What lies behind the clearing."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the clearing."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:900",
+        "hover:@hand-1",
+        "wait:150",
+        "hover:@hand-3",
+        "wait:250",
+        "down",
+        "hover:@pile",
+        "wait:120",
+        "up",
+        "wait:2600"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "opponent",
+        "label": "Opponent",
+        "kind": "text",
+        "default": "Mabel"
+      },
+      {
+        "prop": "deal",
+        "label": "Cards each",
+        "kind": "slider",
+        "min": 4,
+        "max": 9,
+        "step": 1,
+        "default": 6
+      },
+      {
+        "prop": "rounds",
+        "label": "Rounds to win",
+        "kind": "slider",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "alpine"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "slug": "play-dice-tray",
     "name": "Dice Tray",
     "tier": "pro",
@@ -68201,6 +71859,451 @@
         ],
         "default": 0,
         "remount": true
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "play-memory-cards",
+    "name": "Memory Cards",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "Find the pairs among 6 to 30 thick, drawn cards that turn and land on a real table. Alone, against the clock or with a friend, for touch, keys and pad.",
+    "tags": [
+      "mini game",
+      "memory game",
+      "pairs",
+      "matching cards",
+      "browser game",
+      "two player",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { PlayMemoryCards } from \"@/components/design-for-ai/play-memory-cards\";\n\n<PlayMemoryCards\n  className=\"h-[720px] rounded-3xl\"\n  cards={18}\n  // Your own pictures. Leave it out for one of the two drawn sets.\n  pictures={team.map((person) => ({ id: person.id, name: person.name, image: person.photo }))}\n  best={player.memoryBest}\n  onBest={(cards, best) => api.saveBest(cards, best)}\n  onCue={(cue) => sounds.play(cue)}\n  active={!menuOpen}\n/>",
+    "props": [
+      {
+        "name": "cards",
+        "type": "number",
+        "default": "18",
+        "description": "How many cards, an even number from 6 to 30. Changing it deals a new game."
+      },
+      {
+        "name": "onCards",
+        "type": "(cards: number) => void",
+        "description": "Runs when the player picks another number of cards."
+      },
+      {
+        "name": "mode",
+        "type": "\"best\" | \"clock\" | \"friend\"",
+        "default": "\"best\"",
+        "description": "Fewest turns on your own, against the clock, or two people taking turns."
+      },
+      {
+        "name": "onMode",
+        "type": "(mode: MemoryMode) => void",
+        "description": "Runs when the player picks another way to play."
+      },
+      {
+        "name": "set",
+        "type": "\"garden\" | \"harbour\"",
+        "default": "\"garden\"",
+        "description": "One of two drawn sets of fifteen."
+      },
+      {
+        "name": "pictures",
+        "type": "MemoryPicture[]",
+        "description": "Your own pictures instead: an id, a name, an image address and an optional colour. The name is what a screen reader says, and stands in if an image never loads."
+      },
+      {
+        "name": "players",
+        "type": "[string, string]",
+        "default": "[\"Player one\", \"Player two\"]",
+        "description": "Names for a game between two."
+      },
+      {
+        "name": "looks",
+        "type": "number",
+        "default": "3",
+        "description": "How many times the looking glass can be used in one game. Each use shows three cards."
+      },
+      {
+        "name": "seconds",
+        "type": "number",
+        "description": "Time allowed against the clock. Left out, it is seven seconds a pair."
+      },
+      {
+        "name": "linger",
+        "type": "number",
+        "default": "1.1",
+        "description": "Seconds two cards that don't match stay up. The clock stops for them."
+      },
+      {
+        "name": "seed",
+        "type": "number",
+        "description": "The same number always deals the same cards."
+      },
+      {
+        "name": "best",
+        "type": "Record<number, { turns: number; seconds: number }>",
+        "description": "The best so far, by number of cards."
+      },
+      {
+        "name": "onBest",
+        "type": "(cards: number, best: MemoryBest) => void",
+        "description": "Runs when a best is beaten."
+      },
+      {
+        "name": "onFinish",
+        "type": "(result: MemoryResult) => void",
+        "description": "Runs at the end of a game with turns, seconds and pairs."
+      },
+      {
+        "name": "onCue",
+        "type": "(cue: MemoryCue) => void",
+        "description": "For your own sound: deal, turn, land, pair, miss, look, win and late. Nothing plays by itself."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is open."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Smoked glass by lamplight, or milk glass by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"canyon\"",
+        "description": "What lies beyond the table."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture beyond the table."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:600",
+        "click:@card-0",
+        "wait:250",
+        "click:@look",
+        "wait:150",
+        "hover:@card-9",
+        "wait:350",
+        "hover:@card-16",
+        "wait:450",
+        "click:@card-16",
+        "wait:1700"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "set",
+        "label": "Pictures",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "garden",
+            "label": "Garden"
+          },
+          {
+            "value": "harbour",
+            "label": "Harbour"
+          }
+        ],
+        "default": "garden"
+      },
+      {
+        "prop": "cards",
+        "label": "Cards",
+        "kind": "slider",
+        "min": 6,
+        "max": 30,
+        "step": 6,
+        "default": 18
+      },
+      {
+        "prop": "mode",
+        "label": "Play",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "best",
+            "label": "Alone"
+          },
+          {
+            "value": "clock",
+            "label": "Clock"
+          },
+          {
+            "value": "friend",
+            "label": "Friend"
+          }
+        ],
+        "default": "best"
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "canyon"
+      }
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "play-reflex-test",
+    "name": "Reflex Test",
+    "tier": "pro",
+    "platform": "web",
+    "category": "gaming",
+    "description": "A reaction test you can trust. Catch a falling light, read your time off how far it fell, and see it set beside a sprinter's start, a blink and a fast pitch.",
+    "tags": [
+      "mini game",
+      "reaction time",
+      "reflex test",
+      "browser game",
+      "data",
+      "accessibility",
+      "liquid glass"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 720,
+    "usage": "import { PlayReflexTest } from \"@/components/design-for-ai/play-reflex-test\";\n\n<PlayReflexTest\n  className=\"h-[720px] rounded-3xl\"\n  kind=\"light\"\n  best={player.reflexBest}\n  // Only if you have your own players' results:\n  typical={{ light: stats.lightMedians }}\n  onFinish={({ kind, median, times }) => api.saveReflex(kind, median, times)}\n  active={!menuOpen}\n/>",
+    "props": [
+      {
+        "name": "kind",
+        "type": "\"light\" | \"sound\" | \"shape\"",
+        "default": "\"light\"",
+        "description": "Wait for a lamp, for a tone, or for a star among other shapes. Changing it starts again."
+      },
+      {
+        "name": "onKind",
+        "type": "(kind: ReflexKind) => void",
+        "description": "Runs when the player picks another test."
+      },
+      {
+        "name": "tries",
+        "type": "number",
+        "default": "5",
+        "description": "Tries that count before the result. False starts and misses don't."
+      },
+      {
+        "name": "start",
+        "type": "number[]",
+        "description": "Tries already made, in milliseconds, to carry on from."
+      },
+      {
+        "name": "showSound",
+        "type": "boolean",
+        "default": "true",
+        "description": "In the sound test, lights the lamp with the tone for anybody who can't hear it. The result says which it was."
+      },
+      {
+        "name": "onShowSound",
+        "type": "(show: boolean) => void",
+        "description": "Runs when the player changes that."
+      },
+      {
+        "name": "volume",
+        "type": "number",
+        "default": "0.5",
+        "description": "Loudness of the tone, 0 to 1. It only sounds in the sound test, after a press."
+      },
+      {
+        "name": "best",
+        "type": "Partial<Record<ReflexKind, number>>",
+        "description": "The best middle time so far for each test. The result says how far it was beaten or missed by."
+      },
+      {
+        "name": "typical",
+        "type": "Partial<Record<ReflexKind, number[] | { middle: number; spread: number }>>",
+        "description": "Your own players' figures for each test: at least 20 middle times in milliseconds, or their middle and the share of it most people are within, such as 0.17. Only with these does it draw a curve and say how many people in ten are slower. None are supplied, and without them it compares with the marks on the board and the player's own best."
+      },
+      {
+        "name": "onFinish",
+        "type": "(result: ReflexResult) => void",
+        "description": "Runs with every time, the middle one and the false starts."
+      },
+      {
+        "name": "onCue",
+        "type": "(cue: ReflexCue) => void",
+        "description": "For your own sound: arm, catch, early, missed and done."
+      },
+      {
+        "name": "seed",
+        "type": "number",
+        "description": "Makes the waits the same each time. For demos and tests, because a player could learn them."
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "true",
+        "description": "Listens for keys and a controller. Turn it off while something else is open."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Dark enamel at night, or cream by day."
+      },
+      {
+        "name": "world",
+        "type": "\"coast\" | \"alpine\" | \"canyon\" | \"reef\" | \"city\" | \"arena\"",
+        "default": "\"arena\"",
+        "description": "What stands behind the board."
+      },
+      {
+        "name": "backdrop",
+        "type": "HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | null",
+        "description": "Your own picture behind the board."
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:500",
+        "click:@stage",
+        "wait:1590",
+        "click",
+        "wait:2900"
+      ],
+      "loop": false
+    },
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Glass",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Night"
+          },
+          {
+            "value": "light",
+            "label": "Day"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "kind",
+        "label": "Wait for",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "sound",
+            "label": "Sound"
+          },
+          {
+            "value": "shape",
+            "label": "Shape"
+          }
+        ],
+        "default": "light"
+      },
+      {
+        "prop": "tries",
+        "label": "Tries",
+        "kind": "slider",
+        "min": 3,
+        "max": 7,
+        "step": 1,
+        "default": 5
+      },
+      {
+        "prop": "world",
+        "label": "World",
+        "kind": "select",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "alpine",
+            "label": "Alpine"
+          },
+          {
+            "value": "canyon",
+            "label": "Canyon"
+          },
+          {
+            "value": "reef",
+            "label": "Reef"
+          },
+          {
+            "value": "city",
+            "label": "City"
+          },
+          {
+            "value": "arena",
+            "label": "Arena"
+          }
+        ],
+        "default": "arena"
       }
     ],
     "added": "2026-12-28"
@@ -76387,6 +80490,155 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "testimonial-glass-stack",
+    "name": "Glass Testimonials",
+    "tier": "pro",
+    "platform": "web",
+    "category": "social-proof",
+    "description": "Quotes on a hand of glass panes, each bending the view its writer woke up to. Deal the next one by key, click or swipe and the landscape travels with it.",
+    "tags": [
+      "testimonials",
+      "quotes",
+      "social proof",
+      "carousel",
+      "liquid glass",
+      "card stack",
+      "refraction",
+      "landing page"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "theme": "dark",
+    "originalOnly": true,
+    "previewHeight": 800,
+    "usage": "import { TestimonialGlassStack } from \"@/components/design-for-ai/testimonial-glass-stack\";\n\n<TestimonialGlassStack\n  className=\"min-h-dvh\"\n  title=\"What they saw when the blind went up\"\n  quotes={[\n    { id: \"ingrid\", view: \"fjord\", mark: \"5:52\", words: \"I pulled the blind up and there was a mountain in my cabin.\", name: \"Ingrid Solvang\", who: \"Berth 14, going home\", where: \"Above the fjord\" },\n    { id: \"wren\", view: photo, mark: \"5:33\", words: \"Best alarm clock I’ve had.\", name: \"Wren Adeyemi\", who: \"Single cabin\", where: \"Coming into the port\" },\n    // three or more\n  ]}\n/>",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The section's h2."
+      },
+      {
+        "name": "quotes",
+        "type": "GlassQuote[]",
+        "description": "Three or more: id, words, name, who, where, an optional mark for the edge of the pane, and a view: \"fjord\", \"viaduct\", \"forest\", \"vines\", \"harbour\" or your own image, video or canvas. Cross-origin files need CORS headers."
+      },
+      {
+        "name": "index",
+        "type": "number",
+        "description": "The pane in front, when you hold the state."
+      },
+      {
+        "name": "defaultIndex",
+        "type": "number",
+        "default": "0",
+        "description": "The pane in front at first."
+      },
+      {
+        "name": "onIndexChange",
+        "type": "(index: number) => void",
+        "description": "Runs when another pane is brought forward."
+      },
+      {
+        "name": "fan",
+        "type": "number",
+        "default": "7",
+        "description": "Degrees between one pane and the next."
+      },
+      {
+        "name": "frost",
+        "type": "number",
+        "default": "0.8",
+        "description": "How milky the front pane is, 0 to 1."
+      },
+      {
+        "name": "tone",
+        "type": "\"dark\" | \"light\"",
+        "default": "\"dark\"",
+        "description": "Before sunrise with white words, or morning with dark ones."
+      },
+      {
+        "name": "previousLabel",
+        "type": "string",
+        "default": "\"Previous\"",
+        "description": "Names the back button."
+      },
+      {
+        "name": "nextLabel",
+        "type": "string",
+        "default": "\"Next\"",
+        "description": "Names the forward button."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Classes for the section, such as its height."
+      }
+    ],
+    "controls": [
+      {
+        "prop": "tone",
+        "label": "Scene",
+        "kind": "segmented",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Before dawn"
+          },
+          {
+            "value": "light",
+            "label": "Morning"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "prop": "index",
+        "label": "In front",
+        "kind": "action",
+        "options": [
+          {
+            "value": 0,
+            "label": "Short"
+          },
+          {
+            "value": 1,
+            "label": "Long"
+          },
+          {
+            "value": 2,
+            "label": "Middling"
+          }
+        ]
+      },
+      {
+        "prop": "fan",
+        "label": "Fan",
+        "kind": "slider",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "unit": "°",
+        "default": 7
+      }
+    ],
+    "demo": {
+      "steps": [
+        "wait:300",
+        "hover:@pane-1:0.94,0.4",
+        "click",
+        "wait:1100",
+        "hover:@next",
+        "click",
+        "wait:1300"
+      ]
+    },
+    "added": "2026-12-28"
   },
   {
     "slug": "text-glyph-fill",

@@ -7768,5 +7768,305 @@
       "glass-dialog"
     ],
     "updated": "2026-12-28"
+  },
+  "glass-weather": {
+    "useWhen": "Showing a forecast where the feel of the day matters: travel and booking pages, a hotel or venue site, a dashboard, a wall screen.",
+    "avoidWhen": "People need dense tables, radar or many places compared at once, or the page already has other heavy moving pictures.",
+    "integration": [
+      "Turn your forecast into places: each day needs its date, sunrise, sunset and 24 hours of temperature, feels-like, kind of sky, chance of rain and wind, always in °C and km/h.",
+      "Pick the landscape for each place with scene, or pass your own photograph or video as backdrop. Rain and frost still follow the forecast.",
+      "Set locale for times and numbers, and pass words to change any sentence. In another language give at least the sky names and outlook."
+    ],
+    "related": [
+      "glass-timer",
+      "glass-widgets",
+      "glass-daylight-dial"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-gauge": {
+    "useWhen": "A few live readings matter and should be felt at a glance: tanks, temperature, charge, pressure, stock, capacity.",
+    "avoidWhen": "There are dozens of readings on one screen, or people need to compare exact values over time. Use a table or a line chart.",
+    "integration": [
+      "Wrap the gauges in one GlassGaugeStage and lay them out with your own grid or flex. Put related ones in a GlassGaugeGroup.",
+      "Pass value as null when a sensor has nothing to say, and ago as the minutes since the last reading. Never hold back a value that lies outside the scale.",
+      "Give the stage your own scene function or a backdrop picture. Words beside the gauges stand straight on it, so keep that part calm."
+    ],
+    "related": [
+      "glass-timer",
+      "glass-widgets",
+      "glass-chart"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-map-sheet": {
+    "useWhen": "People choose between up to a hundred or so places by where they are: shops, venues, stays, offices, stops on a trip.",
+    "avoidWhen": "You need turn by turn directions, live traffic, or thousands of points. Use a full map library, and put its drawing underneath only if it can hand you a canvas.",
+    "integration": [
+      "To use your own map, pass paint={tiles(\"https://…/{z}/{x}/{y}.png\")}, project={mercator} and a view. The tile service must allow cross-origin reading, because glass can only bend a picture it may read, and you must show its credit.",
+      "For a floor plan or a drawn map, write paint(pen, view) yourself: place each point with view.toCanvas and call view.again() when a picture has loaded. Leave project out and give places in the drawing's own units.",
+      "Connect route to your directions service and return points along the streets with the minutes. In a page that scrolls, turn cooperative on."
+    ],
+    "related": [
+      "glass-bottom-sheet",
+      "glass-search",
+      "glass-widgets"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-avatar-stack": {
+    "useWhen": "Several people have the same page, board or document open, and it helps to see who they are and go to where they are working.",
+    "avoidWhen": "You only need to credit authors or list team members. A plain row of pictures says that with less, and glass here is one WebGL surface per page.",
+    "integration": [
+      "Wrap your page: GlassPeople fills its box and shows your page as children. Pass scene or backdrop with the colours behind the corner, because the glass can only bend a picture it is given.",
+      "Feed people from your presence service. Keep each id steady, put the busiest first, and mark yourself with me. Adding or removing somebody is all it takes for them to arrive or leave.",
+      "Return a promise from onInvite so the button can wait, and reject with an Error whose message is written for the person reading it. Check roles on your server as well."
+    ],
+    "related": [
+      "glass-call",
+      "glass-tooltip",
+      "glass-toolbar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-lock-screen": {
+    "useWhen": "A screen is on all day but not always in use: a kiosk, a tablet on a wall, a point of sale, or a dashboard that should rest and be private when people step away.",
+    "avoidWhen": "You need to protect data by itself, or your app runs on phones that already have a lock screen. Real protection belongs in your sign-in and on your server.",
+    "integration": [
+      "Give it the whole window (className=\"h-dvh\") and put your app inside as children: it can't be reached while locked. Set locked from your own idle timer and reset the timer in onLockedChange.",
+      "Check the code on your server in onUnlock and return true or false. Limit attempts there too. Leave onUnlock out for a screen that only rests.",
+      "Take cleared notes out of notes in onClear, and keep live up to date from your player, timers and orders. For your own scene pass a picture, canvas or video as backdrop; the numerals bend that instead of the pond."
+    ],
+    "related": [
+      "glass-keypad",
+      "glass-notification-stack",
+      "glass-widgets"
+    ],
+    "updated": "2026-12-28"
+  },
+  "testimonial-glass-stack": {
+    "useWhen": "Use this when a handful of customers said something worth reading in full, and there is a place, a face or a piece of work to show behind each one.",
+    "avoidWhen": "Avoid it for dozens of short reviews that people want to scan or filter. A wall or a ledger does that better.",
+    "integration": [
+      "Pass your own photograph, video or canvas as a quote's view and the panes bend it. Images from another domain need CORS headers.",
+      "Keep mark to five or six characters, such as a time, a year or a score. It is the only thing a side pane shows.",
+      "Every quote is in the markup from the first render, so search engines and reader modes get all of them."
+    ],
+    "related": [
+      "testimonial-wall",
+      "social-proof-case-ledger",
+      "glass-carousel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "navbar-glass-morph": {
+    "useWhen": "Use this for a site with a handful of sections that each hold a few links, over a page with a picture strong enough to show through glass.",
+    "avoidWhen": "Avoid it for apps with dozens of destinations, or over plain white pages, where there is nothing for the glass to bend.",
+    "integration": [
+      "Wrap the page in it and pass a picture, or a function that draws one, as backdrop. Without a backdrop it frosts the live page with the browser's own blur.",
+      "Mark words with data-print and give them a --print colour so the glass can bend them. Anything unmarked, such as a photo, passes over the glass, so keep it clear of the bar.",
+      "Pass your router's current path as current. The item that owns that address is marked for sighted visitors and for screen readers."
+    ],
+    "related": [
+      "header-morph-mega",
+      "glass-tab-bar",
+      "hero-glass-product"
+    ],
+    "updated": "2026-12-28"
+  },
+  "footer-glass-horizon": {
+    "useWhen": "Use this at the foot of a site with three to five groups of links and a newsletter worth joining, when the last thing people see should be a place and not a list.",
+    "avoidWhen": "Avoid it inside apps or on very long lists of links. A sitemap footer reads faster there.",
+    "integration": [
+      "onSubscribe may return a promise. Return \"already\" for an address on the list, and throw for a failure: the address stays in the field.",
+      "Pass theme=\"auto\" to show the choice of light, and use onThemeChange to switch the rest of the page.",
+      "Give the columns uneven lengths. They line up along the horizon, so the difference is what makes the skyline."
+    ],
+    "related": [
+      "footer-sitemap-atlas",
+      "cta-glass-orb",
+      "navbar-glass-morph"
+    ],
+    "updated": "2026-12-28"
+  },
+  "faq-glass-accordion": {
+    "useWhen": "Use this for five to ten questions people really ask before they buy, on a page where you want the answers read and not skimmed past.",
+    "avoidWhen": "Avoid it as a full help centre. Past a dozen questions, give people categories and pages of their own.",
+    "integration": [
+      "Give each question a short id. It becomes the address, so /help#stairs opens that question from an email or a chat.",
+      "Turn structuredData on for the one page where these questions live. The same data on many pages can count against you.",
+      "Write answers as plain text, with a blank line between paragraphs. Search, marking and structured data all read the same words."
+    ],
+    "related": [
+      "content-accordion-index",
+      "pricing-glass-tiers",
+      "footer-glass-horizon"
+    ],
+    "updated": "2026-12-28"
+  },
+  "landing-glass-commerce": {
+    "useWhen": "Use this when one object is the whole shop, or for the launch of a single product that people want to see from close by before they buy.",
+    "avoidWhen": "Avoid it for a range of products or anything bought in a hurry. A list with clear prices serves those better.",
+    "integration": [
+      "Return a promise from onAdd. The buttons wait for your basket to answer, and say that nothing was added if it fails.",
+      "To sell something other than the lamp, pass your own photograph or film as picture. A function gets the current choice, so each option can have its own shot.",
+      "Set reviews to null until you have real ones. The sample ones are labelled as samples on the page."
+    ],
+    "related": [
+      "landing-glass-ai",
+      "pricing-glass-tiers",
+      "hero-glass-product"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-mastery-track": {
+    "useWhen": "You want one character, weapon or tool to show its whole history: how far it has come, what each step changed and the single hard thing left to do.",
+    "avoidWhen": "Progress is a seasonal reward list shared by every player, or there is nothing about the thing itself that changes as it levels.",
+    "integration": [
+      "Pass your own characters as kites with their line, dates and challenges, and up to eight levels in order.",
+      "Save the result in onClaim. The line is let out at once, so correct it by passing new kites if your server disagrees.",
+      "Give it a box with a height. It lays itself out from that box, not from the window."
+    ],
+    "related": [
+      "game-battle-pass",
+      "game-achievements",
+      "game-skill-tree"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-currency-wallet": {
+    "useWhen": "Your game has more than one currency and players need to see what they hold, where it went and what an exchange really costs them.",
+    "avoidWhen": "There is a single balance in the corner of the screen, or you need a real checkout. This never takes a payment.",
+    "integration": [
+      "Send balances, the ledger and rates from your server. Amounts in the component are samples.",
+      "Return a promise from onExchange. If it resolves to false the exchange is undone on screen.",
+      "Enforce the spending limit on your server as well. onLimit tells you when a raise should begin."
+    ],
+    "related": [
+      "game-shop",
+      "game-item-inspect",
+      "game-battle-pass"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-clan-hall": {
+    "useWhen": "Your game has clans or guilds and you want people to feel who is there, what the week needs and who may do what.",
+    "avoidWhen": "Clans run to hundreds of people, or you need search and bulk moderation. Use a table for that and keep this for the front door.",
+    "integration": [
+      "Map each member to a role, a few drawing colours and one line about what they're doing.",
+      "Answer requests, gifts and roles on your server from the callbacks. The hall changes at once.",
+      "Pass your own list of powers so the page about roles is always true."
+    ],
+    "related": [
+      "game-friends",
+      "game-lobby",
+      "game-quest-log"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-match-timeline": {
+    "useWhen": "Players look back at a finished match and you know the lead over time and the moments that mattered.",
+    "avoidWhen": "The match is still going, or there is no single figure for who is ahead.",
+    "integration": [
+      "Send the lead at even steps and give each moment a time, a place on the map and the players in it.",
+      "Use onMoment to move your own replay to the same second.",
+      "Clips are only marked here. Cut and store them from onKeep."
+    ],
+    "related": [
+      "game-match-result",
+      "game-scoreboard",
+      "game-minimap"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-patch-notes": {
+    "useWhen": "A game changes how characters or things work and players want to know what it means for the ones they use.",
+    "avoidWhen": "The release only has repairs, or you can't say what a figure was before.",
+    "integration": [
+      "Send both figures and the kind of change. The demonstration is worked out from them.",
+      "Give each character the hours this player has with them, so theirs come first.",
+      "Keep read ids with the player's account through onRead."
+    ],
+    "related": [
+      "game-character-select",
+      "game-ability-bar",
+      "game-loadout"
+    ],
+    "updated": "2026-12-28"
+  },
+  "play-memory-cards": {
+    "useWhen": "You want a complete small game of pairs: a break inside an app, a waiting room, a classroom, or a brand game with your own pictures.",
+    "avoidWhen": "You need a scored quiz or spaced repetition. This tests short memory for places, and it doesn’t track what somebody has learnt.",
+    "integration": [
+      "Pass pictures as { id, name, image }. Fifteen fill the largest game, and with fewer the sizes on offer shrink to match. The name is printed and read aloud, so write it for people.",
+      "Save the best from onBest under the number of cards and hand it back in best. Send seed when two people should get the same deal, such as a daily game.",
+      "Nothing makes a sound by itself. onCue tells you when a card is turned, lands, pairs or misses, on the frame it happens."
+    ],
+    "related": [
+      "play-tile-merge",
+      "play-dice-tray",
+      "play-marble-run"
+    ],
+    "updated": "2026-12-28"
+  },
+  "play-card-hand": {
+    "useWhen": "You want a finished card game for a break, a launch or a loyalty app, or a well-made fan of cards to build your own rules on.",
+    "avoidWhen": "You need real people playing each other over a network, or a game with stakes. The rules run in the browser, so a player could change them.",
+    "integration": [
+      "The rules are plain functions at the top of the file: dealHands, playHand, drawHand and chooseHand. Swap those to play a different game with the same hand.",
+      "Name the opponent and pick a level. A sharp owl wins a little over half its rounds against sound play, because luck matters in this kind of game.",
+      "onCue gives you a moment for every sound: pick, play, land, draw, refuse, moon. Nothing plays by itself."
+    ],
+    "related": [
+      "play-memory-cards",
+      "play-dice-tray",
+      "play-tile-merge"
+    ],
+    "updated": "2026-12-28"
+  },
+  "play-reflex-test": {
+    "useWhen": "You want a quick test people try twice: a break, a stand at an event, a sports or gaming site, or a lesson about how timing is measured.",
+    "avoidWhen": "You need clinical or competitive results. A web page can’t see the delay in a screen or a mouse, and the component says so.",
+    "integration": [
+      "Save the median from onFinish and pass it back in best, keeping each kind apart. Sound, light and shape have different normal times.",
+      "Pass typical only with your own players' results, at least 20 middle times for a test. It then draws their curve and says how many people in ten are slower. No figures are supplied, and without them it compares with a blink, a fast pitch and the player's own best.",
+      "Pass seed only for demos. With it, the waits are the same every time and a player could learn them."
+    ],
+    "related": [
+      "play-dice-tray",
+      "play-marble-run",
+      "play-memory-cards"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-combo-meter": {
+    "useWhen": "Your game rewards hits in a row: fighting, rhythm, skating, cooking. Use the meter over your own scene, or the drums as a small game or a title screen.",
+    "avoidWhen": "Hits are more than a few seconds apart. A breath long enough to cover the gap stops feeling urgent, and a plain streak counter is clearer.",
+    "integration": [
+      "Keep a ref to the handle and call hit(), miss() and drop() from your own game, with drums={false} and your canvas as backdrop.",
+      "Set hold and drain to suit the pace of your game. Hold should cover the usual gap between hits.",
+      "Send onCue to your sound engine. A hit says which drum, so four samples are enough to play the tune."
+    ],
+    "related": [
+      "game-ammo-counter",
+      "game-damage-numbers",
+      "play-reflex-test"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-download-queue": {
+    "useWhen": "Players install several large games or updates and have to choose what comes first and what to clear off. Good for a launcher or a console home.",
+    "avoidWhen": "There is only ever one small download. A line of progress beside the Play button is enough.",
+    "integration": [
+      "Pass downloads with their done figures as they change and leave simulate at 0. The crane follows the figures.",
+      "Set playFrom only if the game really starts with that much, and say in playNote what there is to play.",
+      "onRemove runs after the eight seconds to put a game back, so delete the files there and not before."
+    ],
+    "related": [
+      "game-loading-screen",
+      "game-save-slots",
+      "game-shop"
+    ],
+    "updated": "2026-12-28"
   }
 }

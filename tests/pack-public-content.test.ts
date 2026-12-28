@@ -20,7 +20,7 @@ describe("packing the public corpus on every core", () => {
     expect(unpackContent(packed as never)).toEqual(content);
     expect(JSON.stringify(packed)).toContain('"brotli-base64"');
     expect(JSON.stringify(packed)).toContain('"gzip-base64"');
-  });
+  }, 120_000); // Twice over the best compression there is: seconds alone, much longer beside other work.
 
   it("seals the receipt only once every part is packed, and then reuses it", async () => {
     const first = await packCachedContent(content, { codecIdentity: "a", encode: (value) => packPublicContentInParallel(value as typeof content) });

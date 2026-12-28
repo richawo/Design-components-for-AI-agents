@@ -11,41 +11,31 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-combo-meter` | Combo Meter | A streak that climbs grades from the hits you land, holds its breath, then drains |
 
 ## Gaming: progress and rewards
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-mastery-track` | Mastery Track | One character or weapon from first use to master, with challenges and the look each level gives |
 
 ## Gaming: items, shop and identity
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-currency-wallet` | Currency Wallet | Balances that roll, expiring credit called out, and a plain ledger of where it went |
 
 ## Gaming: people and matches
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-clan-hall` | Clan Hall | Roster, weekly goal everyone fills together, and roles with what each may do |
-| `game-match-timeline` | Match Timeline | Scrub a finished match: gold, fights and objectives on one line with the moment it turned |
 
 ## Gaming: menus and settings
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-patch-notes` | Patch Notes | What changed for the characters you play, before and after, then everything else |
-| `game-download-queue` | Download Queue | Speed you can cap, order you can drag, space it needs and play before it is done |
 
 ## Gaming: little games to put in a product
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `play-memory-cards` | Memory Cards | Pairs in any theme, from six to thirty cards, against yourself or a friend |
-| `play-card-hand` | Hand of Cards | A fanned hand to sort, peek at and play from by drag, tap or key |
-| `play-reflex-test` | Reflex Test | Wait for the light and react; false starts, five tries and where you stand |
 
 ## Gaming: whole screens and pages
 
@@ -71,21 +61,11 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `glass-avatar-stack` | Glass Presence | Faces that bead together, spread on hover and tell you what each is doing |
-| `glass-gauge` | Glass Gauge | A liquid arc with a target, limits and a reading you can trust |
-| `glass-weather` | Glass Weather | The day's light behind the forecast, dragged hour by hour |
-| `glass-lock-screen` | Glass Lock Screen | Clock, live activity and notifications over any picture |
-| `glass-map-sheet` | Glass Map Sheet | Places, route and arrival over a drawn map |
 
 ## Glass pages
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `testimonial-glass-stack` | Glass Testimonials | Quotes in stacked panes you fan, with who and where |
-| `navbar-glass-morph` | Glass Navigation | A bar that opens into a panel, page by page |
-| `footer-glass-horizon` | Glass Horizon Footer | Links on a lit shoreline with a newsletter field |
-| `faq-glass-accordion` | Glass Questions | Answers swell open, search filters, links go straight to one |
-| `landing-glass-commerce` | Glass Shop Page | A whole landing page for one product, in light and dark |
 
 ## Health and care
 

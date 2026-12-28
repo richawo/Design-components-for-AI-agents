@@ -660,6 +660,7 @@ export function useGlass<T extends HTMLElement = HTMLDivElement>(options: GlassO
   const add = stage?.add, wake = stage?.wake, ready = stage?.ready ?? false, pictured = stage?.pictured ?? true;
 
   useEffect(() => {
+    if (el && !add) console.warn("useGlass has no GlassStage above it, so this is plain blur. Call it in a component inside the stage.", el);
     if (!el || !add) return;
     panel.current = { el, options: latest.current };
     return add(panel.current);
@@ -677,13 +678,14 @@ export function useGlass<T extends HTMLElement = HTMLDivElement>(options: GlassO
     el.style.borderRadius = `${radius}px`;
     el.style.setProperty("--glass-frost", String(frost)); // for anything drawn on the pane that should follow it
     // Until the first WebGL frame, and without WebGL at all, the browser's own blur stands in.
+    // Clear glass stays clear: a lens that smeared what it covers would be worse than none.
     // The CSS light is already smooth, so blurring it would cost frames and change nothing.
     const shown = latest.current.presence;
     const paint = () => {
       // Glass that is off, or on its way, has to look it here too.
       const here = ready ? 0 : Math.max(0, Math.min(1, typeof shown === "object" ? shown.get() : shown ?? 1)), white = (alpha: number) => `rgb(255 255 255 / ${(alpha * here).toFixed(3)})`;
       if (ink) { const { rgb, alpha = 1 } = latest.current.ink!; el.style.backgroundColor = here ? css(rgb, alpha * here) : ""; return; }
-      el.style.backdropFilter = here && pictured ? `blur(${Math.round((4 + frost * 26) * here)}px) saturate(${1 + 0.5 * here})` : "";
+      el.style.backdropFilter = here && pictured ? `blur(${Math.round((frost < 0.2 ? frost * 46 : 4 + frost * 26) * here)}px) saturate(${1 + 0.5 * here})` : "";
       el.style.backgroundColor = here ? css(TONES[tone].rgb, tint * here) : "";
       el.style.backgroundImage = here && !pictured ? `linear-gradient(165deg, ${white(0.2)}, ${white(0.03)} 45%, ${white(0.08)})` : "";
       el.style.boxShadow = here ? `inset 0 1px 0 ${white(0.35)}, inset 0 0 0 1px ${white(0.14)}, 0 18px 40px -16px rgb(0 0 0 / ${(0.5 * here).toFixed(3)})` : "";
