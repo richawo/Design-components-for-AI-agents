@@ -11,12 +11,7 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `game-kill-feed` | Event Feed | Knocks, assists and objectives arrive, merge when they repeat and drain away without covering play |
-| `game-objective-tracker` | Objective Tracker | The current goal and its steps, ticking off, with optional goals tucked under and a distance |
-| `game-ammo-counter` | Ammo Counter | Rounds in the magazine drawn one by one, a reload you can time, and reserves that count down |
 | `game-combo-meter` | Combo Meter | A streak that climbs grades from the hits you land, holds its breath, then drains |
-| `game-interact-prompt` | Interact Prompt | A world marker that opens into press, hold or tap-fast as you come near, for keys, pad and touch |
-| `game-loot-toast` | Loot Pickup | Items fly to a stack, group by kind, and a rare one stops the show for a second |
 
 ## Gaming: progress and rewards
 
@@ -76,29 +71,19 @@ Everything is Pro unless there is a clear reason to give it away. Each row is on
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `glass-upload` | Glass Upload | Files sink into a pool; each bubble fills and settles |
 | `glass-avatar-stack` | Glass Presence | Faces that bead together, spread on hover and tell you what each is doing |
-| `glass-dock` | Glass Dock | Icons under a moving lens, folders that open as pools |
 | `glass-gauge` | Glass Gauge | A liquid arc with a target, limits and a reading you can trust |
-| `glass-keypad` | Glass Keypad | For codes and amounts, each key a droplet, with paste and undo |
-| `glass-colour-well` | Glass Colour Well | Hue, tint and contrast mixed in one pool, with swatches that keep |
 | `glass-weather` | Glass Weather | The day's light behind the forecast, dragged hour by hour |
 | `glass-lock-screen` | Glass Lock Screen | Clock, live activity and notifications over any picture |
-| `glass-call` | Glass Call | Faces, captions and controls that thin away when you talk |
 | `glass-map-sheet` | Glass Map Sheet | Places, route and arrival over a drawn map |
 
 ## Glass pages
 
 | Slug | Name | The idea |
 | --- | --- | --- |
-| `hero-glass-product` | Glass Product Hero | A headline refracted through a pane you can push around |
-| `hero-liquid-type` | Liquid Headline | Letters that pool, part around the pointer and set again |
-| `features-glass-bento` | Glass Bento | Six tiles, each a working piece of glass, that rearrange by width |
-| `pricing-glass-tiers` | Glass Pricing | Plans that join when compared and part when chosen |
 | `testimonial-glass-stack` | Glass Testimonials | Quotes in stacked panes you fan, with who and where |
 | `navbar-glass-morph` | Glass Navigation | A bar that opens into a panel, page by page |
 | `footer-glass-horizon` | Glass Horizon Footer | Links on a lit shoreline with a newsletter field |
-| `cta-glass-orb` | Glass Call to Action | One button in a drop of light that answers the pointer |
 | `faq-glass-accordion` | Glass Questions | Answers swell open, search filters, links go straight to one |
 | `landing-glass-commerce` | Glass Shop Page | A whole landing page for one product, in light and dark |
 

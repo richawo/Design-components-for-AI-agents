@@ -7542,5 +7542,231 @@
       "glass-date-picker"
     ],
     "updated": "2026-12-28"
+  },
+  "game-interact-prompt": {
+    "useWhen": "Players walk up to things and need to know what they can do and which button does it.",
+    "avoidWhen": "Everything is chosen from a menu or a cursor. A plain tooltip does the job there.",
+    "integration": [
+      "Write each spot's place into the `places` ref from your game loop. Nothing re-renders as the player walks.",
+      "Return a sentence from `onInteract` to refuse with a reason that only the game knows.",
+      "Use `onProgress` to move the real object while the player holds or taps."
+    ],
+    "related": [
+      "game-dialogue",
+      "game-compass-strip",
+      "game-key-bindings"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-loot-toast": {
+    "useWhen": "Players gather many small things and now and then something wonderful.",
+    "avoidWhen": "Rewards are handed out on a results screen. Show them there, all at once.",
+    "integration": [
+      "Call `take` through the ref with where the thing is drawn, in px. It returns how many fitted, so leave the rest on the ground.",
+      "Slow your game down in `onShowcase`. A fifth of the usual speed feels right.",
+      "Give coins and other weightless things `space: 0`."
+    ],
+    "related": [
+      "game-inventory",
+      "game-item-inspect",
+      "game-daily-rewards"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-kill-feed": {
+    "useWhen": "Many things happen at once and players want to know what they did and who is ahead.",
+    "avoidWhen": "Two people are playing. They saw it happen.",
+    "integration": [
+      "Call `push` through the ref for every event. The feed decides what gets a line and what is only counted.",
+      "Pass `at` for the player's own events, in px, and they fly from there.",
+      "Remember the filter with `onFilter` and give it back as `defaultFilter`."
+    ],
+    "related": [
+      "game-scoreboard",
+      "game-damage-numbers",
+      "game-minimap"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-objective-tracker": {
+    "useWhen": "Players have a goal with a few steps and should never wonder what to do next.",
+    "avoidWhen": "There are dozens of open quests. Give those a journal and track one here.",
+    "integration": [
+      "Change `objectives` when something happens. The tracker works out what to tick, count or cross.",
+      "Write distance and time into the `readings` ref each frame, so nothing renders as the player moves.",
+      "Pause your game in `onStage` while a chapter title holds the screen."
+    ],
+    "related": [
+      "game-compass-strip",
+      "game-dialogue",
+      "game-minimap"
+    ],
+    "updated": "2026-12-28"
+  },
+  "game-ammo-counter": {
+    "useWhen": "Players use something that runs out and is loaded again: marbles, paint, flares, arrows, water.",
+    "avoidWhen": "There is nothing to reload. A plain count or a cooldown says enough.",
+    "integration": [
+      "Call `fire()` on the ref when the player fires. It returns null when nothing can leave.",
+      "Launch your own shot from `shot.from`, so the thing that leaves the glass is the one that flies.",
+      "Give `backdrop` the game's canvas, so the tube has something to bend.",
+      "Set `timed={false}` as an accessibility option for players who can't time a press."
+    ],
+    "related": [
+      "game-crosshair-studio",
+      "game-ability-bar",
+      "game-loot-toast"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-upload": {
+    "useWhen": "People add several pictures or papers at once and want to see each one arrive: applications, claims, competitions, shared albums, support requests.",
+    "avoidWhen": "Files number in the hundreds or belong in folders. Use a table with a plain queue, where rows can be sorted and searched.",
+    "integration": [
+      "Send each file in `onUpload` and pass `signal` on, so that pausing and cancelling really stop the request. Report bytes with `onProgress`, counting from the start of the file.",
+      "Pause and retry send `from`, the bytes your server has. If it can't carry on from the middle, set `resumable={false}` and Pause goes away.",
+      "The checks on kind and size here are a courtesy to people. Check both again on the server, by content and not by name."
+    ],
+    "related": [
+      "glass-dialog",
+      "glass-toast",
+      "glass-lightbox"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-keypad": {
+    "useWhen": "People type an amount or a short code as the main thing on the screen: sending money, tipping, unlocking, confirming with a texted code.",
+    "avoidWhen": "The number is one field of many in a form. Use a plain input there, with the right inputmode, so the person's own keyboard comes up.",
+    "integration": [
+      "Keep `value` as it comes, plain and with a point, and turn it into the smallest unit (pence, cents) on the server. Never send the formatted text.",
+      "Return a promise from `onSubmit`. Reject with an Error whose message tells the person what to do next; a code is cleared for another go.",
+      "Limit tries and let codes run out on the server. Nothing here protects a code by itself."
+    ],
+    "related": [
+      "glass-pay-sheet",
+      "glass-dialog",
+      "glass-stepper"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-colour-well": {
+    "useWhen": "Somebody chooses a colour that words will sit on: a poster, a shop front, a team, a label, a slide theme.",
+    "avoidWhen": "The choice is among a handful of brand colours. Show those as plain swatches and leave out the mixing.",
+    "integration": [
+      "Use `onChange` to repaint the preview while the colour moves, and `onCommit` to save. `onCommit` runs once for each choice.",
+      "Give `words` the real colour of the text that goes on top, and `need` 3 for large titles or 4.5 for anything smaller.",
+      "Put what is being coloured in `children`, drawn from the same value, so people judge the colour in place."
+    ],
+    "related": [
+      "glass-slider",
+      "glass-control-panel",
+      "glass-segmented"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-dock": {
+    "useWhen": "A handful of things are opened again and again from anywhere: apps in a web desktop, tools in an editor, rooms in a shared space.",
+    "avoidWhen": "The items are pages of a site. Use a tab bar or a sidebar there, where names are always in sight.",
+    "integration": [
+      "Give square icons as addresses or `<svg>` markup. They are painted into the picture under the glass, so files from another origin need CORS headers.",
+      "Save the ids from `onReorder` and pass `items` back in that order next time. Dividers keep their place and icons stay on their own side of them.",
+      "Give the stage the height of the window with `className` and put the desktop in `children`. The dock keeps its own edge clear."
+    ],
+    "related": [
+      "glass-tab-bar",
+      "glass-toolbar",
+      "glass-sidebar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "glass-call": {
+    "useWhen": "People see each other in your product: a consultation, a lesson, a small team call. You already have the streams and need the room around them.",
+    "avoidWhen": "Dozens of people join at once, or one person presents to many. This shows up to seven others and has no pages.",
+    "integration": [
+      "Pass each `MediaStream` as `source` once your own code has permission for it. The component never asks for a camera or a microphone, and plays the others' sound through hidden video elements.",
+      "Leave `level` out and it is measured from the stream. If your call service already reports levels, pass a function: it is read every frame without a render.",
+      "Set `weak` from your connection statistics, and give it a second or two before you turn it on or off so that the sentence doesn't flicker."
+    ],
+    "related": [
+      "glass-voice-session",
+      "glass-video-controls",
+      "glass-agent-island"
+    ],
+    "updated": "2026-12-28"
+  },
+  "hero-glass-product": {
+    "useWhen": "Use this at the top of a page for a product with one screen worth showing. Visitors can push the glass over the headline and work the product inside it.",
+    "avoidWhen": "Avoid it when the headline runs past about five words a line, or when the product needs a whole screen to make sense.",
+    "integration": [
+      "Put your own small working interface in as the child. Anything you can press or drag inside keeps working, and the rest of the glass is the handle.",
+      "Pass the picture behind as a canvas, an image or a video. Repaint a canvas when your product changes and the page follows it.",
+      "Break the headline into lines yourself with the title list. The size is worked out from the longest one."
+    ],
+    "related": [
+      "hero-liquid-type",
+      "hero-prism",
+      "glass-dialog"
+    ],
+    "updated": "2026-12-28"
+  },
+  "hero-liquid-type": {
+    "useWhen": "Use this when two or three short phrases say what you do better than one long one, such as times of day, places or moods.",
+    "avoidWhen": "Avoid it for phrases longer than about ten letters a line, or for a page that already has something moving at the top.",
+    "integration": [
+      "Give each phrase one to three short lines. Every phrase is set at the same size, so the longest one decides how large they all are.",
+      "Set heading to the sentence you want search engines and screen readers to have. It never changes while the phrases do.",
+      "Set every to 0 to keep one phrase still. The letters still part round the pointer."
+    ],
+    "related": [
+      "hero-glass-product",
+      "hero-kinetic-type",
+      "hero-prism"
+    ],
+    "updated": "2026-12-28"
+  },
+  "features-glass-bento": {
+    "useWhen": "Use this when your features are things people do, and trying each for a second explains it faster than a sentence.",
+    "avoidWhen": "Avoid it for features with nothing to touch, like compliance or uptime. A plain list serves those better.",
+    "integration": [
+      "Each tile takes any piece of your own. Start from the six that come with it, or put a small part of your real product in.",
+      "On a wide page the large tile takes two columns and two rows of three, and every other tile takes one. On narrow pages the wide ones take a row each and two small ones share one.",
+      "Sound only starts with a press. Set sound to false to keep every piece silent."
+    ],
+    "related": [
+      "bento-grid",
+      "features-vignette-grid",
+      "glass-timer"
+    ],
+    "updated": "2026-12-28"
+  },
+  "pricing-glass-tiers": {
+    "useWhen": "Use this for three plans whose price depends on how many people use them. The slider finds the cheapest plan that fits and says why.",
+    "avoidWhen": "Avoid it for two plans, for five, or for prices that depend on several things at once. A usage calculator fits those.",
+    "integration": [
+      "Give each plan its price, the seats inside it, the price of each more and the most it holds. The advice comes from the same sum.",
+      "onChoose hands you the plan, seats, period and what each payment comes to. Work the amount out again on your server before you charge.",
+      "The labels promise a trial length and a bill. Set trialDays and yearlyMonths to what you really do."
+    ],
+    "related": [
+      "pricing-seat-simulator",
+      "pricing-three-tier",
+      "pricing-usage-calculator"
+    ],
+    "updated": "2026-12-28"
+  },
+  "cta-glass-orb": {
+    "useWhen": "Use this near the foot of a page, when one sentence and one button are all that is left to say.",
+    "avoidWhen": "Avoid it beside a second offer, or where people need details such as a price before they act.",
+    "integration": [
+      "Return a promise from onSubmit. The arrow waits for it, and an Error you throw is shown under the field with the address kept.",
+      "Set pours to thanks when there is nothing to type, and the drop goes straight to the last words.",
+      "Keep the action to three short words, so it stays on two lines on a phone."
+    ],
+    "related": [
+      "cta-horizon",
+      "cta-scribble-nudge",
+      "glass-dialog"
+    ],
+    "updated": "2026-12-28"
   }
 }
