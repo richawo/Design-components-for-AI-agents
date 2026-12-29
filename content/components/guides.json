@@ -8504,6 +8504,96 @@
     ],
     "updated": "2026-12-28"
   },
+  "health-patient-chart": {
+    "useWhen": "Use this where a clinician has a minute or two to read somebody's record before a visit, and that record comes from more than one place.",
+    "avoidWhen": "Avoid it for patients reading their own record. The words are written for somebody who prescribes.",
+    "integration": [
+      "Match the two records before you pass them in. A medicine both hold gets one version and both ids in agreed. A medicine they disagree about gets two versions.",
+      "Pass null for allergies when nobody has asked, and an empty list when the answer was none. The two look different on purpose.",
+      "Write to both systems in onSave and reject the promise if either refuses. The decisions stay on the page with your reason."
+    ],
+    "related": [
+      "health-lab-results",
+      "health-medication-plan",
+      "health-vitals-monitor"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-care-timeline": {
+    "useWhen": "Use this where a record spans decades and somebody has to find when a complaint began, such as a clinician's view, a second opinion or a legal review.",
+    "avoidWhen": "Avoid it for a handful of recent events. A dated list is quicker to read.",
+    "integration": [
+      "Give each entry the threads it belongs to. The first entry of a thread is taken as its first mention, so include visits about something else in which it came up.",
+      "Leave the hour out of a date when nobody wrote it down. The day then shows the entry without a place on its hours.",
+      "Pass years without papers as gaps with a reason, so an empty stretch is never read as good health."
+    ],
+    "related": [
+      "health-lab-results",
+      "health-patient-chart",
+      "health-sleep-report"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-intake-form": {
+    "useWhen": "Use this for forms somebody fills in under pressure, when you already hold most of the answers: a new clinic, a hospital stay or a home visit.",
+    "avoidWhen": "Avoid it for a short form with nothing known in advance. Plain fields on one page are quicker.",
+    "integration": [
+      "Write each question twice, for the person and for a helper. Words in braces such as {name} and {his} are filled in from the person.",
+      "Mark what you know but should check again as stale, with the date it was last asked. Fresh lines are written on the paper and never asked.",
+      "Private answers are only covered on this screen. Enforce who may read them on your server, and clear the draft key when somebody signs out."
+    ],
+    "related": [
+      "health-appointment-finder",
+      "health-patient-chart",
+      "health-medication-plan"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-video-visit": {
+    "useWhen": "Use this for one patient and one clinician on video, where the wait before and the instructions after matter as much as the call.",
+    "avoidWhen": "Avoid it for calls with several people or shared screens. A meeting component handles those better.",
+    "integration": [
+      "Pass the streams from your call provider as remoteStream and localStream. The component paints their pictures and plays the doctor's sound.",
+      "Answer onTrouble by showing the doctor a message, and resolve it only when that message has arrived.",
+      "Feed captions from live transcription, newest last. They are what the patient reads when the sound fails, so keep the delay short."
+    ],
+    "related": [
+      "glass-call",
+      "health-appointment-finder",
+      "health-medication-plan"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-meal-log": {
+    "useWhen": "People write down what they eat and want to see how the day balances out, including home cooking that is shared.",
+    "avoidWhen": "You need medical diet control, exact weighing or insulin doses. It counts helpings, and calories only if you turn them on.",
+    "integration": [
+      "Pass your foods as `foods` and the week as `days`. Each food says which group it belongs to and how many helpings one serving holds.",
+      "Save in `onChange`, which gets the whole day. Reject and the plate goes back to how it was.",
+      "Give `camera` a video stream and look the barcode up in `onScan`. Return null for a packet you don't know and the person can name it."
+    ],
+    "related": [
+      "health-sleep-report",
+      "health-vitals-monitor",
+      "health-medication-plan"
+    ],
+    "updated": "2026-12-28"
+  },
+  "screen-clinic-desk": {
+    "useWhen": "A clinic, dentist or salon needs one screen for its front desk: rooms, arrivals, notes, payments, and a way out when somebody calls in sick.",
+    "avoidWhen": "You need the medical record itself, or a calendar one person keeps. Use the patient summary or the calendar screen.",
+    "integration": [
+      "Pass `clinicians`, `visits`, `notes`, `bills` and the current local time as `now`. What matters if somebody has to move is on the visit: `urgent`, `byPhone`, `asksFor`, `fixed` and `texts`.",
+      "Save in `onChange`. It gets one or many visits, and undo sends the old values back. Reject and only those visits return to where they were.",
+      "Send texts in `onTell`. If it rejects, everybody it was meant for goes on the list to ring."
+    ],
+    "related": [
+      "screen-calendar",
+      "health-patient-chart",
+      "health-appointment-finder"
+    ],
+    "updated": "2026-12-28"
+  },
   "ai-agent-builder": {
     "useWhen": "People set up their own agents and have to decide what one may use, spend and do alone. It works best when you keep the steps of a test run, with what each one cost and needed.",
     "avoidWhen": "The agent is yours and its limits are fixed, or nobody will run a test. A page of settings is simpler, and there is nothing to compare with.",
@@ -8861,6 +8951,667 @@
       "card-hover-reveal",
       "card-metric-story",
       "cards-event-ticket"
+    ],
+    "updated": "2026-12-28"
+  },
+  "food-table-booking": {
+    "useWhen": "People choose a restaurant table for themselves and the room matters: a window, a booth, a stool at the counter. It earns its place on busy nights, when the wanted time is full and the next best offers have to be good.",
+    "avoidWhen": "Every table is the same to a guest, or bookings are made by phone. A date, a time and a party size in a short form is quicker.",
+    "integration": [
+      "Give each table its real place, size and seats, so the drawn room matches the one people walk into.",
+      "Work out free times on your server and reject the booking when a table has just gone. The component then offers what is left.",
+      "Base the waiting list’s odds on your own past evenings. Leave them out until you have enough evenings to count."
+    ],
+    "related": [
+      "food-floor-plan",
+      "food-event-tickets",
+      "calendar-week-canvas"
+    ],
+    "updated": "2026-12-28"
+  },
+  "food-floor-plan": {
+    "useWhen": "A host seats walk-ins and bookings on a busy night and needs to see which tables are free, which are about to be and which can be joined. It suits a tablet at the door.",
+    "avoidWhen": "The room has a handful of tables or guests seat themselves. A plain list of names and times does the job.",
+    "integration": [
+      "Send the time each party sat down as minutes and let the component count. Don’t send a finished text that goes stale.",
+      "List which tables can stand together. A large party is only offered joins that exist in the room.",
+      "Save each move as it happens and reject it when another host was first, so both screens agree."
+    ],
+    "related": [
+      "food-table-booking",
+      "food-kitchen-display",
+      "food-order-tracker"
+    ],
+    "updated": "2026-12-28"
+  },
+  "food-event-tickets": {
+    "useWhen": "Seats are numbered and people care how far away they sit, whom they sit beside and what it costs with every fee. It also suits venues that must sell step-free and wheelchair places properly.",
+    "avoidWhen": "Admission is general or there is one price. A number of tickets and a pay button are enough.",
+    "integration": [
+      "Pass the measured rows and seats of the hall. The view and the distance are worked out from them.",
+      "Put the booking and hall fees in the data, so the price people first see is the price they pay.",
+      "Hold seats on your server with an end time, and reject with the lost seats when somebody else was faster."
+    ],
+    "related": [
+      "food-table-booking",
+      "food-menu",
+      "food-order-tracker"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ship-label-maker": {
+    "useWhen": "People send parcels one at a time and lose money or time on a wrong size or an address that can’t be found. The label is the form, so they see what will be printed while they write.",
+    "avoidWhen": "You print hundreds of labels from orders. A table with a print button is faster.",
+    "integration": [
+      "Bring your carrier’s sizes and prices as props. The demo’s sizes and prices are examples.",
+      "Connect your address lookup and return near matches. The component asks which one is meant and never changes an address by itself.",
+      "Buy the label in the print callback and return its number, then check one printed barcode with a scanner before you launch."
+    ],
+    "related": [
+      "ship-customs-form",
+      "ship-tracking",
+      "ship-warehouse-pick"
+    ],
+    "updated": "2026-12-28"
+  },
+  "ship-customs-form": {
+    "useWhen": "People who aren’t in the trade send things over a border and have to say what is inside, what it is worth and where it was made. It asks about batteries and vague names before the parcel leaves.",
+    "avoidWhen": "You are a freight company with licensed brokers, or parcels stay in one country. They need the full declaration or none.",
+    "integration": [
+      "Load limits, rates and codes from a source you keep up to date for each route. The ones in the demo are examples.",
+      "Return the code your own classifier suggests with its plain words, so the sender can see whether it is right.",
+      "Store the signed answers with the parcel. Have somebody who knows the rules check the printed form for every country you send to."
+    ],
+    "related": [
+      "ship-label-maker",
+      "ship-tracking",
+      "ship-dock-schedule"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-code-exercise": {
+    "useWhen": "Use this to teach programming where the result can be seen: shapes, patterns, angles, loops and functions.",
+    "avoidWhen": "Avoid it for exercises about files, networks or data. The built-in language only moves a pen and does sums.",
+    "integration": [
+      "Write each check to look at the drawing, not the code, so any way of solving it counts.",
+      "Give one check a list of calls. It takes a different one each run, which catches answers made to fit.",
+      "To run JavaScript or Python, pass an engine that uses a sandboxed worker with a time limit, and stop the worker when the limit passes."
+    ],
+    "related": [
+      "learn-quiz",
+      "learn-lesson-player",
+      "learn-course-path"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-gradebook": {
+    "useWhen": "Use this where teachers enter marks for a class and need to see gaps, drops and who to talk to.",
+    "avoidWhen": "Avoid it for final grades with weights and boundaries. The average here is a plain mean of percentages.",
+    "integration": [
+      "Save from onMark. It runs once for a whole paste or undo, with every mark that changed.",
+      "Send “missing” and “away” as states, never as 0, or averages will punish a child for a gap.",
+      "Set rules to fit your school. The defaults are examples: two pieces not in, 15 points down, 12 points up."
+    ],
+    "related": [
+      "learn-quiz",
+      "learn-course-path",
+      "learn-lesson-player"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-streak": {
+    "useWhen": "Use this for anything people practise for months: an instrument, a language, drawing, physiotherapy.",
+    "avoidWhen": "Avoid it where every single day really matters, such as medicine. It never points out a missed one.",
+    "integration": [
+      "Save each entry from onLog, and take it away in onUndo. Send dates as plain days, in the reader’s own time zone.",
+      "Give each kind of practice a hex colour. The stitches are shaded from it, so mid tones work best.",
+      "Change “away” to set how many quiet days pass before it welcomes someone back."
+    ],
+    "related": [
+      "learn-course-path",
+      "learn-language-drill",
+      "learn-flashcards"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-certificate": {
+    "useWhen": "Use this when someone finishes a course and needs a certificate to keep, share and have checked.",
+    "avoidWhen": "Avoid it for legal documents that need a signed file. The pattern is a picture of the code, not proof.",
+    "integration": [
+      "Answer onCheck from your own server: real, withdrawn or unknown. Never rely on the pattern alone.",
+      "Make codes long and random, and leave out 0, 1, I and O. The same code always draws the same pattern.",
+      "Pass nameLang with names in Japanese, Chinese or Korean, so each uses its own letterforms."
+    ],
+    "related": [
+      "learn-course-path",
+      "learn-quiz",
+      "learn-streak"
+    ],
+    "updated": "2026-12-28"
+  },
+  "learn-classroom": {
+    "useWhen": "Use this for small live classes, up to about twenty people, where everyone should feel they’re in one room.",
+    "avoidWhen": "Avoid it for webinars with hundreds of people. It draws every learner and doesn’t page.",
+    "integration": [
+      "Bring your own call. Pass each person’s MediaStream and play the sound yourself: the videos here are muted.",
+      "When “named” is false, drop the name on your server before the note reaches the teacher.",
+      "Keep hands on the server in the order they went up, so a dropped connection never changes the queue."
+    ],
+    "related": [
+      "learn-lesson-player",
+      "learn-quiz",
+      "learn-gradebook"
+    ],
+    "updated": "2026-12-28"
+  },
+  "screen-dispatch": {
+    "useWhen": "Someone plans vans or field workers through the day and has to move many jobs at once when one of them stops. It shows who would be late before anything is decided.",
+    "avoidWhen": "Routes are fixed and rarely change, or one driver plans their own day. A list of stops or a route planner is enough.",
+    "integration": [
+      "Turn your travel times into places measured in minutes from the depot. The map and the plan both work from those.",
+      "The plan is worked out in the browser for a small fleet. With hundreds of jobs, work it out on your server and pass the result as the plan.",
+      "Save the whole plan in one call and reject it when it has changed elsewhere. The screen puts the day back and says so."
+    ],
+    "related": [
+      "ship-route-planner",
+      "ship-fleet-map",
+      "screen-calendar"
+    ],
+    "updated": "2026-12-28"
+  },
+  "stay-card": {
+    "useWhen": "Someone is weighing up one place to stay: a rental, an inn, a cabin. It shows pictures, their own dates, the whole price and the catch, and helps when a night in the middle is taken.",
+    "avoidWhen": "People compare twenty places at once. Use a short result row there and open this card for the one they choose.",
+    "integration": [
+      "Pass every night you can sell in `nights`, in order, with a null price for a taken one. The card works out what is free, the nearest dates that fit and both whole prices from that list.",
+      "Put real charges in `fees` and say what is left out in `leavesOut`. Both are always shown, so the price on the card is the price at the end.",
+      "Return a promise from `onReserve` and reject with a message in plain words if the nights have gone. The dates stay as they were."
+    ],
+    "related": [
+      "travel-fare-calendar",
+      "property-listing",
+      "travel-seat-map"
+    ],
+    "updated": "2026-12-28"
+  },
+  "stay-gallery": {
+    "useWhen": "A house, an inn or a flat has six to twenty pictures and the order of the rooms matters. People can look closely and still know where they are.",
+    "avoidWhen": "The pictures have nothing to do with a place, or there are hundreds. A plain grid with a lightbox is quicker to scan.",
+    "integration": [
+      "Give the pictures in walking order with their real width and height, so each keeps its place before it loads and is cropped only when that costs little.",
+      "Describe the plan with one box for each room and the few points walked to reach it from the one before. Any unit works, because it is drawn to fit.",
+      "Handle `onRetry` when addresses expire: return a fresh one and the picture is asked for again in the same frame."
+    ],
+    "related": [
+      "stay-card",
+      "property-listing",
+      "property-area-guide"
+    ],
+    "updated": "2026-12-28"
+  },
+  "trip-planner": {
+    "useWhen": "People plan two to five days somewhere and shuffle places until it works. It fits a trip page, a concierge tool or an event with sessions in different buildings.",
+    "avoidWhen": "The plan is fixed and only needs reading, or it runs for weeks. Use a printed list or a calendar for those.",
+    "integration": [
+      "Give each place its real hours, the days it is shut and its departures. The planner works out arrivals, waiting and trouble from those alone.",
+      "Pass `travel` with your own routing times. It is called for every pair as a place is carried, so look the answers up from a table fetched beforehand.",
+      "Save what `onPlanChange` hands you: an ordered list of ids for each date and the lengths people changed."
+    ],
+    "related": [
+      "travel-flight-search",
+      "travel-disruption",
+      "stay-card"
+    ],
+    "updated": "2026-12-28"
+  },
+  "travel-guest-picker": {
+    "useWhen": "A house, flat or cabin has a fixed number of beds and families want to know whether they fit. It settles ages, cots and dogs before anybody books.",
+    "avoidWhen": "You sell identical hotel rooms by the dozen. A plain counter for rooms and guests is quicker there.",
+    "integration": [
+      "Set `sleeps`, `cots` and `dogs` from the listing. The plan has five beds, so keep `sleeps` at five or fewer, or draw your own rooms.",
+      "Resolve `onAsk` to true or false when the owners answer. Reject it if the message didn't get through and the picker says so and offers it again.",
+      "Send what `onContinue` gives you to the booking: ages on the day of arrival, and the night from which a child is two."
+    ],
+    "related": [
+      "stay-card",
+      "stay-gallery",
+      "travel-seat-map"
+    ],
+    "updated": "2026-12-28"
+  },
+  "travel-map-explorer": {
+    "useWhen": "Where a place is matters as much as what it costs, and there can be hundreds in one town. It suits stays, flats to rent and tables to book.",
+    "avoidWhen": "There are fewer than ten results, or they are spread over a whole country. A list with a small locator map says more there.",
+    "integration": [
+      "Project longitude and latitude to the town's units before you pass `at`. The drawing is an example town, so replace the river, parks and blocks in the source with your own shapes.",
+      "Give places in a crowded street the same `street` id and describe the street's two ends in `streets`. It then opens door by door instead of zooming in.",
+      "Use `onViewChange` to fetch more when the map comes to rest, and hand the new `places` back. The list, the pills and the pointer to the nearest places follow from them."
+    ],
+    "related": [
+      "stay-card",
+      "property-listing",
+      "glass-map-sheet"
+    ],
+    "updated": "2026-12-28"
+  },
+  "mobile-app-puzzle": {
+    "useWhen": "Use Puzzle Game as the starting point for a daily puzzle app on phones and tablets. It has a board you can really play, a month to go back through, a shop with plain prices and settings, and it shows how to recover from a mistake made many moves ago.",
+    "avoidWhen": "Avoid it for match-three, word or arcade games, where the board changes by itself and there is no single answer to check against, and for games that need lives, boosters or a clock.",
+    "integration": [
+      "Save the moves you get from onMove and pass them back on the day. The board, the thread and the place of a mistake are all worked out from them.",
+      "Every board needs exactly one answer. Make them ahead of time with a solver and ship the patches and the answer together, so the app works offline.",
+      "Resolve onBuy only when the store has confirmed the payment. Reject it and the shop says that nothing was charged."
+    ],
+    "related": [
+      "mobile-paywall",
+      "mobile-habit-grid",
+      "game-achievements"
+    ],
+    "updated": "2026-12-28"
+  },
+  "mobile-app-card-battler": {
+    "useWhen": "Use Card Battler as the starting point for a turn-based card game on phones and tablets. The match really plays, against an opponent that never sees the player's hand, and it shows how to keep a hand that can't be played from becoming a wasted turn.",
+    "avoidWhen": "Avoid it for real-time or online matches, where two players act at once and a server has to decide, and for games built on buying random packs.",
+    "integration": [
+      "Save what onMatch gives you after every card, and pass it back as saved. The match carries on from the same turn, with the same cards laid.",
+      "Add your own cards to the cards list and give each a picture by its id. Choose one of the ten effects for its words, or add a case to weigh.",
+      "Listen to onFinish and onPick to add cards to the player's collection. Every finished match earns one, won or lost."
+    ],
+    "related": [
+      "game-draft-board",
+      "game-inventory",
+      "mobile-app-puzzle"
+    ],
+    "updated": "2026-12-28"
+  },
+  "mobile-app-game-companion": {
+    "useWhen": "Use Game Companion for the phone app beside a game with clans or guilds: planning tonight's raid, talking about it and looking back at your own record. It is built for the evening when the time moves and people drop out.",
+    "avoidWhen": "Avoid it for a group of more than eight on one raid, or for calendars that run over many days. The rope holds one evening and one party.",
+    "integration": [
+      "Give each person the hours they are free tonight, in minutes from midnight. Who can come at each time is worked out from those.",
+      "Resolve onAsk with true or false when the person has answered, not when the message was sent. A rejection says that it never reached them.",
+      "Replace messages as new ones arrive from your server, and send with onSend. The component keeps what was typed on this phone in between."
+    ],
+    "related": [
+      "screen-game-companion",
+      "game-clan-hall",
+      "game-squad-voice"
+    ],
+    "updated": "2026-12-28"
+  },
+  "mobile-game-controls": {
+    "useWhen": "Use Touch Controls for action games on phones and tablets that need a stick and a few buttons under two thumbs, and for players who are left-handed, have small hands or can't hold a button down.",
+    "avoidWhen": "Avoid it for turn-based or puzzle games, where a tap on the thing itself is clearer, and for games that need more than about five buttons at once.",
+    "integration": [
+      "Put your game in as children and keep what onInput gives you in a ref. Read it once a frame; never put it in state.",
+      "Save the layout from onLayoutChange. Places are measured from each thumb's corner, so the same layout works on another phone and on its side.",
+      "Pass onFeel to your haptics. React Native has only a plain vibration of its own."
+    ],
+    "related": [
+      "game-key-bindings",
+      "game-accessibility",
+      "mobile-quest-map"
+    ],
+    "updated": "2026-12-28"
+  },
+  "mobile-quest-map": {
+    "useWhen": "Use Quest Map when a game has a world to look round and a route through it: deliveries, daily quests or a tour. It keeps the route under one thumb and says plainly when a stop can't be reached any more.",
+    "avoidWhen": "Avoid it for real streets and live directions, which need a map service, and for worlds far larger than the screen that have to load piece by piece.",
+    "integration": [
+      "List the stops in order, in map units, and mark the ones already done. The last done stop is where the player starts.",
+      "Give a stop a time when its way in shuts and a sentence that says why. The arrival times and both choices follow from it.",
+      "Save what onRound gives you: the order, what is done, what waits for tomorrow and the game's time."
+    ],
+    "related": [
+      "game-quest-log",
+      "game-objective-tracker",
+      "game-minimap"
+    ],
+    "updated": "2026-12-28"
+  },
+  "mobile-reward-chest": {
+    "useWhen": "Use Daily Reward to hand a player something they have already earned, in a way that is a pleasure to open. The contents are named before the box is opened, and there is no clock, no chance and no streak.",
+    "avoidWhen": "Avoid it for paid boxes, random contents or rewards that expire. It has no place to show odds because there are none.",
+    "integration": [
+      "Pass the gifts that are really in the box. They are listed before it opens, so the list has to be right.",
+      "Give it the phone's tilt through the tilt prop, from expo-sensors or your own source. Without it a finger rolls the bead, and the button always works.",
+      "Resolve onKeep when the gifts are saved. Reject it and the box stays open and offers to try again."
+    ],
+    "related": [
+      "game-daily-rewards",
+      "game-loot-toast",
+      "mobile-app-puzzle"
+    ],
+    "updated": "2026-12-28"
+  },
+  "property-viewing-scheduler": {
+    "useWhen": "Several people have to see several homes on one trip, and travel, notice and other plans decide whether it can work.",
+    "avoidWhen": "One person picks one slot at one address. Use a booking form with slots for that.",
+    "integration": [
+      "Give homes and places their position in minutes along the road, and each person the place and time they are free from. Swap in your own travel times by choosing those positions.",
+      "Send the messages in onAsk and return yes, later or no. Throw when a message can't be delivered and the row offers to send it again.",
+      "Pass now from your server, because the tenant's notice is counted from it. Check the notice your tenancies and local rules ask for."
+    ],
+    "related": [
+      "property-listing",
+      "property-compare",
+      "ship-route-planner"
+    ],
+    "updated": "2026-12-28"
+  },
+  "property-tenant-portal": {
+    "useWhen": "Tenants need one page that says what happens next with rent, repairs, papers and a rent rise.",
+    "avoidWhen": "You run many homes and need figures across all of them. Use a dashboard or a table for that.",
+    "integration": [
+      "Pass today from your server, and the day the rent left the tenant's bank. Arrival, lateness and every sentence are worked out from those dates.",
+      "Pass rules for the place the home is in, and check them with somebody who knows the law there. They are shown as examples.",
+      "Return a promise from onShowProof, onMoveVisit and onAnswer. Reject it when sending fails and the piece offers to try again."
+    ],
+    "related": [
+      "property-maintenance",
+      "property-listing",
+      "property-mortgage"
+    ],
+    "updated": "2026-12-28"
+  },
+  "property-maintenance": {
+    "useWhen": "Tenants or guests report something broken at home and need to follow it until it is fixed.",
+    "avoidWhen": "Contractors plan many jobs. Use a schedule or a board for that.",
+    "integration": [
+      "Return the repair's number from onSend, and pass progress as your contractor's app reports it.",
+      "Have the safety steps, waiting times and phone numbers checked by whoever is responsible for them where you work.",
+      "Store the answer from onVerdict: false opens the same repair again instead of making a new one."
+    ],
+    "related": [
+      "property-tenant-portal",
+      "property-floor-plan",
+      "property-viewing-scheduler"
+    ],
+    "updated": "2026-12-28"
+  },
+  "map-store-locator": {
+    "useWhen": "People need to know which shop has an item and whether they can get there before it shuts.",
+    "avoidWhen": "You have hundreds of places over a whole country. Use a map with clusters for that.",
+    "integration": [
+      "Give town the streets you serve, or replace layOut and measure with your own network and times. Everything else reads from them.",
+      "Pass now from the shop's own time zone, and closing times for today rather than the usual week.",
+      "Reject onHold with new Error(\"sold\") when the stock has gone, so the next shop is offered."
+    ],
+    "related": [
+      "map-price-split",
+      "map-area-draw",
+      "ship-route-planner"
+    ],
+    "updated": "2026-12-28"
+  },
+  "map-area-draw": {
+    "useWhen": "People mark a piece of ground themselves, such as a field, a plot, a delivery zone or a search area.",
+    "avoidWhen": "The area is a known district or postcode. Offer a list for that.",
+    "integration": [
+      "Give land your own parcels in metres from one corner, or put your aerial picture in place of Ground and keep the shapes for reading.",
+      "Turn metres into coordinates when you save, using the corner your ground starts from.",
+      "Check the size again on your server. The reading is for people, not for a contract."
+    ],
+    "related": [
+      "map-store-locator",
+      "map-price-split",
+      "property-floor-plan"
+    ],
+    "updated": "2026-12-28"
+  },
+  "timeline-company-story": {
+    "useWhen": "A company wants to tell its history on an about page, with its good and bad years.",
+    "avoidWhen": "You list releases or changes. Use a changelog for that.",
+    "integration": [
+      "Give it a height with className, such as h-dvh. The story scrolls inside itself.",
+      "Write years as they were. Mark the ones with little to say as quiet and they share a screen.",
+      "Not a boatyard? Keep years, scrolling and tide table, and draw your own place in Scene."
+    ],
+    "related": [
+      "map-area-draw",
+      "property-area-guide",
+      "property-listing"
+    ],
+    "updated": "2026-12-28"
+  },
+  "social-logo-cloud": {
+    "useWhen": "You have six or more customers who agreed to be named and can say in a sentence what each one uses you for.",
+    "avoidWhen": "You only have logos and nothing to say about them, or need a thin strip between two sections. A plain row does that better.",
+    "integration": [
+      "Pass logo files as addresses and their shape is measured when they load. For inline drawings, pass ratio as width over height.",
+      "Use currentColor in your drawings, var(--second) for the second colour and var(--board) for holes, so they follow the paint.",
+      "Set relation honestly and change the words through relations. A name marked past reads “Was a customer from June 2020”."
+    ],
+    "related": [
+      "testimonial-glass-stack",
+      "social-proof-case-ledger",
+      "testimonial-wall"
+    ],
+    "updated": "2026-12-28"
+  },
+  "social-video-quotes": {
+    "useWhen": "You’ve filmed two to five customers for a few seconds each and have the words they say with their times.",
+    "avoidWhen": "You only have written quotes, or one long interview. Use a quote component, or a full player with chapters.",
+    "integration": [
+      "Pass cues with their times in seconds. Captions, the reading view and the text for a failed clip all come from them.",
+      "Set focus from 0 to 1 so the face stays in view when a clip is a narrow slice.",
+      "Host clips where the browser can ask for part of a file, or dragging to a new place won’t work."
+    ],
+    "related": [
+      "testimonial-glass-stack",
+      "social-logo-cloud",
+      "media-transcript-player"
+    ],
+    "updated": "2026-12-28"
+  },
+  "social-review-summary": {
+    "useWhen": "You sell one product, have a handful to a few hundred reviews, and know which part of it each one is about.",
+    "avoidWhen": "You compare many products, or your reviews are not tied to any part. Use a plain list with filters.",
+    "integration": [
+      "Tag each review with the parts it mentions and whether kindly, by hand or with a classifier, before you pass it in.",
+      "When you fix a fault, add fixed with the day it changed. Reviews from before that day are marked by themselves.",
+      "Pass your own cut-out as picture and move each part’s at until the lines land on it."
+    ],
+    "related": [
+      "social-video-quotes",
+      "testimonial-glass-stack",
+      "social-logo-cloud"
+    ],
+    "updated": "2026-12-28"
+  },
+  "cta-waitlist": {
+    "useWhen": "You can only serve so many people a week and want an honest line for the rest.",
+    "avoidWhen": "Everybody could start today, or you can’t tell people their place. Use a plain sign-up.",
+    "integration": [
+      "Return the same place for an address that is already in line, with already set to true.",
+      "Set perWeek to what you truly manage. Every date on the page is worked out from it.",
+      "Pass member from the session, so people who come back see their place without typing."
+    ],
+    "related": [
+      "cta-glass-orb",
+      "social-review-summary",
+      "testimonial-glass-stack"
+    ],
+    "updated": "2026-12-28"
+  },
+  "cta-app-download": {
+    "useWhen": "You have a phone app and want visitors on any device to reach the right store, or a way in without one.",
+    "avoidWhen": "Your product runs in the browser anyway, or the app is only for one platform you already link to.",
+    "integration": [
+      "Point link at an address of yours that sends each phone to its own store, so the code never has to change.",
+      "Pass screen to put your own app in the phone. A live component works as well as a picture.",
+      "Set needs from your store listings, and last if older phones can still get an earlier version."
+    ],
+    "related": [
+      "cta-waitlist",
+      "landing-glass-commerce",
+      "auth-two-factor-setup"
+    ],
+    "updated": "2026-12-28"
+  },
+  "cta-event-countdown": {
+    "useWhen": "You have one event on one date, and people coming from more than one time zone.",
+    "avoidWhen": "You sell something with a deadline, or have a whole programme of events. Use a schedule.",
+    "integration": [
+      "Give start with a Z or an offset. A time without one means something else in every browser.",
+      "Pass live and after with a link each, so the page is still useful on the day and the day after.",
+      "Pass viewerZone from your server if you know it, so the first paint already shows the right time."
+    ],
+    "related": [
+      "cta-waitlist",
+      "landing-esports-event",
+      "health-appointment-finder"
+    ],
+    "updated": "2026-12-28"
+  },
+  "profile-creator-page": {
+    "useWhen": "One person makes and sells things, and most people arrive from their phone.",
+    "avoidWhen": "It’s a company, or the shop has more than about a dozen things. Give the shop its own pages.",
+    "integration": [
+      "Put the maker’s two colour pairs in look, and check each ink at 4.5:1 on its paper.",
+      "Pass a picture or a drawing as art on each item. var(--ink) and var(--paper) follow the page.",
+      "Answer \"sold-out\" from onAdd when stock ran out, so the item changes in place."
+    ],
+    "related": [
+      "card-profile-stats",
+      "cta-waitlist",
+      "portfolio-project-reel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "overlay-popover-form": {
+    "useWhen": "Use it to change two or three values of one thing in a list or table, while the rest stays readable behind it.",
+    "avoidWhen": "Avoid it for long forms or anything that needs its own address. Use a side panel or a page.",
+    "integration": [
+      "Pass dirty so that pressing outside parks the form instead of throwing it away.",
+      "Return a sentence from onSave to refuse, and the form says it and stays open.",
+      "Give summary a few words such as “33 min”, because that is what the parked tab shows."
+    ],
+    "related": [
+      "overlay-side-panel",
+      "glass-dialog",
+      "forms-draft-rescue"
+    ],
+    "updated": "2026-12-28"
+  },
+  "overlay-side-panel": {
+    "useWhen": "Use it to look into one item of a list, and one thing inside that item, without leaving the page.",
+    "avoidWhen": "Avoid a third level. When people need to go deeper, give the item a page of its own.",
+    "integration": [
+      "Put a SidePanel inside another SidePanel and they stack by themselves.",
+      "Pass unsaved as a sentence, with onSave and onRevert, so no way out can lose an edit.",
+      "Give each panel a storageKey to remember the width somebody pulled it to."
+    ],
+    "related": [
+      "overlay-popover-form",
+      "glass-dialog",
+      "forms-draft-rescue"
+    ],
+    "updated": "2026-12-28"
+  },
+  "overlay-tour": {
+    "useWhen": "Use it the first time somebody opens a tool where doing three or four real things teaches more than reading.",
+    "avoidWhen": "Avoid it to announce news, or to explain a screen that could be made clearer instead.",
+    "integration": [
+      "Put data-tour on the real thing and name it in the step.",
+      "Set done from your own state, so the tour moves on when the thing has happened.",
+      "Keep a storageKey per tour. Change it only when the tour teaches something new."
+    ],
+    "related": [
+      "onboarding-marker-guide",
+      "tooltip-group",
+      "overlay-side-panel"
+    ],
+    "updated": "2026-12-28"
+  },
+  "overlay-cookie-consent": {
+    "useWhen": "Use it on a site that sets cookies people can refuse, or that loads players, maps or adverts from others.",
+    "avoidWhen": "Avoid it when you only set cookies the site can’t work without. This is not legal advice: have the words and the list checked.",
+    "integration": [
+      "Wrap everything that loads from somebody else in ConsentGate, so nothing loads before a yes.",
+      "List what each purpose stores on your site in leaves. Cookies of other companies you have to stop at their end, through taken.",
+      "Put CookieLink in the footer of every page."
+    ],
+    "related": [
+      "forms-preference-center",
+      "glass-dialog",
+      "feedback-inline-alert"
+    ],
+    "updated": "2026-12-28"
+  },
+  "feedback-skeleton-kit": {
+    "useWhen": "Use it on pages made of several parts that load on their own, where you know roughly how long the content will be.",
+    "avoidWhen": "Avoid it over content you already have, and for waits of more than ten seconds. Those need a sentence about what is going on.",
+    "integration": [
+      "Give sample the usual length of the real thing. A sample one line short moves the page by a line.",
+      "Wrap each part that has its own request in its own Skeleton, so one can fail alone.",
+      "Put data-bone=\"box\" on cards and maps that should show as one block."
+    ],
+    "related": [
+      "feedback-morph-loader",
+      "feedback-inline-alert",
+      "feedback-background-jobs"
+    ],
+    "updated": "2026-12-28"
+  },
+  "feedback-rating": {
+    "useWhen": "Use it right after something somebody has just had: a meal, a stay, a delivery.",
+    "avoidWhen": "Avoid it for comparing many things in a list, where a plain number reads faster.",
+    "integration": [
+      "Save on every onSave. There is no button at the end to wait for.",
+      "Name topics after things, not verdicts, so they survive a change of mind.",
+      "Pass initial when somebody comes back to change what they gave."
+    ],
+    "related": [
+      "feedback-survey-nps",
+      "forms-branching-survey",
+      "feedback-inline-alert"
+    ],
+    "updated": "2026-12-28"
+  },
+  "feedback-error-page": {
+    "useWhen": "Use the three together, so that a wrong address, a lost connection and a fault of yours each say something true.",
+    "avoidWhen": "Avoid OfflinePage when you keep nothing for people. Then the browser’s own page says as much.",
+    "integration": [
+      "Pick places from the address somebody tried, not the same three for everybody.",
+      "Point probe at a small route on your own server that is never cached.",
+      "Make send safe to repeat, because a connection can drop after the server has saved it."
+    ],
+    "related": [
+      "feedback-empty-search",
+      "forms-draft-rescue",
+      "feedback-inline-alert"
+    ],
+    "updated": "2026-12-28"
+  },
+  "feedback-survey-nps": {
+    "useWhen": "Use it for two to four questions, after somebody has had the whole of what you ask about.",
+    "avoidWhen": "Avoid it for research with many questions, or in the middle of a task.",
+    "integration": [
+      "Write says for every question, since that is what people see on the card.",
+      "Offer the four reasons you hear most, and keep own for the rest.",
+      "Send every onAnswer to your server, so that a survey left halfway still counts.",
+      "Give every survey its own storageKey, or people who finished the last one never see the new one."
+    ],
+    "related": [
+      "feedback-rating",
+      "forms-branching-survey",
+      "forms-preference-center"
+    ],
+    "updated": "2026-12-28"
+  },
+  "health-symptom-check": {
+    "useWhen": "Use this when somebody feels unwell and needs to know where to go: a clinic's site, an insurer's app or an out-of-hours service with its own approved questions.",
+    "avoidWhen": "Avoid it without clinicians to write, approve and look after the questions, or when people expect the name of an illness. The questions it ships with are an example, not medical advice.",
+    "integration": [
+      "Have your clinicians write and approve the questions, the danger signs and the advice, then pass them as check with approved. Without it the page says the questions are examples. Rules on medical software may apply where you are.",
+      "Pass the emergency number for the country each person is in: there is no default. Call buttons are phone links, so use onCall in demos and tests. For thoughts of suicide, add your local crisis line as line in that sign's advice.",
+      "Answers stay in memory. Nothing is stored or sent unless you pass onSend and the person presses the button, so tell them where it goes with sendTo."
+    ],
+    "related": [
+      "health-appointment-finder",
+      "health-video-visit",
+      "health-intake-form"
     ],
     "updated": "2026-12-28"
   }

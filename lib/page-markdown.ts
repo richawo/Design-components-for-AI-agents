@@ -11,6 +11,7 @@ import {
   categoriesWithCounts,
   componentsIn,
   getComponent,
+  otherPages,
   stats,
 } from "./registry";
 import {
@@ -275,7 +276,7 @@ export async function markdownForPage(path: string): Promise<string | null> {
       ...BLOCK_COLLECTIONS.flatMap((group) => [`## ${group.title}`, "", group.description, "", ...group.slugs.flatMap((slug) => { const entry = getComponent(slug); return entry ? [row(entry)] : []; }), ""]),
       "## More whole pages",
       "",
-      ...allBlocks().filter((entry) => entry.blockType !== "screen" && entry.blockType !== "app").flatMap((entry) => [
+      ...otherPages().flatMap((entry) => [
         row(entry),
         "",
         `Page type: ${entry.blockType ? BLOCK_LABELS[entry.blockType] : "Product page"}.`,

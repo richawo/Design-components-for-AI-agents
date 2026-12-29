@@ -7,7 +7,7 @@ import { ComponentCard, cardEntrance } from "@/components/site/component-card";
 import { JsonLd } from "@/components/site/json-ld";
 import { ProPrice } from "@/components/site/sale";
 import { ScrollRow } from "@/components/site/scroll-row";
-import { allBlocks, getComponent, toCard } from "@/lib/registry";
+import { allBlocks, getComponent, otherPages, toCard } from "@/lib/registry";
 import { BLOCK_COLLECTIONS } from "@/lib/block-collections.mjs";
 import { cataloguePath } from "@/lib/catalogue-path";
 import { absoluteUrl } from "@/lib/site";
@@ -15,7 +15,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "React blocks and full screens for internal tools",
   description:
-    "Whole React screens and working flows for company software: inbox, team chat, approvals, admin, retention, purchase and cancellation, imports, two-factor and more.",
+    "Whole React screens and working flows for company software: inbox, team chat, approvals, admin, retention, purchase and cancellation, clinics, travel, deliveries, restaurants and more.",
   alternates: { canonical: "/blocks", languages: siteAlternates("/blocks"), types: { "text/markdown": "/blocks.md" } },
 };
 
@@ -25,8 +25,8 @@ export default async function BlocksPage({ params }: { params: Promise<{ locale?
   const blocks = allBlocks();
   const screens = blocks.filter((block) => block.blockType === "screen");
   const apps = blocks.filter((block) => block.blockType === "app");
-  const pages = blocks.filter((block) => block.blockType !== "screen" && block.blockType !== "app");
   const flows = BLOCK_COLLECTIONS.map((group) => ({ ...group, entries: group.slugs.flatMap((slug) => getComponent(slug) ?? []) }));
+  const pages = otherPages();
   const listed = [...screens, ...apps, ...flows.flatMap((group) => group.entries), ...pages];
   const contents = [{ id: "screens", title: "Screens" }, ...(apps.length ? [{ id: "apps", title: "Phone and tablet" }] : []), ...flows, { id: "pages", title: "More whole pages" }];
 

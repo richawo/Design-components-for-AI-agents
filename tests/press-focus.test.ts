@@ -147,7 +147,7 @@ it("finds a focus ring in a solid button's own text colour", () => {
 });
 
 // Still being built when this check was written. Take each one out once its rings have a colour of their own.
-const BUILDING = new Set(["travel-map-explorer"]);
+const BUILDING = new Set<string>([]);
 it("has no component whose focus ring is the colour of what is behind it", () => {
   const matching: string[] = [];
   for (const tier of ["free", "pro"]) {

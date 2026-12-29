@@ -19,7 +19,7 @@ import {
 } from "@/registry/__generated__/server-data";
 import type { CardStylePreviews, CardStylePosters, DaylightMedia } from "./card-style-media";
 import type { VisualStyle } from "./visual-styles";
-import { APP_ORDER, SCREEN_ORDER } from "./block-collections.mjs";
+import { APP_ORDER, BLOCK_COLLECTIONS, SCREEN_ORDER } from "./block-collections.mjs";
 import { frameFocus, type CardFocus } from "./card-focus";
 import cardFocus from "@/content/card-focus.json";
 import styleFrames from "@/content/style-frames.json";
@@ -42,6 +42,12 @@ export function allBlocks(): RegistryEntry[] {
     return (order === APP_ORDER ? 1000 : 0) + (order.includes(entry.slug) ? order.indexOf(entry.slug) : order.length);
   };
   return entries.filter((entry) => entry.kind === "block").sort((a, b) => place(a) - place(b));
+}
+
+/** Whole pages that no collection on the Blocks page already shows. */
+export function otherPages(): RegistryEntry[] {
+  const shown = new Set(BLOCK_COLLECTIONS.flatMap((group) => group.slugs));
+  return allBlocks().filter((entry) => entry.blockType !== "screen" && entry.blockType !== "app" && !shown.has(entry.slug));
 }
 
 export function getComponent(slug: string): RegistryEntry | undefined {
