@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { checkPassed } from "./scripts/lib/passed-checks.mjs";
 
 const config: NextConfig = {
   // Mobile components are written in React Native. On the web we render
@@ -42,6 +43,8 @@ const config: NextConfig = {
     return config;
   },
   experimental: { globalNotFound: true },
+  // Every other build checks types here. The publication build has just run the same one, page types included.
+  typescript: { ignoreBuildErrors: checkPassed("types") },
   serverExternalPackages: ["@design-yaps/public-content-runtime"],
   devIndicators: false,
   agentRules: false,

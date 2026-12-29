@@ -165,6 +165,13 @@ dropping a check:
 - The locale audit runs beside the strict registry, and tests use two workers.
   Each needs up to 3 GB, so two is the limit on an 8 GB builder.
 - Rehearsal uploads skip the static files. The real upload still reads them all.
+- The registry and the type check run once. `build-publication.mjs` tells the
+  build which checks have passed; any other build still runs both.
+- `patch-wrangler.mjs` uploads nine batches of static files at once, not three.
+  On 29 December 2026 a slow builder took 31 minutes and was stopped before the
+  upload began; the day before, the upload alone took eight.
+
+Builders vary: the same steps have taken twice as long from one day to the next.
 
 Each check prints how long it took. If a build passes 25 minutes, find out why
 before the next release.

@@ -6,6 +6,7 @@ import path from "node:path";
 import {spawn} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {publicationBuildIdentity,BUILD_CHECKS} from "./lib/publication-build.mjs";
+import {PASSED_CHECKS} from "./lib/passed-checks.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),receiptFile=path.join(root,".open-next/publication-checks.json");
 if(!/^v24\./.test(process.version))throw new Error("Publication builds require Node 24");
 fs.rmSync(receiptFile,{force:true});
@@ -18,7 +19,9 @@ const commands=[
 ];
 const identity=publicationBuildIdentity(root),checks=[];
 const check=i=>new Promise((resolve,reject)=>{
- const [command,args]=commands[i],started=Date.now(),child=spawn(command,args,{cwd:root,stdio:"inherit"});
+ // The build would otherwise repeat the registry and the type check that have just passed here.
+ const env={...process.env,[PASSED_CHECKS]:checks.filter(Boolean).map(check=>check.id).join(",")};
+ const [command,args]=commands[i],started=Date.now(),child=spawn(command,args,{cwd:root,stdio:"inherit",env});
  child.on("error",reject);
  child.on("exit",(code,signal)=>{
   if(code!==0)return reject(new Error(`${BUILD_CHECKS[i]} failed: ${signal??`exit ${code}`}`));
