@@ -32037,7 +32037,7 @@
     "tier": "pro",
     "platform": "web",
     "category": "feedback",
-    "description": "Loading shapes measured from your own layout, so nothing jumps when the content arrives. No flash on a fast connection, and a part that fails keeps its place.",
+    "description": "Loading shapes measured from a representative rendering of your layout, with a display delay, a minimum visible hold and an error state with a retry callback.",
     "tags": [
       "skeleton",
       "loading",
@@ -81993,7 +81993,7 @@
     "tier": "pro",
     "platform": "web",
     "category": "overlays",
-    "description": "Change one thing where it stands and watch the page answer. Press away with something half typed and it waits on that very thing, unsaved but never lost.",
+    "description": "Edit one item beside its trigger. Unsaved changes stay visibly attached while your application retains the draft in memory and handles saving.",
     "tags": [
       "popover",
       "inline edit",
