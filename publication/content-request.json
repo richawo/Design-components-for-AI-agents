@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-29-editorial-five",
+  "requestId": "2026-12-30-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-29T07:00:00.000Z",
-  "privateContentCommit": "c1bf9e4f59a8a152b5c53b86402ed06cee48fe88",
-  "sourceInputsSha256": "1880d9cbe6bd912a2038267efac1c2f01fbcb06a225060b5a9643ca63376a2c1",
-  "approvalSha256": "3bd504e06314484623945c6b9d497eef578354dca82ea96de22533c63a15e5e9",
+  "requestedAt": "2026-12-30T07:00:00.000Z",
+  "privateContentCommit": "218a99db47d1f6ac078007c16fd81753742866be",
+  "sourceInputsSha256": "54467acc39ad3d4a6c143230ec785976139bb51f735d38444af7cd1bd3087fed",
+  "approvalSha256": "e2eb54e6e897f2e6c3cd36331f34ba837641c04863628815e7dbf71472ae017c",
   "articleSlugs": [
-    "react-flip-card",
-    "react-countdown-timer",
-    "react-logo-cloud",
-    "react-popover-form",
-    "react-skeleton-loader"
+    "react-avatar-group",
+    "react-context-menu",
+    "react-bottom-sheet",
+    "react-map-markers",
+    "react-hover-reveal-card"
   ]
 }
