@@ -658,7 +658,7 @@ function demoData(): Record<RangeKey, Point[]> {
 /** Demo: the chart on a quiet stage. Overrides (the page's Customize panel) go straight to the chart. */
 export default function ChartPortfolioDemo(overrides: Partial<ChartPortfolioProps> = {}) {
   return (
-    <div className={`flex min-h-[640px] w-full items-center justify-center px-4 py-10 sm:px-10 ${overrides.theme === "light" ? "bg-[#f4f4f5]" : "bg-black"}`}>
+    <div className={`flex min-h-[max(640px,100dvh)] w-full items-center justify-center px-4 py-10 sm:px-10 ${overrides.theme === "light" ? "bg-[#f4f4f5]" : "bg-black"}`}>
       <div className="w-full max-w-4xl">
         <ChartPortfolio {...overrides} />
       </div>

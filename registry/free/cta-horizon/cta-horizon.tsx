@@ -632,6 +632,7 @@ function DitherHorizon({
 export default function CtaHorizonDemo({ theme = "dark", accent, ...overrides }: Partial<CtaHorizonProps> = {}) {
   return (
     <div
+      className={`flex min-h-dvh flex-col justify-center ${theme === "light" ? "bg-white" : "bg-black"}`}
       onClickCapture={(e) => {
         const a = (e.target as HTMLElement).closest("a");
         if (a?.getAttribute("href")?.startsWith("#")) e.preventDefault();

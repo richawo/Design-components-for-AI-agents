@@ -1281,7 +1281,7 @@ function SsoButton({ provider, state, disabled, onClick, reduce }: { provider: S
       disabled={disabled}
       aria-label={`Continue with ${label}`}
       aria-busy={state === "loading" || undefined}
-      className={`group/sso relative flex h-11 w-full min-w-0 items-center justify-center gap-2 rounded-[11px] bg-[var(--si-field)] px-2 text-[13.5px] font-medium text-[var(--si-label)] shadow-[inset_0_0_0_1px_var(--si-line)] transition-[background-color,box-shadow,opacity,transform] duration-150 enabled:hover:bg-[var(--si-hover)] enabled:hover:shadow-[inset_0_0_0_1px_var(--si-line-hover)] enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing} ${
+      className={`group/sso relative flex h-11 w-full min-w-0 items-center justify-center gap-2 rounded-[11px] bg-[var(--si-field)] px-2 text-[13.5px] @max-[20rem]:gap-1.5 @max-[20rem]:px-1 @max-[20rem]:text-[12.5px] font-medium text-[var(--si-label)] shadow-[inset_0_0_0_1px_var(--si-line)] transition-[background-color,box-shadow,opacity,transform] duration-150 enabled:hover:bg-[var(--si-hover)] enabled:hover:shadow-[inset_0_0_0_1px_var(--si-line-hover)] enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing} ${
         state !== "idle" ? "!opacity-100" : ""
       }`}
     >

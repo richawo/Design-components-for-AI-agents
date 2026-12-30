@@ -165,7 +165,7 @@ export default function InlineAlertDemo(
   const [opened, setOpened] = useState(false);
   return (
     <div
-      className="flex min-h-[560px] items-center justify-center p-4 sm:p-8"
+      className="flex min-h-[max(560px,100dvh)] items-center justify-center p-4 sm:p-8"
       style={{
         background: overrides.theme === "light" ? "#f3f3f3" : "#080808",
       }}

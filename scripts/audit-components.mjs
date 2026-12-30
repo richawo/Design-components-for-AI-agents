@@ -81,6 +81,17 @@ async function geometry(frame) {
       viewportWidth: innerWidth,
       overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
       duplicateIds: ids.filter((id, i) => ids.indexOf(id) !== i),
+      brokenImages: [...document.images].filter((i) => i.complete && !i.naturalWidth && i.currentSrc).map((i) => i.currentSrc.slice(0, 200)),
+      // Text wider or taller than the box that hides the rest of it, with no ellipsis to say so. A hint to look, not a failure.
+      cutText: [...document.querySelectorAll("body *")].flatMap((e) => {
+        const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+        if (!own || !e.clientWidth || e.clientWidth < 4 || e.closest("[aria-hidden=true],[inert]")) return [];
+        const c = getComputedStyle(e);
+        if (c.visibility === "hidden" || c.textOverflow === "ellipsis" || c.webkitLineClamp !== "none") return [];
+        const wide = c.overflowX !== "visible" && c.overflowX !== "auto" && c.overflowX !== "scroll" && e.scrollWidth > e.clientWidth + 2;
+        const tall = c.overflowY !== "visible" && c.overflowY !== "auto" && c.overflowY !== "scroll" && e.scrollHeight > e.clientHeight + 4;
+        return wide || tall ? [e.textContent.trim().slice(0, 80)] : [];
+      }).slice(0, 12),
     };
   });
 }
@@ -128,11 +139,64 @@ async function screenshotTouch(page, frame, file) {
     document.querySelector("iframe").style.height = `${height}px`;
   }, height);
   await settle(frame, 100);
-  await page.screenshot({ path: file, fullPage: true });
+  await page.screenshot({ path: file, fullPage: true, type: "jpeg", quality: 82 });
   await page.evaluate(() => {
     document.querySelector("iframe").style.height = "844px";
   });
   await paint(frame);
+}
+
+/** Light and dark are called theme, tone or surface depending on the component. */
+function themesOf(meta) {
+  for (const name of ["theme", "tone", "surface"]) {
+    const prop = meta.props?.find((p) => p.name === name);
+    if (!prop) continue;
+    const values = (prop.options ?? []).map((o) => (typeof o === "string" ? o : o?.value));
+    if (name === "theme" || (values.includes("light") && values.includes("dark")))
+      return { name, values: ["dark", "light"] };
+  }
+  return { name: null, values: ["default"] };
+}
+
+/** Puts a preview inside a page of the same site, the way the component page does. */
+async function embed(page, slug, height) {
+  await page.goto(`${base}/robots.txt`);
+  await page.evaluate(
+    ({ slug, height }) => {
+      document.body.innerHTML = "";
+      const viewport = document.createElement("meta");
+      viewport.name = "viewport";
+      viewport.content = "width=device-width, initial-scale=1";
+      document.head.appendChild(viewport);
+      document.body.style.margin = "0";
+      const iframe = document.createElement("iframe");
+      iframe.style = `width:100vw;height:${height}px;border:0;display:block`;
+      iframe.src = `/preview/${slug}`;
+      document.body.appendChild(iframe);
+    },
+    { slug, height },
+  );
+  await page
+    .frameLocator("iframe")
+    .locator("body button, body section, body input, body svg, body canvas")
+    .first()
+    .waitFor({ timeout: 30000 });
+  const content = page.frames().find((f) => f.url().includes(`/preview/${slug}`));
+  if (!content) throw new Error("No preview frame");
+  await previewReady(content, slug);
+  return content;
+}
+async function sendProps(page, props) {
+  await page.evaluate(
+    (props) =>
+      document
+        .querySelector("iframe")
+        .contentWindow.postMessage(
+          { channel: "dfa-preview", type: "props", props, remount: true },
+          location.origin,
+        ),
+    props,
+  );
 }
 
 const browser = await launchChromium();
@@ -181,7 +245,9 @@ try {
                 ...(await stableAccessibility(page)),
               });
             await page.screenshot({
-              path: path.join(dir, `${width}.png`),
+              path: path.join(dir, `${width}.jpg`),
+              type: "jpeg",
+              quality: 82,
               fullPage: meta.platform !== "mobile",
             });
           }
@@ -204,6 +270,30 @@ try {
           await page.close();
         }
 
+        // A component that offers light and dark has two desktop looks to stand behind.
+        const themes = themesOf(meta);
+        if (themes.name && meta.platform !== "mobile") {
+          const desk = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+          desk.on("pageerror", (error) => result.errors.push(error.message));
+          try {
+            const content = await embed(desk, meta.slug, 900);
+            for (const theme of themes.values) {
+              await sendProps(desk, { [themes.name]: theme });
+              await settle(content, 2400);
+              result.themes.push({
+                theme: `${theme}-desktop`,
+                ...(await geometry(content)),
+                ...(await stableAccessibility(content)),
+              });
+              await desk.screenshot({ path: path.join(dir, `${theme}-desktop.jpg`), type: "jpeg", quality: 82 });
+            }
+          } catch (error) {
+            result.errors.push(String(error));
+          } finally {
+            await desk.close();
+          }
+        }
+
         // Coarse-pointer layouts are distinct from simply shrinking a desktop browser.
         const touch = await browser.newPage({
           viewport: { width: 390, height: 844 },
@@ -212,55 +302,17 @@ try {
         });
         touch.on("pageerror", (error) => result.errors.push(error.message));
         try {
-          await touch.goto(`${base}/robots.txt`);
-          await touch.evaluate((slug) => {
-            document.body.innerHTML = "";
-            const viewport = document.createElement("meta");
-            viewport.name = "viewport";
-            viewport.content = "width=device-width, initial-scale=1";
-            document.head.appendChild(viewport);
-            document.body.style.margin = "0";
-            const iframe = document.createElement("iframe");
-            iframe.style = "width:100vw;height:844px;border:0";
-            iframe.src = `/preview/${slug}`;
-            document.body.appendChild(iframe);
-          }, meta.slug);
-          const frame = touch.frameLocator("iframe");
-          await frame
-            .locator(
-              "body button, body section, body input, body svg, body canvas",
-            )
-            .first()
-            .waitFor({ timeout: 30000 });
-          const content = touch
-            .frames()
-            .find((f) => f.url().includes(`/preview/${meta.slug}`));
-          if (!content) throw new Error("No preview frame");
-          await previewReady(content, meta.slug);
+          const content = await embed(touch, meta.slug, 844);
           await settle(content, 2400);
-          for (const theme of meta.props.some((p) => p.name === "theme")
-            ? ["dark", "light"]
-            : ["default"]) {
-            if (theme !== "default") {
-              await touch.evaluate(
-                (theme) =>
-                  document.querySelector("iframe").contentWindow.postMessage(
-                    {
-                      channel: "dfa-preview",
-                      type: "props",
-                      props: { theme },
-                      remount: true,
-                    },
-                    location.origin,
-                  ),
-                theme,
-              );
+          for (const theme of themes.values) {
+            if (themes.name) {
+              await sendProps(touch, { [themes.name]: theme });
               await settle(content, 2000);
             }
             const scan = await stableAccessibility(content);
             const measurement = await geometry(content);
             result.themes.push({ theme, ...measurement, ...scan });
-            await screenshotTouch(touch, content, path.join(dir, `${theme}-touch.png`));
+            await screenshotTouch(touch, content, path.join(dir, `${theme}-touch.jpg`));
             await touch.setViewportSize({ width: 320, height: 844 });
             await settle(content, 350);
             result.viewports.push({
@@ -269,7 +321,7 @@ try {
               theme,
               ...(await geometry(content)),
             });
-            await screenshotTouch(touch, content, path.join(dir, `${theme}-touch-320.png`));
+            await screenshotTouch(touch, content, path.join(dir, `${theme}-touch-320.jpg`));
             await touch.setViewportSize({ width: 390, height: 844 });
             await paint(content);
           }
@@ -284,13 +336,14 @@ try {
             (v) =>
               v.viewportWidth === v.width &&
               v.overflow <= 1 &&
+              !v.brokenImages.length &&
               !v.duplicateIds.length,
           ) &&
           result.themes.every(
             (t) =>
               !t.violations.length &&
               t.viewportWidth ===
-                (t.theme === "default-desktop" ? 1440 : 390) &&
+                (t.theme.endsWith("-desktop") ? 1440 : 390) &&
               t.overflow <= 1 &&
               !t.duplicateIds.length,
           ) &&

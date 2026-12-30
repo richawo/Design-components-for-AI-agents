@@ -594,7 +594,7 @@ function Count({ value, entered, reduce, delay, format }: { value: number; enter
 /** Demo: the chart on a quiet stage. */
 export default function ChartWaffleDemo(overrides: Partial<ChartWaffleProps> = {}) {
   return (
-    <div className={`flex min-h-[720px] w-full items-center justify-center px-4 py-10 sm:px-10 ${overrides.theme === "light" ? "bg-[#ececea]" : "bg-black"}`}>
+    <div className={`flex min-h-[max(720px,100dvh)] w-full items-center justify-center px-4 py-10 sm:px-10 ${overrides.theme === "light" ? "bg-[#ececea]" : "bg-black"}`}>
       <div className="w-full max-w-4xl">
         <ChartWaffle {...overrides} />
       </div>

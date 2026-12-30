@@ -243,7 +243,7 @@ export default function JsonInspectorDemo(
 ) {
   return (
     <div
-      className="flex min-h-[560px] w-full items-start justify-center p-4 @container sm:p-8"
+      className="flex min-h-[max(560px,100dvh)] w-full items-start justify-center p-4 @container sm:p-8"
       style={{
         background: overrides.theme === "light" ? "#f3f3f3" : "#080808",
       }}

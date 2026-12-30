@@ -548,7 +548,7 @@ export default function HeaderAnnouncementDemo({ open: forcedOpen, onDismiss, ..
   }, [forcedOpen]);
   const at = (k: number) => PAGE.at + k * PAGE.stagger;
   return (
-    <div className={t.page} style={{ backgroundColor: COLOR[theme].page, minHeight: theme === "light" ? "max(560px, 100dvh)" : undefined }}>
+    <div className={t.page} style={{ backgroundColor: COLOR[theme].page, minHeight: "max(560px, 100dvh)" }}>
       <HeaderAnnouncement
         {...overrides}
         open={open}

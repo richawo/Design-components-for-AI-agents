@@ -53,6 +53,8 @@ const GAP = 14;
 const FUSE = 13;
 /** Space between a slider's edge and the light inside it. */
 const WELL = 9;
+/** Columns narrower than this close the gaps up, so the names still fit. */
+const SMALL = 74;
 const STEP = 5;
 const HALF_DEGREE = 0.5;
 const RANGE = [12, 28] as const;
@@ -848,7 +850,7 @@ function lightAt(warmth: number, level: number): GlassPalette {
 /* Tiles                                                               */
 /* ------------------------------------------------------------------ */
 
-type Look = { tone: "dark" | "light"; frost: number; unit: number; /** The lamps' own white and their colour, which mark whatever is lit. */ lit: Rgb; glow: Rgb };
+type Look = { tone: "dark" | "light"; frost: number; unit: number; /** Space between tiles, and from a tile's edge to the light inside it. Both close up on the smallest phones. */ gap: number; well: number; /** The lamps' own white and their colour, which mark whatever is lit. */ lit: Rgb; glow: Rgb };
 const paneOf = ({ tone, frost, unit }: Look): GlassOptions => ({ radius: unit * 0.36, bezel: 30, depth: 56, frost, tone, tint: tone === "dark" ? 0.36 : 0.58 });
 
 /** A tall slider holding a column of light. Pull past either end and the glass stretches. */
@@ -858,9 +860,10 @@ function LightSlider({ label, icon, value, onChange, describe, demo, dimmed, loo
   const { tone, unit } = look;
   const ink = INK[tone];
   const mark = tone === "dark" ? look.lit : ink.mark;
-  const height = unit * 2 + GAP;
-  const least = unit - WELL * 2;
-  const travel = height - WELL * 2 - least;
+  const { gap, well } = look;
+  const height = unit * 2 + gap;
+  const least = unit - well * 2;
+  const travel = height - well * 2 - least;
   const drag = useRef<{ y: number; value: number } | null>(null);
   const over = useMotionValue(0);
   const column = useMotionValue(least + (value / 100) * travel);
@@ -868,7 +871,7 @@ function LightSlider({ label, icon, value, onChange, describe, demo, dimmed, loo
   const scaleX = useTransform(over, (v) => 1 - Math.abs(v) * 0.045);
   const originY = useTransform(over, (v) => (v < 0 ? 0 : 1));
   const pane = useGlass(paneOf(look));
-  const fill = useGlass({ radius: unit * 0.36 - WELL + 1, ink: { rgb: mark, alpha: dimmed ? 0.34 : 0.94 } });
+  const fill = useGlass({ radius: unit * 0.36 - well + 1, ink: { rgb: mark, alpha: dimmed ? 0.34 : 0.94 } });
 
   useEffect(() => {
     const goal = least + (value / 100) * travel;
@@ -923,10 +926,10 @@ function LightSlider({ label, icon, value, onChange, describe, demo, dimmed, loo
       style={{ scaleX, scaleY, originY, borderRadius: unit * 0.36 }}
     >
       <div aria-hidden="true">{face}</div>
-      <motion.div ref={fill} className="absolute" style={{ left: WELL, right: WELL, bottom: WELL, height: column }} />
+      <motion.div ref={fill} className="absolute" style={{ left: well, right: well, bottom: well, height: column }} />
       {/* The same face in the opposite ink, seen only where the light has reached. */}
-      <motion.div aria-hidden="true" className="absolute overflow-hidden" style={{ left: WELL, right: WELL, bottom: WELL, height: column, borderRadius: unit * 0.36 - WELL, color: dimmed ? ink.text : ink.on }}>
-        <div className="absolute" style={{ left: -WELL, bottom: -WELL }}>{face}</div>
+      <motion.div aria-hidden="true" className="absolute overflow-hidden" style={{ left: well, right: well, bottom: well, height: column, borderRadius: unit * 0.36 - well, color: dimmed ? ink.text : ink.on }}>
+        <div className="absolute" style={{ left: -well, bottom: -well }}>{face}</div>
       </motion.div>
     </motion.div>
   );
@@ -937,7 +940,8 @@ function LampButton({ lamp, on, lit, onToggle, look }: { lamp: GlassLamp; on: bo
   const reduce = useReducedMotion();
   const wake = useGlassWake();
   const ink = INK[look.tone];
-  const well = look.unit - WELL * 2;
+  const well = look.unit - look.well * 2;
+  const small = look.unit < SMALL;
   const presence = useMotionValue(on ? 1 : 0);
   const drop = useGlass({ ...paneOf(look), radius: look.unit / 2 });
   const fill = useGlass({ radius: well / 2, ink: { rgb: look.tone === "dark" ? look.lit : ink.mark, alpha: lit ? 0.94 : 0.34 }, presence });
@@ -950,17 +954,17 @@ function LampButton({ lamp, on, lit, onToggle, look }: { lamp: GlassLamp; on: bo
 
   return (
     <motion.div ref={drop} tabIndex={-1} className="relative" style={{ width: look.unit, height: look.unit }} whileTap={reduce ? undefined : { scale: 1.12 }} transition={PRESS}>
-      <div ref={fill} className="absolute" style={{ inset: WELL }} />
+      <div ref={fill} className="absolute" style={{ inset: look.well }} />
       <button
         type="button"
         aria-pressed={on}
         data-demo={`lamp-${lamp.id}`}
         onClick={onToggle}
-        className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full outline-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 [&_svg]:size-7 [&_svg]:stroke-[1.9]"
+        className={`absolute inset-0 flex cursor-pointer flex-col items-center justify-center rounded-full outline-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 [&_svg]:stroke-[1.9] ${small ? "gap-1 [&_svg]:size-6" : "gap-1.5 [&_svg]:size-7"}`}
         style={{ color: on && lit ? ink.on : ink.text, outlineColor: ink.text }}
       >
         {lamp.icon}
-        <span className="text-[13px] font-medium leading-none tracking-[-0.01em]">{lamp.label}</span>
+        <span className={`font-medium leading-none ${small ? "text-[12.5px] tracking-[-0.03em]" : "text-[13px] tracking-[-0.01em]"}`}>{lamp.label}</span>
       </button>
     </motion.div>
   );
@@ -1041,14 +1045,14 @@ function Thermostat({ target, indoor, onChange, look }: { target: number; indoor
   const running = cooler.held || warmer.held;
   const button = "grid size-14 cursor-pointer place-items-center rounded-full outline-none transition-[scale,background-color] duration-150 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-current active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:active:scale-100";
   return (
-    <div ref={pane} role="group" aria-label="Heating" className="col-span-4 flex items-center justify-between px-6" style={{ height: look.unit, "--hover": ink.hover } as CSSProperties}>
+    <div ref={pane} role="group" aria-label="Heating" className={`col-span-4 flex items-center justify-between ${look.unit < SMALL ? "pl-5 pr-1" : "px-6"}`} style={{ height: look.unit, "--hover": ink.hover } as CSSProperties}>
       <div>
         <p className="text-[19px] font-semibold tracking-[-0.03em]">Heating</p>
         <p className="mt-1 text-[14px]" style={{ color: ink.muted }}>{indoor.toFixed(1)}° indoors</p>
       </div>
-      <div className="flex items-center gap-1">
+      <div className={`flex items-center ${look.unit < SMALL ? "" : "gap-1"}`}>
         <button type="button" aria-label="Cooler" disabled={target <= RANGE[0]} {...cooler.bind} className={button}><Minus className="size-6" /></button>
-        <span className="relative grid w-[92px] place-items-center overflow-hidden text-[34px] font-semibold tabular-nums leading-[1.2] tracking-[-0.045em]" aria-live="polite">
+        <span className={`relative grid place-items-center overflow-hidden ${look.unit < SMALL ? "w-[70px] text-[28px]" : "w-[92px] text-[34px]"} font-semibold tabular-nums leading-[1.2] tracking-[-0.045em]`} aria-live="polite">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span key={target} initial={reduce ? { opacity: 0 } : { opacity: 0, y: up ? 22 : -22, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: up ? -22 : 22, filter: "blur(4px)" }} transition={{ duration: running ? 0 : 0.24, ease: EASE }}>{target.toFixed(1)}°</motion.span>
           </AnimatePresence>
@@ -1071,7 +1075,7 @@ function Panel({ name, lamps, room, set, indoor, look }: { name: string; lamps: 
   const lit = room.on && room.lamps.length > 0;
   const summary = lit ? `${room.light}% ${warmthWord(room.warmth)}, ${room.lamps.length} ${room.lamps.length === 1 ? "lamp" : "lamps"}` : "Lights off";
   return (
-    <section aria-label={name} className="grid" style={{ gridTemplateColumns: `repeat(4, ${look.unit}px)`, gap: GAP, color: ink.text }}>
+    <section aria-label={name} className="grid" style={{ gridTemplateColumns: `repeat(4, ${look.unit}px)`, gap: look.gap, color: ink.text }}>
       <header ref={header} className="col-span-4 flex items-center justify-between px-6" style={{ height: look.unit * 0.86 }}>
         <div>
           <h3 className="text-[21px] font-semibold leading-tight tracking-[-0.03em]">{name}</h3>
@@ -1093,7 +1097,7 @@ function Panel({ name, lamps, room, set, indoor, look }: { name: string; lamps: 
 /** Room controls in glass. The light behind them is the light they control. */
 export function GlassControlPanel({ name = "Front room", lamps = DEFAULT_LAMPS, value, defaultValue = DEFAULT_ROOM, onChange, indoor = 19.4, tone = "dark", frost = 0.5, backdrop = null, className = "" }: GlassControlPanelProps) {
   const box = useRef<HTMLDivElement>(null);
-  const [unit, setUnit] = useState(MAX_UNIT);
+  const [{ unit, gap, well }, setFit] = useState({ unit: MAX_UNIT, gap: GAP, well: WELL });
   const [inner, setInner] = useState(defaultValue);
   const room = value ?? inner;
   const palette = useMemo(() => (tone === "light" ? dayLight : roomLight)(room, lamps.length), [room, lamps.length, tone]);
@@ -1101,7 +1105,10 @@ export function GlassControlPanel({ name = "Front room", lamps = DEFAULT_LAMPS, 
   const bulb = useMemo(() => lightAt(room.warmth, 1), [room.warmth]);
 
   useLayoutEffect(() => {
-    const measure = () => setUnit(Math.min(MAX_UNIT, Math.floor((box.current!.clientWidth - 32 - GAP * 3) / 4)));
+    const measure = () => {
+      const wide = box.current!.clientWidth, unit = Math.min(MAX_UNIT, Math.floor((wide - 32 - GAP * 3) / 4));
+      setFit(unit < SMALL ? { unit: Math.floor((wide - 20 - 8 * 3) / 4), gap: 8, well: 6 } : { unit, gap: GAP, well: WELL });
+    };
     const observer = new ResizeObserver(measure);
     observer.observe(box.current!);
     measure();
@@ -1109,9 +1116,9 @@ export function GlassControlPanel({ name = "Front room", lamps = DEFAULT_LAMPS, 
   }, []);
 
   return (
-    <GlassStage palette={palette} source={backdrop} fuse={FUSE} className={`font-sans antialiased ${className}`}>
+    <GlassStage palette={palette} source={backdrop} fuse={Math.min(FUSE, gap - 1)} className={`font-sans antialiased ${className}`}>
       <div ref={box} className="relative grid h-full w-full select-none place-items-center py-8" style={{ minHeight: "inherit" }}>
-        <Panel name={name} lamps={lamps} room={room} indoor={indoor} look={{ tone, frost, unit, lit: bulb.glint, glow: bulb.light }} set={(next) => { const room2 = { ...room, ...next }; setInner(room2); onChange?.(room2); }} />
+        <Panel name={name} lamps={lamps} room={room} indoor={indoor} look={{ tone, frost, unit, gap, well, lit: bulb.glint, glow: bulb.light }} set={(next) => { const room2 = { ...room, ...next }; setInner(room2); onChange?.(room2); }} />
       </div>
     </GlassStage>
   );

@@ -25,9 +25,15 @@ npm run audit:components -- ai-composer-minimal chart-waffle
 
 With no selection, the audit covers every locally available component. `--since` uses the metadata's `added` date. `--base`, `--out`, and `--workers` select the server, evidence directory, and browser concurrency. The default server is `http://localhost:3100`; output goes to ignored `test-results/quality/`.
 
-The audit saves per-component screenshots and JSON. Web previews run at 320, 390, 768, 1024, 1440, and 1920 pixels. Native previews run at 360, 390, and 430 pixels. Coarse-pointer previews run in both available themes at 390 and 320 pixels. The measured CSS viewport must equal the requested width, preventing a mobile browser's fallback viewport from silently invalidating the check.
+The audit saves per-component screenshots and JSON. Web previews run at 320, 390, 768, 1024, 1440, and 1920 pixels. Native previews run at 360, 390, and 430 pixels. Coarse-pointer previews run in both available themes at 390 and 320 pixels. A web component with a light and dark control, whether it is called `theme`, `tone` or `surface`, is also photographed and scanned in both at 1440 pixels. The measured CSS viewport must equal the requested width, preventing a mobile browser's fallback viewport from silently invalidating the check.
 
-Failures include browser exceptions, document overflow, duplicate IDs, axe WCAG A/AA violations, and CSS/Web Animations still running after reduced motion is requested. Accessibility scans cover desktop and each available touch theme. If a scan catches an entrance fade, the audit retains that first observation and scans again after settling. Review both observations when diagnosing a failure.
+Failures include browser exceptions, document overflow, duplicate IDs, images that did not load, axe WCAG A/AA violations, and CSS/Web Animations still running after reduced motion is requested. Accessibility scans cover desktop and each available touch theme. If a scan catches an entrance fade, the audit retains that first observation and scans again after settling. Review both observations when diagnosing a failure.
+
+`cutText` in each `audit.json` lists words a box hides without an ellipsis. It is a hint to look, not a failure. Text on a layer with a negative `z-index` behind it can fail contrast falsely, so read the screenshot before changing a colour.
+
+A demo stage must fill a tall window: use `min-h-[max(560px,100dvh)]`, not a fixed height alone, or the page shows below it as a white strip. The Glass map names stage classes, so run `tests/glass-map.test.ts` after changing one.
+
+The audit can run against the live site with `--base=https://design.yaps.ai --workers=4`. All 650 components take about 90 minutes.
 
 Screenshots still require human review for hierarchy, spacing, density, alignment, truncation, and meaningful states. Axe is an automated check, not a claim of complete WCAG conformance. The animation check does not prove that every canvas, timer, or React Native animation honors reduced motion. Native browser previews do not replace iOS and Android testing.
 

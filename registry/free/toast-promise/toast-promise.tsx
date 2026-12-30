@@ -560,11 +560,11 @@ export function PromiseToast({
                   <motion.span
                     className="absolute inset-0 origin-left"
                     style={{ background: status === "success" ? palette.ok : palette.bad }}
-                    initial={{ scaleX: 0, opacity: 1 }}
+                    initial={{ scaleX: reduce ? 1 : 0, opacity: 1 }}
                     animate={{ scaleX: 1, opacity: status === "success" ? 0 : 1 }}
                     transition={{
                       scaleX: { duration: reduce ? MOTION.fade : MOTION.resolve, ease: EASE_OUT },
-                      opacity: { duration: MOTION.resolveFade, delay: 1.1 },
+                      opacity: { duration: reduce ? MOTION.fade : MOTION.resolveFade, delay: reduce ? 0 : 1.1 },
                     }}
                   />
                 )}

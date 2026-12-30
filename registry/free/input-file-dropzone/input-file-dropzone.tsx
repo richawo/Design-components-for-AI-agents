@@ -296,7 +296,7 @@ export default function FileDropzoneDemo(
   const [files, setFiles] = useState<File[]>([]);
   return (
     <div
-      className="flex min-h-[680px] flex-col items-center justify-center gap-4 p-4 sm:p-8"
+      className="flex min-h-[max(680px,100dvh)] flex-col items-center justify-center gap-4 p-4 sm:p-8"
       style={{
         background: overrides.theme === "light" ? "#f3f3f3" : "#080808",
       }}

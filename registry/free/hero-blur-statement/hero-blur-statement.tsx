@@ -532,7 +532,7 @@ function RotationControl({
       aria-pressed={reduce ? undefined : held}
       className="group -mx-2 flex min-h-11 items-center gap-3 rounded-full px-2 text-left font-mono text-[11px] uppercase tracking-[0.16em] text-(--bs-muted-ink) transition-colors duration-150 hover:text-(--bs-ink)/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--bs-ink) active:scale-[0.98] @4xl:mx-0"
     >
-      <span aria-hidden="true" data-demo="rotation-glyph" className="grid size-6 place-items-center rounded-full ring-1 ring-inset ring-(--bs-ink)/15 transition-[box-shadow] duration-150 group-hover:ring-(--bs-ink)/30">
+      <span aria-hidden="true" data-demo="rotation-glyph" className="grid size-6 shrink-0 place-items-center rounded-full ring-1 ring-inset ring-(--bs-ink)/15 transition-[box-shadow] duration-150 group-hover:ring-(--bs-ink)/30">
         <ControlGlyph kind={reduce ? "next" : paused ? "play" : "pause"} />
       </span>
       <span className="shrink-0 whitespace-nowrap tabular-nums text-(--bs-ink)/80">

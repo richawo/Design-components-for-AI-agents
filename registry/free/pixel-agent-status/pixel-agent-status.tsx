@@ -611,7 +611,7 @@ function Tile({
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: EASE_OUT }}
-            className={`block ${copied ? look.copied : look.code}`}
+            className={`block truncate ${copied ? look.copied : look.code}`}
           >
             {copied ? "Copied snippet" : `state="${state}"`}
           </motion.span>

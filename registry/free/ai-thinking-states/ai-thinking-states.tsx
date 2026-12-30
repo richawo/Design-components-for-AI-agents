@@ -297,7 +297,7 @@ const STAGE = {
     line: "#e4e4e7",
     rule: "#efeff1",
     body: "#3f3f46",
-    meta: "#71717a",
+    meta: "#66666f",
     ink: "#18181b",
     chip: "#f0f0f2",
     chipOn: "#ffffff",

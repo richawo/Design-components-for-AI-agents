@@ -802,6 +802,9 @@ const noop = () => {};
 /* Parts                                                               */
 /* ------------------------------------------------------------------ */
 
+/** Below this width neighbouring labels would touch, so the icons stand alone. */
+const NAMED = 52;
+
 /** One drawing of every tab. The bar shows it twice: at rest, and under the lens. */
 function Faces({ tabs, width, tone, active }: { tabs: GlassTab[]; width: number; tone: "dark" | "light"; active?: boolean }) {
   return (
@@ -812,7 +815,7 @@ function Faces({ tabs, width, tone, active }: { tabs: GlassTab[]; width: number;
             {tab.icon}
             {tab.badge ? <span className={`absolute -right-2.5 -top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-full px-1 text-[11px] font-semibold leading-none tabular-nums ${tone === "dark" ? "bg-white text-black" : "bg-black text-white"}`}>{tab.badge}</span> : null}
           </span>
-          <span className={`text-[13px] leading-none tracking-[-0.01em] ${active ? "font-semibold" : "font-medium"}`}>{tab.label}</span>
+          {width >= NAMED ? <span className={`text-[13px] leading-none tracking-[-0.01em] ${active ? "font-semibold" : "font-medium"}`}>{tab.label}</span> : null}
         </div>
       ))}
     </div>

@@ -306,7 +306,7 @@ export default function PreferenceCenterDemo(
 ) {
   return (
     <div
-      className="flex min-h-[720px] items-center justify-center p-4 sm:p-8"
+      className="flex min-h-[max(720px,100dvh)] items-center justify-center p-4 sm:p-8"
       style={{
         background: overrides.theme === "light" ? "#f3f3f3" : "#080808",
       }}

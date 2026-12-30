@@ -357,7 +357,7 @@ function StepCopy({ step, index, active, reached, reduce, onGo }: { step: Step; 
         {index + 1}
       </button>
       <p className={`${MONO} tracking-[0.16em] text-(--fs-ink)/65`}>
-        {n} — {step.tab}
+        {n} · {step.tab}
       </p>
       <h3
         className={`mt-4 max-w-[18ch] text-balance font-display text-[clamp(1.85rem,1.3rem+1.8vw,2.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] transition-colors duration-[400ms] ${
@@ -482,7 +482,8 @@ function Panel({ data, active, reduce, only, live = true }: { data: PanelData; a
         </div>
       </div>
 
-      <div className="relative h-[520px]">
+      {/* On the narrowest phones the invoice wraps, so the panel is taller there. */}
+      <div className="relative h-[572px] @sm:h-[520px]">
         {shown.map((i) => {
           const State = STATES[i];
           const on = i === current;
@@ -637,7 +638,7 @@ function TrackState({ data, on, reduce }: StateProps) {
         </div>
         <div className="mt-4 flex items-end justify-between gap-4">
           {/* The clock fast-forwards from 00:00:00, then ticks a second at a time. */}
-          <p className="font-display text-[clamp(2.75rem,2rem+2.4vw,3.75rem)] font-medium leading-none tracking-[-0.04em]">
+          <p className="font-display text-[2rem] font-medium leading-none tracking-[-0.04em] @sm:text-[clamp(2.75rem,2rem+2.4vw,3.75rem)]">
             <Count value={secs} on={on} reduce={reduce} format={clock} jump />
           </p>
           <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-(--fs-accent)" aria-hidden="true">

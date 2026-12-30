@@ -134,7 +134,7 @@ export default function EmptySearchDemo(
   const [query, setQuery] = useState("kinetic typography");
   return (
     <div
-      className="flex min-h-[620px] items-center justify-center p-4 sm:p-8"
+      className="flex min-h-[max(620px,100dvh)] items-center justify-center p-4 sm:p-8"
       style={{
         background: overrides.theme === "light" ? "#f3f3f3" : "#080808",
       }}

@@ -1295,6 +1295,7 @@ function DestinationEditor({
 
 /** Each changed character rolls down into place; unchanged characters stay put. */
 function RollingText({ value, reduce }: { value: string; reduce: boolean }) {
+  if (reduce) return <span className="tabular-nums">{value}</span>;
   return (
     <span className="inline-flex tabular-nums" aria-label={value}>
       {value.split("").map((ch, i) => (
@@ -1302,9 +1303,9 @@ function RollingText({ value, reduce }: { value: string; reduce: boolean }) {
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span
               key={ch}
-              initial={reduce ? { opacity: 0 } : { y: "-70%", opacity: 0, filter: "blur(1.5px)" }}
+              initial={{ y: "-70%", opacity: 0, filter: "blur(1.5px)" }}
               animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-              exit={reduce ? { opacity: 0 } : { y: "70%", opacity: 0, filter: "blur(1.5px)" }}
+              exit={{ y: "70%", opacity: 0, filter: "blur(1.5px)" }}
               transition={{ duration: MOTION.roll, ease: EASE_OUT }}
               className="inline-block"
             >

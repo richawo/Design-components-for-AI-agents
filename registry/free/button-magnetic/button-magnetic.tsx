@@ -346,7 +346,7 @@ export default function MagneticCtaDemo(overrides: Partial<MagneticCtaProps> = {
   const stage = STAGE[theme];
   const reduce = usePrefersReducedMotion();
   return (
-    <div className="flex min-h-[560px] w-full items-center justify-center px-6 py-16" style={{ background: stage.bg }}>
+    <div className="flex min-h-[max(560px,100dvh)] w-full items-center justify-center px-6 py-16" style={{ background: stage.bg }}>
       <motion.div
         initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, filter: "blur(6px)" }}
         animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}

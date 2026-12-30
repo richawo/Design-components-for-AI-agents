@@ -2,7 +2,7 @@ Build a room control panel in real glass with React 19, Tailwind v4 and motion/r
 
 **Material.** Render the scene and every tile in one WebGL2 canvas behind ordinary DOM. Each tile is a signed distance field that bends the scene with Snell's law (index 1.5) through a 30px convex bezel, with slight dispersion, 0.5 frost and a 1.5px rim lit from the top left. Tiles sit 14px apart and run together within 13px, so a tile that swells under a finger touches its neighbours like water. Do not use `backdrop-filter: url()`: it only works in Chromium. Without WebGL2, fall back to a plain backdrop blur.
 
-**Layout.** Four columns of 116px with 14px gaps. A header across the top (100px tall) with the room's name, a one-line summary and a power switch. Below it, two vertical sliders two rows tall and a 2×2 block of round lamp buttons. A heating strip across the bottom with a stepper. Corners are 36% of a column. The columns shrink together on a phone.
+**Layout.** Four columns of 116px with 14px gaps. A header across the top (100px tall) with the room's name, a one-line summary and a power switch. Below it, two vertical sliders two rows tall and a 2×2 block of round lamp buttons. A heating strip across the bottom with a stepper. Corners are 36% of a column. The columns shrink together on a phone. Once they would fall under 74px the gaps close to 8px, so every name still fits.
 
 **Typography.** Room name 21px, weight 600, tracking −0.03em. Summary 14px at 74%. Slider values 21px tabular, names 13px. Heating target 34px, weight 600, tracking −0.045em.
 

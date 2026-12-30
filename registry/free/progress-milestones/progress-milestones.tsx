@@ -191,7 +191,7 @@ export default function MilestoneProgressDemo(
   const [current, setCurrent] = useState(1);
   return (
     <div
-      className="flex min-h-[620px] items-center justify-center p-4 sm:p-8"
+      className="flex min-h-[max(620px,100dvh)] items-center justify-center p-4 sm:p-8"
       style={{
         background: overrides.theme === "light" ? "#f3f3f3" : "#080808",
       }}

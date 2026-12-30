@@ -221,7 +221,7 @@ export function BulletTargets({
                 <span
                   className="absolute -translate-x-1/2 whitespace-nowrap"
                   style={{
-                    left: `clamp(${2 + targetLabel.length / 2}ch, ${(target / max) * 100}%, calc(100% - ${1 + number(max).length + targetLabel.length / 2}ch))`,
+                    left: `clamp(${2 + targetLabel.length / 2}ch, ${(target / max) * 100}%, calc(100% - ${2.5 + number(max).length + targetLabel.length / 2}ch))`,
                   }}
                 >
                   {targetLabel}
@@ -272,7 +272,7 @@ export default function BulletTargetsDemo(
 ) {
   return (
     <div
-      className="flex min-h-[560px] w-full items-center justify-center p-4 @container sm:p-8"
+      className="flex min-h-[max(560px,100dvh)] w-full items-center justify-center p-4 @container sm:p-8"
       style={{
         background: overrides.theme === "light" ? "#f3f3f3" : "#080808",
       }}

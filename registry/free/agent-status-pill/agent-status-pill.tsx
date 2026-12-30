@@ -873,9 +873,9 @@ export default function AgentStatusPillDemo({ state: forced, ...overrides }: Par
           className="rounded-[18px]"
           style={{ background: stage.card, boxShadow: theme === "light" ? `0 0 0 1px ${stage.line}, 0 1px 2px rgba(24,24,27,0.05), 0 32px 64px -32px rgba(24,24,27,0.24)` : `inset 0 0 0 1px ${stage.line}, inset 0 1px 0 rgba(255,255,255,0.05), 0 40px 80px -40px rgba(0,0,0,0.9)` }}
         >
-          <motion.header {...enter(play, 0.08, reduce)} className="relative flex items-center gap-3 px-5 pb-5 pt-5 has-[[aria-expanded=true]]:z-20 @md:gap-3.5 @md:px-6">
+          <motion.header {...enter(play, 0.08, reduce)} className="relative flex items-center gap-3 px-5 pb-5 pt-5 has-[[aria-expanded=true]]:z-20 @max-[20rem]:flex-wrap @md:gap-3.5 @md:px-6">
             <Monogram text="Fx" stage={stage} />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 @max-[20rem]:basis-[60%]">
               <p className="truncate font-mono text-[11px]" style={{ color: stage.muted }}>
                 <span className="hidden @md:inline">northwind / agents / </span>fixer
               </p>
@@ -891,6 +891,7 @@ export default function AgentStatusPillDemo({ state: forced, ...overrides }: Par
               until={run.until}
               {...copyFor(FEATURED, run.state, go)}
               {...overrides}
+              className={`@max-[20rem]:ml-auto ${overrides.className ?? ""}`}
             />
           </motion.header>
 

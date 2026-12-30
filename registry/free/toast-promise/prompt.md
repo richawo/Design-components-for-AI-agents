@@ -34,7 +34,7 @@ Build one toast that follows one async job, in React 19 + Tailwind CSS v4 + `mot
 - Countdown: a motion value runs linearly from 1 to 0 over the success window, whether or not Undo is on. Hovering the card, focusing inside it or hiding the tab pauses it where it stands; leaving resumes from that point, so a hover never resets the window. When it empties the toast leaves, and `onDismiss` runs.
 - Swipe: horizontal drag with rubber-band resistance (0.35). A drag past 90px, or a flick faster than 500px/s, dismisses it in that direction (it flies 420px out and fades). Anything shorter springs back to 0 on a stiff spring (stiffness 420, damping 36). Touch keeps vertical scroll (`touch-action: pan-y`).
 - Exit: a dismissed toast drops 8px and fades over 220ms on the ease-in curve.
-- Reduced motion: the rise, the blur, the swipe fly and the spinner and sweep stop; the loading hairline becomes a faint full-width track, not a segment. Opacity still changes over 150ms. The countdown still drains, because it reports time, not decoration.
+- Reduced motion: the rise, the blur, the swipe fly and the spinner and sweep stop; the loading hairline becomes a faint full-width track, not a segment, and the outcome hairline shows full width and fades straight away. Opacity still changes over 150ms. The countdown still drains, because it reports time, not decoration.
 
 **Behaviour and accessibility**
 - Each run of the job gets an id; a result that arrives after a newer run has started is ignored, so a re-run or a Retry never lands on a stale state. A job that throws synchronously settles as an error.

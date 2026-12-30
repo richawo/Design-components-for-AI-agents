@@ -807,7 +807,7 @@ export function AiMessageActions({
                   <ChevronRight size={icon} strokeWidth={1.6} aria-hidden="true" />
                 </IconButton>
                 {/* The divider only earns its place once something sits to its right. */}
-                <span aria-hidden="true" className={`mx-1.5 h-4 w-px bg-[var(--ma-rule)] transition-[opacity,translate] duration-150 ${copied || pending || rating || popoverOpen ? "" : "ma-reveal"}`} />
+                <span aria-hidden="true" className={`mx-1.5 h-4 w-px bg-[var(--ma-rule)] @max-md:[@media(pointer:coarse)]:hidden transition-[opacity,translate] duration-150 ${copied || pending || rating || popoverOpen ? "" : "ma-reveal"}`} />
               </motion.div>
             )}
           </AnimatePresence>
