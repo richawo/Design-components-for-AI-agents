@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-30-editorial-five",
+  "requestId": "2026-12-31-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-30T07:00:00.000Z",
-  "privateContentCommit": "e5ba04708c9b96ab6ca61780e987eda8b2802dd9",
-  "sourceInputsSha256": "011fdd0a4d69facfc162b1577366f37b1278c2bc436115b2595de1de8bd1fa4e",
-  "approvalSha256": "66f9db46d8c256943a3c29520097dd91ae55470533f238f6d8b6837d03994e15",
+  "requestedAt": "2026-12-31T07:00:00.000Z",
+  "privateContentCommit": "449ccbf2c865f3f2535b90387373c97a7af11419",
+  "sourceInputsSha256": "d1fd50614ba7f71c2a2f313deed47fa97065f872b6a197d56c259d3f16d25fea",
+  "approvalSha256": "1ca95ba08760104d7ce1621a68dfc62047895bddd7a934f6f2ebfe2ac82eefb5",
   "articleSlugs": [
-    "react-avatar-group",
-    "react-context-menu",
-    "react-bottom-sheet",
-    "react-map-markers",
-    "react-hover-reveal-card"
+    "react-copy-to-clipboard-button",
+    "react-split-button",
+    "react-floating-action-button",
+    "react-loading-button",
+    "react-swipe-cards"
   ]
 }

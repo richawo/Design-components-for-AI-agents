@@ -145,7 +145,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, un solo pagamento",
     "Team lifetime": "Team, un solo pagamento",
-    "If a translation differs, the English version applies.": "Se una traduzione è diversa, fa fede la versione inglese."
+    "If a translation differs, the English version applies.": "Se una traduzione è diversa, fa fede la versione inglese.",
+    "min read": "min di lettura"
   },
   "sv": {
     "Kestrel Bank partner portal": "Partnerportal för Kestrel Bank",
@@ -191,7 +192,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, en betalning",
     "Team lifetime": "Team, en betalning",
-    "If a translation differs, the English version applies.": "Om en översättning skiljer sig åt gäller den engelska versionen."
+    "If a translation differs, the English version applies.": "Om en översättning skiljer sig åt gäller den engelska versionen.",
+    "min read": "min läsning"
   },
   "da": {
     "Kestrel Bank partner portal": "Partnerportal til Kestrel Bank",
@@ -237,7 +239,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, én betaling",
     "Team lifetime": "Team, én betaling",
-    "If a translation differs, the English version applies.": "Hvis en oversættelse afviger, gælder den engelske version."
+    "If a translation differs, the English version applies.": "Hvis en oversættelse afviger, gælder den engelske version.",
+    "min read": "min. læsetid"
   },
   "de": {
     "Underline Tabs": "Tabs mit Unterstreichung",
@@ -292,7 +295,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, eine Zahlung",
     "Team lifetime": "Team, eine Zahlung",
-    "If a translation differs, the English version applies.": "Weicht eine Übersetzung ab, gilt die englische Fassung."
+    "If a translation differs, the English version applies.": "Weicht eine Übersetzung ab, gilt die englische Fassung.",
+    "min read": "Min. Lesezeit"
   },
   "cs": {
     "Deep work: onboarding flow": "Soustředěná práce: průběh úvodního nastavení",
@@ -336,7 +340,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, jedna platba",
     "Team lifetime": "Tým, jedna platba",
-    "If a translation differs, the English version applies.": "Pokud se překlad liší, platí anglická verze."
+    "If a translation differs, the English version applies.": "Pokud se překlad liší, platí anglická verze.",
+    "min read": "min čtení"
   },
   "sk": {
     "Deep work: onboarding flow": "Sústredená práca: priebeh úvodného nastavenia",
@@ -380,7 +385,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, jedna platba",
     "Team lifetime": "Tím, jedna platba",
-    "If a translation differs, the English version applies.": "Ak sa preklad líši, platí anglická verzia."
+    "If a translation differs, the English version applies.": "Ak sa preklad líši, platí anglická verzia.",
+    "min read": "min čítania"
   },
   "hu": {
     "Dependency downgrade: @northwind/search 3.2 → 3.0": "Függőség visszaállítása korábbi verzióra: @northwind/search 3.2 → 3.0",
@@ -427,7 +433,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, egyetlen fizetés",
     "Team lifetime": "Csapat, egyetlen fizetés",
-    "If a translation differs, the English version applies.": "Ha egy fordítás eltér, az angol változat az irányadó."
+    "If a translation differs, the English version applies.": "Ha egy fordítás eltér, az angol változat az irányadó.",
+    "min read": "perc olvasás"
   },
   "es": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Estado controlado de la solicitud, con la misma estructura que useChat de AI SDK. Si no se define, simula pensar → transmitir → listo.",
@@ -488,7 +495,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, un solo pago",
     "Team lifetime": "Equipo, un solo pago",
-    "If a translation differs, the English version applies.": "Si una traducción difiere, prevalece la versión en inglés."
+    "If a translation differs, the English version applies.": "Si una traducción difiere, prevalece la versión en inglés.",
+    "min read": "min de lectura"
   },
   "ro": {
     "Controlled request status, the same shape as the AI SDK's useChat. Undefined simulates thinking → streaming → ready.": "Starea controlată a cererii, cu aceeași structură ca useChat din AI SDK. O valoare nedefinită simulează gândire → streaming → gata.",
@@ -595,7 +603,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro、お支払いは一度だけ",
     "Team lifetime": "チーム、お支払いは一度だけ",
-    "If a translation differs, the English version applies.": "翻訳と英語版の内容が異なる場合は、英語版が適用されます。"
+    "If a translation differs, the English version applies.": "翻訳と英語版の内容が異なる場合は、英語版が適用されます。",
+    "min read": "分で読めます"
   },
   "ar": {
     "Interactive example": "مثال تفاعلي",
@@ -717,7 +726,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, thanh toán một lần",
     "Team lifetime": "Nhóm, thanh toán một lần",
-    "If a translation differs, the English version applies.": "Nếu bản dịch có khác biệt, bản tiếng Anh sẽ được áp dụng."
+    "If a translation differs, the English version applies.": "Nếu bản dịch có khác biệt, bản tiếng Anh sẽ được áp dụng.",
+    "min read": "phút đọc"
   },
   "pt-br": {
     "Interactive example": "Exemplo interativo",
@@ -826,7 +836,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, один платёж",
     "Team lifetime": "Команда, один платёж",
-    "If a translation differs, the English version applies.": "Если перевод отличается, действует английская версия."
+    "If a translation differs, the English version applies.": "Если перевод отличается, действует английская версия.",
+    "min read": "мин. чтения"
   },
   "nl": {
     "Interactive example": "Interactief voorbeeld",
@@ -869,7 +880,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, eén betaling",
     "Team lifetime": "Team, eén betaling",
-    "If a translation differs, the English version applies.": "Als een vertaling afwijkt, geldt de Engelse versie."
+    "If a translation differs, the English version applies.": "Als een vertaling afwijkt, geldt de Engelse versie.",
+    "min read": "min leestijd"
   },
   "pl": {
     "Interactive example": "Interaktywny przykład",
@@ -915,7 +927,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, jedna płatność",
     "Team lifetime": "Zespół, jedna płatność",
-    "If a translation differs, the English version applies.": "Jeśli tłumaczenie się różni, obowiązuje wersja angielska."
+    "If a translation differs, the English version applies.": "Jeśli tłumaczenie się różni, obowiązuje wersja angielska.",
+    "min read": "min czytania"
   },
   "fi": {
     "Interactive example": "Interaktiivinen esimerkki",
@@ -957,7 +970,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, yksi maksu",
     "Team lifetime": "Team, yksi maksu",
-    "If a translation differs, the English version applies.": "Jos käännös poikkeaa, sovelletaan englanninkielistä versiota."
+    "If a translation differs, the English version applies.": "Jos käännös poikkeaa, sovelletaan englanninkielistä versiota.",
+    "min read": "min lukuaikaa"
   },
   "hr": {
     "Interactive example": "Interaktivni primjer",
@@ -1000,7 +1014,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, jedno plaćanje",
     "Team lifetime": "Tim, jedno plaćanje",
-    "If a translation differs, the English version applies.": "Ako se prijevod razlikuje, vrijedi engleska verzija."
+    "If a translation differs, the English version applies.": "Ako se prijevod razlikuje, vrijedi engleska verzija.",
+    "min read": "min čitanja"
   },
   "sl": {
     "Interactive example": "Interaktivni primer",
@@ -1043,7 +1058,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, eno plačilo",
     "Team lifetime": "Ekipa, eno plačilo",
-    "If a translation differs, the English version applies.": "Če se prevod razlikuje, velja angleška različica."
+    "If a translation differs, the English version applies.": "Če se prevod razlikuje, velja angleška različica.",
+    "min read": "min branja"
   },
   "uk": {
     "Interactive example": "Інтерактивний приклад",
@@ -1134,7 +1150,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, едно плащане",
     "Team lifetime": "Екип, едно плащане",
-    "If a translation differs, the English version applies.": "Ако преводът се различава, важи английската версия."
+    "If a translation differs, the English version applies.": "Ако преводът се различава, важи английската версия.",
+    "min read": "мин. четене"
   },
   "el": {
     "Interactive example": "Διαδραστικό παράδειγμα",
@@ -1183,7 +1200,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, μία πληρωμή",
     "Team lifetime": "Ομάδα, μία πληρωμή",
-    "If a translation differs, the English version applies.": "Αν μια μετάφραση διαφέρει, ισχύει η αγγλική έκδοση."
+    "If a translation differs, the English version applies.": "Αν μια μετάφραση διαφέρει, ισχύει η αγγλική έκδοση.",
+    "min read": "λεπ. ανάγνωσης"
   },
   "et": {
     "Interactive example": "Interaktiivne näide",
@@ -1234,7 +1252,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, üks makse",
     "Team lifetime": "Meeskond, üks makse",
-    "If a translation differs, the English version applies.": "Kui tõlge erineb, kehtib ingliskeelne versioon."
+    "If a translation differs, the English version applies.": "Kui tõlge erineb, kehtib ingliskeelne versioon.",
+    "min read": "min lugemist"
   },
   "lv": {
     "Interactive example": "Interaktīvs piemērs",
@@ -1285,7 +1304,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, viens maksājums",
     "Team lifetime": "Komanda, viens maksājums",
-    "If a translation differs, the English version applies.": "Ja tulkojums atšķiras, spēkā ir versija angļu valodā."
+    "If a translation differs, the English version applies.": "Ja tulkojums atšķiras, spēkā ir versija angļu valodā.",
+    "min read": "min lasīšanai"
   },
   "lt": {
     "Interactive example": "Interaktyvus pavyzdys",
@@ -1336,7 +1356,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, vienas mokėjimas",
     "Team lifetime": "Komanda, vienas mokėjimas",
-    "If a translation differs, the English version applies.": "Jei vertimas skiriasi, galioja versija anglų kalba."
+    "If a translation differs, the English version applies.": "Jei vertimas skiriasi, galioja versija anglų kalba.",
+    "min read": "min. skaitymo"
   },
   "mt": {
     "Interactive example": "Eżempju interattiv",
@@ -1387,7 +1408,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, ħlas wieħed",
     "Team lifetime": "Team, ħlas wieħed",
-    "If a translation differs, the English version applies.": "Jekk traduzzjoni tkun differenti, tapplika l-verżjoni bl-Ingliż."
+    "If a translation differs, the English version applies.": "Jekk traduzzjoni tkun differenti, tapplika l-verżjoni bl-Ingliż.",
+    "min read": "min. ta’ qari"
   },
   "ko": {
     "Interactive example": "인터랙티브 예제",
@@ -1447,7 +1469,8 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro, 한 번만 결제",
     "Team lifetime": "팀, 한 번만 결제",
-    "If a translation differs, the English version applies.": "번역본과 내용이 다를 경우 영어 버전이 적용됩니다."
+    "If a translation differs, the English version applies.": "번역본과 내용이 다를 경우 영어 버전이 적용됩니다.",
+    "min read": "분 소요"
   },
   "zh-hans": {
     "Interactive example": "交互示例",
@@ -1509,6 +1532,7 @@
     "Pro": "Pro",
     "Pro lifetime": "Pro，一次付费",
     "Team lifetime": "团队，一次付费",
-    "If a translation differs, the English version applies.": "如译文与英文版本不一致，以英文版本为准。"
+    "If a translation differs, the English version applies.": "如译文与英文版本不一致，以英文版本为准。",
+    "min read": "分钟阅读"
   }
 }
