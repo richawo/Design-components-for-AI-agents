@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "requestId": "2026-12-31-editorial-five",
+  "requestId": "2027-01-01-editorial-five",
   "mode": "daily",
-  "requestedAt": "2026-12-31T07:00:00.000Z",
-  "privateContentCommit": "449ccbf2c865f3f2535b90387373c97a7af11419",
-  "sourceInputsSha256": "d1fd50614ba7f71c2a2f313deed47fa97065f872b6a197d56c259d3f16d25fea",
-  "approvalSha256": "1ca95ba08760104d7ce1621a68dfc62047895bddd7a934f6f2ebfe2ac82eefb5",
+  "requestedAt": "2027-01-01T07:00:00.000Z",
+  "privateContentCommit": "b9216ce5c74fc5a7bc2ba3d853fa2c661e850e3f",
+  "sourceInputsSha256": "289d755bdce21b134b79922a6a7a71b9763d4519671c21601d359cff37755ae7",
+  "approvalSha256": "5ea1281c23de526a7511b4e0bb97ab241cf7c04bba2024b5f136a028f432db71",
   "articleSlugs": [
-    "react-copy-to-clipboard-button",
-    "react-split-button",
-    "react-floating-action-button",
-    "react-loading-button",
-    "react-swipe-cards"
+    "react-rating-component",
+    "react-metric-card",
+    "react-event-ticket-component",
+    "react-file-preview-component",
+    "react-flashcard-component"
   ]
 }
